@@ -1,0 +1,149 @@
+{
+  "id": "go",
+  "name": "Go 运行时安全",
+  "version": "0.1.0",
+  "description": "Go 项目的命令注入与硬编码密钥基线",
+  "source": "OWASP Go 安全清单：exec.Command 不要拼接 shell + 密钥走 env",
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "go.mod"
+      },
+      {
+        "kind": "extension",
+        "ext": ".go",
+        "minCount": 5
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "go",
+      "Go",
+      "golang",
+      "exec.Command",
+      "Command",
+      "go 安全",
+      "Go 安全"
+    ],
+    "weak": [
+      "后端安全"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.go.no-exec-string-cat",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "exec.Command 第一个参数必须是字面量，不要用字符串拼接",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.go"
+        ],
+        "contentPatterns": [
+          "exec\\.Command\\s*\\(\\s*\""
+        ]
+      },
+      "message": "这里 exec.Command 用了字面量 —— 确认 argv 数组里没有来自用户输入的拼接",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/go@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "main.go",
+        "hit": "exec.Command(\"sh\", \"-c\", userInput)\n",
+        "miss": "exec.Command(\"ls\", \"-la\")\n"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "kind": "agent",
+      "id": "catalog.go.command-injection-auditor",
+      "version": "0.1.0",
+      "role": "Go 命令注入审查",
+      "description": "审查 Go 代码里所有 exec.Command / os/exec 调用，标记命令注入风险",
+      "modelPolicy": {
+        "prefer": "auto",
+        "minCapabilities": [
+          "reason",
+          "code_review"
+        ]
+      },
+      "context": {
+        "scope": [
+          "**/*.go"
+        ],
+        "budgetTokens": 6000,
+        "compaction": "summarize",
+        "isolation": "workspace"
+      },
+      "tools": {
+        "allow": [
+          "read",
+          "grep",
+          "glob",
+          "search"
+        ],
+        "deny": [
+          "bash",
+          "shell",
+          "eval",
+          "exec",
+          "system",
+          "subprocess"
+        ]
+      },
+      "protocol": {
+        "input": [
+          {
+            "name": "path",
+            "type": "string",
+            "description": "要审查的 Go 目录"
+          }
+        ],
+        "output": [
+          {
+            "name": "risks",
+            "type": "array",
+            "description": "命令注入风险列表 + 修复建议"
+          }
+        ],
+        "doneWhen": "所有 exec.Command 调用都已核查，有风险的已给出修复建议（argv 数组而非 shell -c）"
+      },
+      "fixtures": {
+        "checks": [
+          {
+            "capability": "code_review",
+            "reason": "需要逐文件搜索 exec.Command"
+          }
+        ]
+      },
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/go@0.1.0.json"
+        }
+      ],
+      "budget": {
+        "maxSteps": 8,
+        "maxTokens": 3000,
+        "wallClockSeconds": 45
+      },
+      "memory": {
+        "read": [],
+        "write": []
+      },
+      "onFailure": {
+        "classify": true,
+        "retry": 1,
+        "escalateTo": "larger_model"
+      }
+    }
+  ]
+}
