@@ -1,0 +1,63 @@
+{
+  "id": "rust",
+  "name": "Rust unsafe 审查",
+  "version": "0.1.0",
+  "description": "Rust 项目的 unsafe 块与裸指针基线",
+  "source": "Rustonomicon：unsafe 块必须说明为什么需要 unsafe 以及怎么保证安全契约",
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "Cargo.toml"
+      },
+      {
+        "kind": "extension",
+        "ext": ".rs",
+        "minCount": 5
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "rust",
+      "Rust",
+      "unsafe",
+      "裸指针",
+      "Raw pointer",
+      "Rust 安全"
+    ],
+    "weak": [
+      "系统编程安全"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.rust.no-bare-unsafe",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "unsafe 块必须有 SAFETY 注释说明安全契约",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.rs"
+        ],
+        "contentPatterns": [
+          "\\bunsafe\\s*\\{"
+        ]
+      },
+      "message": "这里用了 unsafe 块 —— 补一段 // SAFETY: 说明为什么 unsafe 是必要的，以及调用方如何保证安全契约",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/rust@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "src/lib.rs",
+        "hit": "unsafe { ptr::read(ptr) }\n",
+        "miss": "// SAFETY: ptr 来自 Box::into_raw，已保证非空且对齐\nunsafe { ptr::read(ptr) }\n"
+      }
+    }
+  ]
+}
