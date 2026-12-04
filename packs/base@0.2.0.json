@@ -1,0 +1,44 @@
+{
+  "id": "base",
+  "name": "仓库卫生基线",
+  "version": "0.2.0",
+  "description": "任何 git 仓库都适用的最低限度卫生规则",
+  "source": "Loomoya canonical: 敏感文件不应进入版本库（.env 被 gitignore 时自动豁免）",
+  "universal": true,
+  "signals": {
+    "strong": [
+      {
+        "kind": "git"
+      }
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.base.no-env-file",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "仓库根目录不应存在未忽略的 .env 文件",
+      "enforce": "warn",
+      "match": {
+        "fs": {
+          "absent": [
+            ".env"
+          ]
+        }
+      },
+      "message": "检测到未忽略的 .env：把密钥移出仓库，或把 .env 加入 .gitignore",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/base@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": ".env",
+        "hit": "SECRET=1\n",
+        "miss": ""
+      }
+    }
+  ]
+}
