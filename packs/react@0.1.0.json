@@ -1,0 +1,163 @@
+{
+  "id": "react",
+  "name": "React 运行时安全与性能",
+  "version": "0.1.0",
+  "description": "React 项目的 hook 依赖与渲染性能基线",
+  "source": "React 官方文档：useEffect 依赖数组、memo 与 useMemo 的时机",
+  "signals": {
+    "strong": [
+      {
+        "kind": "dependency",
+        "name": "react"
+      },
+      {
+        "kind": "extension",
+        "ext": ".jsx",
+        "minCount": 5
+      },
+      {
+        "kind": "extension",
+        "ext": ".tsx",
+        "minCount": 5
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "react",
+      "React",
+      "useEffect",
+      "useState",
+      "hook",
+      "JSX",
+      "组件",
+      "React 性能",
+      "React 安全"
+    ],
+    "weak": [
+      "前端",
+      "frontend 安全"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.react.no-missing-deps",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "useEffect / useMemo / useCallback 不要漏依赖",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.{js,jsx,ts,tsx}"
+        ],
+        "contentPatterns": [
+          "useEffect\\s*\\([^)]*\\[\\s*\\]",
+          "eslint-disable-next-line\\s+react-hooks/exhaustive-deps"
+        ]
+      },
+      "message": "这里 useEffect 依赖数组为空或显式禁用了 exhaustive-deps，可能导致闭包陈旧",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/react@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "src/App.tsx",
+        "hit": "useEffect(() => { fetch(user.id) }, [])\n",
+        "miss": "useEffect(() => { fetch(user.id) }, [user.id])\n"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "kind": "agent",
+      "id": "catalog.react.perf-reviewer",
+      "version": "0.1.0",
+      "role": "React 性能审查",
+      "description": "审查 React 组件树的渲染性能瓶颈（过多 re-render / 昂贵计算未 memo）",
+      "modelPolicy": {
+        "prefer": "auto",
+        "minCapabilities": [
+          "reason",
+          "code_review",
+          "code_edit"
+        ]
+      },
+      "context": {
+        "scope": [
+          "**/*.{jsx,tsx}"
+        ],
+        "budgetTokens": 8000,
+        "compaction": "summarize",
+        "isolation": "workspace"
+      },
+      "tools": {
+        "allow": [
+          "read",
+          "grep",
+          "glob",
+          "search"
+        ],
+        "deny": [
+          "bash",
+          "shell",
+          "eval",
+          "exec",
+          "system",
+          "subprocess"
+        ]
+      },
+      "protocol": {
+        "input": [
+          {
+            "name": "target",
+            "type": "string",
+            "description": "要审查的组件或目录"
+          }
+        ],
+        "output": [
+          {
+            "name": "findings",
+            "type": "array",
+            "description": "性能问题列表 + 修复建议"
+          }
+        ],
+        "doneWhen": "已识别所有可能导致过度渲染的组件，并给出修复建议（memo / useMemo / key 稳定化）"
+      },
+      "fixtures": {
+        "checks": [
+          {
+            "capability": "code_review",
+            "reason": "需要逐文件审查 hook 使用"
+          },
+          {
+            "capability": "code_edit",
+            "reason": "可能需要在示例文件里加 memo/useMemo 验证"
+          }
+        ]
+      },
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/react@0.1.0.json"
+        }
+      ],
+      "budget": {
+        "maxSteps": 8,
+        "maxTokens": 4000,
+        "wallClockSeconds": 60
+      },
+      "memory": {
+        "read": [],
+        "write": []
+      },
+      "onFailure": {
+        "classify": true,
+        "retry": 1,
+        "escalateTo": "larger_model"
+      }
+    }
+  ]
+}
