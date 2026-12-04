@@ -1,0 +1,69 @@
+{
+  "id": "vue",
+  "name": "Vue 模板安全",
+  "version": "0.1.0",
+  "description": "Vue 项目的 XSS 与危险指令基线",
+  "source": "Vue 官方安全指南：不要对 v-html / v-text 直接使用用户输入",
+  "signals": {
+    "strong": [
+      {
+        "kind": "dependency",
+        "name": "vue"
+      },
+      {
+        "kind": "file",
+        "path": "vite.config.ts"
+      },
+      {
+        "kind": "extension",
+        "ext": ".vue",
+        "minCount": 5
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "vue",
+      "Vue",
+      "v-html",
+      "v-text",
+      "组件",
+      "Vue 安全",
+      "模板安全"
+    ],
+    "weak": [
+      "frontend 安全"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.vue.no-v-html-raw",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "v-html 必须使用经过 DOMPurify 清洗的输入",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.vue",
+          "**/*.{js,ts}"
+        ],
+        "contentPatterns": [
+          "v-html\\s*="
+        ]
+      },
+      "message": "用了 v-html：确认右侧表达式是经过 DOMPurify.sanitize() 的，直接绑定用户输入会 XSS",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/vue@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "src/App.vue",
+        "hit": "<div v-html=\"userInput\"></div>\n",
+        "miss": "<div v-html=\"DOMPurify.sanitize(userInput)\"></div>\n"
+      }
+    }
+  ]
+}
