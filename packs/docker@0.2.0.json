@@ -1,0 +1,138 @@
+{
+  "id": "docker",
+  "name": "容器镜像可复现性",
+  "version": "0.2.0",
+  "description": "避免使用 latest 基础镜像",
+  "source": "Docker 官方最佳实践：固定基础镜像版本，保证构建可复现",
+  "minStrongSignals": 1,
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "Dockerfile"
+      },
+      {
+        "kind": "file",
+        "path": "docker-compose.yml"
+      },
+      {
+        "kind": "file",
+        "path": "compose.yaml"
+      },
+      {
+        "kind": "file",
+        "path": "compose.yml"
+      }
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.docker.no-latest-base",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "基础镜像不使用 latest 标签",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/Dockerfile",
+          "**/Dockerfile.*"
+        ],
+        "contentPatterns": [
+          "^FROM\\b.*:latest\\b"
+        ]
+      },
+      "message": "latest 会随时间漂移：固定到具体版本或 digest",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/docker@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "Dockerfile",
+        "hit": "FROM node:latest\n",
+        "miss": "FROM node:20-alpine\n"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "catalog.docker.pin-base",
+      "version": "0.1.0",
+      "description": "把 latest 基础镜像替换成带 digest 的固定版本",
+      "triggers": [
+        {
+          "kind": "keyword",
+          "value": "pin base image"
+        },
+        {
+          "kind": "intent",
+          "value": "固定 Dockerfile 基础镜像"
+        },
+        {
+          "kind": "path",
+          "value": "**/Dockerfile",
+          "glob": "**/Dockerfile"
+        },
+        {
+          "kind": "domain",
+          "value": "docker"
+        },
+        {
+          "kind": "tag",
+          "value": "reproducibility"
+        },
+        {
+          "kind": "example",
+          "value": "把 Dockerfile 里的 latest 换成 digest"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "file",
+          "type": "string",
+          "description": "Dockerfile 路径",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "patches",
+          "type": "array",
+          "description": "产生的 edit patches"
+        }
+      ],
+      "steps": [
+        {
+          "id": "scan",
+          "type": "verify",
+          "verifier": "catalog.docker.no-latest-base"
+        },
+        {
+          "id": "rewrite",
+          "type": "gate",
+          "condition": "扫描有命中",
+          "then": [
+            "pin-digest"
+          ]
+        }
+      ],
+      "provides": [
+        "docker:base-pinned"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/docker@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "把 Dockerfile 里的 latest 基础镜像固定成 digest"
+      }
+    }
+  ]
+}
