@@ -1,0 +1,70 @@
+name: Validate packs
+
+on:
+  push:
+    branches: [main, mirror-*]
+  pull_request:
+    branches: [main, mirror-*]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: 校验 index.json + packs/*.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 校验 index.json
+        run: |
+          node -e "
+            const fs = require('fs');
+            const idx = JSON.parse(fs.readFileSync('index.json','utf8'));
+            const errors = [];
+
+            // 结构检查
+            if (!idx.version) errors.push('index.json: missing version');
+            if (!Array.isArray(idx.packs)) errors.push('index.json: packs must be array');
+
+            // pack 文件一致性
+            const packFiles = fs.readdirSync('packs').filter(f => f.endsWith('.json'));
+            const indexEntries = new Set(idx.packs.map(p => p.url));
+            const fileEntries = new Set(packFiles.map(f => 'packs/' + f));
+
+            // index 里引用的文件必须存在
+            for (const url of indexEntries) {
+              if (!fileEntries.has(url)) errors.push(\`index.json references missing file: \${url}\`);
+            }
+            // 存在的文件必须在 index 里
+            for (const url of fileEntries) {
+              if (!indexEntries.has(url)) errors.push(\`packs/\${url.replace('packs/','')} not listed in index.json\`);
+            }
+
+            // 每个 pack JSON 必须有必填字段
+            for (const url of indexEntries) {
+              try {
+                const p = JSON.parse(fs.readFileSync(url,'utf8'));
+                const required = ['id','name','version','source','signals'];
+                for (const f of required) {
+                  if (!(f in p)) errors.push(\`\${url}: missing field '\${f}'\`);
+                }
+                if (!p.signals?.strong || !Array.isArray(p.signals.strong)) {
+                  errors.push(\`\${url}: signals.strong must be non-empty array\`);
+                }
+              } catch (e) {
+                errors.push(\`\${url}: \${e.message}\`);
+              }
+            }
+
+            if (errors.length) {
+              console.error(errors.map(e => '  ✗ ' + e).join('\n'));
+              process.exit(1);
+            }
+            console.log(\`✓ index.json + \${packFiles.length} packs 全部校验通过\`);
+          "
