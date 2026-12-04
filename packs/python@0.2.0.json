@@ -1,0 +1,170 @@
+{
+  "id": "python",
+  "name": "Python 运行时安全",
+  "version": "0.2.0",
+  "description": "Python 项目的动态求值与子进程安全基线",
+  "source": "OWASP / Python 安全清单：避免 eval/exec 与 shell=True",
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "pyproject.toml"
+      },
+      {
+        "kind": "file",
+        "path": "requirements.txt"
+      },
+      {
+        "kind": "extension",
+        "ext": ".py",
+        "minCount": 5
+      }
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.python.no-eval-exec",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不使用 eval / exec 动态执行字符串",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.py"
+        ],
+        "contentPatterns": [
+          "\\b(?:eval|exec)\\s*\\("
+        ]
+      },
+      "message": "避免 eval/exec：改用显式分派、ast.literal_eval 或白名单映射",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/python@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "app/example.py",
+        "hit": "result = eval(user_input)\n",
+        "miss": "result = evaluate(user_input)\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.python.no-shell-true",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "subprocess 不使用 shell=True",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.py"
+        ],
+        "contentPatterns": [
+          "subprocess\\..*shell\\s*=\\s*True"
+        ]
+      },
+      "message": "shell=True 会拼接命令字符串：改用参数列表，避免命令注入",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/python@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "app/example.py",
+        "hit": "subprocess.run(cmd, shell=True)\n",
+        "miss": "subprocess.run([cmd, arg])\n"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "kind": "agent",
+      "id": "catalog.python.security-auditor",
+      "version": "0.1.0",
+      "role": "Python 安全审计员",
+      "description": "扫描 Python 应用的运行时安全隐患 —— eval/exec、shell=True、pickle.loads",
+      "modelPolicy": {
+        "prefer": "auto",
+        "minCapabilities": [
+          "code_review",
+          "tool_call"
+        ]
+      },
+      "context": {
+        "scope": [
+          "**/*.py"
+        ],
+        "budgetTokens": 8000,
+        "compaction": "summarize",
+        "isolation": "workspace"
+      },
+      "tools": {
+        "allow": [
+          "read",
+          "grep",
+          "glob"
+        ],
+        "deny": [
+          "bash",
+          "shell",
+          "eval",
+          "exec",
+          "system",
+          "subprocess"
+        ]
+      },
+      "protocol": {
+        "input": [
+          {
+            "name": "files",
+            "type": "array",
+            "description": "待审计的文件列表"
+          }
+        ],
+        "output": [
+          {
+            "name": "findings",
+            "type": "array",
+            "description": "安全问题清单"
+          }
+        ],
+        "doneWhen": "findings 覆盖 eval/exec、shell=True、pickle.loads 三类高危入口"
+      },
+      "budget": {
+        "maxSteps": 15,
+        "maxTokens": 4000,
+        "wallClockSeconds": 90
+      },
+      "memory": {
+        "read": [],
+        "write": []
+      },
+      "onFailure": {
+        "classify": true,
+        "retry": 1,
+        "escalateTo": "larger_model"
+      },
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/python@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "checks": [
+          {
+            "capability": "code_review",
+            "reason": "需要识别安全隐患"
+          },
+          {
+            "capability": "tool_call",
+            "reason": "需要 grep 找危险模式"
+          }
+        ]
+      }
+    }
+  ]
+}
