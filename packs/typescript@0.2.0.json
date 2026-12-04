@@ -1,0 +1,243 @@
+{
+  "id": "typescript",
+  "name": "TypeScript 类型安全",
+  "version": "0.2.0",
+  "description": "TypeScript 项目的类型安全基线",
+  "source": "TypeScript 官方手册：any 会关闭类型检查，推荐 unknown + 收窄",
+  "signals": {
+    "strong": [
+      {
+        "kind": "dependency",
+        "name": "typescript"
+      },
+      {
+        "kind": "file",
+        "path": "tsconfig.json"
+      },
+      {
+        "kind": "extension",
+        "ext": ".ts",
+        "minCount": 5
+      }
+    ],
+    "weak": [
+      {
+        "kind": "extension",
+        "ext": ".tsx",
+        "minCount": 3
+      }
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.typescript.no-any",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "避免显式 any 标注与 any 断言",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.ts",
+          "**/*.tsx"
+        ],
+        "contentPatterns": [
+          ":\\s*any\\b",
+          "\\bas\\s+any\\b"
+        ]
+      },
+      "message": "这里用了 any：优先 unknown + 类型收窄，或补上精确类型",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/typescript@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "src/example.ts",
+        "hit": "const value: any = 1;\n",
+        "miss": "const value: unknown = 1;\n"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "catalog.typescript.fix-any",
+      "version": "0.1.0",
+      "description": "把 any 替换成 unknown 或精确类型，并补类型收窄",
+      "triggers": [
+        {
+          "kind": "keyword",
+          "value": "any 替换"
+        },
+        {
+          "kind": "intent",
+          "value": "修复 any 类型"
+        },
+        {
+          "kind": "path",
+          "value": "**/*.ts",
+          "glob": "**/*.ts"
+        },
+        {
+          "kind": "path",
+          "value": "**/*.tsx",
+          "glob": "**/*.tsx"
+        },
+        {
+          "kind": "domain",
+          "value": "typescript"
+        },
+        {
+          "kind": "tag",
+          "value": "type-safety"
+        },
+        {
+          "kind": "example",
+          "value": "把文件里的 any 改成 unknown"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "file",
+          "type": "string",
+          "description": "目标文件路径",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "patches",
+          "type": "array",
+          "description": "产生的 edit patches"
+        }
+      ],
+      "steps": [
+        {
+          "id": "scan",
+          "type": "verify",
+          "verifier": "catalog.typescript.no-any"
+        },
+        {
+          "id": "rewrite",
+          "type": "gate",
+          "condition": "扫描有命中",
+          "then": [
+            "rewrite-any"
+          ]
+        }
+      ],
+      "provides": [
+        "typescript:any-fixed"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/typescript@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "把这个 ts 文件里的 any 替换成 unknown"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "kind": "agent",
+      "id": "catalog.typescript.reviewer",
+      "version": "0.1.0",
+      "role": "TypeScript 类型审查员",
+      "description": "审查 TypeScript 代码的类型安全 —— 重点关注 any、类型收窄与泛型边界",
+      "modelPolicy": {
+        "prefer": "auto",
+        "minCapabilities": [
+          "code_edit",
+          "code_review",
+          "tool_call"
+        ]
+      },
+      "context": {
+        "scope": [
+          "**/*.ts",
+          "**/*.tsx"
+        ],
+        "budgetTokens": 8000,
+        "compaction": "summarize",
+        "isolation": "workspace"
+      },
+      "tools": {
+        "allow": [
+          "read",
+          "grep",
+          "glob",
+          "edit",
+          "replace"
+        ],
+        "deny": [
+          "bash",
+          "shell",
+          "eval",
+          "exec",
+          "system",
+          "subprocess"
+        ]
+      },
+      "protocol": {
+        "input": [
+          {
+            "name": "files",
+            "type": "array",
+            "description": "待审查的文件列表"
+          }
+        ],
+        "output": [
+          {
+            "name": "findings",
+            "type": "array",
+            "description": "类型安全问题清单"
+          }
+        ],
+        "doneWhen": "findings 覆盖所有扫描到的 any 用法，且每条给出 unknown + 收窄或精确类型的替换建议"
+      },
+      "budget": {
+        "maxSteps": 20,
+        "maxTokens": 6000,
+        "wallClockSeconds": 120
+      },
+      "memory": {
+        "read": [],
+        "write": []
+      },
+      "onFailure": {
+        "classify": true,
+        "retry": 1,
+        "escalateTo": "larger_model"
+      },
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/typescript@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "checks": [
+          {
+            "capability": "code_edit",
+            "reason": "需要产出替换建议"
+          },
+          {
+            "capability": "code_review",
+            "reason": "需要判断类型边界"
+          },
+          {
+            "capability": "tool_call",
+            "reason": "需要 grep 找所有 any 用法"
+          }
+        ]
+      }
+    }
+  ]
+}
