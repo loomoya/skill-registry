@@ -39,7 +39,7 @@ packs/<id>@<version>.json     # 每个文件一个实践包
 | `guards` / `skills` / `flows` / `agents` | 该包激活的资产 |
 | `exclusiveWith` / `priority` | 包之间的互斥与优先级 |
 
-完整示例见 [`packs/base@0.2.0.json`](./packs/base%400.2.0.json)。
+完整示例见 `packs/base@0.2.0.json`。
 
 ## 安全约束
 

@@ -43,7 +43,7 @@ Each pack is a JSON document with fields such as:
 | `guards` / `skills` / `flows` / `agents` | assets activated by the pack |
 | `exclusiveWith` / `priority` | conflict resolution between packs |
 
-See [`packs/base@0.2.0.json`](./packs/base%400.2.0.json) for a complete example.
+See `packs/base@0.2.0.json` for a complete example.
 
 ## Safety
 
