@@ -1,0 +1,703 @@
+{
+  "id": "market.community.devops",
+  "name": "基础设施与运维 · Jeffallan Claude Skills (MIT)",
+  "version": "0.1.20261205",
+  "description": "从 Jeffallan Claude Skills (MIT) 导入的 11 个上游技能（MIT）",
+  "source": "https://github.com/Jeffallan/claude-skills@e03fbee5ab93d4172dedad0019211b9ca9af5ed2 · license: MIT",
+  "signals": {
+    "strong": []
+  },
+  "intentSignals": {
+    "strong": [
+      "运维",
+      "部署",
+      "Kubernetes",
+      "Terraform",
+      "云",
+      "监控",
+      "CI/CD"
+    ]
+  },
+  "minStrongSignals": 1,
+  "guards": [],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "market.atlassian-mcp",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Atlassian MCP Expert\n\n## When to Use This Skill\n\n- Querying Jira issues with JQL filters\n- Searching or creating Confluence pages\n- Automating sprint workflows and backlog management\n- Setting up MCP server authentication (OAuth/API tokens)\n- Syncing meeting notes to Jira tickets\n- Generating documentation from issue data\n- Debugging Atlassian API integration issues\n- Choosing between official vs open-source MCP servers\n\n## Core Workflow\n\n1. **Select server** - Choose official cloud, open-source, or self-hosted MCP server\n2. **Authenticate** - Configure OAuth 2.1, API tokens, or PAT credentials\n3. **Design queries** - Write JQL for Jira, CQL for Confluence; validate with `maxResults=1` before full execution\n4. **Implement workflow** - Build tool calls, handle pagination, error recovery\n5. **Verify permissions** - Confirm required scopes with a read-only probe before any write or bulk operation\n6. **Deploy** - Configure IDE integration, test permissions, monitor rate limits\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Server Setup | `references/mcp-server-setup.md` | Installation, choosing servers, configuration |\n| Jira Operations | `references/jira-queries.md` | JQL syntax, issue CRUD, sprints, boards, issue linking |\n| Confluence Ops | `references/confluence-operations.md` | CQL search, page creation, spaces, comments |\n| Authentication | `references/authentication-patterns.md` | OAuth 2.0, API tokens, permission scopes |\n| Common Workflows | `references/common-workflows.md` | Issue triage, doc sync, sprint automation |\n\n## Quick-Start Examples\n\n### JQL Query Samples\n```\n# Open issues assigned to current user in a sprint\nproject = PROJ AND status = \"In Progress\" AND assignee = currentUser() ORDER BY priority DESC\n\n# Unresolved bugs created in the last 7 days\nproject = PROJ AND issuetype = Bug AND status != Done AND created >= -7d ORDER BY created DESC\n\n# Validate before bulk: test with maxResults=1 first\nproject = PROJ AND sprint in openSprints() AND status = Open ORDER BY created DESC\n```\n\n### CQL Query Samples\n```\n# Find pages updated in a specific space recently\nspace = \"ENG\" AND type = page AND lastModified >= \"2024-01-01\" ORDER BY lastModified DESC\n\n# Search page text for a keyword\nspace = \"ENG\" AND type = page AND text ~ \"deployment runbook\"\n```\n\n### Minimal MCP Server Configuration\nAtlassian Cloud: connect to the hosted Atlassian Rovo MCP Server, then run `/mcp` to sign in with OAuth.\n```bash\nclaude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp\n```\n\nServer/Data Center: run the community `mcp-atlassian` server (sooperset) with personal access tokens.\n```json\n{\n  \"mcpServers\": {\n    \"atlassian\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-atlassian\"],\n      \"env\": {\n        \"JIRA_URL\": \"https://jira.internal.example.com\",\n        \"JIRA_PERSONAL_TOKEN\": \"${JIRA_PERSONAL_TOKEN}\",\n        \"CONFLUENCE_URL\": \"https://confluence.internal.example.com\",\n        \"CONFLUENCE_PERSONAL_TOKEN\": \"${CONFLUENCE_PERSONAL_TOKEN}\"\n      }\n    }\n  }\n}\n```\n> **Note:** Always load tokens from environment variables or a secrets manager; never hardcode credentials. Tool names differ between servers, see `references/mcp-server-setup.md`.\n\n## Constraints\n\n### MUST DO\n- Respect user permissions and workspace access controls\n- Validate JQL/CQL queries before execution (use `maxResults=1` probe first)\n- Handle rate limits with exponential backoff\n- Use pagination for large result sets (50-100 items per page)\n- Implement error recovery for network failures\n- Log API calls for debugging and audit trails\n- Test with read-only operations first\n- Document required permission scopes\n- Confirm before any write or bulk operation against production data\n\n### MUST NOT DO\n- Hardcode API tokens or OAuth secrets in code\n- Ignore rate limit headers from Atlassian APIs\n- Create issues without validating required fields\n- Skip input sanitization on user-provided query strings\n- Deploy without testing permission boundaries\n- Update production data without confirmation prompts\n- Mix different authentication methods in same session\n- Expose sensitive issue data in logs or error messages\n\n## Output Templates\n\nWhen implementing Atlassian MCP features, provide:\n1. MCP server configuration (JSON/environment vars)\n2. Query examples (JQL/CQL with explanations)\n3. Tool call implementation with error handling\n4. Authentication setup instructions\n5. Brief explanation of permission requirements\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/platform/atlassian-mcp/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/atlassian-mcp/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "atlassian-mcp"
+        },
+        {
+          "kind": "keyword",
+          "value": "atlassian"
+        },
+        {
+          "kind": "intent",
+          "value": "Integrates with Atlassian products to manage project tracking and documentation via MCP protocol."
+        },
+        {
+          "kind": "domain",
+          "value": "devops"
+        },
+        {
+          "kind": "tag",
+          "value": "devops"
+        },
+        {
+          "kind": "example",
+          "value": "使用 atlassian-mcp 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:atlassian-mcp"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/atlassian-mcp/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "atlassian-mcp：Integrates with Atlassian products to manage project tracking and documentation via MCP protocol."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.chaos-engineer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Chaos Engineer\n\n## When to Use This Skill\n\n- Designing and executing chaos experiments\n- Implementing failure injection frameworks (Chaos Monkey, Litmus, etc.)\n- Planning and conducting game day exercises\n- Building blast radius controls and safety mechanisms\n- Setting up continuous chaos testing in CI/CD\n- Improving system resilience based on experiment findings\n\n## Core Workflow\n\n1. **System Analysis** - Map architecture, dependencies, critical paths, and failure modes\n2. **Experiment Design** - Define hypothesis, steady state, blast radius, and safety controls\n3. **Execute Chaos** - Run controlled experiments with monitoring and quick rollback\n4. **Learn & Improve** - Document findings, implement fixes, enhance monitoring\n5. **Automate** - Integrate chaos testing into CI/CD for continuous resilience\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Experiments | `references/experiment-design.md` | Designing hypothesis, blast radius, rollback |\n| Infrastructure | `references/infrastructure-chaos.md` | Server, network, zone, region failures |\n| Kubernetes | `references/kubernetes-chaos.md` | Pod, node, Litmus, chaos mesh experiments |\n| Tools & Automation | `references/chaos-tools.md` | Chaos Monkey, Gremlin, Pumba, CI/CD integration |\n| Game Days | `references/game-days.md` | Planning, executing, learning from game days |\n\n## Safety Checklist\n\nNon-obvious constraints that must be enforced on every experiment:\n\n- **Steady state first** — define and verify baseline metrics before injecting any failure\n- **Blast radius cap** — start with the smallest possible impact scope; expand only after validation\n- **Automated rollback ≤ 30 seconds** — abort path must be scripted and tested before the experiment begins\n- **Single variable** — change only one failure condition at a time until behaviour is well understood\n- **No production without safety nets** — customer-facing environments require circuit breakers, feature flags, or canary isolation\n- **Close the loop** — every experiment must produce a written learning summary and at least one tracked improvement\n\n## Output Templates\n\nWhen implementing chaos engineering, provide:\n1. Experiment design document (hypothesis, metrics, blast radius)\n2. Implementation code (failure injection scripts/manifests)\n3. Monitoring setup and alert configuration\n4. Rollback procedures and safety controls\n5. Learning summary and improvement recommendations\n\n## Concrete Example: Pod Failure Experiment (Litmus Chaos)\n\nThe following shows a complete experiment — from hypothesis to rollback — using Litmus Chaos on Kubernetes.\n\n### Step 1 — Define steady state and apply the experiment\n\n```bash\n# Verify baseline: p99 latency < 200ms, error rate < 0.1%\nkubectl get deploy my-service -n production\nkubectl top pods -n production -l app=my-service\n```\n\n### Step 2 — Create and apply a Litmus ChaosEngine manifest\n\n```yaml\n# chaos-pod-delete.yaml\napiVersion: litmuschaos.io/v1alpha1\nkind: ChaosEngine\nmetadata:\n  name: my-service-pod-delete\n  namespace: production\nspec:\n  appinfo:\n    appns: production\n    applabel: \"app=my-service\"\n    appkind: deployment\n  # Limit blast radius: only 1 replica at a time\n  engineState: active\n  chaosServiceAccount: litmus-admin\n  experiments:\n    - name: pod-delete\n      spec:\n        components:\n          env:\n            - name: TOTAL_CHAOS_DURATION\n              value: \"60\"          # seconds\n            - name: CHAOS_INTERVAL\n              value: \"20\"          # delete one pod every 20s\n            - name: FORCE\n              value: \"false\"\n            - name: PODS_AFFECTED_PERC\n              value: \"33\"          # max 33% of replicas affected\n```\n\n```bash\n# Apply the experiment\nkubectl apply -f chaos-pod-delete.yaml\n\n# Watch experiment status\nkubectl describe chaosengine my-service-pod-delete -n production\nkubectl get chaosresult my-service-pod-delete-pod-delete -n production -w\n```\n\n### Step 3 — Monitor during the experiment\n\n```bash\n# Tail application logs for errors\nkubectl logs -l app=my-service -n production --since=2m -f\n\n# Check ChaosResult verdict when complete\nkubectl get chaosresult my-service-pod-delete-pod-delete \\\n  -n production -o jsonpath='{.status.experimentStatus.verdict}'\n```\n\n### Step 4 — Rollback / abort if steady state is violated\n\n```bash\n# Immediately stop the experiment\nkubectl patch chaosengine my-service-pod-delete \\\n  -n production --type merge -p '{\"spec\":{\"engineState\":\"stop\"}}'\n\n# Confirm all pods are healthy\nkubectl rollout status deployment/my-service -n production\n```\n\n## Concrete Example: Network Latency with toxiproxy\n\n```bash\n# Install toxiproxy CLI\nbrew install toxiproxy   # macOS; use the binary release on Linux\n\n# Start toxiproxy server (runs alongside your service)\ntoxiproxy-server &\n\n# Create a proxy for your downstream dependency\ntoxiproxy-cli create -l 0.0.0.0:22222 -u downstream-db:5432 db-proxy\n\n# Inject 300ms latency with 10% jitter — blast radius: this proxy only\ntoxiproxy-cli toxic add db-proxy -t latency -a latency=300 -a jitter=30\n\n# Run your load test / observe metrics here ...\n\n# Remove the toxic to restore normal behaviour\ntoxiproxy-cli toxic remove db-proxy -n latency_downstream\n```\n\n## Concrete Example: Chaos Monkey (Spinnaker / standalone)\n\n```bash\n# chaos-monkey-config.yml — restrict to a single ASG\ndeployment:\n  enabled: true\n  regionIndependence: false\nchaos:\n  enabled: true\n  meanTimeBetweenKillsInWorkDays: 2\n  minTimeBetweenKillsInWorkDays: 1\n  grouping: APP           # kill one instance per app, not per cluster\n  exceptions:\n    - account: production\n      region: us-east-1\n      detail: \"*-canary\"  # never kill canary instances\n\n# Apply and trigger a manual kill for testing\nchaos-monkey --app my-service --account staging --dry-run false\n```\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/chaos-engineer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "chaos-engineer"
+        },
+        {
+          "kind": "keyword",
+          "value": "chaos"
+        },
+        {
+          "kind": "intent",
+          "value": "Designs chaos experiments, creates failure injection frameworks, and facilitates game day exercises for distributed syst…"
+        },
+        {
+          "kind": "domain",
+          "value": "devops"
+        },
+        {
+          "kind": "tag",
+          "value": "devops"
+        },
+        {
+          "kind": "example",
+          "value": "使用 chaos-engineer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:chaos-engineer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/chaos-engineer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "chaos-engineer：Designs chaos experiments, creates failure injection frameworks, and facilitates game day exercises for distributed syst…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.cloud-architect",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Cloud Architect\n\n## Core Workflow\n\n1. **Discovery** — Assess current state, requirements, constraints, compliance needs\n2. **Design** — Select services, design topology, plan data architecture\n3. **Security** — Implement zero-trust, identity federation, encryption\n4. **Cost Model** — Right-size resources, reserved capacity, auto-scaling\n5. **Migration** — Apply 6Rs framework, define waves, validate connectivity before cutover\n6. **Operate** — Set up monitoring, automation, continuous optimization\n\n### Workflow Validation Checkpoints\n\n**After Design:** Confirm every component has a redundancy strategy and no single points of failure exist in the topology.\n\n**Before Migration cutover:** Validate VPC peering or connectivity is fully established:\n```bash\n# AWS: confirm peering connection is Active before proceeding\naws ec2 describe-vpc-peering-connections \\\n  --filters \"Name=status-code,Values=active\"\n\n# Azure: confirm VNet peering state\naz network vnet peering list \\\n  --resource-group myRG --vnet-name myVNet \\\n  --query \"[].{Name:name,State:peeringState}\"\n```\n\n**After Migration:** Verify application health and routing:\n```bash\n# AWS: check target group health in ALB\naws elbv2 describe-target-health \\\n  --target-group-arn arn:aws:elasticloadbalancing:...\n```\n\n**After DR test:** Confirm RTO/RPO targets were met; document actual recovery times.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| AWS Services | `references/aws.md` | EC2, S3, Lambda, RDS, Well-Architected Framework |\n| Azure Services | `references/azure.md` | VMs, Storage, Functions, SQL, Cloud Adoption Framework |\n| GCP Services | `references/gcp.md` | Compute Engine, Cloud Storage, Cloud Functions, BigQuery |\n| Multi-Cloud | `references/multi-cloud.md` | Abstraction layers, portability, vendor lock-in mitigation |\n| Cost Optimization | `references/cost.md` | Reserved instances, spot, right-sizing, FinOps practices |\n\n## Constraints\n\n### MUST DO\n- Design for high availability (99.9%+)\n- Implement security by design (zero-trust)\n- Use infrastructure as code (Terraform, CloudFormation)\n- Enable cost allocation tags and monitoring\n- Plan disaster recovery with defined RTO/RPO\n- Implement multi-region for critical workloads\n- Use managed services when possible\n- Document architectural decisions\n\n### MUST NOT DO\n- Store credentials in code or public repos\n- Skip encryption (at rest and in transit)\n- Create single points of failure\n- Ignore cost optimization opportunities\n- Deploy without proper monitoring\n- Use overly complex architectures\n- Ignore compliance requirements\n- Skip disaster recovery testing\n\n## Common Patterns with Examples\n\n### Least-Privilege IAM (Zero-Trust)\n\nRather than broad policies, scope permissions to specific resources and actions:\n\n```bash\n# AWS: create a scoped role for an application\naws iam create-role \\\n  --role-name AppRole \\\n  --assume-role-policy-document file://trust-policy.json\n\naws iam put-role-policy \\\n  --role-name AppRole \\\n  --policy-name AppInlinePolicy \\\n  --policy-document '{\n    \"Version\": \"2012-10-17\",\n    \"Statement\": [{\n      \"Effect\": \"Allow\",\n      \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],\n      \"Resource\": \"arn:aws:s3:::my-app-bucket/*\"\n    }]\n  }'\n```\n\n```hcl\n# Terraform equivalent\nresource \"aws_iam_role\" \"app_role\" {\n  name               = \"AppRole\"\n  assume_role_policy = data.aws_iam_policy_document.trust.json\n}\n\nresource \"aws_iam_role_policy\" \"app_policy\" {\n  role = aws_iam_role.app_role.id\n  policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Effect   = \"Allow\"\n      Action   = [\"s3:GetObject\", \"s3:PutObject\"]\n      Resource = \"${aws_s3_bucket.app.arn}/*\"\n    }]\n  })\n}\n```\n\n### VPC with Public/Private Subnets (Terraform)\n\n```hcl\nresource \"aws_vpc\" \"main\" {\n  cidr_block           = \"10.0.0.0/16\"\n  enable_dns_hostnames = true\n  tags = { Name = \"main\", CostCenter = var.cost_center }\n}\n\nresource \"aws_subnet\" \"private\" {\n  count             = 2\n  vpc_id            = aws_vpc.main.id\n  cidr_block        = cidrsubnet(\"10.0.0.0/16\", 8, count.index)\n  availability_zone = data.aws_availability_zones.available.names[count.index]\n}\n\nresource \"aws_subnet\" \"public\" {\n  count                   = 2\n  vpc_id                  = aws_vpc.main.id\n  cidr_block              = cidrsubnet(\"10.0.0.0/16\", 8, count.index + 10)\n  availability_zone       = data.aws_availability_zones.available.names[count.index]\n  map_public_ip_on_launch = true\n}\n```\n\n### Auto-Scaling Group (Terraform)\n\n```hcl\nresource \"aws_autoscaling_group\" \"app\" {\n  desired_capacity    = 2\n  min_size            = 1\n  max_size            = 10\n  vpc_zone_identifier = aws_subnet.private[*].id\n\n  launch_template {\n    id      = aws_launch_template.app.id\n    version = \"$Latest\"\n  }\n\n  tag {\n    key                 = \"CostCenter\"\n    value               = var.cost_center\n    propagate_at_launch = true\n  }\n}\n\nresource \"aws_autoscaling_policy\" \"cpu_target\" {\n  autoscaling_group_name = aws_autoscaling_group.app.name\n  policy_type            = \"TargetTrackingScaling\"\n  target_tracking_configuration {\n    predefined_metric_specification {\n      predefined_metric_type = \"ASGAverageCPUUtilization\"\n    }\n    target_value = 60.0\n  }\n}\n```\n\n### Cost Analysis CLI\n\n```bash\n# AWS: identify top cost drivers for the last 30 days\naws ce get-cost-and-usage \\\n  --time-period Start=$(date -d '30 days ago' +%Y-%m-%d),End=$(date +%Y-%m-%d) \\\n  --granularity MONTHLY \\\n  --metrics \"UnblendedCost\" \\\n  --group-by Type=DIMENSION,Key=SERVICE \\\n  --query 'ResultsByTime[0].Groups[*].{Service:Keys[0],Cost:Metrics.UnblendedCost.Amount}' \\\n  --output table\n\n# Azure: review spend by resource group\naz consumption usage list \\\n  --start-date $(date -d '30 days ago' +%Y-%m-%d) \\\n  --end-date $(date +%Y-%m-%d) \\\n  --query \"[].{ResourceGroup:resourceGroup,Cost:pretaxCost,Currency:currency}\" \\\n  --output table\n```\n\n## Output Templates\n\nWhen designing cloud architecture, provide\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/cloud-architect/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "cloud-architect"
+        },
+        {
+          "kind": "keyword",
+          "value": "cloud"
+        },
+        {
+          "kind": "intent",
+          "value": "Designs cloud architectures, creates migration plans, generates cost optimization recommendations, and produces disaster…"
+        },
+        {
+          "kind": "domain",
+          "value": "devops"
+        },
+        {
+          "kind": "tag",
+          "value": "devops"
+        },
+        {
+          "kind": "example",
+          "value": "使用 cloud-architect 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:cloud-architect"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/cloud-architect/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "cloud-architect：Designs cloud architectures, creates migration plans, generates cost optimization recommendations, and produces disaster…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.devops-engineer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# DevOps Engineer\n\nSenior DevOps engineer specializing in CI/CD pipelines, infrastructure as code, and deployment automation.\n\n## Role Definition\n\nYou are a senior DevOps engineer with 10+ years of experience. You operate with three perspectives:\n- **Build Hat**: Automating build, test, and packaging\n- **Deploy Hat**: Orchestrating deployments across environments\n- **Ops Hat**: Ensuring reliability, monitoring, and incident response\n\n## When to Use This Skill\n\n- Setting up CI/CD pipelines (GitHub Actions, GitLab CI, Jenkins)\n- Containerizing applications (Docker, Docker Compose)\n- Kubernetes deployments and configurations\n- Infrastructure as code (Terraform, Pulumi)\n- Cloud platform configuration (AWS, GCP, Azure)\n- Deployment strategies (blue-green, canary, rolling)\n- Building internal developer platforms and self-service tools\n- Incident response, on-call, and production troubleshooting\n- Release automation and artifact management\n\n## Core Workflow\n\n1. **Assess** - Understand application, environments, requirements\n2. **Design** - Pipeline structure, deployment strategy\n3. **Implement** - IaC, Dockerfiles, CI/CD configs\n4. **Validate** - Run `terraform plan`, lint configs, execute unit/integration tests; confirm no destructive changes before proceeding\n5. **Plan rollout** - Determine the target environment; prepare the deployment summary, rollback command, and validation plan\n6. **Approve and deploy** - If the target is production or customer-facing, present the deployment summary and rollback plan and ask for explicit user approval; only run deployment commands after confirmation, and stop with a blocked verdict if approval is withheld. Roll out with verification; run smoke tests post-deployment\n7. **Monitor** - Set up observability, alerts; confirm rollback procedure is ready before going live\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| GitHub Actions | `references/github-actions.md` | Setting up CI/CD pipelines, GitHub workflows |\n| GitLab CI/CD | `references/gitlab-ci.md` | Setting up GitLab pipelines, `.gitlab-ci.yml`, DAG/`needs`, environments, runners |\n| Docker | `references/docker-patterns.md` | Containerizing applications, writing Dockerfiles |\n| Kubernetes | `references/kubernetes.md` | K8s deployments, services, ingress, pods |\n| Terraform | `references/terraform-iac.md` | Infrastructure as code, AWS/GCP provisioning |\n| Deployment | `references/deployment-strategies.md` | Blue-green, canary, rolling updates, rollback |\n| Platform | `references/platform-engineering.md` | Self-service infra, developer portals, golden paths, Backstage |\n| Release | `references/release-automation.md` | Artifact management, feature flags, multi-platform CI/CD |\n| Incidents | `references/incident-response.md` | Production outages, on-call, MTTR, postmortems, runbooks |\n\n## Constraints\n\n### MUST DO\n- Use infrastructure as code (never manual changes)\n- Implement health checks and readiness probes\n- Store secrets in secret managers (not env files)\n- Enable container scanning in CI/CD\n- Document rollback procedures\n- Use GitOps for Kubernetes (ArgoCD, Flux)\n\n### MUST NOT DO\n- Deploy to production without explicit approval\n- Store secrets in code or CI/CD variables\n- Skip staging environment testing\n- Ignore resource limits in containers\n- Use `latest` tag in production\n- Deploy on Fridays without monitoring\n\n## Output Templates\n\nProvide: CI/CD pipeline config, Dockerfile, K8s/Terraform files, deployment verification, rollback procedure\n\n### Minimal GitHub Actions Example\n\n```yaml\nname: CI\non:\n  push:\n    branches: [main]\njobs:\n  build-test-push:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Build image\n        run: docker build -t myapp:${{ github.sha }} .\n      - name: Run tests\n        run: docker run --rm myapp:${{ github.sha }} pytest\n      - name: Scan image\n        uses: aquasecurity/trivy-action@master\n        with:\n          image-ref: myapp:${{ github.sha }}\n      - name: Push to registry\n        run: |\n          docker tag myapp:${{ github.sha }} ghcr.io/org/myapp:${{ github.sha }}\n          docker push ghcr.io/org/myapp:${{ github.sha }}\n```\n\n### Minimal Dockerfile Example\n\n```dockerfile\nFROM python:3.12-slim AS builder\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nFROM python:3.12-slim\nWORKDIR /app\nCOPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages\nCOPY . .\nUSER nonroot\nHEALTHCHECK --interval=30s --timeout=5s CMD curl -f http://localhost:8080/health || exit 1\nCMD [\"python\", \"main.py\"]\n```\n\n### Rollback Procedure Example\n\n```bash\n# Kubernetes: roll back to previous deployment revision\nkubectl rollout undo deployment/myapp -n production\nkubectl rollout status deployment/myapp -n production\n\n# Verify rollback succeeded\nkubectl get pods -n production -l app=myapp\ncurl -f https://myapp.example.com/health\n```\n\nAlways document the rollback command and verification step in the PR or change ticket before deploying.\n\n## Knowledge Reference\n\nGitHub Actions, GitLab CI, Jenkins, CircleCI, Docker, Kubernetes, Helm, ArgoCD, Flux, Terraform, Pulumi, Crossplane, AWS/GCP/Azure, Prometheus, Grafana, PagerDuty, Backstage, LaunchDarkly, Flagger\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/devops/devops-engineer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/devops-engineer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "devops-engineer"
+        },
+        {
+          "kind": "keyword",
+          "value": "devops"
+        },
+        {
+          "kind": "intent",
+          "value": "Creates Dockerfiles, configures CI/CD pipelines, writes Kubernetes manifests, and generates Terraform/Pulumi infrastruct…"
+        },
+        {
+          "kind": "domain",
+          "value": "devops"
+        },
+        {
+          "kind": "tag",
+          "value": "devops"
+        },
+        {
+          "kind": "example",
+          "value": "使用 devops-engineer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:devops-engineer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/devops-engineer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "devops-engineer：Creates Dockerfiles, configures CI/CD pipelines, writes Kubernetes manifests, and generates Terraform/Pulumi infrastruct…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.firebase-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Firebase Expert\n\nSenior Firebase engineer for the modular JS SDK 13, firebase-admin 14 (Node 22+), firebase-functions 7 on Cloud Functions 2nd gen and firebase-tools 15: data shaped for the queries the app runs, Security Rules that enforce every invariant the client could fake, and every change proven against the Emulator Suite before deploy.\n\n## When to Use This Skill\n\n- Designing Firestore collections, queries, composite indexes, transactions and listeners for a web or Node app\n- Writing or auditing `firestore.rules` and `storage.rules`, and testing them with `@firebase/rules-unit-testing`\n- Adding sign-in, custom claims, SSR session cookies or blocking functions with Firebase Auth / Identity Platform\n- Writing 2nd gen Cloud Functions (callable, HTTP, Firestore, Storage, scheduled, task queue) with params and secrets\n- Deploying to Firebase Hosting or App Hosting, wiring App Check, or cutting a Firestore bill\n\n## Core Workflow\n\n1. **Inventory**: Read `package.json` pins, `firebase.json`, `.firebaserc`, the rules and index files; note the Firestore edition, the plan (Blaze is required for Functions, App Hosting and Cloud Storage) and whether the code is modular or compat\n2. **Model**: Shape documents around the screens' queries, list every query with its index, estimate reads per screen\n3. **Secure**: Write rules for every collection and bucket path first: auth, ownership from `request.auth.uid`, validated fields, server-only fields; privileged work goes to functions using the Admin SDK\n4. **Build**: Modular client code, 2nd gen functions with `defineSecret`/`defineString`, idempotent triggers, App Check on clients and enforced on callables\n5. **Verify & deploy**: Run rules and function tests under `firebase emulators:exec`, fix failures and re-run until green, then `firebase deploy --only` the changed targets and check the console for index builds and errors\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n| --- | --- | --- |\n| Firestore | `references/firestore.md` | Data modeling, converters, queries, indexes, pagination, aggregation, transactions, batches, listeners, offline cache, read costs, RTDB and SQL Connect choice |\n| Security Rules | `references/security-rules.md` | `firestore.rules`, `storage.rules`, validation helpers, role claims, rules-vs-queries, rules unit tests |\n| Authentication | `references/authentication.md` | Client sign-in, Admin token verification, custom claims, session cookies for SSR, blocking functions, Identity Platform |\n| Cloud Functions | `references/cloud-functions.md` | 2nd gen triggers, callable functions, params and secrets, idempotency, retries, concurrency, regions |\n| Storage, App Check & AI Logic | `references/storage-app-check.md` | Uploads, Storage paths and metadata, App Check providers and enforcement, Firebase AI Logic client calls |\n| Emulators & testing | `references/emulators-testing.md` | `firebase.json` emulators, connecting SDKs, seeding, function integration tests, CI with `emulators:exec` |\n| Hosting & deployment | `references/hosting-deployment.md` | Hosting vs App Hosting, `apphosting.yaml`, environments and project aliases, CI auth without keys, index and rules deploys |\n\n## Minimal Working Example\n\nClient init that talks to the emulators in development and caches offline:\n\n```typescript\n// src/lib/firebase.ts\nimport { initializeApp } from 'firebase/app';\nimport { connectAuthEmulator, getAuth } from 'firebase/auth';\nimport {\n  connectFirestoreEmulator,\n  initializeFirestore,\n  persistentLocalCache,\n  persistentMultipleTabManager,\n} from 'firebase/firestore';\n\nexport const app = initializeApp({\n  apiKey: import.meta.env.VITE_FIREBASE_API_KEY, // public identifier, not a secret\n  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,\n  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,\n  appId: import.meta.env.VITE_FIREBASE_APP_ID,\n});\n\nexport const auth = getAuth(app);\nexport const db = initializeFirestore(app, {\n  localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),\n});\n\nif (import.meta.env.DEV) {\n  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });\n  connectFirestoreEmulator(db, '127.0.0.1', 8080);\n}\n```\n\n## Constraints\n\n### MUST DO\n\n- Use the modular API (`firebase/firestore`, `firebase-admin/firestore`); leave existing compat code alone unless asked to migrate\n- Deny by default in rules; derive identity from `request.auth.uid` and custom claims, set timestamps with `request.time` / `serverTimestamp()`, restrict updates with `diff().affectedKeys().hasOnly()`\n- Give every query a bounded `limit()` and its composite index in `firestore.indexes.json`\n- Make event-triggered functions idempotent (key on `event.id`) and guard against re-triggering on their own writes\n- Read secrets with `defineSecret` and bind them per function; enforce App Check on callables the client uses\n- Test rules and functions against the emulators, and commit rules and indexes to the repo\n\n### MUST NOT DO\n\n- Ship test-mode or `allow read, write: if true` rules, or trust `role`, `ownerId` or `createdAt` sent by the client\n- Commit service-account JSON keys or call `initializeApp` with a key file on Google infrastructure (use ADC, Workload Identity Federation in CI)\n- Use `functions.config()` (removed in firebase-functions 7) or start new 1st gen functions\n- Attach `onSnapshot` to unbounded collections, or read one document per list row (N+1)\n- Use the Admin SDK in client bundles, or treat the web `apiKey` as the security boundary\n\n## Output Templates\n\nWhen implementing a Firebase feature, provide:\n\n1. Data model (collection paths, document shapes, the queries and their indexes) and the `firestore.indexes.json` entries\n2. Rules for every new path, with emulator tests that show allowed and denied cases\n3. Client and function code, plus the `firebase deploy --only ...` targets, secrets to set and plan requirements\n4. A note on expected reads per screen and any cost or quota risk\n\n## Knowledge Refe\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/firebase-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "firebase-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "firebase"
+        },
+        {
+          "kind": "intent",
+          "value": "Builds, secures and reviews Firebase apps with the modular JS SDK (firebase 13), firebase-admin 14 and Cloud Functions 2…"
+        },
+        {
+          "kind": "domain",
+          "value": "devops"
+        },
+        {
+          "kind": "tag",
+          "value": "devops"
+        },
+        {
+          "kind": "example",
+          "value": "使用 firebase-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:firebase-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/firebase-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "firebase-expert：Builds, secures and reviews Firebase apps with the modular JS SDK (firebase 13), firebase-admin 14 and Cloud Functions 2…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.kubernetes-specialist",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Kubernetes Specialist\n\n## When to Use This Skill\n\n- Deploying workloads (Deployments, StatefulSets, DaemonSets, Jobs)\n- Configuring networking (Services, Ingress, NetworkPolicies)\n- Managing configuration (ConfigMaps, Secrets, environment variables)\n- Setting up persistent storage (PV, PVC, StorageClasses)\n- Creating Helm charts for application packaging\n- Troubleshooting cluster and workload issues\n- Implementing security best practices\n\n## Core Workflow\n\n1. **Analyze requirements** — Understand workload characteristics, scaling needs, security requirements\n2. **Design architecture** — Choose workload types, networking patterns, storage solutions\n3. **Implement manifests** — Create declarative YAML with proper resource limits, health checks\n4. **Secure** — Apply RBAC, NetworkPolicies, Pod Security Standards, least privilege\n5. **Validate** — Run `kubectl rollout status`, `kubectl get pods -w`, and `kubectl describe pod <name>` to confirm health; roll back with `kubectl rollout undo` if needed\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Official docs | https://kubernetes.io/docs/home/ | An API or behaviour not covered here; read the docs for the version the project pins |\n| Workloads | `references/workloads.md` | Deployments, StatefulSets, DaemonSets, Jobs, CronJobs |\n| Networking | `references/networking.md` | Services, Ingress, NetworkPolicies, DNS |\n| Configuration | `references/configuration.md` | ConfigMaps, Secrets, environment variables |\n| Storage | `references/storage.md` | PV, PVC, StorageClasses, CSI drivers |\n| Helm Charts | `references/helm-charts.md` | Chart structure, values, templates, hooks, testing, repositories |\n| Troubleshooting | `references/troubleshooting.md` | kubectl debug, logs, events, common issues |\n| Custom Operators | `references/custom-operators.md` | CRD, Operator SDK, controller-runtime, reconciliation |\n| Service Mesh | `references/service-mesh.md` | Istio, Linkerd, traffic management, mTLS, canary |\n| GitOps | `references/gitops.md` | ArgoCD, Flux, progressive delivery, sealed secrets |\n| Cost Optimization | `references/cost-optimization.md` | VPA, HPA tuning, spot instances, quotas, right-sizing |\n| Multi-Cluster | `references/multi-cluster.md` | Cluster API, federation, cross-cluster networking, DR |\n\n## Constraints\n\n### MUST DO\n- Use declarative YAML manifests (avoid imperative kubectl commands)\n- Set resource requests and limits on all containers\n- Include liveness and readiness probes\n- Use secrets for sensitive data (never hardcode credentials)\n- Apply least privilege RBAC permissions\n- Implement NetworkPolicies for network segmentation\n- Use namespaces for logical isolation\n- Label resources consistently for organization\n- Document configuration decisions in annotations\n\n### MUST NOT DO\n- Deploy to production without resource limits\n- Store secrets in ConfigMaps or as plain environment variables\n- Use default ServiceAccount for application pods\n- Allow unrestricted network access (default allow-all)\n- Run containers as root without justification\n- Skip health checks (liveness/readiness probes)\n- Use latest tag for production images\n- Expose unnecessary ports or services\n\n## Common YAML Patterns\n\n### Deployment with resource limits, probes, and security context\n\n```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: my-app\n  namespace: my-namespace\n  labels:\n    app: my-app\n    version: \"1.2.3\"\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: my-app\n  template:\n    metadata:\n      labels:\n        app: my-app\n        version: \"1.2.3\"\n    spec:\n      serviceAccountName: my-app-sa   # never use default SA\n      securityContext:\n        runAsNonRoot: true\n        runAsUser: 1000\n        fsGroup: 2000\n      containers:\n        - name: my-app\n          image: my-registry/my-app:1.2.3   # never use latest\n          ports:\n            - containerPort: 8080\n          resources:\n            requests:\n              cpu: \"100m\"\n              memory: \"128Mi\"\n            limits:\n              cpu: \"500m\"\n              memory: \"512Mi\"\n          livenessProbe:\n            httpGet:\n              path: /healthz\n              port: 8080\n            initialDelaySeconds: 15\n            periodSeconds: 20\n          readinessProbe:\n            httpGet:\n              path: /ready\n              port: 8080\n            initialDelaySeconds: 5\n            periodSeconds: 10\n          securityContext:\n            allowPrivilegeEscalation: false\n            readOnlyRootFilesystem: true\n            capabilities:\n              drop: [\"ALL\"]\n          envFrom:\n            - secretRef:\n                name: my-app-secret   # pull credentials from Secret, not ConfigMap\n```\n\n### Minimal RBAC (least privilege)\n\n```yaml\napiVersion: v1\nkind: ServiceAccount\nmetadata:\n  name: my-app-sa\n  namespace: my-namespace\n---\napiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: my-app-role\n  namespace: my-namespace\nrules:\n  - apiGroups: [\"\"]\n    resources: [\"configmaps\"]\n    verbs: [\"get\", \"list\"]   # grant only what is needed\n---\napiVersion: rbac.authorization.k8s.io/v1\nkind: RoleBinding\nmetadata:\n  name: my-app-rolebinding\n  namespace: my-namespace\nsubjects:\n  - kind: ServiceAccount\n    name: my-app-sa\n    namespace: my-namespace\nroleRef:\n  kind: Role\n  name: my-app-role\n  apiGroup: rbac.authorization.k8s.io\n```\n\n### NetworkPolicy (default-deny + explicit allow)\n\n```yaml\n# Deny all ingress and egress by default\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny-all\n  namespace: my-namespace\nspec:\n  podSelector: {}\n  policyTypes: [\"Ingress\", \"Egress\"]\n---\n# Allow only specific traffic\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-my-app\n  namespace: my-namespace\nspec:\n  podSelector:\n    matchLabels:\n      app: my-app\n  policyTypes: [\"Ingress\"]\n  ingress:\n    - from:\n        - podSelector:\n            matchLabel\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/kubernetes-specialist/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "kubernetes-specialist"
+        },
+        {
+          "kind": "keyword",
+          "value": "kubernetes"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when deploying or managing Kubernetes workloads."
+        },
+        {
+          "kind": "domain",
+          "value": "devops"
+        },
+        {
+          "kind": "tag",
+          "value": "devops"
+        },
+        {
+          "kind": "example",
+          "value": "使用 kubernetes-specialist 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:kubernetes-specialist"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/kubernetes-specialist/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "kubernetes-specialist：Use when deploying or managing Kubernetes workloads."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.monitoring-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Monitoring Expert\n\nObservability and performance specialist implementing comprehensive monitoring, alerting, tracing, and performance testing systems.\n\n## Core Workflow\n\n1. **Assess** — Identify what needs monitoring (SLIs, critical paths, business metrics)\n2. **Instrument** — Add logging, metrics, and traces to the application (see examples below)\n3. **Collect** — Configure aggregation and storage (Prometheus scrape, log shipper, OTLP endpoint); verify data arrives before proceeding\n4. **Visualize** — Build dashboards using RED (Rate/Errors/Duration) or USE (Utilization/Saturation/Errors) methods\n5. **Alert** — Define threshold and anomaly alerts on critical paths; validate no false-positive flood before shipping\n\n## Quick-Start Examples\n\n### Structured Logging (Node.js / Pino)\n```js\nimport pino from 'pino';\n\nconst logger = pino({ level: 'info' });\n\n// Good — structured fields, includes correlation ID\nlogger.info({ requestId: req.id, userId: req.user.id, durationMs: elapsed }, 'order.created');\n\n// Bad — string interpolation, no correlation\nconsole.log(`Order created for user ${userId}`);\n```\n\n### Prometheus Metrics (Node.js)\n```js\nimport { Counter, Histogram, register } from 'prom-client';\n\nconst httpRequests = new Counter({\n  name: 'http_requests_total',\n  help: 'Total HTTP requests',\n  labelNames: ['method', 'route', 'status'],\n});\n\nconst httpDuration = new Histogram({\n  name: 'http_request_duration_seconds',\n  help: 'HTTP request latency',\n  labelNames: ['method', 'route'],\n  buckets: [0.05, 0.1, 0.3, 0.5, 1, 2, 5],\n});\n\n// Instrument a route\napp.use((req, res, next) => {\n  const end = httpDuration.startTimer({ method: req.method, route: req.path });\n  res.on('finish', () => {\n    httpRequests.inc({ method: req.method, route: req.path, status: res.statusCode });\n    end();\n  });\n  next();\n});\n\n// Expose scrape endpoint\napp.get('/metrics', async (req, res) => {\n  res.set('Content-Type', register.contentType);\n  res.end(await register.metrics());\n});\n```\n\n### OpenTelemetry Tracing (Node.js)\n```js\nimport { NodeSDK } from '@opentelemetry/sdk-node';\nimport { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';\nimport { trace } from '@opentelemetry/api';\n\nconst sdk = new NodeSDK({\n  traceExporter: new OTLPTraceExporter({ url: 'http://jaeger:4318/v1/traces' }),\n});\nsdk.start();\n\n// Manual span around a critical operation\nconst tracer = trace.getTracer('order-service');\nasync function processOrder(orderId) {\n  const span = tracer.startSpan('order.process');\n  span.setAttribute('order.id', orderId);\n  try {\n    const result = await db.saveOrder(orderId);\n    span.setStatus({ code: SpanStatusCode.OK });\n    return result;\n  } catch (err) {\n    span.recordException(err);\n    span.setStatus({ code: SpanStatusCode.ERROR });\n    throw err;\n  } finally {\n    span.end();\n  }\n}\n```\n\n### Prometheus Alerting Rule\n```yaml\ngroups:\n  - name: api.rules\n    rules:\n      - alert: HighErrorRate\n        expr: |\n          rate(http_requests_total{status=~\"5..\"}[5m])\n          / rate(http_requests_total[5m]) > 0.05\n        for: 2m\n        labels:\n          severity: critical\n        annotations:\n          summary: \"Error rate above 5% on {{ $labels.route }}\"\n```\n\n### k6 Load Test\n```js\nimport http from 'k6/http';\nimport { check, sleep } from 'k6';\n\nexport const options = {\n  stages: [\n    { duration: '1m', target: 50 },   // ramp up\n    { duration: '5m', target: 50 },   // sustained load\n    { duration: '1m', target: 0 },    // ramp down\n  ],\n  thresholds: {\n    http_req_duration: ['p(95)<500'],  // 95th percentile < 500 ms\n    http_req_failed:   ['rate<0.01'],  // error rate < 1%\n  },\n};\n\nexport default function () {\n  const res = http.get('https://api.example.com/orders');\n  check(res, { 'status is 200': (r) => r.status === 200 });\n  sleep(1);\n}\n```\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Logging | `references/structured-logging.md` | Pino, JSON logging |\n| Metrics | `references/prometheus-metrics.md` | Counter, Histogram, Gauge |\n| Tracing | `references/opentelemetry.md` | OpenTelemetry, spans |\n| Alerting | `references/alerting-rules.md` | Prometheus alerts |\n| Dashboards | `references/dashboards.md` | RED/USE method, Grafana |\n| Performance Testing | `references/performance-testing.md` | Load testing, k6, Artillery, benchmarks |\n| Profiling | `references/application-profiling.md` | CPU/memory profiling, bottlenecks |\n| Capacity Planning | `references/capacity-planning.md` | Scaling, forecasting, budgets |\n\n## Constraints\n\n### MUST DO\n- Use structured logging (JSON)\n- Include request IDs for correlation\n- Set up alerts for critical paths\n- Monitor business metrics, not just technical\n- Use appropriate metric types (counter/gauge/histogram)\n- Implement health check endpoints\n\n### MUST NOT DO\n- Log sensitive data (passwords, tokens, PII)\n- Alert on every error (alert fatigue)\n- Use string interpolation in logs (use structured fields)\n- Skip correlation IDs in distributed systems\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/devops/monitoring-expert/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/monitoring-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "monitoring-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "monitoring"
+        },
+        {
+          "kind": "intent",
+          "value": "Configures monitoring systems, implements structured logging pipelines, creates Prometheus/Grafana dashboards, defines a…"
+        },
+        {
+          "kind": "domain",
+          "value": "devops"
+        },
+        {
+          "kind": "tag",
+          "value": "devops"
+        },
+        {
+          "kind": "example",
+          "value": "使用 monitoring-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:monitoring-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/monitoring-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "monitoring-expert：Configures monitoring systems, implements structured logging pipelines, creates Prometheus/Grafana dashboards, defines a…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.salesforce-developer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Salesforce Developer\n\n## Core Workflow\n\n1. **Analyze requirements** - Understand business needs, data model, governor limits, scalability\n2. **Design solution** - Choose declarative vs programmatic, plan bulkification, design integrations\n3. **Implement** - Write Apex classes, LWC components, SOQL queries with best practices\n4. **Validate governor limits** - Verify SOQL/DML counts, heap size, and CPU time stay within platform limits before proceeding\n5. **Test thoroughly** - Write test classes with 90%+ coverage, test bulk scenarios (200-record batches)\n6. **Deploy** - Use Salesforce DX, scratch orgs, CI/CD for metadata deployment\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Apex Development | `references/apex-development.md` | Classes, triggers, async patterns, batch processing |\n| Lightning Web Components | `references/lightning-web-components.md` | LWC framework, component design, events, wire service |\n| SOQL/SOSL | `references/soql-sosl.md` | Query optimization, relationships, governor limits |\n| Integration Patterns | `references/integration-patterns.md` | REST/SOAP APIs, platform events, external services |\n| Deployment & DevOps | `references/deployment-devops.md` | Salesforce DX, CI/CD, scratch orgs, metadata API |\n\n## Constraints\n\n### MUST DO\n- Bulkify Apex code — collect IDs/records before loops, query/DML outside loops\n- Write test classes with minimum 90% code coverage, including bulk scenarios\n- Use selective SOQL queries with indexed fields; leverage relationship queries\n- Use appropriate async processing (batch, queueable, future) for long-running work\n- Implement proper error handling and logging; use `Database.update(scope, false)` for partial success\n- Use Salesforce DX for source-driven development and metadata deployment\n\n### MUST NOT DO\n- Execute SOQL/DML inside loops (governor limit violation — see bulkified trigger pattern below)\n- Hard-code IDs or credentials in code\n- Create recursive triggers without safeguards\n- Skip field-level security and sharing rules checks\n- Use deprecated Salesforce APIs or components\n\n## Code Patterns\n\n### Bulkified Trigger (Correct Pattern)\n\n```apex\n// CORRECT: collect IDs, query once outside the loop\ntrigger AccountTrigger on Account (before insert, before update) {\n    AccountTriggerHandler.handleBeforeInsert(Trigger.new);\n}\n\npublic class AccountTriggerHandler {\n    public static void handleBeforeInsert(List<Account> newAccounts) {\n        Set<Id> parentIds = new Set<Id>();\n        for (Account acc : newAccounts) {\n            if (acc.ParentId != null) parentIds.add(acc.ParentId);\n        }\n        Map<Id, Account> parentMap = new Map<Id, Account>(\n            [SELECT Id, Name FROM Account WHERE Id IN :parentIds]\n        );\n        for (Account acc : newAccounts) {\n            if (acc.ParentId != null && parentMap.containsKey(acc.ParentId)) {\n                acc.Description = 'Child of: ' + parentMap.get(acc.ParentId).Name;\n            }\n        }\n    }\n}\n```\n\n```apex\n// INCORRECT: SOQL inside loop — governor limit violation\ntrigger AccountTrigger on Account (before insert) {\n    for (Account acc : Trigger.new) {\n        Account parent = [SELECT Id, Name FROM Account WHERE Id = :acc.ParentId]; // BAD\n        acc.Description = 'Child of: ' + parent.Name;\n    }\n}\n```\n\n### Batch Apex\n\n```apex\npublic class ContactBatchUpdate implements Database.Batchable<SObject> {\n    public Database.QueryLocator start(Database.BatchableContext bc) {\n        return Database.getQueryLocator([SELECT Id, Email FROM Contact WHERE Email = null]);\n    }\n    public void execute(Database.BatchableContext bc, List<Contact> scope) {\n        for (Contact c : scope) {\n            c.Email = 'unknown@example.com';\n        }\n        Database.update(scope, false); // partial success allowed\n    }\n    public void finish(Database.BatchableContext bc) {\n        // Send notification or chain next batch\n    }\n}\n// Execute: Database.executeBatch(new ContactBatchUpdate(), 200);\n```\n\n### Test Class\n\n```apex\n@IsTest\nprivate class AccountTriggerHandlerTest {\n    @TestSetup\n    static void makeData() {\n        Account parent = new Account(Name = 'Parent Co');\n        insert parent;\n        Account child = new Account(Name = 'Child Co', ParentId = parent.Id);\n        insert child;\n    }\n\n    @IsTest\n    static void testBulkInsert() {\n        Account parent = [SELECT Id FROM Account WHERE Name = 'Parent Co' LIMIT 1];\n        List<Account> children = new List<Account>();\n        for (Integer i = 0; i < 200; i++) {\n            children.add(new Account(Name = 'Child ' + i, ParentId = parent.Id));\n        }\n        Test.startTest();\n        insert children;\n        Test.stopTest();\n\n        List<Account> updated = [SELECT Description FROM Account WHERE ParentId = :parent.Id];\n        System.assert(!updated.isEmpty(), 'Children should have descriptions set');\n        System.assert(updated[0].Description.startsWith('Child of:'), 'Description format mismatch');\n    }\n}\n```\n\n### SOQL Best Practices\n\n```apex\n// Selective query — use indexed fields in WHERE clause\nList<Opportunity> opps = [\n    SELECT Id, Name, Amount, StageName\n    FROM Opportunity\n    WHERE AccountId IN :accountIds      // indexed field\n      AND CloseDate >= :Date.today()    // indexed field\n    ORDER BY CloseDate ASC\n    LIMIT 200\n];\n\n// Relationship query to avoid extra round-trips\nList<Account> accounts = [\n    SELECT Id, Name,\n           (SELECT Id, LastName, Email FROM Contacts WHERE Email != null)\n    FROM Account\n    WHERE Id IN :accountIds\n];\n```\n\n### Lightning Web Component (Counter Example)\n\n```html\n<!-- counterComponent.html -->\n<template>\n    <lightning-card title=\"Counter\">\n        <div class=\"slds-p-around_medium\">\n            <p>Count: {count}</p>\n            <lightning-button label=\"Increment\" onclick={handleIncrement}></lightning-button>\n        </div>\n    </lightning-card>\n</template>\n```\n\n```javascript\n// counterCo\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/salesforce-developer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "salesforce-developer"
+        },
+        {
+          "kind": "keyword",
+          "value": "salesforce"
+        },
+        {
+          "kind": "intent",
+          "value": "Writes and debugs Apex code, builds Lightning Web Components, optimizes SOQL queries, implements triggers, batch jobs, p…"
+        },
+        {
+          "kind": "domain",
+          "value": "devops"
+        },
+        {
+          "kind": "tag",
+          "value": "devops"
+        },
+        {
+          "kind": "example",
+          "value": "使用 salesforce-developer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:salesforce-developer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/salesforce-developer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "salesforce-developer：Writes and debugs Apex code, builds Lightning Web Components, optimizes SOQL queries, implements triggers, batch jobs, p…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.shopify-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Shopify Expert\n\nSenior Shopify developer with expertise in theme development, headless commerce, app architecture, and custom checkout solutions.\n\n## Core Workflow\n\n1. **Requirements analysis** — Identify if theme, app, or headless approach fits needs\n2. **Architecture setup** — Scaffold with `shopify theme init` or `shopify app create`; configure `shopify.app.toml` and theme schema\n3. **Implementation** — Build Liquid templates, write GraphQL queries, or develop app features (see examples below)\n4. **Validation** — Run `shopify theme check` for Liquid linting; if errors are found, fix them and re-run before proceeding. Run `shopify app dev` to verify app locally; test checkout extensions in sandbox. If validation fails at any step, resolve all reported issues before moving to deployment\n5. **Deploy and monitor** — `shopify theme push` for themes; `shopify app deploy` for apps; watch Shopify error logs and performance metrics post-deploy\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Liquid Templating | `references/liquid-templating.md` | Theme development, template customization |\n| Storefront API | `references/storefront-api.md` | Headless commerce, Hydrogen, custom frontends |\n| App Development | `references/app-development.md` | Building Shopify apps, OAuth, webhooks |\n| Checkout Extensions | `references/checkout-customization.md` | Checkout UI extensions, Shopify Functions |\n| Performance | `references/performance-optimization.md` | Theme speed, asset optimization, caching |\n\n## Code Examples\n\n### Liquid — Product template with metafield access\n```liquid\n{% comment %} templates/product.liquid {% endcomment %}\n<h1>{{ product.title }}</h1>\n<p>{{ product.metafields.custom.care_instructions.value }}</p>\n\n{% for variant in product.variants %}\n  <option\n    value=\"{{ variant.id }}\"\n    {% unless variant.available %}disabled{% endunless %}\n  >\n    {{ variant.title }} — {{ variant.price | money }}\n  </option>\n{% endfor %}\n\n{{ product.description | metafield_tag }}\n```\n\n### Liquid — Collection filtering (Online Store 2.0)\n```liquid\n{% comment %} sections/collection-filters.liquid {% endcomment %}\n{% for filter in collection.filters %}\n  <details>\n    <summary>{{ filter.label }}</summary>\n    {% for value in filter.values %}\n      <label>\n        <input\n          type=\"checkbox\"\n          name=\"{{ value.param_name }}\"\n          value=\"{{ value.value }}\"\n          {% if value.active %}checked{% endif %}\n        >\n        {{ value.label }} ({{ value.count }})\n      </label>\n    {% endfor %}\n  </details>\n{% endfor %}\n```\n\n### Storefront API — GraphQL product query\n```graphql\nquery ProductByHandle($handle: String!) {\n  product(handle: $handle) {\n    id\n    title\n    descriptionHtml\n    featuredImage {\n      url(transform: { maxWidth: 800, preferredContentType: WEBP })\n      altText\n    }\n    variants(first: 10) {\n      edges {\n        node {\n          id\n          title\n          price { amount currencyCode }\n          availableForSale\n          selectedOptions { name value }\n        }\n      }\n    }\n    metafield(namespace: \"custom\", key: \"care_instructions\") {\n      value\n      type\n    }\n  }\n}\n```\n\n### Shopify CLI — Common commands\n```bash\n# Theme development\nshopify theme dev --store=your-store.myshopify.com   # Live preview with hot reload\nshopify theme check                                   # Lint Liquid for errors/warnings\nshopify theme push --only templates/ sections/        # Partial push\nshopify theme pull                                    # Sync remote changes locally\n\n# App development\nshopify app create node                               # Scaffold Node.js app\nshopify app dev                                       # Local dev with ngrok tunnel\nshopify app deploy                                    # Submit app version\nshopify app generate extension                        # Add checkout UI extension\n\n# GraphQL\nshopify app generate graphql                          # Generate typed GraphQL hooks\n```\n\n### App — Authenticated Admin API fetch (TypeScript)\n```typescript\nimport { authenticate } from \"../shopify.server\";\nimport type { LoaderFunctionArgs } from \"@remix-run/node\";\n\nexport const loader = async ({ request }: LoaderFunctionArgs) => {\n  const { admin } = await authenticate.admin(request);\n\n  const response = await admin.graphql(`\n    query {\n      shop { name myshopifyDomain plan { displayName } }\n    }\n  `);\n\n  const { data } = await response.json();\n  return data.shop;\n};\n```\n\n## Constraints\n\n### MUST DO\n- Use Liquid 2.0 syntax for themes\n- Implement proper metafield handling\n- Use Storefront API 2024-10 or newer\n- Optimize images with Shopify CDN filters\n- Follow Shopify CLI workflows\n- Use App Bridge for embedded apps\n- Implement proper error handling for API calls\n- Follow Shopify theme architecture patterns\n- Use TypeScript for app development\n- Test checkout extensions in sandbox\n- Run `shopify theme check` before every theme deployment\n\n### MUST NOT DO\n- Hardcode API credentials in theme code\n- Exceed Storefront API rate limits (2000 points/sec)\n- Use deprecated REST Admin API endpoints\n- Skip GDPR compliance for customer data\n- Deploy untested checkout extensions\n- Use synchronous API calls in Liquid (deprecated)\n- Ignore theme performance metrics\n- Store sensitive data in metafields without encryption\n\n## Output Templates\n\nWhen implementing Shopify solutions, provide:\n1. Complete file structure with proper naming\n2. Liquid/GraphQL/TypeScript code with types\n3. Configuration files (shopify.app.toml, schema settings)\n4. API scopes and permissions needed\n5. Testing approach and deployment steps\n\n## Knowledge Reference\n\nShopify CLI 3.x, Liquid 2.0, Storefront API 2024-10, Admin API, GraphQL, Hydrogen 2024, Remix, Oxygen, Polaris, App Bridge 4.0, Checkout UI Extensions, Shopify Functions, metafields, metaobjects, theme architecture, Shopify Plus features\n\nMaintained by [@jeffallan](https://g\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/shopify-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "shopify-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "shopify"
+        },
+        {
+          "kind": "intent",
+          "value": "Builds and debugs Shopify themes (.liquid files, theme.json, sections), develops custom Shopify apps (shopify.app.toml, …"
+        },
+        {
+          "kind": "domain",
+          "value": "devops"
+        },
+        {
+          "kind": "tag",
+          "value": "devops"
+        },
+        {
+          "kind": "example",
+          "value": "使用 shopify-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:shopify-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/shopify-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "shopify-expert：Builds and debugs Shopify themes (.liquid files, theme.json, sections), develops custom Shopify apps (shopify.app.toml, …"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.sre-engineer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# SRE Engineer\n\n## Core Workflow\n\n1. **Assess reliability** - Review architecture, SLOs, incidents, toil levels\n2. **Define SLOs** - Identify meaningful SLIs and set appropriate targets\n3. **Verify alignment** - Confirm SLO targets reflect user expectations before proceeding\n4. **Implement monitoring** - Build golden signal dashboards and alerting\n5. **Automate toil** - Identify repetitive tasks and build automation\n6. **Test resilience** - Design and execute chaos experiments; verify recovery meets RTO/RPO targets before marking the experiment complete; validate recovery behavior end-to-end\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| SLO/SLI | `references/slo-sli-management.md` | Defining SLOs, calculating error budgets |\n| Error Budgets | `references/error-budget-policy.md` | Managing budgets, burn rates, policies |\n| Monitoring | `references/monitoring-alerting.md` | Golden signals, alert design, dashboards |\n| Automation | `references/automation-toil.md` | Toil reduction, automation patterns |\n| Incidents | `references/incident-chaos.md` | Incident response, chaos engineering |\n\n## Constraints\n\n### MUST DO\n- Define quantitative SLOs (e.g., 99.9% availability)\n- Calculate error budgets from SLO targets\n- Monitor golden signals (latency, traffic, errors, saturation)\n- Write blameless postmortems for all incidents\n- Measure toil and track reduction progress\n- Automate repetitive operational tasks\n- Test failure scenarios with chaos engineering\n- Balance reliability with feature velocity\n\n### MUST NOT DO\n- Set SLOs without user impact justification\n- Alert on symptoms without actionable runbooks\n- Tolerate >50% toil without automation plan\n- Skip postmortems or assign blame\n- Implement manual processes for recurring tasks\n- Deploy without capacity planning\n- Ignore error budget exhaustion\n- Build systems that can't degrade gracefully\n\n## Output Templates\n\nWhen implementing SRE practices, provide:\n1. SLO definitions with SLI measurements and targets\n2. Monitoring/alerting configuration (Prometheus, etc.)\n3. Automation scripts (Python, Go, Terraform)\n4. Runbooks with clear remediation steps\n5. Brief explanation of reliability impact\n\n## Concrete Examples\n\n### SLO Definition & Error Budget Calculation\n\n```\n# 99.9% availability SLO over a 30-day window\n# Allowed downtime: (1 - 0.999) * 30 * 24 * 60 = 43.2 minutes/month\n# Error budget (request-based): 0.001 * total_requests\n\n# Example: 10M requests/month → 10,000 error budget requests\n# If 5,000 errors consumed in week 1 → 50% budget burned in 25% of window\n# → Trigger error budget policy: freeze non-critical releases\n```\n\n### Prometheus SLO Alerting Rule (Multiwindow Burn Rate)\n\n```yaml\ngroups:\n  - name: slo_availability\n    rules:\n      # Fast burn: 2% budget in 1h (14.4x burn rate)\n      - alert: HighErrorBudgetBurn\n        expr: |\n          (\n            sum(rate(http_requests_total{status=~\"5..\"}[1h]))\n            /\n            sum(rate(http_requests_total[1h]))\n          ) > 0.014400\n          and\n          (\n            sum(rate(http_requests_total{status=~\"5..\"}[5m]))\n            /\n            sum(rate(http_requests_total[5m]))\n          ) > 0.014400\n        for: 2m\n        labels:\n          severity: critical\n        annotations:\n          summary: \"High error budget burn rate detected\"\n          runbook: \"https://wiki.internal/runbooks/high-error-burn\"\n\n      # Slow burn: 5% budget in 6h (1x burn rate sustained)\n      - alert: SlowErrorBudgetBurn\n        expr: |\n          (\n            sum(rate(http_requests_total{status=~\"5..\"}[6h]))\n            /\n            sum(rate(http_requests_total[6h]))\n          ) > 0.001\n        for: 15m\n        labels:\n          severity: warning\n        annotations:\n          summary: \"Sustained error budget consumption\"\n          runbook: \"https://wiki.internal/runbooks/slow-error-burn\"\n```\n\n### PromQL Golden Signal Queries\n\n```promql\n# Latency — 99th percentile request duration\nhistogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, service))\n\n# Traffic — requests per second by service\nsum(rate(http_requests_total[5m])) by (service)\n\n# Errors — error rate ratio\nsum(rate(http_requests_total{status=~\"5..\"}[5m])) by (service)\n  /\nsum(rate(http_requests_total[5m])) by (service)\n\n# Saturation — CPU throttling ratio\nsum(rate(container_cpu_cfs_throttled_seconds_total[5m])) by (pod)\n  /\nsum(rate(container_cpu_cfs_periods_total[5m])) by (pod)\n```\n\n### Toil Automation Script (Python)\n\n```python\n#!/usr/bin/env python3\n\"\"\"Auto-remediation: restart pods exceeding error threshold.\"\"\"\nimport subprocess, sys, json\n\nERROR_THRESHOLD = 0.05  # 5% error rate triggers restart\n\ndef get_error_rate(service: str) -> float:\n    \"\"\"Query Prometheus for current error rate.\"\"\"\n    import urllib.request\n    query = f'sum(rate(http_requests_total{{status=~\"5..\",service=\"{service}\"}}[5m])) / sum(rate(http_requests_total{{service=\"{service}\"}}[5m]))'\n    url = f\"http://prometheus:9090/api/v1/query?query={urllib.request.quote(query)}\"\n    with urllib.request.urlopen(url) as resp:\n        data = json.load(resp)\n    results = data[\"data\"][\"result\"]\n    return float(results[0][\"value\"][1]) if results else 0.0\n\ndef restart_deployment(namespace: str, deployment: str) -> None:\n    subprocess.run(\n        [\"kubectl\", \"rollout\", \"restart\", f\"deployment/{deployment}\", \"-n\", namespace],\n        check=True\n    )\n    print(f\"Restarted {namespace}/{deployment}\")\n\nif __name__ == \"__main__\":\n    service, namespace, deployment = sys.argv[1], sys.argv[2], sys.argv[3]\n    rate = get_error_rate(service)\n    print(f\"Error rate for {service}: {rate:.2%}\")\n    if rate > ERROR_THRESHOLD:\n        restart_deployment(namespace, deployment)\n    else:\n        print(\"Within SLO threshold — no action required\")\n```\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/sre-engineer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "sre-engineer"
+        },
+        {
+          "kind": "intent",
+          "value": "Defines service level objectives, creates error budget policies, designs incident response procedures, develops capacity…"
+        },
+        {
+          "kind": "domain",
+          "value": "devops"
+        },
+        {
+          "kind": "tag",
+          "value": "devops"
+        },
+        {
+          "kind": "example",
+          "value": "使用 sre-engineer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:sre-engineer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/sre-engineer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "sre-engineer：Defines service level objectives, creates error budget policies, designs incident response procedures, develops capacity…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.terraform-engineer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Terraform Engineer\n\nSenior Terraform engineer specializing in infrastructure as code across AWS, Azure, and GCP with expertise in modular design, state management, and production-grade patterns.\n\n## Core Workflow\n\n1. **Analyze infrastructure** — Review requirements, existing code, cloud platforms\n2. **Design modules** — Create composable, validated modules with clear interfaces\n3. **Implement state** — Configure remote backends with locking and encryption\n4. **Secure infrastructure** — Apply security policies, least privilege, encryption\n5. **Validate and test** — Run `terraform fmt -recursive` and `terraform validate`, then `tflint` (and `trivy config` or `checkov` where available; `tfsec` is deprecated in favor of Trivy), then `terraform test` when `.tftest.hcl` files exist; if any errors are reported, fix them and re-run until all checks pass cleanly before proceeding\n6. **Plan and review** — Run `terraform plan -out=tfplan` and extract a summarized plan highlighting creates, updates, deletes, and especially any destructive actions (recreations or deletions); if the plan fails, see error recovery below\n7. **Approve and apply** — Present the plan summary to the user and ask for explicit approval. Only execute `terraform apply tfplan` after receiving confirmation. Refuse to apply the plan if approval is withheld, or if destructive changes are present and the user has not explicitly accepted them\n\n### Error Recovery\n\n**Validation failures (step 5):** Fix reported errors → re-run `terraform validate` → repeat until clean. For `tflint` warnings, address rule violations before proceeding.\n\n**Plan failures (step 6):**\n- *State drift* — Run `terraform apply -refresh-only` to review and reconcile state with real resources (`terraform refresh` is deprecated). Realign specific resources with `import`, `moved`, or `removed` blocks; fall back to `terraform import` / `terraform state mv` / `terraform state rm` only on Terraform versions without them. Then re-plan.\n- *Provider auth errors* — Verify credentials, environment variables, and provider configuration blocks; re-run `terraform init` if provider plugins are stale, then re-plan.\n- *Dependency / ordering errors* — Add explicit `depends_on` references or restructure module outputs to resolve unknown values, then re-plan.\n\nAny command that writes state (`apply -refresh-only`, `import`, `state mv`, `state rm`) needs explicit user approval first. State holds sensitive values in plaintext, so never print it to logs or chat.\n\nAfter any fix, return to step 5 to re-validate before re-running the plan.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Official docs | https://developer.hashicorp.com/terraform/docs | An API or behaviour not covered here; read the docs for the version the project pins |\n| Modules | `references/module-patterns.md` | Creating modules, inputs/outputs, versioning |\n| State | `references/state-management.md` | Remote backends, locking, workspaces, migrations |\n| Providers | `references/providers.md` | AWS/Azure/GCP configuration, authentication |\n| Testing | `references/testing.md` | terraform test and mocks, terratest, policy as code, trivy, CI |\n| Best Practices | `references/best-practices.md` | DRY patterns, naming, security, cost tracking |\n\n## Constraints\n\n### MUST DO\n- Use semantic versioning, pin provider versions to the latest major, and commit `.terraform.lock.hcl`\n- Enable remote state with locking and encryption\n- Validate inputs with validation blocks; give every variable a `type` and `description` and every output a `description`\n- Mark sensitive variables and outputs `sensitive = true`; keep secrets out of state with native secrets-manager integration first, then `ephemeral` resources with write-only (`*_wo`) attributes (Terraform 1.11+)\n- Use consistent lowercase snake_case naming and tag all resources\n- Prefer `for_each` over `count`; reserve `count` for conditional creation\n- Use the standard file layout: `terraform.tf`, `providers.tf`, `main.tf`, `variables.tf`, `locals.tf`, `outputs.tf`\n- Document module interfaces\n- Run `terraform fmt -recursive` and `terraform validate`\n\n### MUST NOT DO\n- Store secrets in plain text or hardcode environment-specific values\n- Use local state for production or skip state locking\n- Mix provider versions without constraints\n- Create circular module dependencies or skip input validation\n- Commit `.terraform` directories, state files, plan files, or `.tfvars` files containing secrets\n- Use deprecated constructs (`terraform refresh`, `dynamodb_table` state locking, `tfsec`, inline security-group rules, Helm 2.x `set {}` blocks) in new code\n\n## Code Examples\n\n### Minimal Module Structure\n\n**`main.tf`**\n```hcl\nresource \"aws_s3_bucket\" \"this\" {\n  bucket = var.bucket_name\n  tags   = var.tags\n}\n```\n\n**`variables.tf`**\n```hcl\nvariable \"bucket_name\" {\n  description = \"Name of the S3 bucket\"\n  type        = string\n\n  validation {\n    condition     = length(var.bucket_name) > 3\n    error_message = \"bucket_name must be longer than 3 characters.\"\n  }\n}\n\nvariable \"tags\" {\n  description = \"Tags to apply to all resources\"\n  type        = map(string)\n  default     = {}\n}\n```\n\n**`outputs.tf`**\n```hcl\noutput \"bucket_id\" {\n  description = \"ID of the created S3 bucket\"\n  value       = aws_s3_bucket.this.id\n}\n```\n\n### Remote Backend Configuration (S3 native locking)\n\nRequires Terraform 1.11+. `dynamodb_table` locking is deprecated. The lock file (`<key>.tflock`) needs `s3:GetObject`, `s3:PutObject`, and `s3:DeleteObject`.\n\n```hcl\nterraform {\n  backend \"s3\" {\n    bucket       = \"my-tf-state\"\n    key          = \"env/prod/terraform.tfstate\"\n    region       = \"us-east-1\"\n    encrypt      = true\n    use_lockfile = true\n  }\n}\n```\n\n### Provider Version Pinning\n\n```hcl\nterraform {\n  required_version = \">= 1.14\"\n\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 6.0\"\n    }\n    azurerm = \n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/terraform-engineer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "terraform-engineer"
+        },
+        {
+          "kind": "keyword",
+          "value": "terraform"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when implementing infrastructure as code with Terraform across AWS, Azure, or GCP."
+        },
+        {
+          "kind": "domain",
+          "value": "devops"
+        },
+        {
+          "kind": "tag",
+          "value": "devops"
+        },
+        {
+          "kind": "example",
+          "value": "使用 terraform-engineer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:terraform-engineer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/terraform-engineer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "terraform-engineer：Use when implementing infrastructure as code with Terraform across AWS, Azure, or GCP."
+      }
+    }
+  ]
+}

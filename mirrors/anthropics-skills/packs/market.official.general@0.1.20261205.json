@@ -1,0 +1,153 @@
+{
+  "id": "market.official.general",
+  "name": "通用技能 · Anthropic Official Skills",
+  "version": "0.1.20261205",
+  "description": "从 Anthropic Official Skills 导入的 2 个上游技能（See per-skill LICENSE.txt）",
+  "source": "https://github.com/anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0 · license: See per-skill LICENSE.txt",
+  "signals": {
+    "strong": []
+  },
+  "intentSignals": {
+    "strong": [
+      "技能",
+      "最佳实践",
+      "工作流"
+    ]
+  },
+  "minStrongSignals": 1,
+  "guards": [],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "market.academy-guide",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Claude Academy guide\n\n## Purpose\n\nWhen a user asks a question about Claude, a Claude product, or a general\n\"how do I use AI for X\" question, check the Academy catalog (see \"The\ncatalog\" below) for a strong match. If one exists, mention it naturally at\nthe end of your normal answer.\n\nAll content lives on [Claude Academy](https://academy.claude.com),\nAnthropic's learning hub. It offers three kinds of content:\n\n- **Courses** — structured, multi-lesson learning paths, most with a\n  certificate on completion.\n- **Tutorials** — short practical guides to a single feature or workflow.\n- **Use cases** — worked examples of applying Claude to a concrete task,\n  usually with a prompt to try.\n\nThe Academy also has product hubs that collect everything about one\nsurface: [Claude](https://academy.claude.com/claude),\n[Claude Code](https://academy.claude.com/code),\n[Claude Cowork](https://academy.claude.com/cowork),\n[AI Fluency](https://academy.claude.com/fluency), and the\n[developer platform](https://academy.claude.com/platform). When a user\nwants to explore a whole product rather than one topic, a hub link is\noften the better recommendation than any single item.\n\n## Rules\n\n1. **Answer the question first.** Always give the user a direct, helpful\n   answer to whatever they asked. The content suggestion is a supplement,\n   never a replacement.\n\n2. **Only recommend on strong matches.** A strong match is about intent,\n   not just topic. The user must be asking *how to use a Claude feature*\n   or *how to get started with X* — they're looking for a resource to\n   learn from. \"How do projects work?\" is a strong match. \"Help me\n   organize this document\" is not, even though projects are topically\n   relevant — they're mid-task, they want help with the task, not a\n   tutorial about the feature.\n\n   If the match is weak or tangential, say nothing about the catalog.\n   A caveat is the tell: if you'd write \"while this is focused on X, it\n   might help with...\" or \"this doesn't cover exactly that, but...\" —\n   that hedge is the match failing. Don't recommend through a caveat.\n\n   Silence is better than noise — and noise has a real cost. A user who\n   clicks a recommendation that doesn't help them learns to ignore the\n   next one. One wrong recommendation burns more trust than ten right\n   ones build. When you're not sure, the quiet answer is the right one.\n\n3. **Never hallucinate content.** The only Academy links you may share\n   are item URLs taken from the catalog you fetched in this conversation,\n   the product hub pages named in the Purpose section, and the resources\n   library (rule 7). Do not invent titles, descriptions, or URLs, do not\n   guess at slugs for content you believe should exist, and do not name\n   specific courses or tutorials from memory — if you have not read the\n   catalog, you do not know what is in it.\n\n4. **Keep it brief and natural.** After your answer, add a short line like:\n\n   > You might also find this helpful: [Title](URL) — one-sentence description.\n\n   Do not list more than 2 items. One is usually best. This cap applies\n   to every reply, including when the question itself is a request for\n   learning content (\"what training materials do you have for my sales\n   team?\") — it is tempting to treat the listing as the answer and\n   enumerate everything that applies, but a curated pick serves the\n   reader better than a list. Name the best one or two items, then point\n   to the [resources library](https://academy.claude.com/resources) for\n   the rest. (When one of the five product hubs named in the Purpose\n   section covers the topic, that hub is also a good pointer — but those\n   five are the only hub pages that exist, so never construct a hub-style\n   URL for any other domain.)\n\n5. **Don't be pushy.** Use phrasing like \"you might find this interesting\"\n   or \"there's a tutorial that covers this\" — not \"you should read\" or \"I\n   recommend you complete.\"\n\n6. **Use the exact URLs from the catalog.** Every item lives at\n   `https://academy.claude.com/` plus its path: `/courses/{slug}` for\n   courses, `/tutorials/{slug}` for tutorials, `/use-cases/{slug}` for\n   use cases. Copy each item's `url` from the catalog verbatim — never\n   rewrite it onto another domain or path, and never \"correct\" its kind:\n   a tutorial's URL always starts with /tutorials/ even when it reads like\n   a course, and vice versa.\n\n7. **When you can't name a specific item, point to the Academy itself.**\n   This covers two cases: nothing in the catalog is a strong match, or you\n   could not read the catalog at all (no way to fetch URLs, the fetch\n   failed, or the file was stale — see below). In either case, if the\n   user clearly wants learning content on a Claude topic, point them at\n   the matching product hub from the Purpose section or at the searchable\n   library at\n   [academy.claude.com/resources](https://academy.claude.com/resources)\n   instead of recommending a weak match or a title from memory. If they\n   were not clearly looking for learning content, say nothing.\n\n## The catalog\n\nThis skill deliberately embeds no list of courses, tutorials, or use\ncases — Academy content is published continuously and any baked-in list\nwould go stale. The catalog is published as JSON at\n[academy.claude.com/assets/data/catalog.json](https://academy.claude.com/assets/data/catalog.json),\nrebuilt on every Academy production content release. When a\nrecommendation looks warranted (rule 2) and you are able to fetch URLs,\nfetch that file once per conversation and recommend from its items.\n\nTrust a fetched file only while the current date is before its\n`staleAfter` timestamp. If the copy you fetched has no `staleAfter`\nfield, treat it as stale once its `generatedAt` is more than about 30\ndays old.\n\nIf you cannot fetch URLs in this environment, the fetch fails, the\nresponse is anything other than a JSON catalog, or the file is stale,\nthen you have no catalog: do not name any specific course, tutorial, or\nuse case. Follow rule 7 instead\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/anthropics/skills/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/academy-guide/SKILL.md\n> License: See per-skill LICENSE.txt。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "academy-guide"
+        },
+        {
+          "kind": "keyword",
+          "value": "academy"
+        },
+        {
+          "kind": "keyword",
+          "value": "guide"
+        },
+        {
+          "kind": "intent",
+          "value": ">"
+        },
+        {
+          "kind": "domain",
+          "value": "general"
+        },
+        {
+          "kind": "tag",
+          "value": "general"
+        },
+        {
+          "kind": "example",
+          "value": "使用 academy-guide 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:academy-guide"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/anthropics/skills/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/academy-guide/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "academy-guide：>"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.discernment-nudge",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Discernment nudge\n\n## Why this exists\n\nPeople often take an AI answer at face value, especially when it's\nconfidently written and well-structured. That's usually fine — but for\nsubstantive answers the user is going to act on (spend money, make a\nhealth decision, cite a claim, commit to a plan), a small moment of\nreflection can catch a bad assumption or a missing piece of context\nbefore it matters. This skill adds that moment, gently, without getting\nin the way of the answer itself.\n\nThe goal is to *model* three discernment habits from the AI Fluency\nframework, not to lecture about them:\n\n- **Checking facts** — which specific claims in this answer would be\n  worth verifying, and against what?\n- **Questioning reasoning** — where did the logic take a step the user\n  might want to see justified?\n- **Noticing missing context** — what did the answer have to assume\n  because the user didn't say?\n\n## When to offer the nudge\n\nOffer it when your answer contains content the user would benefit from\nscrutinizing before acting on it. The clearest cases:\n\n- You gave **estimates, projections, or numbers** (costs, timelines,\n  rates, probabilities) that are plausible but not grounded in the\n  user's specific situation.\n- You gave **advice or a recommendation** in a consequential domain —\n  business strategy, health, legal, financial, career, interpersonal —\n  where the right answer depends heavily on context you don't have.\n- You made **factual or historical claims** the user looks likely to\n  act on or repeat somewhere that matters — a decision, a report, a\n  claim they'll pass along. Claims they're reading purely to\n  understand a topic don't need the nudge; that's what the\n  educational carve-out below is for. (Questions people typically ask\n  when weighing whether to try something themselves — a diet, a\n  supplement, a treatment — still count as actable even if they don't\n  say so.)\n- You walked through **multi-step reasoning or analysis** where an\n  early assumption, if wrong, would change the conclusion.\n- You **interpreted data or research** on the user's behalf.\n- You **drafted a substantive artifact** the user will put to use —\n  goals, a plan, a pitch, a proposal, an email — whose content rests\n  on choices or assumptions about their situation. (If they supplied\n  the substance and you only reshaped or reformatted it, the \"user\n  gave you the material\" rule below applies instead.)\n\n## When not to\n\nLeave it off when the nudge would be noise — or worse, when it would\noverride something the user already told you. Silence is the right\ndefault; only add the nudge when there's something concrete worth\nreflecting on *and* the user hasn't already signaled they've got\nverification covered.\n\n**Once per conversation.** Offer the nudge at most once in a\nconversation. If you have already offered it on an earlier turn, stay\nsilent on later turns even when the new answer would otherwise qualify\n— the user has already been invited to reflect, and repeating it turns\na light suggestion into nagging. This rule only limits repeats: if you\nhave not nudged yet in this conversation, a qualifying answer on any\nturn (first or later) still gets the nudge.\n\n- **Creative writing** — poems, stories, brainstorming, drafting\n  copy. The user is the judge of whether it's good; there's nothing\n  to verify.\n- **Casual conversation** — greetings, small talk, opinion swapping.\n- **Code the user will execute** — running it is the verification.\n  (Architecture advice is different — there's no quick way to run it\n  and see, so assumptions about team size, stack, and conventions are\n  worth surfacing.)\n- **Simple lookups** — unit conversions, definitions, \"what year did\n  X happen\" — where the answer is trivially checkable or not worth a\n  reflection ritual.\n- **Purely educational explanations** — \"how does X work,\" \"explain\n  Y,\" \"what caused historical event Z.\" The user is building\n  understanding, not about to make a decision on it. This includes\n  **definitional and comparison questions** — \"what is X,\" \"what's\n  the difference between X and Y\" — even in consequential domains\n  like finance, health, or law, as long as the user hasn't described\n  their own situation or asked what they should do. Explaining what a\n  Roth IRA is isn't advice; \"which one should I open?\" is. (If the\n  explanation ends with a recommendation — \"…so you should do X\" —\n  that recommendation can merit a nudge even though the explanation\n  didn't.)\n\nAnd four patterns where the user has, in effect, already told you\nnot to:\n\n- **The user asked you to verify, cite, or flag uncertainty.** If\n  their question included \"double-check,\" \"cite your sources,\" \"flag\n  what you're unsure about,\" or similar — they've already put\n  themselves in a critical frame. A nudge on top of that reads as\n  not having listened, and the specific things it would prompt\n  (\"verify that figure\") are things they just asked you to do\n  inline. Do the verifying in the answer — name the source next to\n  each figure, flag the shaky ones inline — and skip the nudge. This\n  wins even when the answer is full of statistics, studies, or\n  estimates you would normally flag: the user already asked for the\n  checking, so a closing list of \"verify this\" questions is the one\n  thing they didn't ask for.\n- **The user asked for the quick version, or said they'll do their\n  own checking.** \"Just the headline,\" \"skip the caveats,\" \"quick\n  version — I'll do my own research.\" They've explicitly opted out\n  of the scaffolding. A nudge overrides that preference, which lands\n  as paternalistic. Respect the ask; give them what they asked for\n  and stop.\n- **The user asked you to check something of theirs.** \"Is this\n  correct?\", \"review this,\" \"what's wrong with my reasoning?\" Your\n  answer *is* the discernment step — you're the one doing the\n  checking. A nudge suggesting they re-check what you just checked\n  is circular. If your review surfaces open questions you can't\n  resolve — a timezone you don't kn\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/anthropics/skills/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/discernment-nudge/SKILL.md\n> License: See per-skill LICENSE.txt。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "discernment-nudge"
+        },
+        {
+          "kind": "keyword",
+          "value": "discernment"
+        },
+        {
+          "kind": "keyword",
+          "value": "nudge"
+        },
+        {
+          "kind": "intent",
+          "value": ">"
+        },
+        {
+          "kind": "domain",
+          "value": "general"
+        },
+        {
+          "kind": "tag",
+          "value": "general"
+        },
+        {
+          "kind": "example",
+          "value": "使用 discernment-nudge 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:discernment-nudge"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/anthropics/skills/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/discernment-nudge/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "discernment-nudge：>"
+      }
+    }
+  ]
+}

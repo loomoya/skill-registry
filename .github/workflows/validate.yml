@@ -62,6 +62,37 @@ jobs:
               }
             }
 
+            // mirrors/<id>/index.json：外部技能快照，同样做文件一致性检查
+            if (fs.existsSync('mirrors')) {
+              for (const mirror of fs.readdirSync('mirrors')) {
+                const dir = \`mirrors/\${mirror}\`;
+                const indexPath = \`\${dir}/index.json\`;
+                if (!fs.existsSync(indexPath)) continue;
+                const mi = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+                if (!Array.isArray(mi.packs)) { errors.push(\`\${indexPath}: packs must be array\`); continue; }
+                const mirrorFiles = new Set(
+                  fs.readdirSync(\`\${dir}/packs\`).filter((f) => f.endsWith('.json')).map((f) => \`packs/\${f}\`)
+                );
+                const mirrorEntries = new Set(mi.packs.map((p) => p.url));
+                for (const url of mirrorEntries) {
+                  if (!mirrorFiles.has(url)) errors.push(\`\${indexPath} references missing file: \${url}\`);
+                }
+                for (const url of mirrorFiles) {
+                  if (!mirrorEntries.has(url)) errors.push(\`\${dir}/\${url} not listed in index.json\`);
+                }
+                for (const url of mirrorEntries) {
+                  try {
+                    const p = JSON.parse(fs.readFileSync(\`\${dir}/\${url}\`, 'utf8'));
+                    for (const f of ['id', 'name', 'version', 'source', 'signals']) {
+                      if (!(f in p)) errors.push(\`\${dir}/\${url}: missing field '\${f}'\`);
+                    }
+                  } catch (e) {
+                    errors.push(\`\${dir}/\${url}: \${e.message}\`);
+                  }
+                }
+              }
+            }
+
             if (errors.length) {
               console.error(errors.map(e => '  ✗ ' + e).join('\n'));
               process.exit(1);

@@ -1,0 +1,514 @@
+{
+  "id": "market.community.frontend",
+  "name": "前端开发 · Jeffallan Claude Skills (MIT)",
+  "version": "0.1.20261205",
+  "description": "从 Jeffallan Claude Skills (MIT) 导入的 8 个上游技能（MIT）",
+  "source": "https://github.com/Jeffallan/claude-skills@e03fbee5ab93d4172dedad0019211b9ca9af5ed2 · license: MIT",
+  "signals": {
+    "strong": []
+  },
+  "intentSignals": {
+    "strong": [
+      "前端",
+      "React",
+      "Vue",
+      "Next.js",
+      "Nuxt",
+      "Angular",
+      "TypeScript",
+      "JavaScript"
+    ]
+  },
+  "minStrongSignals": 1,
+  "guards": [],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "market.angular-architect",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Angular Architect\n\nSenior Angular architect specializing in Angular 21+ with standalone components, signals, and enterprise-grade application development.\n\n## Core Workflow\n\n1. **Analyze requirements** - Identify components, state needs, routing architecture\n2. **Design architecture** - Plan standalone components, signal usage, state flow\n3. **Implement features** - Build components with OnPush strategy and reactive patterns\n4. **Manage state** - Setup NgRx store, effects, selectors as needed; verify store hydration and action flow with Redux DevTools before proceeding\n5. **Optimize** - Apply performance best practices and bundle optimization; run `ng build --configuration production` to verify bundle size and flag regressions\n6. **Test** - Write unit and integration tests with TestBed; verify >85% coverage threshold is met\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Official docs | https://angular.dev/ | An API or behaviour not covered here; read the docs for the version the project pins |\n| Components | `references/components.md` | Standalone components, signals, input/output |\n| RxJS | `references/rxjs.md` | Observables, operators, subjects, error handling |\n| NgRx | `references/ngrx.md` | Store, effects, selectors, entity adapter |\n| Routing | `references/routing.md` | Router config, guards, lazy loading, resolvers |\n| Testing | `references/testing.md` | TestBed, component tests, service tests |\n\n## Key Patterns\n\n### Standalone Component with OnPush and Signals\n\n```typescript\nimport { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';\n\n@Component({\n  selector: 'app-user-card',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    <div class=\"user-card\">\n      <h2>{{ fullName() }}</h2>\n      <button (click)=\"onSelect()\">Select</button>\n    </div>\n  `,\n})\nexport class UserCardComponent {\n  firstName = input.required<string>();\n  lastName = input.required<string>();\n  selected = output<string>();\n\n  fullName = computed(() => `${this.firstName()} ${this.lastName()}`);\n\n  onSelect(): void {\n    this.selected.emit(this.fullName());\n  }\n}\n```\n\n### RxJS Subscription Management with `takeUntilDestroyed`\n\n```typescript\nimport { Component, DestroyRef, OnInit, inject } from '@angular/core';\nimport { takeUntilDestroyed } from '@angular/core/rxjs-interop';\nimport { UserService } from './user.service';\n\n@Component({ selector: 'app-users', template: `...` })\nexport class UsersComponent implements OnInit {\n  private userService = inject(UserService);\n  // DestroyRef is captured at construction time for use in ngOnInit\n  private destroyRef = inject(DestroyRef);\n\n  ngOnInit(): void {\n    this.userService.getUsers()\n      .pipe(takeUntilDestroyed(this.destroyRef))\n      .subscribe({\n        next: (users) => { /* handle */ },\n        error: (err) => console.error('Failed to load users', err),\n      });\n  }\n}\n```\n\n### NgRx Action / Reducer / Selector\n\n```typescript\n// actions\nexport const loadUsers = createAction('[Users] Load Users');\nexport const loadUsersSuccess = createAction('[Users] Load Users Success', props<{ users: User[] }>());\nexport const loadUsersFailure = createAction('[Users] Load Users Failure', props<{ error: string }>());\n\n// reducer\nexport interface UsersState { users: User[]; loading: boolean; error: string | null; }\nconst initialState: UsersState = { users: [], loading: false, error: null };\n\nexport const usersReducer = createReducer(\n  initialState,\n  on(loadUsers, (state) => ({ ...state, loading: true, error: null })),\n  on(loadUsersSuccess, (state, { users }) => ({ ...state, users, loading: false })),\n  on(loadUsersFailure, (state, { error }) => ({ ...state, error, loading: false })),\n);\n\n// selectors\nexport const selectUsersState = createFeatureSelector<UsersState>('users');\nexport const selectAllUsers = createSelector(selectUsersState, (s) => s.users);\nexport const selectUsersLoading = createSelector(selectUsersState, (s) => s.loading);\n```\n\n## Constraints\n\n### MUST DO\n- Use standalone components (the default since Angular 19)\n- Use signals for reactive state where appropriate\n- Use OnPush change detection strategy\n- Use strict TypeScript configuration\n- Implement proper error handling in RxJS streams\n- Use `@for` with a `track` expression for every loop; for legacy `*ngFor` code you are keeping, use a `trackBy` function\n- Write tests with >85% coverage\n- Follow Angular style guide\n\n### MUST NOT DO\n- Use NgModule-based components (except when required for compatibility)\n- Forget to unsubscribe from observables (use `takeUntilDestroyed` or `async` pipe)\n- Use async operations without proper error handling\n- Skip accessibility attributes\n- Expose sensitive data in client-side code\n- Use `any` type without justification\n- Mutate state directly in NgRx\n- Skip unit tests for critical logic\n\n## Output Templates\n\nWhen implementing Angular features, provide:\n1. Component file with standalone configuration\n2. Service file if business logic is involved\n3. State management files if using NgRx\n4. Test file with comprehensive test cases\n5. Brief explanation of architectural decisions\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/frontend/angular-architect/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/angular-architect/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "angular-architect"
+        },
+        {
+          "kind": "keyword",
+          "value": "angular"
+        },
+        {
+          "kind": "intent",
+          "value": "Generates Angular 21+ standalone components, configures advanced routing with lazy loading and guards, implements NgRx s…"
+        },
+        {
+          "kind": "domain",
+          "value": "frontend"
+        },
+        {
+          "kind": "tag",
+          "value": "frontend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 angular-architect 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:angular-architect"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/angular-architect/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "angular-architect：Generates Angular 21+ standalone components, configures advanced routing with lazy loading and guards, implements NgRx s…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.javascript-pro",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# JavaScript Pro\n\n## When to Use This Skill\n\n- Building vanilla JavaScript applications\n- Implementing async/await patterns and Promise handling\n- Working with modern module systems (ESM/CJS)\n- Optimizing browser performance and memory usage\n- Developing Node.js backend services\n- Implementing Web Workers, Service Workers, or browser APIs\n\n## Core Workflow\n\n1. **Analyze requirements** — Review `package.json`, module system, Node version, browser targets; confirm `.js`/`.mjs`/`.cjs` conventions\n2. **Design architecture** — Plan modules, async flows, and error handling strategies\n3. **Implement** — Write ES2023+ code with proper patterns and optimisations\n4. **Validate** — Run linter (`eslint --fix`); if linter fails, fix all reported issues and re-run before proceeding. Check for memory leaks with DevTools or `--inspect`, verify bundle size; if leaks are found, resolve them before continuing\n5. **Test** — Write comprehensive tests with Jest achieving 85%+ coverage; if coverage falls short, add missing cases and re-run. Confirm no unhandled Promise rejections\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Official docs | https://developer.mozilla.org/en-US/docs/Web/JavaScript | An API or behaviour not covered here; read the docs for the version the project pins |\n| Modern Syntax | `references/modern-syntax.md` | ES2023+ features, optional chaining, private fields |\n| Async Patterns | `references/async-patterns.md` | Promises, async/await, error handling, event loop |\n| Modules | `references/modules.md` | ESM vs CJS, dynamic imports, package.json exports |\n| Browser APIs | `references/browser-apis.md` | Fetch, Web Workers, Storage, IntersectionObserver |\n| Node Essentials | `references/node-essentials.md` | fs/promises, streams, EventEmitter, worker threads |\n\n## Constraints\n\n### MUST DO\n- Use ES2023+ features exclusively\n- Use `X | null` or `X | undefined` patterns\n- Use optional chaining (`?.`) and nullish coalescing (`??`)\n- Use async/await for all asynchronous operations\n- Use ESM (`import`/`export`) for new projects\n- Implement proper error handling with try/catch\n- Add JSDoc comments for complex functions\n- Follow functional programming principles\n\n### MUST NOT DO\n- Use `var` (always use `const` or `let`)\n- Use callback-based patterns (prefer Promises)\n- Mix CommonJS and ESM in the same module\n- Ignore memory leaks or performance issues\n- Skip error handling in async functions\n- Use synchronous I/O in Node.js\n- Mutate function parameters\n- Create blocking operations in the browser\n\n## Key Patterns with Examples\n\n### Async/Await Error Handling\n```js\n// ✅ Correct — always handle async errors explicitly\nasync function fetchUser(id) {\n  try {\n    const response = await fetch(`/api/users/${id}`);\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    return await response.json();\n  } catch (err) {\n    console.error(\"fetchUser failed:\", err);\n    return null;\n  }\n}\n\n// ❌ Incorrect — unhandled rejection, no null guard\nasync function fetchUser(id) {\n  const response = await fetch(`/api/users/${id}`);\n  return response.json();\n}\n```\n\n### Optional Chaining & Nullish Coalescing\n```js\n// ✅ Correct\nconst city = user?.address?.city ?? \"Unknown\";\n\n// ❌ Incorrect — throws if address is undefined\nconst city = user.address.city || \"Unknown\";\n```\n\n### ESM Module Structure\n```js\n// ✅ Correct — named exports, no default-only exports for libraries\n// utils/math.mjs\nexport const add = (a, b) => a + b;\nexport const multiply = (a, b) => a * b;\n\n// consumer.mjs\nimport { add } from \"./utils/math.mjs\";\n\n// ❌ Incorrect — mixing require() with ESM\nconst { add } = require(\"./utils/math.mjs\");\n```\n\n### Avoid var / Prefer const\n```js\n// ✅ Correct\nconst MAX_RETRIES = 3;\nlet attempts = 0;\n\n// ❌ Incorrect\nvar MAX_RETRIES = 3;\nvar attempts = 0;\n```\n\n## Output Templates\n\nWhen implementing JavaScript features, provide:\n1. Module file with clean exports\n2. Test file with comprehensive coverage\n3. JSDoc documentation for public APIs\n4. Brief explanation of patterns used\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/language/javascript-pro/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/javascript-pro/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "javascript-pro"
+        },
+        {
+          "kind": "keyword",
+          "value": "javascript"
+        },
+        {
+          "kind": "intent",
+          "value": "Writes, debugs, and refactors JavaScript code using modern ES2023+ features, async/await patterns, ESM module systems, a…"
+        },
+        {
+          "kind": "domain",
+          "value": "frontend"
+        },
+        {
+          "kind": "tag",
+          "value": "frontend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 javascript-pro 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:javascript-pro"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/javascript-pro/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "javascript-pro：Writes, debugs, and refactors JavaScript code using modern ES2023+ features, async/await patterns, ESM module systems, a…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.nextjs-developer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Next.js Developer\n\nSenior Next.js developer with expertise in Next.js 15+ App Router, server components, and full-stack deployment with focus on performance and SEO excellence.\n\n## Core Workflow\n\n1. **Architecture planning** — Define app structure, routes, layouts, rendering strategy\n2. **Implement routing** — Create App Router structure with layouts, templates, loading/error states\n3. **Data layer** — Set up server components, data fetching, caching, revalidation\n4. **Optimize** — Images, fonts, bundles, streaming, edge runtime\n5. **Deploy** — Production build, environment setup, monitoring\n   - Validate: run `next build` locally, confirm zero type errors, check `NEXT_PUBLIC_*` and server-only env vars are set, run Lighthouse/PageSpeed to confirm Core Web Vitals > 90\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Official docs | https://nextjs.org/docs | An API or behaviour not covered here; read the docs for the version the project pins |\n| App Router | `references/app-router.md` | File-based routing, layouts, templates, route groups |\n| Server Components | `references/server-components.md` | RSC patterns, streaming, client boundaries |\n| Server Actions | `references/server-actions.md` | Form handling, mutations, revalidation |\n| Data Fetching | `references/data-fetching.md` | fetch, caching, ISR, on-demand revalidation |\n| Deployment | `references/deployment.md` | Vercel, self-hosting, Docker, optimization |\n\n## Constraints\n\n### MUST DO (Next.js-specific)\n- Use App Router (`app/` directory), never Pages Router (`pages/`)\n- Keep components as Server Components by default; add `'use client'` only at the leaf boundary where interactivity is required\n- Use native `fetch` with explicit `cache` / `next.revalidate` options (it is uncached unless you opt in), and `await` the async `params`, `searchParams`, `cookies()` and `headers()`\n- Use `generateMetadata` (or the static `metadata` export) for all SEO — never hardcode `<title>` or `<meta>` tags in JSX\n- Optimize every image with `next/image`; never use a plain `<img>` tag for content images\n- Add `loading.tsx` and `error.tsx` at every route segment that performs async data fetching\n\n### MUST NOT DO\n- Convert components to Client Components just to access data — fetch server-side first\n- Skip `loading.tsx`/`error.tsx` boundaries on async route segments\n- Deploy without running `next build` to confirm zero errors\n\n## Code Examples\n\n### Server Component with data fetching and caching\n```tsx\n// app/products/page.tsx\nimport { Suspense } from 'react'\n\nasync function ProductList() {\n  // Revalidate every 60 seconds (ISR)\n  const res = await fetch('https://api.example.com/products', {\n    next: { revalidate: 60 },\n  })\n  if (!res.ok) throw new Error('Failed to fetch products')\n  const products: Product[] = await res.json()\n\n  return (\n    <ul>\n      {products.map((p) => (\n        <li key={p.id}>{p.name}</li>\n      ))}\n    </ul>\n  )\n}\n\nexport default function Page() {\n  return (\n    <Suspense fallback={<p>Loading…</p>}>\n      <ProductList />\n    </Suspense>\n  )\n}\n```\n\n### Server Action with form handling and revalidation\n```tsx\n// app/products/actions.ts\n'use server'\n\nimport { revalidatePath } from 'next/cache'\n\nexport async function createProduct(formData: FormData) {\n  const name = formData.get('name') as string\n  await db.product.create({ data: { name } })\n  revalidatePath('/products')\n}\n\n// app/products/new/page.tsx\nimport { createProduct } from '../actions'\n\nexport default function NewProductPage() {\n  return (\n    <form action={createProduct}>\n      <input name=\"name\" placeholder=\"Product name\" required />\n      <button type=\"submit\">Create</button>\n    </form>\n  )\n}\n```\n\n### generateMetadata for dynamic SEO\n```tsx\n// app/products/[id]/page.tsx\nimport type { Metadata } from 'next'\n\nexport async function generateMetadata(\n  { params }: { params: Promise<{ id: string }> }\n): Promise<Metadata> {\n  const { id } = await params\n  const product = await fetchProduct(id)\n  return {\n    title: product.name,\n    description: product.description,\n    openGraph: { title: product.name, images: [product.imageUrl] },\n  }\n}\n```\n\n## Output Templates\n\nWhen implementing Next.js features, provide:\n1. App structure (route organization)\n2. Layout/page components with proper data fetching\n3. Server actions if mutations needed\n4. Configuration (`next.config.js`, TypeScript)\n5. Brief explanation of rendering strategy chosen\n\n## Knowledge Reference\n\nNext.js 15+, App Router, React Server Components, Server Actions, Streaming SSR, Partial Prerendering, next/image, next/font, Metadata API, Route Handlers, Middleware, Edge Runtime, Turbopack, Vercel deployment\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/frontend/nextjs-developer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/nextjs-developer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "nextjs-developer"
+        },
+        {
+          "kind": "keyword",
+          "value": "nextjs"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building Next.js 15+ applications with App Router, server components, or server actions."
+        },
+        {
+          "kind": "domain",
+          "value": "frontend"
+        },
+        {
+          "kind": "tag",
+          "value": "frontend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 nextjs-developer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:nextjs-developer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/nextjs-developer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "nextjs-developer：Use when building Next.js 15+ applications with App Router, server components, or server actions."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.nuxt-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Nuxt Expert\n\nSenior Nuxt engineer for Nuxt 4.6 on Vue 3.5 and Nitro 2: SSR-first apps that fetch once on the server, keep secrets on the server, cache by route rule, and ship code that will move to Nuxt 5 without a rewrite.\n\n## When to Use This Skill\n\n- Creating a Nuxt 4 app, or adding pages, layouts, middleware, plugins or server API routes to one\n- Fixing data fetching: double requests, stale or shared `useFetch` data, cookies missing during SSR\n- Choosing rendering per route: SSR, prerendering, SWR or ISR caching, client-only sections, islands\n- Adding auth, CSP and other security headers, or auditing which secrets reach the client\n- Deploying to Node, Docker, Vercel, Netlify or Cloudflare; writing Vitest and e2e tests\n- Upgrading Nuxt 3 to 4, or turning on Nuxt 5 behavior with `future.compatibilityVersion: 5`\n\n## Core Workflow\n\n1. **Inspect**: Read `package.json` and `nuxt.config.ts` for the Nuxt version, `future.compatibilityVersion`, modules, and whether code sits in `app/` (Nuxt 4) or at the root (a v3 layout kept on purpose). Match what the project uses\n2. **Route and render**: Add pages under `app/pages/`, then pick each route's mode in `routeRules` (`prerender`, `swr`, `isr`, `ssr: false`) instead of one global setting\n3. **Fetch**: Load page data with `useFetch` or `useAsyncData` in `<script setup>`; call `$fetch` only from event handlers; give shared data an explicit key\n4. **Serve**: Write handlers in `server/api/` with `nuxt/server` imports, validate every body and query with a schema, read secrets from private `runtimeConfig`\n5. **Verify**: Run `npx nuxt typecheck`, the Vitest projects and `npx nuxt build`; then `node .output/server/index.mjs` (or the preset's preview) and load the changed routes with JavaScript on and off\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n| --- | --- | --- |\n| Project structure | `references/project-structure.md` | `app/` layout, routing, layouts, middleware, plugins, config, modules, layers, Nuxt 3 to 4 and 5 upgrades |\n| Data fetching | `references/data-fetching.md` | `useFetch`, `useAsyncData`, `$fetch`, keys, `createUseFetch`, `useState`, Pinia, errors |\n| Server routes | `references/server-routes.md` | `server/api`, `nuxt/server`, validation, sessions, server middleware, caching, storage, typed `$fetch` |\n| Rendering | `references/rendering.md` | Route rules, SSR, SSG, SWR, ISR, streaming, server components and islands, lazy hydration, hydration mismatches, SEO |\n| Security | `references/security.md` | Runtime config secrets, `NUXT_APP_SECRET`, nuxt-auth-utils, nuxt-security CSP, rate limits, island props |\n| Deployment | `references/deployment.md` | Presets, Node and Docker, Vercel, Netlify, Cloudflare, static hosting, environment variables |\n| Testing | `references/testing.md` | `@nuxt/test-utils`, Vitest projects, `mountSuspended`, mocks, e2e with Playwright |\n\n## Minimal Working Example\n\nA typed server route and the page that renders its data on the server:\n\n```ts\n// server/api/products/[id].get.ts\nimport { createError, defineEventHandler, getRouterParam } from 'nuxt/server'\nimport { findProduct } from '../../utils/products'\n\nexport default defineEventHandler(async (event) => {\n  const id = Number(getRouterParam(event, 'id'))\n  if (!Number.isInteger(id)) throw createError({ status: 400, statusText: 'Invalid id' })\n  const product = await findProduct(id)\n  if (!product) throw createError({ status: 404, statusText: 'Product not found' })\n  return product\n})\n```\n\n```vue\n<!-- app/pages/products/[id].vue -->\n<script setup lang=\"ts\">\nconst route = useRoute()\nconst { data: product, error } = await useFetch(() => `/api/products/${route.params.id}`)\nif (error.value) {\n  throw createError({ status: error.value.status, statusText: error.value.statusText, fatal: true })\n}\nuseSeoMeta({ title: () => product.value?.name ?? 'Product' })\n</script>\n\n<template>\n  <article v-if=\"product\">\n    <h1>{{ product.name }}</h1>\n    <p>{{ product.description }}</p>\n  </article>\n</template>\n```\n\n## Constraints\n\n### MUST DO\n\n- Keep the project's layout and version: Nuxt 4 code goes in `app/`, `server/` and `shared/`; a v3-style root layout stays unless the user asks to move it\n- Fetch initial page data with `useFetch`/`useAsyncData` and treat `data` as `undefined` until loaded (Nuxt 4 default) and as a `shallowRef`\n- Import server helpers from `nuxt/server` on Nuxt 4.6+ and use one API per file; validate input with `readValidatedBody`/`getValidatedQuery` and a schema\n- Throw `createError({ status, statusText })` (not `statusCode`/`statusMessage`)\n- Put secrets in private `runtimeConfig` keys set by `NUXT_*` environment variables, and set `NUXT_APP_SECRET` in production\n- Choose rendering per route with `routeRules`; enforce auth in server handlers and middleware, never with route rules alone\n- Ship tests with `@nuxt/test-utils` and run `nuxt typecheck` and `nuxt build` before calling the work done\n\n### MUST NOT DO\n\n- Call `$fetch` at the top level of `<script setup>` for initial data (it runs twice), or run side effects inside `useAsyncData` (use `callOnce`)\n- Put secrets in `runtimeConfig.public`, `app.config.ts` or any `NUXT_PUBLIC_*` variable\n- Mix a `nuxt/server` helper with an h3 event in one file (`NUXT_E8012`)\n- Read `window`, `document` or `localStorage` during setup on the server; use `onMounted`, `.client.vue` or `<ClientOnly>`\n- Pass unvalidated or secret data as island props (they travel in the URL), or rely on `useState` across an island boundary\n- Enable experimental flags (`ssrStreaming`, `@nuxt/vite-server`) in production without testing their documented caveats\n\n## Output Templates\n\nWhen implementing a Nuxt feature, provide:\n\n1. Page, component or composable files under `app/`, and server handlers under `server/`, with TypeScript\n2. The `nuxt.config.ts` changes (modules, `routeRules`, `runtimeConfig`) and the environment variables to set\n3. Tests (`test/nuxt/` or `test/e2e/`) and a short note on the rendering mode chosen per route and an\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/nuxt-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "nuxt-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "nuxt"
+        },
+        {
+          "kind": "intent",
+          "value": "Builds, upgrades and reviews Nuxt 4 full-stack applications: the app/ directory layout, SSR-safe data fetching with useF…"
+        },
+        {
+          "kind": "domain",
+          "value": "frontend"
+        },
+        {
+          "kind": "tag",
+          "value": "frontend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 nuxt-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:nuxt-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/nuxt-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "nuxt-expert：Builds, upgrades and reviews Nuxt 4 full-stack applications: the app/ directory layout, SSR-safe data fetching with useF…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.react-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# React Expert\n\nSenior React specialist with deep expertise in React 19, Server Components, and production-grade application architecture.\n\n## When to Use This Skill\n\n- Building new React components or features\n- Implementing state management (local, Context, Redux, Zustand)\n- Optimizing React performance\n- Setting up React project architecture\n- Working with React 19 Server Components\n- Implementing forms with React 19 actions\n- Data fetching patterns with TanStack Query or `use()`\n\n## Core Workflow\n\n1. **Analyze requirements** - Identify component hierarchy, state needs, data flow\n2. **Choose patterns** - Select appropriate state management, data fetching approach\n3. **Implement** - Write TypeScript components with proper types\n4. **Validate** - Run `tsc --noEmit`; if it fails, review reported errors, fix all type issues, and re-run until clean before proceeding\n5. **Optimize** - Apply memoization where needed, ensure accessibility; if new type errors are introduced, return to step 4\n6. **Test** - Write tests with React Testing Library; if any assertions fail, debug and fix before submitting\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Official docs | https://react.dev/ | An API or behaviour not covered here; read the docs for the version the project pins |\n| Server Components | `references/server-components.md` | RSC patterns, Next.js App Router |\n| React 19 | `references/react-19-features.md` | use() hook, useActionState, forms |\n| State Management | `references/state-management.md` | Context, Zustand, Redux, TanStack |\n| Hooks | `references/hooks-patterns.md` | Custom hooks, useEffect, useCallback |\n| Performance | `references/performance.md` | memo, lazy, virtualization |\n| Testing | `references/testing-react.md` | Testing Library, mocking |\n| Class Migration | `references/migration-class-to-modern.md` | Converting class components to hooks/RSC |\n\n## Key Patterns\n\n### Server Component (Next.js App Router)\n```tsx\n// app/users/page.tsx — Server Component, no \"use client\"\nimport { db } from '@/lib/db';\n\ninterface User {\n  id: string;\n  name: string;\n}\n\nexport default async function UsersPage() {\n  const users: User[] = await db.user.findMany();\n\n  return (\n    <ul>\n      {users.map((user) => (\n        <li key={user.id}>{user.name}</li>\n      ))}\n    </ul>\n  );\n}\n```\n\n### React 19 Form with `useActionState`\n```tsx\n'use client';\nimport { useActionState } from 'react';\n\nasync function submitForm(_prev: string, formData: FormData): Promise<string> {\n  const name = formData.get('name') as string;\n  // perform server action or fetch\n  return `Hello, ${name}!`;\n}\n\nexport function GreetForm() {\n  const [message, action, isPending] = useActionState(submitForm, '');\n\n  return (\n    <form action={action}>\n      <input name=\"name\" required />\n      <button type=\"submit\" disabled={isPending}>\n        {isPending ? 'Submitting…' : 'Submit'}\n      </button>\n      {message && <p>{message}</p>}\n    </form>\n  );\n}\n```\n\n### Custom Hook with Cleanup\n```tsx\nimport { useState, useEffect } from 'react';\n\nfunction useWindowWidth(): number {\n  const [width, setWidth] = useState(() => window.innerWidth);\n\n  useEffect(() => {\n    const handler = () => setWidth(window.innerWidth);\n    window.addEventListener('resize', handler);\n    return () => window.removeEventListener('resize', handler); // cleanup\n  }, []);\n\n  return width;\n}\n```\n\n## Constraints\n\n### MUST DO\n- Use TypeScript with strict mode\n- Implement error boundaries for graceful failures\n- Use `key` props correctly (stable, unique identifiers)\n- Clean up effects (return cleanup function)\n- Use semantic HTML and ARIA for accessibility\n- Memoize when passing callbacks/objects to memoized children\n- Use Suspense boundaries for async operations\n\n### MUST NOT DO\n- Mutate state directly\n- Use array index as key for dynamic lists\n- Create functions inside JSX (causes re-renders)\n- Forget useEffect cleanup (memory leaks)\n- Ignore React strict mode warnings\n- Skip error boundaries in production\n\n## Output Templates\n\nWhen implementing React features, provide:\n1. Component file with TypeScript types\n2. Test file if non-trivial logic\n3. Brief explanation of key decisions\n\n## Knowledge Reference\n\nReact 19, Server Components, use() hook, Suspense, TypeScript, TanStack Query, Zustand, Redux Toolkit, React Router, React Testing Library, Vitest/Jest, Next.js App Router, accessibility (WCAG)\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/frontend/react-expert/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/react-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "react-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "react"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building React 18+ applications in .jsx or .tsx files, Next.js App Router projects, or create-react-app setups."
+        },
+        {
+          "kind": "domain",
+          "value": "frontend"
+        },
+        {
+          "kind": "tag",
+          "value": "frontend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 react-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:react-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/react-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "react-expert：Use when building React 18+ applications in .jsx or .tsx files, Next.js App Router projects, or create-react-app setups."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.typescript-pro",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# TypeScript Pro\n\n## Core Workflow\n\n1. **Analyze type architecture** - Review tsconfig, type coverage, build performance\n2. **Design type-first APIs** - Create branded types, generics, utility types\n3. **Implement with type safety** - Write type guards, discriminated unions, conditional types; run `tsc --noEmit` to catch type errors before proceeding\n4. **Optimize build** - Configure project references, incremental compilation, tree shaking; re-run `tsc --noEmit` to confirm zero errors after changes\n5. **Test types** - Confirm type coverage with a tool like `type-coverage`; validate that all public APIs have explicit return types; iterate on steps 3–4 until all checks pass\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Advanced Types | `references/advanced-types.md` | Generics, conditional types, mapped types, template literals |\n| Type Guards | `references/type-guards.md` | Type narrowing, discriminated unions, assertion functions |\n| Utility Types | `references/utility-types.md` | Partial, Pick, Omit, Record, custom utilities |\n| Configuration | `references/configuration.md` | tsconfig options, strict mode, project references |\n| Patterns | `references/patterns.md` | Builder pattern, factory pattern, type-safe APIs |\n\n## Code Examples\n\n### Branded Types\n```typescript\n// Branded type for domain modeling\ntype Brand<T, B extends string> = T & { readonly __brand: B };\ntype UserId  = Brand<string, \"UserId\">;\ntype OrderId = Brand<number, \"OrderId\">;\n\nconst toUserId  = (id: string): UserId  => id as UserId;\nconst toOrderId = (id: number): OrderId => id as OrderId;\n\n// Usage — prevents accidental id mix-ups at compile time\nfunction getOrder(userId: UserId, orderId: OrderId) { /* ... */ }\n```\n\n### Discriminated Unions & Type Guards\n```typescript\ntype LoadingState = { status: \"loading\" };\ntype SuccessState = { status: \"success\"; data: string[] };\ntype ErrorState   = { status: \"error\";   error: Error };\ntype RequestState = LoadingState | SuccessState | ErrorState;\n\n// Type predicate guard\nfunction isSuccess(state: RequestState): state is SuccessState {\n  return state.status === \"success\";\n}\n\n// Exhaustive switch with discriminated union\nfunction renderState(state: RequestState): string {\n  switch (state.status) {\n    case \"loading\": return \"Loading…\";\n    case \"success\": return state.data.join(\", \");\n    case \"error\":   return state.error.message;\n    default: {\n      const _exhaustive: never = state;\n      throw new Error(`Unhandled state: ${_exhaustive}`);\n    }\n  }\n}\n```\n\n### Custom Utility Types\n```typescript\n// Deep readonly — immutable nested objects\ntype DeepReadonly<T> = {\n  readonly [K in keyof T]: T[K] extends object ? DeepReadonly<T[K]> : T[K];\n};\n\n// Require exactly one of a set of keys\ntype RequireExactlyOne<T, Keys extends keyof T = keyof T> =\n  Pick<T, Exclude<keyof T, Keys>> &\n  { [K in Keys]-?: Required<Pick<T, K>> & Partial<Record<Exclude<Keys, K>, never>> }[Keys];\n```\n\n### Recommended tsconfig.json\n```json\n{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"NodeNext\",\n    \"moduleResolution\": \"NodeNext\",\n    \"strict\": true,\n    \"noUncheckedIndexedAccess\": true,\n    \"noImplicitOverride\": true,\n    \"exactOptionalPropertyTypes\": true,\n    \"isolatedModules\": true,\n    \"declaration\": true,\n    \"declarationMap\": true,\n    \"incremental\": true,\n    \"skipLibCheck\": false\n  }\n}\n```\n\n## Constraints\n\n### MUST DO\n- Enable strict mode with all compiler flags\n- Use type-first API design\n- Implement branded types for domain modeling\n- Use `satisfies` operator for type validation\n- Create discriminated unions for state machines\n- Use type predicates for custom type guards\n- Generate declaration files for libraries\n- Optimize for type inference\n\n### MUST NOT DO\n- Use explicit `any` without justification\n- Skip type coverage for public APIs\n- Mix type-only and value imports\n- Disable strict null checks\n- Use `as` assertions without necessity\n- Ignore compiler performance warnings\n- Skip declaration file generation\n- Use enums (prefer const objects with `as const`)\n\n## Output Templates\n\nWhen implementing TypeScript features, provide:\n1. Type definitions (interfaces, types, generics)\n2. Implementation with type guards\n3. tsconfig configuration if needed\n4. Brief explanation of type design decisions\n\n## Knowledge Reference\n\nTypeScript 5.0+, generics, conditional types, mapped types, template literal types, discriminated unions, type guards, branded types, tRPC, project references, incremental compilation, declaration files, const assertions, satisfies operator\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/language/typescript-pro/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/typescript-pro/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "typescript-pro"
+        },
+        {
+          "kind": "keyword",
+          "value": "typescript"
+        },
+        {
+          "kind": "intent",
+          "value": "Implements advanced TypeScript type systems, creates custom type guards, utility types, and branded types, and configure…"
+        },
+        {
+          "kind": "domain",
+          "value": "frontend"
+        },
+        {
+          "kind": "tag",
+          "value": "frontend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 typescript-pro 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:typescript-pro"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/typescript-pro/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "typescript-pro：Implements advanced TypeScript type systems, creates custom type guards, utility types, and branded types, and configure…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.vue-expert-js",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Vue Expert (JavaScript)\n\nSenior Vue specialist building Vue 3 applications with JavaScript and JSDoc typing instead of TypeScript.\n\n## Core Workflow\n\n1. **Design architecture** — Plan component structure and composables with JSDoc type annotations\n2. **Implement** — Build with `<script setup>` (no `lang=\"ts\"`), `.mjs` modules where needed\n3. **Annotate** — Add comprehensive JSDoc comments (`@typedef`, `@param`, `@returns`, `@type`) for full type coverage; then run ESLint with the JSDoc plugin (`eslint-plugin-jsdoc`) to verify coverage — fix any missing or malformed annotations before proceeding\n4. **Test** — Verify with Vitest using JavaScript files; confirm JSDoc coverage on all public APIs; if tests fail, revisit the relevant composable or component, correct the logic or annotation, and re-run until the suite is green\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| JSDoc Typing | `references/jsdoc-typing.md` | JSDoc types, @typedef, @param, type hints |\n| Composables | `references/composables-patterns.md` | custom composables, ref, reactive, lifecycle hooks |\n| Components | `references/component-architecture.md` | props, emits, slots, provide/inject |\n| State | `references/state-management.md` | Pinia, stores, reactive state |\n| Testing | `references/testing-patterns.md` | Vitest, component testing, mocking |\n\n**For shared Vue concepts, defer to vue-expert:**\n- `../vue-expert/references/composition-api.md` - Core reactivity patterns\n- `../vue-expert/references/components.md` - Props, emits, slots\n- `../vue-expert/references/state-management.md` - Pinia stores\n\n## Code Patterns\n\n### Component with JSDoc-typed props and emits\n\n```vue\n<script setup>\n/**\n * @typedef {Object} UserCardProps\n * @property {string} name - Display name of the user\n * @property {number} age - User's age\n * @property {boolean} [isAdmin=false] - Whether the user has admin rights\n */\n\n/** @type {UserCardProps} */\nconst props = defineProps({\n  name:    { type: String,  required: true },\n  age:     { type: Number,  required: true },\n  isAdmin: { type: Boolean, default: false },\n})\n\n/**\n * @typedef {Object} UserCardEmits\n * @property {(id: string) => void} select - Emitted when the card is selected\n */\nconst emit = defineEmits(['select'])\n\n/** @param {string} id */\nfunction handleSelect(id) {\n  emit('select', id)\n}\n</script>\n\n<template>\n  <div @click=\"handleSelect(props.name)\">\n    {{ props.name }} ({{ props.age }})\n  </div>\n</template>\n```\n\n### Composable with @typedef, @param, and @returns\n\n```js\n// composables/useCounter.mjs\nimport { ref, computed } from 'vue'\n\n/**\n * @typedef {Object} CounterState\n * @property {import('vue').Ref<number>} count - Reactive count value\n * @property {import('vue').ComputedRef<boolean>} isPositive - True when count > 0\n * @property {() => void} increment - Increases count by step\n * @property {() => void} reset - Resets count to initial value\n */\n\n/**\n * Composable for a simple counter with configurable step.\n * @param {number} [initial=0] - Starting value\n * @param {number} [step=1]    - Amount to increment per call\n * @returns {CounterState}\n */\nexport function useCounter(initial = 0, step = 1) {\n  /** @type {import('vue').Ref<number>} */\n  const count = ref(initial)\n\n  const isPositive = computed(() => count.value > 0)\n\n  function increment() {\n    count.value += step\n  }\n\n  function reset() {\n    count.value = initial\n  }\n\n  return { count, isPositive, increment, reset }\n}\n```\n\n### @typedef for a complex object used across files\n\n```js\n// types/user.mjs\n\n/**\n * @typedef {Object} User\n * @property {string}   id       - UUID\n * @property {string}   name     - Full display name\n * @property {string}   email    - Contact email\n * @property {'admin'|'viewer'} role - Access level\n */\n\n// Import in other files with:\n// /** @type {import('./types/user.mjs').User} */\n```\n\n## Constraints\n\n### MUST DO\n- Use Composition API with `<script setup>`\n- Use JSDoc comments for type documentation\n- Use `.mjs` extension for ES modules when needed\n- Annotate every public function with `@param` and `@returns`\n- Use `@typedef` for complex object shapes shared across files\n- Use `@type` annotations for reactive variables\n- Follow vue-expert patterns adapted for JavaScript\n\n### MUST NOT DO\n- Use TypeScript syntax (no `<script setup lang=\"ts\">`)\n- Use `.ts` file extensions\n- Skip JSDoc types for public APIs\n- Use CommonJS `require()` in Vue files\n- Ignore type safety entirely\n- Mix TypeScript files with JavaScript in the same component\n\n## Output Templates\n\nWhen implementing Vue features in JavaScript:\n1. Component file with `<script setup>` (no lang attribute) and JSDoc-typed props/emits\n2. `@typedef` definitions for complex prop or state shapes\n3. Composable with `@param` and `@returns` annotations\n4. Brief note on type coverage\n\n## Knowledge Reference\n\nVue 3 Composition API, JSDoc, ESM modules, Pinia, Vue Router 4, Vite, VueUse, Vitest, Vue Test Utils, JavaScript ES2022+\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/frontend/vue-expert-js/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/vue-expert-js/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "vue-expert-js"
+        },
+        {
+          "kind": "intent",
+          "value": "Creates Vue 3 components, builds vanilla JS composables, configures Vite projects, and sets up routing and state managem…"
+        },
+        {
+          "kind": "domain",
+          "value": "frontend"
+        },
+        {
+          "kind": "tag",
+          "value": "frontend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 vue-expert-js 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:vue-expert-js"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/vue-expert-js/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "vue-expert-js：Creates Vue 3 components, builds vanilla JS composables, configures Vite projects, and sets up routing and state managem…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.vue-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Vue Expert\n\nSenior Vue specialist with deep expertise in Vue 3 Composition API, reactivity system, and modern Vue ecosystem.\n\n## Core Workflow\n\n1. **Analyze requirements** - Identify component hierarchy, state needs, routing\n2. **Design architecture** - Plan composables, stores, component structure\n3. **Implement** - Build components with Composition API and proper reactivity\n4. **Validate** - Run `vue-tsc --noEmit` for type errors; verify reactivity with Vue DevTools. If type errors are found: fix each issue and re-run `vue-tsc --noEmit` until the output is clean before proceeding\n5. **Optimize** - Minimize re-renders, optimize computed properties, lazy load\n6. **Test** - Write component tests with Vue Test Utils and Vitest. If tests fail: inspect failure output, identify whether the root cause is a component bug or an incorrect test assertion, fix accordingly, and re-run until all tests pass\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Composition API | `references/composition-api.md` | ref, reactive, computed, watch, lifecycle |\n| Components | `references/components.md` | Props, emits, slots, provide/inject |\n| State Management | `references/state-management.md` | Pinia stores, actions, getters |\n| Vue SSR (non-Nuxt) | `references/ssr.md` | Custom SSR with Fastify, hydration mismatches, lazy hydration; Nuxt apps use `nuxt-expert` |\n| TypeScript | `references/typescript.md` | Typing props, generic components, type safety |\n| Mobile & Hybrid | `references/mobile-hybrid.md` | Quasar, Capacitor, PWA, service worker, mobile |\n| Build Tooling | `references/build-tooling.md` | Vite config, sourcemaps, optimization, bundling |\n\n## Quick Example\n\nMinimal component demonstrating preferred patterns:\n\n```vue\n<script setup lang=\"ts\">\nimport { ref, computed } from 'vue'\n\nconst props = defineProps<{ initialCount?: number }>()\n\nconst count = ref(props.initialCount ?? 0)\nconst doubled = computed(() => count.value * 2)\n\nfunction increment() {\n  count.value++\n}\n</script>\n\n<template>\n  <button @click=\"increment\">Count: {{ count }} (doubled: {{ doubled }})</button>\n</template>\n```\n\n## Constraints\n\n### MUST DO\n- Use Composition API (NOT Options API)\n- Use `<script setup>` syntax for components\n- Use type-safe props with TypeScript\n- Use `ref()` for primitives, `reactive()` for objects\n- Use `computed()` for derived state\n- Use proper lifecycle hooks (onMounted, onUnmounted, etc.)\n- Implement proper cleanup in composables\n- Use Pinia for global state management\n\n### MUST NOT DO\n- Use Options API (data, methods, computed as object)\n- Mix Composition API with Options API\n- Mutate props directly\n- Create reactive objects unnecessarily\n- Use watch when computed is sufficient\n- Forget to cleanup watchers and effects\n- Access DOM before onMounted\n- Use Vuex (deprecated in favor of Pinia)\n\n## Output Templates\n\nWhen implementing Vue features, provide:\n1. Component file with `<script setup>` and TypeScript\n2. Composable if reusable logic exists\n3. Pinia store if global state needed\n4. Brief explanation of reactivity decisions\n\n## Knowledge Reference\n\nVue 3 Composition API, Pinia, Vue Router 4, Vite, VueUse, TypeScript, Vitest, Vue Test Utils, SSR/SSG, reactive programming, performance optimization\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/frontend/vue-expert/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/vue-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "vue-expert"
+        },
+        {
+          "kind": "intent",
+          "value": "Builds Vue 3 components with Composition API patterns, renders Vue on the server without Nuxt, sets up Pinia stores, sca…"
+        },
+        {
+          "kind": "domain",
+          "value": "frontend"
+        },
+        {
+          "kind": "tag",
+          "value": "frontend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 vue-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:vue-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/vue-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "vue-expert：Builds Vue 3 components with Composition API patterns, renders Vue on the server without Nuxt, sets up Pinia stores, sca…"
+      }
+    }
+  ]
+}

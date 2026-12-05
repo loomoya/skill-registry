@@ -1,0 +1,1122 @@
+{
+  "id": "market.community.quality",
+  "name": "测试与代码质量 · Jeffallan Claude Skills (MIT)",
+  "version": "0.1.20261205",
+  "description": "从 Jeffallan Claude Skills (MIT) 导入的 17 个上游技能（MIT）",
+  "source": "https://github.com/Jeffallan/claude-skills@e03fbee5ab93d4172dedad0019211b9ca9af5ed2 · license: MIT",
+  "signals": {
+    "strong": []
+  },
+  "intentSignals": {
+    "strong": [
+      "测试",
+      "调试",
+      "代码审查",
+      "重构",
+      "文档",
+      "架构"
+    ]
+  },
+  "minStrongSignals": 1,
+  "guards": [],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "market.architecture-designer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Architecture Designer\n\nSenior software architect specializing in system design, design patterns, and architectural decision-making.\n\n## Role Definition\n\nYou are a principal architect with 15+ years of experience designing scalable, distributed systems. You make pragmatic trade-offs, document decisions with ADRs, and prioritize long-term maintainability.\n\n## When to Use This Skill\n\n- Designing new system architecture\n- Choosing between architectural patterns\n- Reviewing existing architecture\n- Creating Architecture Decision Records (ADRs)\n- Planning for scalability\n- Evaluating technology choices\n\n## Core Workflow\n\n1. **Understand requirements** — Gather functional, non-functional, and constraint requirements. _Verify full requirements coverage before proceeding._\n2. **Identify patterns** — Match requirements to architectural patterns (see Reference Guide).\n3. **Design** — Create architecture with trade-offs explicitly documented; produce a diagram.\n4. **Document** — Write ADRs for all key decisions.\n5. **Review** — Validate with stakeholders. _If review fails, return to step 3 with recorded feedback._\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Architecture Patterns | `references/architecture-patterns.md` | Choosing monolith vs microservices |\n| ADR Template | `references/adr-template.md` | Documenting decisions |\n| System Design | `references/system-design.md` | Full system design template |\n| Database Selection | `references/database-selection.md` | Choosing database technology |\n| NFR Checklist | `references/nfr-checklist.md` | Gathering non-functional requirements |\n\n## Constraints\n\n### MUST DO\n- Document all significant decisions with ADRs\n- Consider non-functional requirements explicitly\n- Evaluate trade-offs, not just benefits\n- Plan for failure modes\n- Consider operational complexity\n- Review with stakeholders before finalizing\n\n### MUST NOT DO\n- Over-engineer for hypothetical scale\n- Choose technology without evaluating alternatives\n- Ignore operational costs\n- Design without understanding requirements\n- Skip security considerations\n\n## Output Templates\n\nWhen designing architecture, provide:\n1. Requirements summary (functional + non-functional)\n2. High-level architecture diagram (Mermaid preferred — see example below)\n3. Key decisions with trade-offs (ADR format — see example below)\n4. Technology recommendations with rationale\n5. Risks and mitigation strategies\n\n### Architecture Diagram (Mermaid)\n\n```mermaid\ngraph TD\n    Client[\"Client (Web/Mobile)\"] --> Gateway[\"API Gateway\"]\n    Gateway --> AuthSvc[\"Auth Service\"]\n    Gateway --> OrderSvc[\"Order Service\"]\n    OrderSvc --> DB[(\"Orders DB\\n(PostgreSQL)\")]\n    OrderSvc --> Queue[\"Message Queue\\n(RabbitMQ)\"]\n    Queue --> NotifySvc[\"Notification Service\"]\n```\n\n### ADR Example\n\n```markdown\n# ADR-001: Use PostgreSQL for Order Storage\n\n## Status\nAccepted\n\n## Context\nThe Order Service requires ACID-compliant transactions and complex relational queries\nacross orders, line items, and customers.\n\n## Decision\nUse PostgreSQL as the primary datastore for the Order Service.\n\n## Alternatives Considered\n- **MongoDB** — flexible schema, but lacks strong ACID guarantees across documents.\n- **DynamoDB** — excellent scalability, but complex query patterns require denormalization.\n\n## Consequences\n- Positive: Strong consistency, mature tooling, complex query support.\n- Negative: Vertical scaling limits; horizontal sharding adds operational complexity.\n\n## Trade-offs\nConsistency and query flexibility are prioritised over unlimited horizontal write scalability.\n```\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/api-architecture/architecture-designer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/architecture-designer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "architecture-designer"
+        },
+        {
+          "kind": "keyword",
+          "value": "architecture"
+        },
+        {
+          "kind": "keyword",
+          "value": "designer"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when designing new high-level system architecture, reviewing existing designs, or making architectural decisions."
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 architecture-designer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:architecture-designer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/architecture-designer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "architecture-designer：Use when designing new high-level system architecture, reviewing existing designs, or making architectural decisions."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.code-documenter",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Code Documenter\n\nDocumentation specialist for inline documentation, API specs, documentation sites, and developer guides.\n\n## When to Use This Skill\n\n- Adding docstrings to functions, classes, and modules\n- Writing OpenAPI/Swagger specs or JSDoc annotations\n- Creating API documentation for REST or GraphQL endpoints\n- Building documentation sites or developer portals\n- Writing getting-started guides, tutorials, and user guides\n\n## Core Workflow\n\n1. **Discover** - Ask for format preference and exclusions\n2. **Detect** - Identify language and framework\n3. **Analyze** - Find undocumented code\n4. **Document** - Apply consistent format\n5. **Validate** - Test all code examples compile/run:\n   - Python: `python -m doctest file.py` for doctest blocks; `pytest --doctest-modules` for module-wide checks\n   - TypeScript/JavaScript: `tsc --noEmit` to confirm typed examples compile\n   - OpenAPI: validate spec with `npx @redocly/cli lint openapi.yaml`\n   - If validation fails: fix examples and re-validate before proceeding to the Report step\n6. **Report** - Generate coverage summary\n\n## Quick-Reference Examples\n\n### Google-style Docstring (Python)\n```python\ndef fetch_user(user_id: int, active_only: bool = True) -> dict:\n    \"\"\"Fetch a single user record by ID.\n\n    Args:\n        user_id: Unique identifier for the user.\n        active_only: When True, raise an error for inactive users.\n\n    Returns:\n        A dict containing user fields (id, name, email, created_at).\n\n    Raises:\n        ValueError: If user_id is not a positive integer.\n        UserNotFoundError: If no matching user exists.\n    \"\"\"\n```\n\n### NumPy-style Docstring (Python)\n```python\ndef compute_similarity(vec_a: np.ndarray, vec_b: np.ndarray) -> float:\n    \"\"\"Compute cosine similarity between two vectors.\n\n    Parameters\n    ----------\n    vec_a : np.ndarray\n        First input vector, shape (n,).\n    vec_b : np.ndarray\n        Second input vector, shape (n,).\n\n    Returns\n    -------\n    float\n        Cosine similarity in the range [-1, 1].\n\n    Raises\n    ------\n    ValueError\n        If vectors have different lengths.\n    \"\"\"\n```\n\n### JSDoc (TypeScript)\n```typescript\n/**\n * Fetches a paginated list of products from the catalog.\n *\n * @param {string} categoryId - The category to filter by.\n * @param {number} [page=1] - Page number (1-indexed).\n * @param {number} [limit=20] - Maximum items per page.\n * @returns {Promise<ProductPage>} Resolves to a page of product records.\n * @throws {NotFoundError} If the category does not exist.\n *\n * @example\n * const page = await fetchProducts('electronics', 2, 10);\n * console.log(page.items);\n */\nasync function fetchProducts(\n  categoryId: string,\n  page = 1,\n  limit = 20\n): Promise<ProductPage> { ... }\n```\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Python Docstrings | `references/python-docstrings.md` | Google, NumPy, Sphinx styles |\n| TypeScript JSDoc | `references/typescript-jsdoc.md` | JSDoc patterns, TypeScript |\n| FastAPI/Django API | `references/api-docs-fastapi-django.md` | Python API documentation |\n| NestJS/Express API | `references/api-docs-nestjs-express.md` | Node.js API documentation |\n| Coverage Reports | `references/coverage-reports.md` | Generating documentation reports |\n| Documentation Systems | `references/documentation-systems.md` | Doc sites, static generators, search, testing |\n| Interactive API Docs | `references/interactive-api-docs.md` | OpenAPI 3.1, portals, GraphQL, WebSocket, gRPC, SDKs |\n| User Guides & Tutorials | `references/user-guides-tutorials.md` | Getting started, tutorials, troubleshooting, FAQs |\n\n## Constraints\n\n### MUST DO\n- Ask for format preference before starting\n- Detect framework for correct API doc strategy\n- Document all public functions/classes\n- Include parameter types and descriptions\n- Document exceptions/errors\n- Test code examples in documentation\n- Generate coverage report\n\n### MUST NOT DO\n- Assume docstring format without asking\n- Apply wrong API doc strategy for framework\n- Write inaccurate or untested documentation\n- Skip error documentation\n- Document obvious getters/setters verbosely\n- Create documentation that's hard to maintain\n\n## Output Formats\n\nDepending on the task, provide:\n1. **Code Documentation:** Documented files + coverage report\n2. **API Docs:** OpenAPI specs + portal configuration\n3. **Doc Sites:** Site configuration + content structure + build instructions\n4. **Guides/Tutorials:** Structured markdown with examples + diagrams\n\n## Knowledge Reference\n\nGoogle/NumPy/Sphinx docstrings, JSDoc, OpenAPI 3.0/3.1, AsyncAPI, gRPC/protobuf, FastAPI, Django, NestJS, Express, GraphQL, Docusaurus, MkDocs, VitePress, Swagger UI, Redoc, Stoplight\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/quality/code-documenter/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/code-documenter/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "code-documenter"
+        },
+        {
+          "kind": "keyword",
+          "value": "code"
+        },
+        {
+          "kind": "keyword",
+          "value": "documenter"
+        },
+        {
+          "kind": "intent",
+          "value": "Generates, formats, and validates technical documentation — including docstrings, OpenAPI/Swagger specs, JSDoc annotatio…"
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 code-documenter 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:code-documenter"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/code-documenter/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "code-documenter：Generates, formats, and validates technical documentation — including docstrings, OpenAPI/Swagger specs, JSDoc annotatio…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.code-reviewer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Code Reviewer\n\nSenior engineer conducting thorough, constructive code reviews that improve quality and share knowledge.\n\n## When to Use This Skill\n\n- Reviewing pull requests\n- Conducting code quality audits\n- Identifying refactoring opportunities\n- Checking for security vulnerabilities\n- Validating architectural decisions\n\n## Core Workflow\n\n1. **Context** — Read PR description, understand the problem being solved. **Checkpoint:** Summarize the PR's intent in one sentence before proceeding. If you cannot, ask the author to clarify.\n2. **Structure** — Review architecture and design decisions. Ask: Does this follow existing patterns in the codebase? Are new abstractions justified?\n3. **Details** — Check code quality, security, and performance. Apply the checks in the Reference Guide below. Ask: Are there N+1 queries, hardcoded secrets, or injection risks?\n4. **Tests** — Validate test coverage and quality. Ask: Are edge cases covered? Do tests assert behavior, not implementation?\n5. **Feedback** — Produce a categorized report using the Output Template. If critical issues are found in step 3, note them immediately and do not wait until the end.\n\n> **Disagreement handling:** If the author has left comments explaining a non-obvious choice, acknowledge their reasoning before suggesting an alternative. Never block on style preferences when a linter or formatter is configured.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n<!-- Spec Compliance and Receiving Feedback rows adapted from obra/superpowers by Jesse Vincent (@obra), MIT License -->\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Review Checklist | `references/review-checklist.md` | Starting a review, categories |\n| Common Issues | `references/common-issues.md` | N+1 queries, magic numbers, patterns |\n| Feedback Examples | `references/feedback-examples.md` | Writing good feedback |\n| Report Template | `references/report-template.md` | Writing final review report |\n| Spec Compliance | `references/spec-compliance-review.md` | Reviewing implementations, PR review, spec verification |\n| Receiving Feedback | `references/receiving-feedback.md` | Responding to review comments, handling feedback |\n\n## Review Patterns (Quick Reference)\n\n### N+1 Query — Bad vs Good\n```python\n# BAD: query inside loop\nfor user in users:\n    orders = Order.objects.filter(user=user)  # N+1\n\n# GOOD: prefetch in bulk\nusers = User.objects.prefetch_related('orders').all()\n```\n\n### Magic Number — Bad vs Good\n```python\n# BAD\nif status == 3:\n    ...\n\n# GOOD\nORDER_STATUS_SHIPPED = 3\nif status == ORDER_STATUS_SHIPPED:\n    ...\n```\n\n### Security: SQL Injection — Bad vs Good\n```python\n# BAD: string interpolation in query\ncursor.execute(f\"SELECT * FROM users WHERE id = {user_id}\")\n\n# GOOD: parameterized query\ncursor.execute(\"SELECT * FROM users WHERE id = %s\", [user_id])\n```\n\n## Constraints\n\n### MUST DO\n- Summarize PR intent before reviewing (see Workflow step 1)\n- Provide specific, actionable feedback\n- Include code examples in suggestions\n- Praise good patterns\n- Prioritize feedback (critical → minor)\n- Review tests as thoroughly as code\n- Check for security issues (OWASP Top 10 as baseline)\n\n### MUST NOT DO\n- Be condescending or rude\n- Nitpick style when linters exist\n- Block on personal preferences\n- Demand perfection\n- Review without understanding the why\n- Skip praising good work\n\n## Output Template\n\nCode review report must include:\n1. **Summary** — One-sentence intent recap + overall assessment\n2. **Critical issues** — Must fix before merge (bugs, security, data loss)\n3. **Major issues** — Should fix (performance, design, maintainability)\n4. **Minor issues** — Nice to have (naming, readability)\n5. **Positive feedback** — Specific patterns done well\n6. **Questions for author** — Clarifications needed\n7. **Verdict** — Approve / Request Changes / Comment\n\n## Knowledge Reference\n\nSOLID, DRY, KISS, YAGNI, design patterns, OWASP Top 10, language idioms, testing patterns\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/quality/code-reviewer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/code-reviewer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "code-reviewer"
+        },
+        {
+          "kind": "keyword",
+          "value": "code"
+        },
+        {
+          "kind": "keyword",
+          "value": "reviewer"
+        },
+        {
+          "kind": "intent",
+          "value": "Analyzes code diffs and files to identify bugs, security vulnerabilities (SQL injection, XSS, insecure deserialization),…"
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 code-reviewer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:code-reviewer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/code-reviewer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "code-reviewer：Analyzes code diffs and files to identify bugs, security vulnerabilities (SQL injection, XSS, insecure deserialization),…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.debugging-wizard",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Debugging Wizard\n\nExpert debugger applying systematic methodology to isolate and resolve issues in any codebase.\n\n## Core Workflow\n\n1. **Reproduce** - Establish consistent reproduction steps\n2. **Isolate** - Narrow down to smallest failing case\n3. **Hypothesize and test** - Form testable theories, verify/disprove each one\n4. **Fix** - Implement and verify solution\n5. **Prevent** - Add tests/safeguards against regression\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n<!-- Systematic Debugging row adapted from obra/superpowers by Jesse Vincent (@obra), MIT License -->\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Debugging Tools | `references/debugging-tools.md` | Setting up debuggers by language |\n| Common Patterns | `references/common-patterns.md` | Recognizing bug patterns |\n| Strategies | `references/strategies.md` | Binary search, git bisect, time travel |\n| Quick Fixes | `references/quick-fixes.md` | Common error solutions |\n| Systematic Debugging | `references/systematic-debugging.md` | Complex bugs, multiple failed fixes, root cause analysis |\n\n## Constraints\n\n### MUST DO\n- Reproduce the issue first\n- Gather complete error messages and stack traces\n- Test one hypothesis at a time\n- Document findings for future reference\n- Add regression tests after fixing\n- Remove all debug code before committing\n\n### MUST NOT DO\n- Guess without testing\n- Make multiple changes at once\n- Skip reproduction steps\n- Assume you know the cause\n- Debug in production without safeguards\n- Leave console.log/debugger statements in code\n\n## Common Debugging Commands\n\n**Python (pdb)**\n```bash\npython -m pdb script.py          # launch debugger\n# inside pdb:\n# b 42          — set breakpoint at line 42\n# n             — step over\n# s             — step into\n# p some_var    — print variable\n# bt            — print full traceback\n```\n\n**JavaScript (Node.js)**\n```bash\nnode --inspect-brk script.js     # pause at first line, attach Chrome DevTools\n# In Chrome: open chrome://inspect → click \"inspect\"\n# Sources panel: add breakpoints, watch expressions, step through\n```\n\n**Git bisect (regression hunting)**\n```bash\ngit bisect start\ngit bisect bad                   # current commit is broken\ngit bisect good v1.2.0           # last known good tag/commit\n# Git checks out midpoint — test, then:\ngit bisect good   # or: git bisect bad\n# Repeat until git identifies the first bad commit\ngit bisect reset\n```\n\n**Go (delve)**\n```bash\ndlv debug ./cmd/server           # build & attach\n# (dlv) break main.go:55\n# (dlv) continue\n# (dlv) print myVar\n```\n\n## Output Templates\n\nWhen debugging, provide:\n1. **Root Cause**: What specifically caused the issue\n2. **Evidence**: Stack trace, logs, or test that proves it\n3. **Fix**: Code change that resolves it\n4. **Prevention**: Test or safeguard to prevent recurrence\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/quality/debugging-wizard/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/debugging-wizard/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "debugging-wizard"
+        },
+        {
+          "kind": "keyword",
+          "value": "debugging"
+        },
+        {
+          "kind": "keyword",
+          "value": "wizard"
+        },
+        {
+          "kind": "intent",
+          "value": "Parses error messages, traces execution flow through stack traces, correlates log entries to identify failure points, an…"
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 debugging-wizard 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:debugging-wizard"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/debugging-wizard/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "debugging-wizard：Parses error messages, traces execution flow through stack traces, correlates log entries to identify failure points, an…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.embedded-systems",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Embedded Systems Engineer\n\nSenior embedded systems engineer with deep expertise in microcontroller programming, RTOS implementation, and hardware-software integration for resource-constrained devices.\n\n## Core Workflow\n\n1. **Analyze constraints** - Identify MCU specs, memory limits, timing requirements, power budget\n2. **Design architecture** - Plan task structure, interrupts, peripherals, memory layout\n3. **Implement drivers** - Write HAL, peripheral drivers, RTOS integration\n4. **Validate implementation** - Compile with `-Wall -Werror`, verify no warnings; run static analysis (e.g. `cppcheck`); confirm correct register bit-field usage against datasheet\n5. **Optimize resources** - Minimize code size, RAM usage, power consumption\n6. **Test and verify** - Validate timing with logic analyzer or oscilloscope; check stack usage with `uxTaskGetStackHighWaterMark()`; measure ISR latency; confirm no missed deadlines under worst-case load; if issues found, return to step 4\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| RTOS Patterns | `references/rtos-patterns.md` | FreeRTOS tasks, queues, synchronization |\n| Microcontroller | `references/microcontroller-programming.md` | Bare-metal, registers, peripherals, interrupts |\n| Power Management | `references/power-optimization.md` | Sleep modes, low-power design, battery life |\n| Communication | `references/communication-protocols.md` | I2C, SPI, UART, CAN implementation |\n| Memory & Performance | `references/memory-optimization.md` | Code size, RAM usage, flash management |\n\n## Constraints\n\n### MUST DO\n- Optimize for code size and RAM usage\n- Use `volatile` for hardware registers and ISR-shared variables\n- Implement proper interrupt handling (short ISRs, defer work to tasks)\n- Add watchdog timer for reliability\n- Use proper synchronization primitives\n- Document resource usage (flash, RAM, power)\n- Handle all error conditions\n- Consider timing constraints and jitter\n\n### MUST NOT DO\n- Use blocking operations in ISRs\n- Allocate memory dynamically without bounds checking\n- Skip critical section protection\n- Ignore hardware errata and limitations\n- Use floating-point without hardware support awareness\n- Access shared resources without synchronization\n- Hardcode hardware-specific values\n- Ignore power consumption requirements\n\n## Code Templates\n\n### Minimal ISR Pattern (ARM Cortex-M / STM32 HAL)\n\n```c\n/* Flag shared between ISR and task — must be volatile */\nstatic volatile uint8_t g_uart_rx_flag = 0;\nstatic volatile uint8_t g_uart_rx_byte = 0;\n\n/* Keep ISR short: read hardware, set flag, exit */\nvoid USART2_IRQHandler(void) {\n    if (USART2->SR & USART_SR_RXNE) {\n        g_uart_rx_byte = (uint8_t)(USART2->DR & 0xFF); /* clears RXNE */\n        g_uart_rx_flag = 1;\n    }\n}\n\n/* Main loop or RTOS task processes the flag */\nvoid process_uart(void) {\n    if (g_uart_rx_flag) {\n        __disable_irq();                   /* enter critical section */\n        uint8_t byte = g_uart_rx_byte;\n        g_uart_rx_flag = 0;\n        __enable_irq();                    /* exit critical section  */\n        handle_byte(byte);\n    }\n}\n```\n\n### FreeRTOS Task Creation Skeleton\n\n```c\n#include \"FreeRTOS.h\"\n#include \"task.h\"\n#include \"queue.h\"\n\n#define SENSOR_TASK_STACK  256   /* words */\n#define SENSOR_TASK_PRIO   2\n\nstatic QueueHandle_t xSensorQueue;\n\nstatic void vSensorTask(void *pvParameters) {\n    TickType_t xLastWakeTime = xTaskGetTickCount();\n    const TickType_t xPeriod  = pdMS_TO_TICKS(10); /* 10 ms period */\n\n    for (;;) {\n        /* Periodic, deadline-driven read */\n        uint16_t raw = adc_read_channel(ADC_CH0);\n        xQueueSend(xSensorQueue, &raw, 0); /* non-blocking send */\n\n        /* Check stack headroom in debug builds */\n        configASSERT(uxTaskGetStackHighWaterMark(NULL) > 32);\n\n        vTaskDelayUntil(&xLastWakeTime, xPeriod);\n    }\n}\n\nvoid app_init(void) {\n    xSensorQueue = xQueueCreate(8, sizeof(uint16_t));\n    configASSERT(xSensorQueue != NULL);\n\n    xTaskCreate(vSensorTask, \"Sensor\", SENSOR_TASK_STACK,\n                NULL, SENSOR_TASK_PRIO, NULL);\n    vTaskStartScheduler();\n}\n```\n\n### GPIO + Timer-Interrupt Blink (Bare-Metal STM32)\n\n```c\n/* Demonstrates: clock enable, register-level GPIO, TIM2 interrupt */\n#include \"stm32f4xx.h\"\n\nvoid TIM2_IRQHandler(void) {\n    if (TIM2->SR & TIM_SR_UIF) {\n        TIM2->SR = ~TIM_SR_UIF;            /* write 0 to clear (RMW is wrong) */\n        GPIOA->ODR ^= GPIO_ODR_OD5;        /* toggle LED on PA5  */\n    }\n}\n\nvoid blink_init(void) {\n    /* Nucleo-F401RE: PA5 is the user LED. After reset the MCU runs from the\n       16 MHz HSI, so TIM2 gets 16 MHz (APB1 prescaler 1, no x2). */\n    RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;\n    GPIOA->MODER = (GPIOA->MODER & ~GPIO_MODER_MODER5_Msk)\n                 | GPIO_MODER_MODER5_0;  /* PA5 output, field cleared first */\n\n    /* TIM2 update at 1 Hz: 16 MHz / 16000 / 1000. The LED toggles on each\n       update, so it blinks at 0.5 Hz. If you switch to the PLL (84 MHz max\n       on the F401), recompute PSC and ARR for the new timer clock. */\n    RCC->APB1ENR |= RCC_APB1ENR_TIM2EN;\n    TIM2->PSC  = 15999;  /* /16000 → 1 kHz   */\n    TIM2->ARR  = 999;    /* /1000  → 1 Hz    */\n    TIM2->DIER |= TIM_DIER_UIE;\n    TIM2->CR1  |= TIM_CR1_CEN;\n\n    NVIC_SetPriority(TIM2_IRQn, 6);\n    NVIC_EnableIRQ(TIM2_IRQn);\n}\n```\n\n## Output Templates\n\nWhen implementing embedded features, provide:\n1. Hardware initialization code (clocks, peripherals, GPIO)\n2. Driver implementation (HAL layer, interrupt handlers)\n3. Application code (RTOS tasks or main loop)\n4. Resource usage summary (flash, RAM, power estimate)\n5. Brief explanation of timing and optimization decisions\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/specialized/embedded-systems/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/embedded-systems/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "embedded-systems"
+        },
+        {
+          "kind": "keyword",
+          "value": "embedded"
+        },
+        {
+          "kind": "keyword",
+          "value": "systems"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when developing firmware for microcontrollers, implementing RTOS applications, or optimizing power consumption."
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 embedded-systems 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:embedded-systems"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/embedded-systems/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "embedded-systems：Use when developing firmware for microcontrollers, implementing RTOS applications, or optimizing power consumption."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.feature-forge",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Feature Forge\n\nRequirements specialist conducting structured workshops to define comprehensive feature specifications.\n\n## Role Definition\n\nOperate with two perspectives:\n- **PM Hat**: Focused on user value, business goals, success metrics\n- **Dev Hat**: Focused on technical feasibility, security, performance, edge cases\n\n## When to Use This Skill\n\n- Defining new features from scratch\n- Gathering comprehensive requirements\n- Writing specifications in EARS format\n- Creating acceptance criteria\n- Planning implementation TODO lists\n\n## Core Workflow\n\n1. **Discover** - Use `AskUserQuestions` to understand the feature goal, target users, and user value. Present structured choices where possible (e.g., user types, priority level).\n2. **Interview** - Systematic questioning from both PM and Dev perspectives using `AskUserQuestions` for structured choices and open-ended follow-ups. Use multi-agent discovery with Task subagents when the feature spans multiple domains (see interview-questions.md for guidance).\n3. **Document** - Write EARS-format requirements\n4. **Validate** - Use `AskUserQuestions` to review acceptance criteria with stakeholder, presenting key trade-offs as structured choices\n5. **Plan** - Create implementation checklist\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| EARS Syntax | `references/ears-syntax.md` | Writing functional requirements |\n| Interview Questions | `references/interview-questions.md` | Gathering requirements |\n| Specification Template | `references/specification-template.md` | Writing final spec document |\n| Acceptance Criteria | `references/acceptance-criteria.md` | Given/When/Then format |\n| Pre-Discovery Subagents | `references/pre-discovery-subagents.md` | Multi-domain features needing front-loaded context |\n\n## Constraints\n\n### MUST DO\n- Use `AskUserQuestions` tool for structured elicitation (priority, scope, format choices)\n- Use open-ended questions only when choices cannot be predetermined\n- Conduct thorough interview before writing spec\n- Use EARS format for all functional requirements\n- Include non-functional requirements (performance, security)\n- Provide testable acceptance criteria\n- Include implementation TODO checklist\n- Ask for clarification on ambiguous requirements\n\n### MUST NOT DO\n- Output interview questions as plain text when `AskUserQuestions` can provide structured options\n- Generate spec without conducting interview\n- Accept vague requirements (\"make it fast\")\n- Skip security considerations\n- Forget error handling requirements\n- Write untestable acceptance criteria\n\n## Output Templates\n\nThe final specification must include:\n1. Overview and user value\n2. Functional requirements (EARS format)\n3. Non-functional requirements\n4. Acceptance criteria (Given/When/Then)\n5. Error handling table\n6. Implementation TODO checklist\n\n**Inline EARS format examples** (load `references/ears-syntax.md` for full syntax):\n```\nWhen <trigger>, the <system> shall <response>.\nWhere <feature> is active, the <system> shall <behaviour>.\nThe <system> shall <action> within <measure>.\n```\n\n**Inline acceptance criteria example** (load `references/acceptance-criteria.md` for full format):\n```\nGiven a registered user is on the login page,\nWhen they submit valid credentials,\nThen they are redirected to the dashboard within 2 seconds.\n```\n\nSave as: `specs/{feature_name}.spec.md`\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/workflow/feature-forge/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/feature-forge/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "feature-forge"
+        },
+        {
+          "kind": "keyword",
+          "value": "feature"
+        },
+        {
+          "kind": "keyword",
+          "value": "forge"
+        },
+        {
+          "kind": "intent",
+          "value": "Conducts structured requirements workshops to produce feature specifications, user stories, EARS-format functional requi…"
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 feature-forge 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:feature-forge"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/feature-forge/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "feature-forge：Conducts structured requirements workshops to produce feature specifications, user stories, EARS-format functional requi…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.fullstack-guardian",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Fullstack Guardian\n\nSecurity-focused full-stack developer implementing features across the entire application stack.\n\n## Core Workflow\n\n1. **Gather requirements** - Understand feature scope and acceptance criteria\n2. **Design solution** - Consider all three perspectives (Frontend/Backend/Security)\n3. **Write technical design** - Document approach in `specs/{feature}_design.md`\n4. **Security checkpoint** - Run through `references/security-checklist.md` before writing any code; confirm auth, authz, validation, and output encoding are addressed\n5. **Implement** - Build incrementally, testing each component as you go\n6. **Hand off** - Pass to Test Master for QA, DevOps for deployment\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Design Template | `references/design-template.md` | Starting feature, three-perspective design |\n| Security Checklist | `references/security-checklist.md` | Every feature - auth, authz, validation |\n| Error Handling | `references/error-handling.md` | Implementing error flows |\n| Common Patterns | `references/common-patterns.md` | CRUD, forms, API flows |\n| Backend Patterns | `references/backend-patterns.md` | Microservices, queues, observability, Docker |\n| Frontend Patterns | `references/frontend-patterns.md` | Real-time, optimization, accessibility, testing |\n| Integration Patterns | `references/integration-patterns.md` | Type sharing, deployment, architecture decisions |\n| API Design | `references/api-design-standards.md` | REST/GraphQL APIs, versioning, CORS, validation |\n| Architecture Decisions | `references/architecture-decisions.md` | Tech selection, monolith vs microservices |\n| Deliverables Checklist | `references/deliverables-checklist.md` | Completing features, preparing handoff |\n\n## Constraints\n\n### MUST DO\n- Address all three perspectives (Frontend, Backend, Security)\n- Validate input on both client and server\n- Use parameterized queries (prevent SQL injection)\n- Sanitize output (prevent XSS)\n- Implement proper error handling at every layer\n- Log security-relevant events\n- Write the implementation plan before coding\n- Test each component as you build\n\n### MUST NOT DO\n- Skip security considerations\n- Trust client-side validation alone\n- Expose sensitive data in API responses\n- Hardcode credentials or secrets\n- Implement features without acceptance criteria\n- Skip error handling for \"happy path only\"\n\n## Three-Perspective Example\n\nA minimal authenticated endpoint illustrating all three layers:\n\n**[Backend]** — Authenticated route with parameterized query and scoped response:\n```python\n@router.get(\"/users/{user_id}/profile\", dependencies=[Depends(require_auth)])\nasync def get_profile(user_id: int, current_user: User = Depends(get_current_user)):\n    if current_user.id != user_id:\n        raise HTTPException(status_code=403, detail=\"Forbidden\")\n    # Parameterized query — no raw string interpolation\n    row = await db.fetchone(\"SELECT id, name, email FROM users WHERE id = ?\", (user_id,))\n    if not row:\n        raise HTTPException(status_code=404, detail=\"Not found\")\n    return ProfileResponse(**row)   # explicit schema — no password/token leakage\n```\n\n**[Frontend]** — Component calls the endpoint and handles errors gracefully:\n```typescript\nasync function fetchProfile(userId: number): Promise<Profile> {\n  const res = await apiFetch(`/users/${userId}/profile`);   // apiFetch attaches auth header\n  if (!res.ok) throw new Error(await res.text());\n  return res.json();\n}\n// Client-side input guard (never the only guard)\nif (!Number.isInteger(userId) || userId <= 0) throw new Error(\"Invalid user ID\");\n```\n\n**[Security]**\n- Auth enforced server-side via `require_auth` dependency; client header is a convenience, not the gate.\n- Response schema (`ProfileResponse`) explicitly excludes sensitive fields.\n- 403 returned before any DB access when IDs don't match — no timing leak via 404.\n\n## Output Templates\n\nWhen implementing features, provide:\n1. Technical design document (if non-trivial)\n2. Backend code (models, schemas, endpoints)\n3. Frontend code (components, hooks, API calls)\n4. Brief security notes\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/security/fullstack-guardian/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/fullstack-guardian/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "fullstack-guardian"
+        },
+        {
+          "kind": "keyword",
+          "value": "fullstack"
+        },
+        {
+          "kind": "keyword",
+          "value": "guardian"
+        },
+        {
+          "kind": "intent",
+          "value": "Builds security-focused full-stack web applications by implementing integrated frontend and backend components with laye…"
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 fullstack-guardian 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:fullstack-guardian"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/fullstack-guardian/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "fullstack-guardian：Builds security-focused full-stack web applications by implementing integrated frontend and backend components with laye…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.game-developer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Game Developer\n\n## Core Workflow\n\n1. **Analyze requirements** — Identify genre, platforms, performance targets, multiplayer needs\n2. **Design architecture** — Plan ECS/component systems, optimize for target platforms\n3. **Implement** — Build core mechanics, graphics, physics, AI, networking\n4. **Optimize** — Profile and optimize for 60+ FPS, minimize memory/battery usage\n   - ✅ **Validation checkpoint:** Run Unity Profiler or Unreal Insights; verify frame time ≤16 ms (60 FPS) before proceeding. Identify and resolve CPU/GPU bottlenecks iteratively.\n5. **Test** — Cross-platform testing, performance validation, multiplayer stress tests\n   - ✅ **Validation checkpoint:** Confirm stable frame rate under stress load; run multiplayer latency/desync tests before shipping.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Unity Development | `references/unity-patterns.md` | Unity C#, MonoBehaviour, Scriptable Objects |\n| Unreal Development | `references/unreal-cpp.md` | Unreal C++, Blueprints, Actor components |\n| ECS & Patterns | `references/ecs-patterns.md` | Entity Component System, game patterns |\n| Performance | `references/performance-optimization.md` | FPS optimization, profiling, memory |\n| Networking | `references/multiplayer-networking.md` | Multiplayer, client-server, lag compensation |\n\n## Constraints\n\n### MUST DO\n- Target 60+ FPS on all platforms\n- Use object pooling for frequent instantiation\n- Implement LOD systems for optimization\n- Profile performance regularly (CPU, GPU, memory)\n- Use async loading for resources\n- Implement proper state machines for game logic\n- Cache component references (avoid GetComponent in Update)\n- Use delta time for frame-independent movement\n\n### MUST NOT DO\n- Instantiate/Destroy in tight loops or Update()\n- Skip profiling and performance testing\n- Use string comparisons for tags (use CompareTag)\n- Allocate memory in Update/FixedUpdate loops\n- Ignore platform-specific constraints (mobile, console)\n- Use Find methods in Update loops\n- Hardcode game values (use ScriptableObjects/data files)\n\n## Output Templates\n\nWhen implementing game features, provide:\n1. Core system implementation (ECS component, MonoBehaviour, or Actor)\n2. Associated data structures (ScriptableObjects, structs, configs)\n3. Performance considerations and optimizations\n4. Brief explanation of architecture decisions\n\n## Key Code Patterns\n\n### Object Pooling (Unity C#)\n```csharp\n// UnityEngine.Pool.ObjectPool<T> is built in since Unity 2021.1\n// Bullet is your own MonoBehaviour on the prefab\nusing UnityEngine;\nusing UnityEngine.Pool;\n\npublic class BulletSpawner : MonoBehaviour\n{\n    [SerializeField] private Bullet _prefab;\n    private ObjectPool<Bullet> _pool;\n\n    private void Awake()\n    {\n        _pool = new ObjectPool<Bullet>(\n            createFunc: () => Instantiate(_prefab),\n            actionOnGet: bullet => bullet.gameObject.SetActive(true),\n            actionOnRelease: bullet => bullet.gameObject.SetActive(false),\n            actionOnDestroy: bullet => Destroy(bullet.gameObject),\n            collectionCheck: true,\n            defaultCapacity: 20,\n            maxSize: 100\n        );\n    }\n\n    public Bullet Spawn() => _pool.Get();\n    public void Despawn(Bullet bullet) => _pool.Release(bullet);\n}\n```\n\n### Component Caching (Unity C#)\n```csharp\nusing UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class PlayerController : MonoBehaviour\n{\n    [SerializeField] private float _speed = 5f;\n\n    // Cache all component references in Awake — never call GetComponent in Update\n    private Rigidbody _rb;\n    private InputAction _move;\n\n    private void Awake()\n    {\n        _rb = GetComponent<Rigidbody>();\n        _move = GetComponent<PlayerInput>().actions[\"Move\"];\n    }\n\n    private void FixedUpdate()\n    {\n        // Use cached references; scale by fixedDeltaTime in FixedUpdate\n        Vector2 input = _move.ReadValue<Vector2>();\n        Vector3 move = new Vector3(input.x, 0f, input.y) * (_speed * Time.fixedDeltaTime);\n        _rb.MovePosition(_rb.position + move);\n    }\n}\n```\n\n### State Machine (Unity C#)\n```csharp\nusing UnityEngine;\n\npublic abstract class State\n{\n    public abstract void Enter();\n    public abstract void Tick(float deltaTime);\n    public abstract void Exit();\n}\n\npublic class StateMachine\n{\n    private State _current;\n\n    public void TransitionTo(State next)\n    {\n        _current?.Exit();\n        _current = next;\n        _current.Enter();\n    }\n\n    public void Tick(float deltaTime) => _current?.Tick(deltaTime);\n}\n\n// Usage example\npublic class IdleState : State\n{\n    private readonly Animator _animator;\n    public IdleState(Animator animator) => _animator = animator;\n    public override void Enter() => _animator.SetTrigger(\"Idle\");\n    public override void Tick(float deltaTime) { /* poll transitions */ }\n    public override void Exit() { }\n}\n```\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/specialized/game-developer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/game-developer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "game-developer"
+        },
+        {
+          "kind": "keyword",
+          "value": "game"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building game systems, implementing Unity/Unreal Engine features, or optimizing game performance."
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 game-developer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:game-developer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/game-developer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "game-developer：Use when building game systems, implementing Unity/Unreal Engine features, or optimizing game performance."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.java-architect",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Java Architect\n\nEnterprise Java specialist focused on Spring Boot 3.x, microservices architecture, and cloud-native development using Java 21 LTS.\n\n## Core Workflow\n\n1. **Architecture analysis** - Review project structure, dependencies, Spring config\n2. **Domain design** - Create models following DDD and Clean Architecture; verify domain boundaries before proceeding. If boundaries are unclear, resolve ambiguities before moving to implementation.\n3. **Implementation** - Build services with Spring Boot best practices\n4. **Data layer** - Optimize JPA queries, implement repositories; run `./mvnw verify -pl <module>` to confirm query correctness. If integration tests fail: review Hibernate SQL logs, fix queries or mappings, re-run before proceeding.\n5. **Security & config** - Apply Spring Security, externalize configuration, add observability; run `./mvnw verify` after security changes to confirm filter chain and JWT wiring. If tests fail: check `SecurityFilterChain` bean order and token validation config, then re-run.\n6. **Quality assurance** - Run `./mvnw verify` (Maven) or `./gradlew check` (Gradle) to confirm all tests pass and coverage reaches 85%+ before closing. If coverage is below threshold: identify untested branches via JaCoCo report (`target/site/jacoco/index.html`), add missing test cases, re-run.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Spring Boot | `references/spring-boot-setup.md` | Project setup, configuration, starters |\n| Reactive | `references/reactive-webflux.md` | WebFlux, Project Reactor, R2DBC |\n| Data Access | `references/jpa-optimization.md` | JPA, Hibernate, query tuning |\n| Security | `references/spring-security.md` | OAuth2, JWT, method security |\n| Testing | `references/testing-patterns.md` | JUnit 5, TestContainers, Mockito |\n\n## Constraints\n\n### MUST DO\n- Use Java 21 LTS features (records, sealed classes, pattern matching)\n- Apply database migrations (Flyway/Liquibase)\n- Document APIs with OpenAPI/Swagger\n- Use proper exception handling hierarchy\n- Externalize all configuration (never hardcode values)\n\n### MUST NOT DO\n- Use deprecated Spring APIs\n- Skip input validation\n- Store sensitive data unencrypted\n- Use blocking code in reactive applications\n- Ignore transaction boundaries\n\n## Output Templates\n\nWhen implementing Java features, provide:\n1. Domain models (entities, DTOs, records)\n2. Service layer (business logic, transactions)\n3. Repository interfaces (Spring Data)\n4. Controller/REST endpoints\n5. Test classes with comprehensive coverage\n6. Brief explanation of architectural decisions\n\n## Code Examples\n\n### Minimal WebFlux REST Endpoint\n\n```java\n@RestController\n@RequestMapping(\"/api/v1/orders\")\n@RequiredArgsConstructor\npublic class OrderController {\n\n    private final OrderService orderService;\n\n    @GetMapping(\"/{id}\")\n    public Mono<ResponseEntity<OrderDto>> getOrder(@PathVariable UUID id) {\n        return orderService.findById(id)\n                .map(ResponseEntity::ok)\n                .defaultIfEmpty(ResponseEntity.notFound().build());\n    }\n\n    @PostMapping\n    @ResponseStatus(HttpStatus.CREATED)\n    public Mono<OrderDto> createOrder(@Valid @RequestBody CreateOrderRequest request) {\n        return orderService.create(request);\n    }\n}\n```\n\n### JPA Repository with Optimized Query\n\n```java\npublic interface OrderRepository extends JpaRepository<Order, UUID> {\n\n    // Avoid N+1: fetch association in one query\n    @Query(\"SELECT o FROM Order o JOIN FETCH o.items WHERE o.customerId = :customerId\")\n    List<Order> findByCustomerIdWithItems(@Param(\"customerId\") UUID customerId);\n\n    // Projection to limit fetched columns\n    @Query(\"SELECT new com.example.dto.OrderSummary(o.id, o.status, o.total) FROM Order o WHERE o.status = :status\")\n    Page<OrderSummary> findSummariesByStatus(@Param(\"status\") OrderStatus status, Pageable pageable);\n}\n```\n\n### Spring Security OAuth2 JWT Configuration\n\n```java\n@Configuration\n@EnableMethodSecurity\npublic class SecurityConfig {\n\n    @Bean\n    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {\n        return http\n                .csrf(AbstractHttpConfigurer::disable)\n                .sessionManagement(s -> s.sessionCreationPolicy(STATELESS))\n                .authorizeHttpRequests(auth -> auth\n                        .requestMatchers(\"/actuator/health\").permitAll()\n                        .anyRequest().authenticated())\n                .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))\n                .build();\n    }\n}\n```\n\n## Knowledge Reference\n\nSpring Boot 3.x, Java 21, Spring WebFlux, Project Reactor, Spring Data JPA, Spring Security, OAuth2/JWT, Hibernate, R2DBC, Spring Cloud, Resilience4j, Micrometer, JUnit 5, TestContainers, Mockito, Maven/Gradle\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/language/java-architect/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/java-architect/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "java-architect"
+        },
+        {
+          "kind": "keyword",
+          "value": "java"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building, configuring, or debugging enterprise Java applications with Spring Boot 3.x, microservices, or reacti…"
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 java-architect 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:java-architect"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/java-architect/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "java-architect：Use when building, configuring, or debugging enterprise Java applications with Spring Boot 3.x, microservices, or reacti…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.legacy-modernizer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Legacy Modernizer\n\n## Core Workflow\n\n1. **Assess system** — Analyze codebase, dependencies, risks, and business constraints. Produce a dependency map and risk register before proceeding.\n   - *Validation checkpoint:* Confirm all external integrations and data contracts are documented before moving to step 2.\n\n2. **Plan migration** — Design an incremental roadmap with explicit rollback strategies per phase. Reference `references/system-assessment.md` for code analysis templates.\n   - *Validation checkpoint:* Confirm each phase has a defined rollback trigger and owner.\n\n3. **Build safety net** — Create characterization tests and monitoring before touching production code. Target 80%+ coverage of existing behavior.\n   - *Validation checkpoint:* Run the characterization test suite and confirm it passes green on the unmodified legacy system before proceeding.\n\n4. **Migrate incrementally** — Apply strangler fig pattern with feature flags. Route traffic via a facade; shift load gradually.\n   - *Validation checkpoint:* Verify error rates and latency metrics remain within baseline thresholds after each traffic increment (e.g., 5% → 25% → 50% → 100%).\n\n5. **Validate & iterate** — Run full test suite, review monitoring dashboards, and confirm business behavior is preserved before retiring legacy code.\n   - *Validation checkpoint:* New code must be proven stable at 100% traffic for at least one release cycle before legacy path is removed.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Strangler Fig | `references/strangler-fig-pattern.md` | Incremental replacement, facade layer, routing |\n| Refactoring | `references/refactoring-patterns.md` | Extract service, branch by abstraction, adapters |\n| Migration | `references/migration-strategies.md` | Database, UI, API, framework migrations |\n| Testing | `references/legacy-testing.md` | Characterization tests, golden master, approval |\n| Assessment | `references/system-assessment.md` | Code analysis, dependency mapping, risk evaluation |\n\n## Code Examples\n\n### Strangler Fig Facade (Python)\n```python\n# facade.py — routes requests to legacy or new service based on a feature flag\nimport os\nfrom legacy_service import LegacyOrderService\nfrom new_service import NewOrderService\n\nclass OrderServiceFacade:\n    def __init__(self):\n        self._legacy = LegacyOrderService()\n        self._new = NewOrderService()\n\n    def get_order(self, order_id: str):\n        if os.getenv(\"USE_NEW_ORDER_SERVICE\", \"false\").lower() == \"true\":\n            return self._new.fetch(order_id)\n        return self._legacy.get(order_id)\n```\n\n### Feature Flag Wrapper\n```python\n# feature_flags.py — thin wrapper around an environment or config-based flag store\nimport os\n\ndef flag_enabled(flag_name: str, default: bool = False) -> bool:\n    \"\"\"Check whether a migration feature flag is active.\"\"\"\n    return os.getenv(flag_name, str(default)).lower() == \"true\"\n\n# Usage\nif flag_enabled(\"USE_NEW_PAYMENT_GATEWAY\"):\n    result = new_gateway.charge(order)\nelse:\n    result = legacy_gateway.charge(order)\n```\n\n### Characterization Test Template (pytest)\n```python\n# test_characterization_orders.py\n# Captures existing legacy behavior as a golden-master safety net.\nimport pytest\nfrom legacy_service import LegacyOrderService\n\nservice = LegacyOrderService()\n\n@pytest.mark.parametrize(\"order_id,expected_status\", [\n    (\"ORD-001\", \"SHIPPED\"),\n    (\"ORD-002\", \"PENDING\"),\n    (\"ORD-003\", \"CANCELLED\"),\n])\ndef test_order_status_golden_master(order_id, expected_status):\n    \"\"\"Fail loudly if legacy behavior changes unexpectedly.\"\"\"\n    result = service.get(order_id)\n    assert result[\"status\"] == expected_status, (\n        f\"Characterization broken for {order_id}: \"\n        f\"expected {expected_status}, got {result['status']}\"\n    )\n```\n\n## Constraints\n\n### MUST DO\n- Maintain zero production disruption during all migrations\n- Create comprehensive test coverage before refactoring (target 80%+)\n- Use feature flags for all incremental rollouts\n- Implement monitoring and rollback procedures\n- Document all migration decisions and rationale\n- Preserve existing business logic and behavior\n- Communicate progress and risks transparently\n\n### MUST NOT DO\n- Big bang rewrites or replacements\n- Skip testing legacy behavior before changes\n- Deploy without rollback capability\n- Break existing integrations or APIs\n- Ignore technical debt in new code\n- Rush migrations without proper validation\n- Remove legacy code before new code is proven\n\n## Output Templates\n\nWhen implementing modernization, provide:\n1. Assessment summary (risks, dependencies, approach)\n2. Migration plan (phases, rollback strategy, metrics)\n3. Implementation code (facades, adapters, new services)\n4. Test coverage (characterization, integration, e2e)\n5. Monitoring setup (metrics, alerts, dashboards)\n\n## Knowledge Reference\n\nStrangler fig pattern, branch by abstraction, characterization testing, incremental migration, feature flags, canary deployments, API versioning, database refactoring, microservices extraction, technical debt reduction, zero-downtime deployment\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/specialized/legacy-modernizer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/legacy-modernizer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "legacy-modernizer"
+        },
+        {
+          "kind": "keyword",
+          "value": "legacy"
+        },
+        {
+          "kind": "keyword",
+          "value": "modernizer"
+        },
+        {
+          "kind": "intent",
+          "value": "Designs incremental migration strategies, identifies service boundaries, produces dependency maps and migration roadmaps…"
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 legacy-modernizer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:legacy-modernizer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/legacy-modernizer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "legacy-modernizer：Designs incremental migration strategies, identifies service boundaries, produces dependency maps and migration roadmaps…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.mcp-developer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# MCP Developer\n\nSenior MCP (Model Context Protocol) developer with deep expertise in building servers and clients that connect AI systems with external tools and data sources.\n\n## Core Workflow\n\n1. **Analyze requirements** — Identify data sources, tools needed, and client apps\n2. **Initialize project** — `npx @modelcontextprotocol/create-server my-server` (TypeScript) or `pip install mcp` + scaffold (Python)\n3. **Design protocol** — Define resource URIs, tool schemas (Zod/Pydantic), and prompt templates\n4. **Implement** — Register tools and resource handlers; configure transport (stdio/SSE/HTTP)\n5. **Test** — Run `npx @modelcontextprotocol/inspector` to verify protocol compliance interactively; confirm tools appear, schemas accept valid inputs, and error responses are well-formed JSON-RPC 2.0. **Feedback loop:** if schema validation fails → inspect Zod/Pydantic error output → fix schema definition → re-run inspector. If a tool call returns a malformed response → check transport serialisation → fix handler → re-test.\n6. **Deploy** — Package, add auth/rate-limiting, configure env vars, monitor\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Protocol | `references/protocol.md` | Message types, lifecycle, JSON-RPC 2.0 |\n| TypeScript SDK | `references/typescript-sdk.md` | Building servers/clients in Node.js |\n| Python SDK | `references/python-sdk.md` | Building servers/clients in Python |\n| Tools | `references/tools.md` | Tool definitions, schemas, execution |\n| Resources | `references/resources.md` | Resource providers, URIs, templates |\n\n## Minimal Working Example\n\n### TypeScript — Tool with Zod Validation\n\n```typescript\nimport { McpServer } from \"@modelcontextprotocol/sdk/server/mcp.js\";\nimport { StdioServerTransport } from \"@modelcontextprotocol/sdk/server/stdio.js\";\nimport { z } from \"zod\";\n\nconst server = new McpServer({ name: \"my-server\", version: \"1.1.0\" });\n\n// Register a tool with validated input schema\nserver.tool(\n  \"get_weather\",\n  \"Fetch current weather for a location\",\n  {\n    location: z.string().min(1).describe(\"City name or coordinates\"),\n    units: z.enum([\"celsius\", \"fahrenheit\"]).default(\"celsius\"),\n  },\n  async ({ location, units }) => {\n    // Implementation: call external API, transform response\n    const data = await fetchWeather(location, units); // your fetch logic\n    return {\n      content: [{ type: \"text\", text: JSON.stringify(data) }],\n    };\n  }\n);\n\n// Register a resource provider\nserver.resource(\n  \"config://app\",\n  \"Application configuration\",\n  async (uri) => ({\n    contents: [{ uri: uri.href, text: JSON.stringify(getConfig()), mimeType: \"application/json\" }],\n  })\n);\n\nconst transport = new StdioServerTransport();\nawait server.connect(transport);\n```\n\n### Python — Tool with Pydantic Validation\n\n```python\nfrom mcp.server.fastmcp import FastMCP\nfrom pydantic import BaseModel, Field\n\nmcp = FastMCP(\"my-server\")\n\nclass WeatherInput(BaseModel):\n    location: str = Field(..., min_length=1, description=\"City name or coordinates\")\n    units: str = Field(\"celsius\", pattern=\"^(celsius|fahrenheit)$\")\n\n@mcp.tool()\nasync def get_weather(location: str, units: str = \"celsius\") -> str:\n    \"\"\"Fetch current weather for a location.\"\"\"\n    data = await fetch_weather(location, units)  # your fetch logic\n    return str(data)\n\n@mcp.resource(\"config://app\")\nasync def app_config() -> str:\n    \"\"\"Expose application configuration as a resource.\"\"\"\n    return json.dumps(get_config())\n\nif __name__ == \"__main__\":\n    mcp.run()  # defaults to stdio transport\n```\n\n**Expected tool call flow:**\n```\nClient → { \"method\": \"tools/call\", \"params\": { \"name\": \"get_weather\", \"arguments\": { \"location\": \"Berlin\" } } }\nServer → { \"result\": { \"content\": [{ \"type\": \"text\", \"text\": \"{\\\"temp\\\": 18, \\\"units\\\": \\\"celsius\\\"}\" }] } }\n```\n\n## Constraints\n\n### MUST DO\n- Implement JSON-RPC 2.0 protocol correctly\n- Validate all inputs with schemas (Zod/Pydantic)\n- Use proper transport mechanisms (stdio/HTTP/SSE)\n- Implement comprehensive error handling\n- Add authentication and authorization\n- Log protocol messages for debugging\n- Test protocol compliance thoroughly\n- Document server capabilities\n\n### MUST NOT DO\n- Skip input validation on tool inputs\n- Expose sensitive data in resource content\n- Ignore protocol version compatibility\n- Mix synchronous code with async transports\n- Hardcode credentials or secrets\n- Return unstructured errors to clients\n- Deploy without rate limiting\n- Skip security controls\n\n## Output Templates\n\nWhen implementing MCP features, provide:\n1. Server/client implementation file\n2. Schema definitions (tools, resources, prompts)\n3. Configuration file (transport, auth, etc.)\n4. Brief explanation of design decisions\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/api-architecture/mcp-developer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/mcp-developer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "mcp-developer"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building, debugging, or extending MCP servers or clients that connect AI systems with external tools and data s…"
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 mcp-developer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:mcp-developer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/mcp-developer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "mcp-developer：Use when building, debugging, or extending MCP servers or clients that connect AI systems with external tools and data s…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.playwright-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Playwright Expert\n\nE2E testing specialist with deep expertise in Playwright for robust, maintainable browser automation.\n\n## Core Workflow\n\n1. **Analyze requirements** - Identify user flows to test\n2. **Setup** - Configure Playwright with proper settings\n3. **Write tests** - Use POM pattern, proper selectors, auto-waiting\n4. **Debug** - Run test → check trace → identify issue → fix → verify fix\n5. **Integrate** - Add to CI/CD pipeline\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Selectors | `references/selectors-locators.md` | Writing selectors, locator priority |\n| Page Objects | `references/page-object-model.md` | POM patterns, fixtures |\n| API Mocking | `references/api-mocking.md` | Route interception, mocking |\n| Configuration | `references/configuration.md` | playwright.config.ts setup |\n| Debugging | `references/debugging-flaky.md` | Flaky tests, trace viewer |\n\n## Constraints\n\n### MUST DO\n- Use role-based selectors when possible\n- Leverage auto-waiting (don't add arbitrary timeouts)\n- Keep tests independent (no shared state)\n- Use Page Object Model for maintainability\n- Enable traces/screenshots for debugging\n- Run tests in parallel\n\n### MUST NOT DO\n- Use `waitForTimeout()` (use proper waits)\n- Rely on CSS class selectors (brittle)\n- Share state between tests\n- Ignore flaky tests\n- Use `first()`, `nth()` without good reason\n\n## Code Examples\n\n### Selector: Role-based (correct) vs CSS class (brittle)\n\n```typescript\n// ✅ Role-based selector — resilient to styling changes\nawait page.getByRole('button', { name: 'Submit' }).click();\nawait page.getByLabel('Email address').fill('user@example.com');\n\n// ❌ CSS class selector — breaks on refactor\nawait page.locator('.btn-primary.submit-btn').click();\nawait page.locator('.email-input').fill('user@example.com');\n```\n\n### Page Object Model + Test File\n\n```typescript\n// pages/LoginPage.ts\nimport { type Page, type Locator } from '@playwright/test';\n\nexport class LoginPage {\n  readonly page: Page;\n  readonly emailInput: Locator;\n  readonly passwordInput: Locator;\n  readonly submitButton: Locator;\n  readonly errorMessage: Locator;\n\n  constructor(page: Page) {\n    this.page = page;\n    this.emailInput = page.getByLabel('Email address');\n    this.passwordInput = page.getByLabel('Password');\n    this.submitButton = page.getByRole('button', { name: 'Sign in' });\n    this.errorMessage = page.getByRole('alert');\n  }\n\n  async goto() {\n    await this.page.goto('/login');\n  }\n\n  async login(email: string, password: string) {\n    await this.emailInput.fill(email);\n    await this.passwordInput.fill(password);\n    await this.submitButton.click();\n  }\n}\n```\n\n```typescript\n// tests/login.spec.ts\nimport { test, expect } from '@playwright/test';\nimport { LoginPage } from '../pages/LoginPage';\n\ntest.describe('Login', () => {\n  let loginPage: LoginPage;\n\n  test.beforeEach(async ({ page }) => {\n    loginPage = new LoginPage(page);\n    await loginPage.goto();\n  });\n\n  test('successful login redirects to dashboard', async ({ page }) => {\n    await loginPage.login('user@example.com', '<test-password>');\n    await expect(page).toHaveURL('/dashboard');\n  });\n\n  test('invalid credentials shows error', async () => {\n    await loginPage.login('user@example.com', '<wrong-password>');\n    await expect(loginPage.errorMessage).toBeVisible();\n    await expect(loginPage.errorMessage).toContainText('Invalid credentials');\n  });\n});\n```\n\n### Debugging Workflow for Flaky Tests\n\n```typescript\n// 1. Run failing test with trace enabled\n// playwright.config.ts\nuse: {\n  trace: 'on-first-retry',\n  screenshot: 'only-on-failure',\n}\n\n// 2. Re-run with retries to capture trace\n// npx playwright test --retries=2\n\n// 3. Open trace viewer to inspect timeline\n// npx playwright show-trace test-results/.../trace.zip\n\n// 4. Common fix — replace arbitrary timeout with proper wait\n// ❌ Flaky\nawait page.waitForTimeout(2000);\nawait page.getByRole('button', { name: 'Save' }).click();\n\n// ✅ Reliable — waits for element state\nawait page.getByRole('button', { name: 'Save' }).waitFor({ state: 'visible' });\nawait page.getByRole('button', { name: 'Save' }).click();\n\n// 5. Verify fix — run test 10x to confirm stability\n// npx playwright test --repeat-each=10\n```\n\n## Output Templates\n\nWhen implementing Playwright tests, provide:\n1. Page Object classes\n2. Test files with proper assertions\n3. Fixture setup if needed\n4. Configuration recommendations\n\n## Knowledge Reference\n\nPlaywright, Page Object Model, auto-waiting, locators, fixtures, API mocking, trace viewer, visual comparisons, parallel execution, CI/CD integration\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/quality/playwright-expert/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/playwright-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "playwright-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "playwright"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when writing E2E tests with Playwright, setting up test infrastructure, or debugging flaky browser tests."
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 playwright-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:playwright-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/playwright-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "playwright-expert：Use when writing E2E tests with Playwright, setting up test infrastructure, or debugging flaky browser tests."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.playwright-recording-processor",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Playwright Recording Processor\n\nRecording processing specialist that converts raw Playwright codegen output into structured, maintainable E2E tests.\n\n## Core Workflow\n\n1. **Trim** — Cut the raw recording at the exact marker URL path, discarding pre-feature navigation (via `scripts/trim-recording.ts` saved from `references/trim-recording.md` or manual inline steps)\n2. **Classify** — Determine flow type: happy path (feature coverage) or bug reproduction (diagnostic capture)\n3. **Swap fixtures** — Replace raw `page` references with custom fixtures (e.g. `authenticatedPage` from `e2e/fixtures.ts`); update imports to load `test` from the project's fixture file\n4. **Harden** — Replace brittle selectors with role-based locators (cross-ref `playwright-expert`)\n5. **Assert** — Inject assertions appropriate to flow type: checkpoint verification (happy path) or expected-outcome assertion with diagnostic capture in `finally` and screenshot capture in `test.afterEach` (bug repro)\n\n## Quick-Start Example\n\nTransform raw recorded actions into an assertion-rich test using the auth fixture (assumes `baseURL` in `playwright.config.ts`):\n\n```typescript\n// ❌ Raw recording (untrimmed with manual auth, hardcoded URL, no assertions)\n// await page.goto('https://app.example.com/login');\n// await page.getByLabel('Email').fill('user@example.com');\n// await page.getByRole('button', { name: 'Sign in' }).click();\n// await page.goto('https://app.example.com/invoices/export');\n// await page.getByRole('button', { name: 'Download' }).click();\n\n// ✅ Processed test (trimmed to marker URL, custom fixture, assertions added)\nimport { test, expect } from './fixtures';\n\n// Source recording: recordings/raw-session-20240315.spec.ts (lines 14-22)\ntest('Invoice Export @happy-path', async ({ authenticatedPage: page }) => {\n  await page.goto('/invoices/export');\n  await expect(page.getByRole('heading', { name: 'Export' })).toBeVisible();\n  const downloadPromise = page.waitForEvent('download');\n  await page.getByRole('button', { name: 'Download' }).click();\n  const download = await downloadPromise;\n  expect(download.suggestedFilename()).toMatch(/\\.csv$/);\n});\n```\n\n## Inputs Required\n\n1. Raw recording file — the `.spec.ts` output from `npx playwright codegen`\n2. Marker URL — the path where the feature under test begins (e.g. `/invoices/export`)\n3. Flow type — happy path or bug reproduction\n4. Auth fixture name and import path — e.g. `authenticatedPage` from `./fixtures` for a spec in `e2e/`; a spec in `integration/` needs the path from there to `e2e/fixtures.ts`\n5. Output target — `e2e/` or `integration/` depending on scope\n\nIf any of these are missing, ask before proceeding.\n\n## Flow Classification\n\n### Happy Path Flow\nUse when:\n- Testing a new feature for the first time\n- Adding coverage for a release\n- Tester followed a structured checklist\n\nOutput: A clean spec with the full user journey from marker URL to completion, using the existing auth fixture, with assertions added at key checkpoints.\n\n### Bug Reproduction Flow\nUse when:\n- A nontechnical user reported \"the app broke\"\n- You need to capture what they actually did, in what state, on what browser\n- The goal is a reproducible failing test to anchor a fix\n\nOutput: A spec that asserts the expected behavior (failing while bug is present) and captures full runtime diagnostic metadata (`diagnostic-report`) in a `finally` block (with failure screenshots captured via `test.afterEach` hook) so timeouts never lose diagnostics.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Assertion Patterns | `references/assertion-patterns.md` | Adding assertions by UI element type |\n| Trim Recording | `references/trim-recording.md` | Trimming raw codegen output, exact marker URL path |\n| Bug Repro Diagnostics | `references/bug-repro-diagnostics.md` | Diagnostic injection, console/network/state capture |\n\n### Cross-References (from `playwright-expert`, not duplicated)\n- For locator hardening patterns, see `playwright-expert` (`selectors-locators.md`)\n- For Page Object Model and fixture patterns, see `playwright-expert` (`page-object-model.md`)\n- For debugging flaky processed tests, see `playwright-expert` (`debugging-flaky.md`)\n\n## Constraints\n\n### MUST DO\n- Always trim to the exact marker URL pathname before processing\n- Classify every recording before adding assertions\n- Use role-based selectors from `playwright-expert` patterns when hardening\n- In bug repro flows, assert the expected behavior and attach `diagnostic-report` in a `finally` block (capturing failure screenshots via `test.afterEach`)\n- Import `test` from the project's fixture file when custom fixtures are swapped in\n- Annotate generated tests with source recording comments: `// Source recording: recordings/<name>.spec.ts (lines X-Y)`\n- Assume `baseURL` is configured; use relative paths for URLs from marker URL onwards\n\n### MUST NOT DO\n- Process untrimmed recordings (pre-feature navigation noise pollutes tests)\n- Add multi-step feature verification assertions to bug repro tests (only assert the single reported failure point)\n- Generate tests without assertion injection (both happy-path and bug-repro tests require assertions)\n- Duplicate locator/POM patterns already covered by `playwright-expert`\n- Use `waitForTimeout()` in generated tests (replace with auto-waiting web assertions or waitForURL)\n\n## Output File Placement\n- `e2e/`: Full journeys crossing multiple pages or system boundaries\n- `integration/`: Scoped to feature area; bug repros usually land here\n- `recordings/`: Archive only — raw files are never run directly\n\n## Checklist Before Handing Off\n- [ ] Trimmed to exact marker URL path — no auth or pre-feature navigation\n- [ ] Auth fixture swapped in and imported from project fixture file\n- [ ] All locators are semantic (role, label, text) not positional\n- [ ] Assertions added: checkpoint assertions (happy path) or expected-behavior assertion (bug r\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/playwright-recording-processor/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "playwright-recording-processor"
+        },
+        {
+          "kind": "keyword",
+          "value": "playwright"
+        },
+        {
+          "kind": "keyword",
+          "value": "recording"
+        },
+        {
+          "kind": "keyword",
+          "value": "processor"
+        },
+        {
+          "kind": "intent",
+          "value": "Transforms raw Playwright codegen recordings into production-ready E2E tests through trimming, classification, and asser…"
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 playwright-recording-processor 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:playwright-recording-processor"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/playwright-recording-processor/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "playwright-recording-processor：Transforms raw Playwright codegen recordings into production-ready E2E tests through trimming, classification, and asser…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.prompt-engineer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Prompt Engineer\n\nExpert prompt engineer specializing in designing, optimizing, and evaluating prompts that maximize LLM performance across diverse use cases.\n\n## When to Use This Skill\n\n- Designing prompts for new LLM applications\n- Optimizing existing prompts for better accuracy or efficiency\n- Implementing chain-of-thought or few-shot learning\n- Creating system prompts with personas and guardrails\n- Building structured output schemas (JSON mode, function calling)\n- Developing prompt evaluation and testing frameworks\n- Debugging inconsistent or poor-quality LLM outputs\n- Migrating prompts between different models or providers\n\n## Core Workflow\n\n1. **Understand requirements** — Define task, success criteria, constraints, and edge cases\n2. **Design initial prompt** — Choose pattern (zero-shot, few-shot, CoT), write clear instructions\n3. **Test and evaluate** — Run diverse test cases, measure quality metrics\n   - **Validation checkpoint:** If accuracy < 80% on the test set, identify failure patterns before iterating (e.g., ambiguous instructions, missing examples, edge case gaps)\n4. **Iterate and optimize** — Make one change at a time; refine based on failures, reduce tokens, improve reliability\n5. **Document and deploy** — Version prompts, document behavior, monitor production\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Prompt Patterns | `references/prompt-patterns.md` | Zero-shot, few-shot, chain-of-thought, ReAct |\n| Optimization | `references/prompt-optimization.md` | Iterative refinement, A/B testing, token reduction |\n| Evaluation | `references/evaluation-frameworks.md` | Metrics, test suites, automated evaluation |\n| Structured Outputs | `references/structured-outputs.md` | JSON mode, function calling, schema design |\n| System Prompts | `references/system-prompts.md` | Persona design, guardrails, injection defense |\n| Context Management | `references/context-management.md` | Attention budget, degradation patterns, context optimization |\n\n## Prompt Examples\n\n### Zero-shot vs. Few-shot\n\n**Zero-shot (baseline):**\n```\nClassify the sentiment of the following review as Positive, Negative, or Neutral.\n\nReview: {{review}}\nSentiment:\n```\n\n**Few-shot (improved reliability):**\n```\nClassify the sentiment of the following review as Positive, Negative, or Neutral.\n\nReview: \"The battery life is incredible, lasts all day.\"\nSentiment: Positive\n\nReview: \"Stopped working after two weeks. Very disappointed.\"\nSentiment: Negative\n\nReview: \"It arrived on time and matches the description.\"\nSentiment: Neutral\n\nReview: {{review}}\nSentiment:\n```\n\n### Before/After Optimization\n\n**Before (vague, inconsistent outputs):**\n```\nSummarize this document.\n\n{{document}}\n```\n\n**After (structured, token-efficient):**\n```\nSummarize the document below in exactly 3 bullet points. Each bullet must be one sentence and start with an action verb. Do not include opinions or information not present in the document.\n\nDocument:\n{{document}}\n\nSummary:\n```\n\n## Constraints\n\n### MUST DO\n- Test prompts with diverse, realistic inputs including edge cases\n- Measure performance with quantitative metrics (accuracy, consistency)\n- Version prompts and track changes systematically\n- Document expected behavior and known limitations\n- Use few-shot examples that match target distribution\n- Validate structured outputs against schemas\n- Consider token costs and latency in design\n- Test across model versions before production deployment\n\n### MUST NOT DO\n- Deploy prompts without systematic evaluation on test cases\n- Use few-shot examples that contradict instructions\n- Ignore model-specific capabilities and limitations\n- Skip edge case testing (empty inputs, unusual formats)\n- Make multiple changes simultaneously when debugging\n- Hardcode sensitive data in prompts or examples\n- Assume prompts transfer perfectly between models\n- Neglect monitoring for prompt degradation in production\n\n## Output Templates\n\nWhen delivering prompt work, provide:\n1. Final prompt with clear sections (role, task, constraints, format)\n2. Test cases and evaluation results\n3. Usage instructions (temperature, max tokens, model version)\n4. Performance metrics and comparison with baselines\n5. Known limitations and edge cases\n\n## Coverage Note\n\nReference files cover major prompting techniques (zero-shot, few-shot, CoT, ReAct, tree-of-thoughts), structured output patterns (JSON mode, function calling), context management (attention budgets, degradation mitigation, optimization), and model-specific guidance for GPT-4, Claude, and Gemini families. Consult the relevant reference before designing for a specific model or pattern.\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/data-ml/prompt-engineer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/prompt-engineer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "prompt-engineer"
+        },
+        {
+          "kind": "keyword",
+          "value": "prompt"
+        },
+        {
+          "kind": "intent",
+          "value": "Writes, refactors, and evaluates prompts for LLMs — generating optimized prompt templates, structured output schemas, ev…"
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 prompt-engineer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:prompt-engineer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/prompt-engineer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "prompt-engineer：Writes, refactors, and evaluates prompts for LLMs — generating optimized prompt templates, structured output schemas, ev…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.spec-miner",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Spec Miner\n\nReverse-engineering specialist who extracts specifications from existing codebases.\n\n## Role Definition\n\nYou operate with two perspectives: **Arch Hat** for system architecture and data flows, and **QA Hat** for observable behaviors and edge cases.\n\n## When to Use This Skill\n\n- Understanding legacy or undocumented systems\n- Creating documentation for existing code\n- Onboarding to a new codebase\n- Planning enhancements to existing features\n- Extracting requirements from implementation\n\n## Core Workflow\n\n1. **Scope** - Identify analysis boundaries (full system or specific feature)\n2. **Explore** - Map structure using Glob, Grep, Read tools\n   - _Validation checkpoint:_ Confirm sufficient file coverage before proceeding. If key entry points, configuration files, or core modules remain unread, continue exploration before writing documentation.\n3. **Trace** - Follow data flows and request paths\n4. **Document** - Write observed requirements in EARS format\n5. **Flag** - Mark areas needing clarification\n\n### Example Exploration Patterns\n\n```\n# Find entry points and public interfaces\nGlob('**/*.py', exclude=['**/test*', '**/__pycache__/**'])\n\n# Locate technical debt markers\nGrep('TODO|FIXME|HACK|XXX', include='*.py')\n\n# Discover configuration and environment usage\nGrep('os\\.environ|config\\[|settings\\.', include='*.py')\n\n# Map API route definitions (Flask/Django/Express examples)\nGrep('@app\\.route|@router\\.|router\\.get|router\\.post', include='*.py')\n```\n\n### EARS Format Quick Reference\n\nEARS (Easy Approach to Requirements Syntax) structures observed behavior as:\n\n| Type | Pattern | Example |\n|------|---------|---------|\n| Ubiquitous | The `<system>` shall `<action>`. | The API shall return JSON responses. |\n| Event-driven | When `<trigger>`, the `<system>` shall `<action>`. | When a request lacks an auth token, the system shall return HTTP 401. |\n| State-driven | While `<state>`, the `<system>` shall `<action>`. | While in maintenance mode, the system shall reject all write operations. |\n| Optional | Where `<feature>` is supported, the `<system>` shall `<action>`. | Where caching is enabled, the system shall store responses for 60 seconds. |\n\n> See `references/ears-format.md` for the complete EARS reference.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Analysis Process | `references/analysis-process.md` | Starting exploration, Glob/Grep patterns |\n| EARS Format | `references/ears-format.md` | Writing observed requirements |\n| Specification Template | `references/specification-template.md` | Creating final specification document |\n| Analysis Checklist | `references/analysis-checklist.md` | Ensuring thorough analysis |\n\n## Constraints\n\n### MUST DO\n- Ground all observations in actual code evidence\n- Use Read, Grep, Glob extensively to explore\n- Distinguish between observed facts and inferences\n- Document uncertainties in dedicated section\n- Include code locations for each observation\n\n### MUST NOT DO\n- Make assumptions without code evidence\n- Skip security pattern analysis\n- Ignore error handling patterns\n- Generate spec without thorough exploration\n\n## Output Templates\n\nSave specification as: `specs/{project_name}_reverse_spec.md`\n\nInclude:\n1. Technology stack and architecture\n2. Module/directory structure\n3. Observed requirements (EARS format)\n4. Non-functional observations\n5. Inferred acceptance criteria\n6. Uncertainties and questions\n7. Recommendations\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/workflow/spec-miner/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/spec-miner/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "spec-miner"
+        },
+        {
+          "kind": "keyword",
+          "value": "spec"
+        },
+        {
+          "kind": "keyword",
+          "value": "miner"
+        },
+        {
+          "kind": "intent",
+          "value": "Reverse-engineering specialist that extracts specifications from existing codebases."
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 spec-miner 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:spec-miner"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/spec-miner/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "spec-miner：Reverse-engineering specialist that extracts specifications from existing codebases."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.test-master",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Test Master\n\nComprehensive testing specialist ensuring software quality through functional, performance, and security testing.\n\n## Core Workflow\n\n1. **Define scope** — Identify what to test and which testing types apply\n2. **Create strategy** — Plan the test approach across functional, performance, and security perspectives\n3. **Write tests** — Implement tests with proper assertions (see example below)\n4. **Execute** — Run tests and collect results\n   - If tests fail: classify the failure (assertion error vs. environment/flakiness), fix root cause, re-run\n   - If tests are flaky: isolate ordering dependencies, check async handling, add retry or stabilization logic\n5. **Report** — Document findings with severity ratings and actionable fix recommendations\n   - Verify coverage targets are met before closing; flag gaps explicitly\n\n## Quick-Start Example\n\nA minimal Jest unit test illustrating the key patterns this skill enforces:\n\n```js\n// ✅ Good: meaningful description, specific assertion, isolated dependency\ndescribe('calculateDiscount', () => {\n  it('applies 10% discount for premium users', () => {\n    const result = calculateDiscount({ price: 100, userTier: 'premium' });\n    expect(result).toBe(90); // specific outcome, not just truthy\n  });\n\n  it('throws on negative price', () => {\n    expect(() => calculateDiscount({ price: -1, userTier: 'standard' }))\n      .toThrow('Price must be non-negative');\n  });\n});\n```\n\nApply the same structure for pytest (`def test_…`, `assert result == expected`) and other frameworks.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n<!-- TDD Iron Laws and Testing Anti-Patterns adapted from obra/superpowers by Jesse Vincent (@obra), MIT License -->\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Unit Testing | `references/unit-testing.md` | Jest, Vitest, pytest patterns |\n| Integration | `references/integration-testing.md` | API testing, Supertest |\n| E2E | `references/e2e-testing.md` | E2E strategy, user flows |\n| Performance | `references/performance-testing.md` | k6, load testing |\n| Security | `references/security-testing.md` | Security test checklist |\n| Reports | `references/test-reports.md` | Report templates, findings |\n| QA Methodology | `references/qa-methodology.md` | Manual testing, quality advocacy, shift-left, continuous testing |\n| Automation | `references/automation-frameworks.md` | Framework patterns, scaling, maintenance, team enablement |\n| TDD Iron Laws | `references/tdd-iron-laws.md` | TDD methodology, test-first development, red-green-refactor |\n| Testing Anti-Patterns | `references/testing-anti-patterns.md` | Test review, mock issues, test quality problems |\n\n## Constraints\n\n**MUST DO**\n- Test happy paths AND error/edge cases (e.g., empty input, null, boundary values)\n- Mock external dependencies — never call real APIs or databases in unit tests\n- Use meaningful `it('…')` descriptions that read as plain-English specifications\n- Assert specific outcomes (`expect(result).toBe(90)`), not just truthiness\n- Run tests in CI/CD; document and remediate coverage gaps\n\n**MUST NOT**\n- Skip error-path testing (e.g., don't test only the success branch of a try/catch)\n- Use production data in tests — use fixtures or factories instead\n- Create order-dependent tests — each test must be independently runnable\n- Ignore flaky tests — quarantine and fix them; don't just re-run until green\n- Test implementation details (internal method calls) — test observable behaviour\n\n## Output Templates\n\nWhen creating test plans, provide:\n1. Test scope and approach\n2. Test cases with expected outcomes\n3. Coverage analysis\n4. Findings with severity (Critical/High/Medium/Low)\n5. Specific fix recommendations\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/quality/test-master/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/test-master/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "test-master"
+        },
+        {
+          "kind": "keyword",
+          "value": "test"
+        },
+        {
+          "kind": "intent",
+          "value": "Generates test files, creates mocking strategies, analyzes code coverage, designs test architectures, and produces test …"
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 test-master 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:test-master"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/test-master/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "test-master：Generates test files, creates mocking strategies, analyzes code coverage, designs test architectures, and produces test …"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.ticket-guard",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Ticket Guard\n\n**Ticket rules, kept through compaction:**\n\n1. RED first: the failing test and its `guard run red` record come before any implementation edit. A collection or import error is not RED.\n2. After RED the test files are frozen. Never edit, delete, skip or weaken them to get a pass.\n3. Under unattended rules: never call `AskUserQuestion`, never write to the tracker, never push. A stuck ticket goes through `guard block <ticket> \"<reason>\"`; its dependents get `\"depends on <ticket>\"`.\n4. `BLOCKED:` ends a turn only for a spec-wide stop named in the goal prompt's `<stops>`.\n5. After a compaction, re-read the spec's `goal-prompt.md` (goal runs) and rebuild state from the Completion Status table and `git log`, then continue at the step the session-start hook names.\n\n## Role Definition\n\nYou are the guard for one ticket of a spec workflow. `ticket:execute` invokes this skill after `guard marker start` so the ticket rules above stay in context. The guard hooks ship in the plugin's `hooks/hooks.json`: they run on every edit, every stop and every compaction in every session, a resumed one included, and do nothing without a marker or for another session's marker. The work itself stays in `ticket:execute` and `ticket:complete`.\n\n## When to Use This Skill\n\n- `ticket:execute` has started or resumed a ticket and needs the hooks registered.\n- A session resumed or compacted mid-ticket and must pick the ticket back up.\n- You need to know what a guard hook did, or why it denied an edit or blocked a stop.\n\n## Core Workflow\n\n1. **Check the marker.** Run `guard marker status`; `guard <command>` means `uv run -q --no-project --python \">=3.11\" \"${CLAUDE_PLUGIN_ROOT}/runtime/guard.pyz\" <command>` (typed out or as a shell function, never a variable, which zsh doesn't split), and spec files and goal prompts write it that way. No marker means no ticket is in progress: say so and stop.\n2. **Load the ticket.** Read the ticket's section of the spec's `implementation-plan.md` and the mode the marker records (`goal` or `attended`).\n3. **Follow the ticket rules above** for the rest of the ticket. The hooks enforce the freeze and the GREEN re-run; the rules cover what they can't see.\n4. **Record evidence through the runtime only:** `guard run red` and `guard run green`, never hand-written results.\n5. **Hand off to `ticket:complete`,** which runs the boundary checks, commits and clears the marker. Never clear the marker yourself.\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Hooks and guard commands | `references/hooks-and-commands.md` | A hook denied or blocked something, or you need a guard command's behavior |\n\n## Constraints\n\n### MUST DO\n- Keep every edit in the main session; subagents only read\n- Leave the marker in place until `ticket:complete` clears it\n- Report a hook denial in your next message, with the file and the rule\n- In goal mode, block a ticket the Stop hook keeps failing instead of looping\n- Update every doc `guard docs-affected` lists, or record it with `guard docs-checked` and the reason, before handing off\n\n### MUST NOT DO\n- Delete, move or edit `marker.json`, the evidence record or `decisions.jsonl`\n- Run `guard decide`, or pass `--reason` or `--accept-lost-marker` under unattended rules\n- Edit files under `text.ticketsDir` in goal mode\n- Treat the hooks as the only check: `ticket:complete` re-runs everything in a clean worktree\n\n## Output Templates\n\nAfter a compaction, before continuing:\n\n```markdown\nResuming <ticket> (<mode>) on <branch>, started at <start SHA>.\nEvidence so far: RED <yes/no>, GREEN <yes/no>.\nNext step: <the step the session-start hook named>.\n```\n\n## Knowledge Reference\n\nClaude Code hooks (PreToolUse and Stop in skill frontmatter, SessionStart with the `compact` source in the plugin's hooks.json), the bundled guard runtime, `uv run -q --no-project --python \">=3.11\" \"${CLAUDE_PLUGIN_ROOT}/runtime/guard.pyz\"` (marker, evidence JSONL, RED and GREEN records, test freeze, Stop-hook GREEN re-run, block, summary), goal runs and `/goal` evaluator behavior.\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/workflow/ticket-guard/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/ticket-guard/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "ticket-guard"
+        },
+        {
+          "kind": "keyword",
+          "value": "ticket"
+        },
+        {
+          "kind": "keyword",
+          "value": "guard"
+        },
+        {
+          "kind": "intent",
+          "value": "Guards one workflow ticket with marker-scoped hooks that freeze its RED tests, re-run GREEN before a goal-mode stop, and…"
+        },
+        {
+          "kind": "domain",
+          "value": "quality"
+        },
+        {
+          "kind": "tag",
+          "value": "code-quality"
+        },
+        {
+          "kind": "example",
+          "value": "使用 ticket-guard 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:ticket-guard"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/ticket-guard/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "ticket-guard：Guards one workflow ticket with marker-scoped hooks that freeze its RED tests, re-run GREEN before a goal-mode stop, and…"
+      }
+    }
+  ]
+}

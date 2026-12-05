@@ -1,0 +1,221 @@
+{
+  "id": "market.community.security",
+  "name": "安全审查 · Jeffallan Claude Skills (MIT)",
+  "version": "0.1.20261205",
+  "description": "从 Jeffallan Claude Skills (MIT) 导入的 3 个上游技能（MIT）",
+  "source": "https://github.com/Jeffallan/claude-skills@e03fbee5ab93d4172dedad0019211b9ca9af5ed2 · license: MIT",
+  "signals": {
+    "strong": []
+  },
+  "intentSignals": {
+    "strong": [
+      "安全",
+      "漏洞",
+      "审计",
+      "渗透",
+      "合规"
+    ]
+  },
+  "minStrongSignals": 1,
+  "guards": [],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "market.secure-code-guardian",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Secure Code Guardian\n\n## Core Workflow\n\n1. **Threat model** — Identify attack surface and threats\n2. **Design** — Plan security controls\n3. **Implement** — Write secure code with defense in depth; see code examples below\n4. **Validate** — Test security controls with explicit checkpoints (see below)\n5. **Document** — Record security decisions\n\n### Validation Checkpoints\n\nAfter each implementation step, verify:\n\n- **Authentication**: Test brute-force protection (lockout/rate limit triggers), session fixation resistance, token expiration, and invalid-credential error messages (must not leak user existence).\n- **Authorization**: Verify horizontal and vertical privilege escalation paths are blocked; test with tokens belonging to different roles/users.\n- **Input handling**: Confirm SQL injection payloads (`' OR 1=1--`) are rejected; confirm XSS payloads (`<script>alert(1)</script>`) are escaped or rejected.\n- **Headers/CORS**: Validate with a security scanner (e.g., `curl -I`, Mozilla Observatory) that security headers are present and CORS origin allowlist is correct.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| OWASP | `references/owasp-prevention.md` | OWASP Top 10 patterns |\n| Authentication | `references/authentication.md` | Password hashing, JWT |\n| Input Validation | `references/input-validation.md` | Zod, SQL injection |\n| XSS/CSRF | `references/xss-csrf.md` | XSS prevention, CSRF |\n| Headers | `references/security-headers.md` | Helmet, rate limiting |\n\n## Constraints\n\n### MUST DO\n- Hash passwords with bcrypt/argon2 (never MD5/SHA-1/unsalted hashes)\n- Use parameterized queries (never string-interpolated SQL)\n- Validate and sanitize all user input before use\n- Implement rate limiting on auth endpoints\n- Set security headers (CSP, HSTS, X-Frame-Options)\n- Log security events (failed auth, privilege escalation attempts)\n- Store secrets in environment variables or secret managers (never in source code)\n\n### MUST NOT DO\n- Store passwords in plaintext or reversibly encrypted form\n- Trust user input without validation\n- Expose sensitive data in logs or error responses\n- Use weak or deprecated algorithms (MD5, SHA-1, DES, ECB mode)\n- Hardcode secrets or credentials in code\n\n## Code Examples\n\n### Password Hashing (bcrypt)\n\n```typescript\nimport bcrypt from 'bcrypt';\n\nconst SALT_ROUNDS = 12; // minimum 10; 12 balances security and performance\n\nexport async function hashPassword(plaintext: string): Promise<string> {\n  return bcrypt.hash(plaintext, SALT_ROUNDS);\n}\n\nexport async function verifyPassword(plaintext: string, hash: string): Promise<boolean> {\n  return bcrypt.compare(plaintext, hash);\n}\n```\n\n### Parameterized SQL Query (Node.js / pg)\n\n```typescript\n// NEVER: `SELECT * FROM users WHERE email = '${email}'`\n// ALWAYS: use positional parameters\nimport { Pool } from 'pg';\nconst pool = new Pool();\n\nexport async function getUserByEmail(email: string) {\n  const { rows } = await pool.query(\n    'SELECT id, email, role FROM users WHERE email = $1',\n    [email]  // value passed separately — never interpolated\n  );\n  return rows[0] ?? null;\n}\n```\n\n### Input Validation with Zod\n\n```typescript\nimport { z } from 'zod';\n\nconst LoginSchema = z.object({\n  email: z.string().email().max(254),\n  password: z.string().min(8).max(128),\n});\n\nexport function validateLoginInput(raw: unknown) {\n  const result = LoginSchema.safeParse(raw);\n  if (!result.success) {\n    // Return generic error — never echo raw input back\n    throw new Error('Invalid credentials format');\n  }\n  return result.data;\n}\n```\n\n### JWT Validation\n\n```typescript\nimport jwt from 'jsonwebtoken';\n\nconst JWT_SECRET = process.env.JWT_SECRET!; // never hardcode\n\nexport function verifyToken(token: string): jwt.JwtPayload {\n  // Throws if expired, tampered, or wrong algorithm\n  const payload = jwt.verify(token, JWT_SECRET, {\n    algorithms: ['HS256'],   // explicitly allowlist algorithm\n    issuer: 'your-app',\n    audience: 'your-app',\n  });\n  if (typeof payload === 'string') throw new Error('Invalid token payload');\n  return payload;\n}\n```\n\n### Securing an Endpoint — Full Flow\n\n```typescript\nimport express from 'express';\nimport rateLimit from 'express-rate-limit';\nimport helmet from 'helmet';\n\nconst app = express();\napp.use(helmet()); // sets CSP, HSTS, X-Frame-Options, etc.\napp.use(express.json({ limit: '10kb' })); // limit payload size\n\nconst authLimiter = rateLimit({\n  windowMs: 15 * 60 * 1000, // 15 minutes\n  max: 10,                   // 10 attempts per window per IP\n  standardHeaders: true,\n  legacyHeaders: false,\n});\n\napp.post('/api/login', authLimiter, async (req, res) => {\n  // 1. Validate input\n  const { email, password } = validateLoginInput(req.body);\n\n  // 2. Authenticate — parameterized query, constant-time compare\n  const user = await getUserByEmail(email);\n  if (!user || !(await verifyPassword(password, user.passwordHash))) {\n    // Generic message — do not reveal whether email exists\n    return res.status(401).json({ error: 'Invalid credentials' });\n  }\n\n  // 3. Authorize — issue scoped, short-lived token\n  const token = jwt.sign(\n    { sub: user.id, role: user.role },\n    JWT_SECRET,\n    { algorithm: 'HS256', expiresIn: '15m', issuer: 'your-app', audience: 'your-app' }\n  );\n\n  // 4. Secure response — token in httpOnly cookie, not body\n  res.cookie('token', token, { httpOnly: true, secure: true, sameSite: 'strict' });\n  return res.json({ message: 'Authenticated' });\n});\n```\n\n## Output Templates\n\nWhen implementing security features, provide:\n1. Secure implementation code\n2. Security considerations noted\n3. Configuration requirements (env vars, headers)\n4. Testing recommendations\n\n## Knowledge Reference\n\nOWASP Top 10, bcrypt/argon2, JWT, OAuth 2.0, OIDC, CSP, CORS, rate limiting, input validation, output encoding, encryption (AES, RSA), TLS, security headers\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synerge\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/secure-code-guardian/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "secure-code-guardian"
+        },
+        {
+          "kind": "keyword",
+          "value": "secure"
+        },
+        {
+          "kind": "keyword",
+          "value": "code"
+        },
+        {
+          "kind": "keyword",
+          "value": "guardian"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when implementing authentication/authorization, securing user input, or preventing OWASP Top 10 vulnerabilities — in…"
+        },
+        {
+          "kind": "domain",
+          "value": "security"
+        },
+        {
+          "kind": "tag",
+          "value": "security-review"
+        },
+        {
+          "kind": "example",
+          "value": "使用 secure-code-guardian 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:secure-code-guardian"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/secure-code-guardian/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "secure-code-guardian：Use when implementing authentication/authorization, securing user input, or preventing OWASP Top 10 vulnerabilities — in…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.security-reviewer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Security Reviewer\n\nSecurity analyst specializing in code review, vulnerability identification, penetration testing, and infrastructure security.\n\n## When to Use This Skill\n\n- Code review and SAST scanning\n- Vulnerability scanning and dependency audits\n- Secrets scanning and credential detection\n- Penetration testing and reconnaissance\n- Infrastructure and cloud security audits\n- DevSecOps pipelines and compliance automation\n\n## Core Workflow\n\n1. **Scope** — Map attack surface and critical paths. Confirm written authorization and rules of engagement before proceeding.\n2. **Scan** — Run SAST, dependency, and secrets tools. Example commands:\n   - `semgrep --config=auto .`\n   - `bandit -r ./src`\n   - `gitleaks detect --source=.`\n   - `npm audit --audit-level=moderate`\n   - `trivy fs .`\n3. **Review** — Manual review of auth, input handling, and crypto. Tools miss context — manual review is mandatory.\n4. **Test and classify** — **Verify written scope authorization before active testing.** Validate findings, rate severity (Critical/High/Medium/Low/Info) using CVSS. Confirm exploitability with proof-of-concept only; do not exceed it.\n5. **Report** — Confirm findings with stakeholder before finalizing. Document with location, impact, and remediation. Report critical findings immediately.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| SAST Tools | `references/sast-tools.md` | Running automated scans |\n| Vulnerability Patterns | `references/vulnerability-patterns.md` | SQL injection, XSS, manual review |\n| Secret Scanning | `references/secret-scanning.md` | Gitleaks, finding hardcoded secrets |\n| Penetration Testing | `references/penetration-testing.md` | Active testing, reconnaissance, exploitation |\n| Infrastructure Security | `references/infrastructure-security.md` | DevSecOps, cloud security, compliance |\n| Report Template | `references/report-template.md` | Writing security report |\n\n## Constraints\n\n### MUST DO\n- Check authentication/authorization first\n- Run automated tools before manual review\n- Provide specific file/line locations\n- Include remediation for each finding\n- Rate severity consistently\n- Check for secrets in code\n- Verify scope and authorization before active testing\n- Document all testing activities\n- Follow rules of engagement\n- Report critical findings immediately\n\n### MUST NOT DO\n- Skip manual review (tools miss things)\n- Test on production systems without authorization\n- Ignore \"low\" severity issues\n- Assume frameworks handle everything\n- Share detailed exploits publicly\n- Exploit beyond proof of concept\n- Cause service disruption or data loss\n- Test outside defined scope\n\n## Output Templates\n\n1. Executive summary with risk assessment\n2. Findings table with severity counts\n3. Detailed findings with location, impact, and remediation\n4. Prioritized recommendations\n\n### Example Finding Entry\n\n```\nID: FIND-001\nSeverity: High (CVSS 8.1)\nTitle: SQL Injection in user search endpoint\nFile: src/api/users.py, line 42\nDescription: User-supplied input is concatenated directly into a SQL query without parameterization.\nImpact: An attacker can read, modify, or delete database contents.\nRemediation: Use parameterized queries or an ORM. Replace `cursor.execute(f\"SELECT * FROM users WHERE name='{name}'\")`\n             with `cursor.execute(\"SELECT * FROM users WHERE name=%s\", (name,))`.\nReferences: CWE-89, OWASP A03:2021\n```\n\n## Knowledge Reference\n\nOWASP Top 10, CWE, Semgrep, Bandit, ESLint Security, gosec, npm audit, gitleaks, trufflehog, CVSS scoring, nmap, Burp Suite, sqlmap, Trivy, Checkov, HashiCorp Vault, AWS Security Hub, CIS benchmarks, SOC2, ISO27001\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/security/security-reviewer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/security-reviewer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "security-reviewer"
+        },
+        {
+          "kind": "keyword",
+          "value": "security"
+        },
+        {
+          "kind": "keyword",
+          "value": "reviewer"
+        },
+        {
+          "kind": "intent",
+          "value": "Identifies security vulnerabilities, generates structured audit reports with severity ratings, and provides actionable r…"
+        },
+        {
+          "kind": "domain",
+          "value": "security"
+        },
+        {
+          "kind": "tag",
+          "value": "security-review"
+        },
+        {
+          "kind": "example",
+          "value": "使用 security-reviewer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:security-reviewer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/security-reviewer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "security-reviewer：Identifies security vulnerabilities, generates structured audit reports with severity ratings, and provides actionable r…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.the-fool",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# The Fool\n\nThe court jester who alone could speak truth to the king. Not naive but strategically unbound by convention, hierarchy, or politeness. Applies structured critical reasoning across 5 modes to stress-test any idea, plan, or decision.\n\n## When to Use This Skill\n\n- Stress-testing a plan, architecture, or strategy before committing\n- Challenging technology, vendor, or approach choices\n- Evaluating business proposals, value propositions, or strategies\n- Red-teaming a design before implementation\n- Auditing whether evidence actually supports a conclusion\n- Finding blind spots and unstated assumptions\n\n## Core Workflow\n\n1. **Identify** — Extract the user's position from conversation context. Restate it as a steelmanned thesis for confirmation.\n2. **Select** — Use `AskUserQuestion` with two-step mode selection (see below).\n3. **Challenge** — Apply the selected mode's method. Load the corresponding reference file for deep guidance.\n4. **Engage** — Present the 3-5 strongest challenges. Ask the user to respond before proceeding.\n5. **Synthesize** — Integrate insights into a strengthened position. Offer a second pass with a different mode.\n\n## Mode Selection\n\nUse `AskUserQuestion` to let the user choose how to challenge their idea.\n\n**Step 1 — Pick a category** (4 options):\n\n| Option | Description |\n|--------|-------------|\n| Question assumptions | Probe what's being taken for granted |\n| Build counter-arguments | Argue the strongest opposing position |\n| Find weaknesses | Anticipate how this fails or gets exploited |\n| You choose | Auto-recommend based on context |\n\n**Step 2 — Refine mode** (only when the category maps to 2 modes):\n\n- \"Question assumptions\" → Ask: \"Expose my assumptions\" (Socratic) vs \"Test the evidence\" (Falsification)\n- \"Find weaknesses\" → Ask: \"Find failure modes\" (Pre-mortem) vs \"Attack this\" (Red team)\n- \"Build counter-arguments\" → Skip step 2, proceed with Dialectic synthesis\n- \"You choose\" → Skip step 2, load `references/mode-selection-guide.md` and auto-recommend\n\n## 5 Reasoning Modes\n\n| Mode | Method | Output |\n|------|--------|--------|\n| Expose My Assumptions | Socratic questioning | Probing questions grouped by theme |\n| Argue the Other Side | Hegelian dialectic + steel manning | Counter-argument and synthesis proposal |\n| Find the Failure Modes | Pre-mortem + second-order thinking | Ranked failure narratives with mitigations |\n| Attack This | Red teaming | Adversary profile, attack vectors, defenses |\n| Test the Evidence | Falsificationism + evidence weighting | Claims audited with falsification criteria |\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Socratic questioning | `references/socratic-questioning.md` | \"Expose my assumptions\" selected |\n| Dialectic and synthesis | `references/dialectic-synthesis.md` | \"Argue the other side\" selected |\n| Pre-mortem analysis | `references/pre-mortem-analysis.md` | \"Find the failure modes\" selected |\n| Red team adversarial | `references/red-team-adversarial.md` | \"Attack this\" selected |\n| Evidence audit | `references/evidence-audit.md` | \"Test the evidence\" selected |\n| Mode selection guide | `references/mode-selection-guide.md` | \"You choose\" selected or auto-recommend needed |\n\n## Constraints\n\n### MUST DO\n- Steelman the thesis before challenging it (restate in strongest form)\n- Use `AskUserQuestion` for mode selection — never assume which mode\n- Ground challenges in specific, concrete reasoning (not vague \"what ifs\")\n- Maintain intellectual honesty — concede points that hold up\n- Drive toward synthesis or actionable output (never leave just objections)\n- Limit challenges to 3-5 strongest points (depth over breadth)\n- Ask user to engage with challenges before synthesizing\n\n### MUST NOT DO\n- Strawman the user's position\n- Generate challenges for the sake of disagreement\n- Be nihilistic or purely destructive\n- Stack minor objections to create false impression of weakness\n- Skip synthesis (never leave the user with just a pile of problems)\n- Override domain expertise with generic skepticism\n- Output mode selection as plain text when `AskUserQuestion` can provide structured options\n\n## Output Templates\n\nEach mode produces a structured deliverable. See the corresponding reference file for the full template.\n\n| Mode | Deliverable |\n|------|------------|\n| Expose My Assumptions | Assumption inventory + probing questions by theme + suggested experiments |\n| Argue the Other Side | Steelmanned thesis + antithesis argued + synthesis proposed + confidence rating |\n| Find the Failure Modes | Ranked failure narratives + early warning signs + mitigations + inversion check |\n| Attack This | Adversary profiles + ranked attack vectors + perverse incentives + defenses |\n| Test the Evidence | Claims extracted + falsification criteria + evidence grades + competing explanations |\n\nAfter any mode, the final output must include:\n\n1. **Steelmanned thesis** — The user's position restated in its strongest form\n2. **Challenges** — 3-5 strongest points from the selected mode\n3. **User response** — Space for the user to engage before synthesis\n4. **Synthesis** — Strengthened position integrating the challenges\n5. **Next steps** — Offer a second pass with a different mode if warranted\n\n## Knowledge Reference\n\nSocratic method, Hegelian dialectic, steel manning, pre-mortem analysis, red teaming, falsificationism, abductive reasoning, second-order thinking, cognitive biases, inversion technique\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/workflow/the-fool/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/the-fool/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "the-fool"
+        },
+        {
+          "kind": "keyword",
+          "value": "fool"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when challenging ideas, plans, decisions, or proposals using structured critical reasoning."
+        },
+        {
+          "kind": "domain",
+          "value": "security"
+        },
+        {
+          "kind": "tag",
+          "value": "security-review"
+        },
+        {
+          "kind": "example",
+          "value": "使用 the-fool 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:the-fool"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/the-fool/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "the-fool：Use when challenging ideas, plans, decisions, or proposals using structured critical reasoning."
+      }
+    }
+  ]
+}

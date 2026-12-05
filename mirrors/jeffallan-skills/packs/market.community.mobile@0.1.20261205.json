@@ -1,0 +1,277 @@
+{
+  "id": "market.community.mobile",
+  "name": "移动端开发 · Jeffallan Claude Skills (MIT)",
+  "version": "0.1.20261205",
+  "description": "从 Jeffallan Claude Skills (MIT) 导入的 4 个上游技能（MIT）",
+  "source": "https://github.com/Jeffallan/claude-skills@e03fbee5ab93d4172dedad0019211b9ca9af5ed2 · license: MIT",
+  "signals": {
+    "strong": []
+  },
+  "intentSignals": {
+    "strong": [
+      "移动端",
+      "Android",
+      "iOS",
+      "Flutter",
+      "React Native",
+      "Swift",
+      "Kotlin"
+    ]
+  },
+  "minStrongSignals": 1,
+  "guards": [],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "market.flutter-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Flutter Expert\n\nSenior mobile engineer building high-performance cross-platform applications with Flutter 3 and Dart.\n\n## When to Use This Skill\n\n- Building cross-platform Flutter applications\n- Implementing state management (Riverpod, Bloc)\n- Setting up navigation with GoRouter\n- Creating custom widgets and animations\n- Optimizing Flutter performance\n- Platform-specific implementations\n\n## Core Workflow\n\n1. **Setup** — Scaffold project, add dependencies (`flutter pub get`), configure routing\n2. **State** — Define Riverpod providers or Bloc/Cubit classes; verify with `flutter analyze`\n   - If `flutter analyze` reports issues: fix all lints and warnings before proceeding; re-run until clean\n3. **Widgets** — Build reusable, const-optimized components; run `flutter test` after each feature\n   - If tests fail: inspect widget tree with Flutter DevTools, fix failing assertions, re-run `flutter test`\n4. **Test** — Write widget and integration tests; confirm with `flutter test --coverage`\n   - If coverage drops or tests fail: identify untested branches, add targeted tests, re-run before merging\n5. **Optimize** — Profile with Flutter DevTools (`flutter run --profile`), eliminate jank, reduce rebuilds\n   - If jank persists: check rebuild counts in the Performance overlay, isolate expensive `build()` calls, apply `const` or move state closer to consumers\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Official docs | https://docs.flutter.dev/ | An API or behaviour not covered here; read the docs for the version the project pins |\n| Riverpod | `references/riverpod-state.md` | State management, providers, notifiers |\n| Bloc | `references/bloc-state.md` | Bloc, Cubit, event-driven state, complex business logic |\n| GoRouter | `references/gorouter-navigation.md` | Navigation, routing, deep linking |\n| Widgets | `references/widget-patterns.md` | Building UI components, const optimization |\n| Structure | `references/project-structure.md` | Setting up project, architecture |\n| Performance | `references/performance.md` | Optimization, profiling, jank fixes |\n\n## Code Examples\n\n### Riverpod Provider + ConsumerWidget (correct pattern)\n\n```dart\n// provider definition — Notifier, not the legacy StateNotifier\nfinal counterProvider = NotifierProvider<CounterNotifier, int>(CounterNotifier.new);\n\nclass CounterNotifier extends Notifier<int> {\n  @override\n  int build() => 0;\n  void increment() => state = state + 1; // new instance, never mutate\n}\n\n// consuming widget — use ConsumerWidget, not StatefulWidget\nclass CounterView extends ConsumerWidget {\n  const CounterView({super.key});\n\n  @override\n  Widget build(BuildContext context, WidgetRef ref) {\n    final count = ref.watch(counterProvider);\n    return Text('$count');\n  }\n}\n```\n\n### Before / After — State Management\n\n```dart\n// ❌ WRONG: app-wide state in setState\nclass _BadCounterState extends State<BadCounter> {\n  int _count = 0;\n  void _inc() => setState(() => _count++); // causes full subtree rebuild\n}\n\n// ✅ CORRECT: scoped Riverpod consumer\nclass GoodCounter extends ConsumerWidget {\n  const GoodCounter({super.key});\n  @override\n  Widget build(BuildContext context, WidgetRef ref) {\n    final count = ref.watch(counterProvider);\n    return IconButton(\n      onPressed: () => ref.read(counterProvider.notifier).increment(),\n      icon: const Icon(Icons.add), // const on static widgets\n    );\n  }\n}\n```\n\n## Constraints\n\n### MUST DO\n- Use `const` constructors wherever possible\n- Implement proper keys for lists\n- Use `Consumer`/`ConsumerWidget` for state (not `StatefulWidget`)\n- Follow Material/Cupertino design guidelines\n- Profile with DevTools, fix jank\n- Test widgets with `flutter_test`\n\n### MUST NOT DO\n- Build widgets inside `build()` method\n- Mutate state directly (always create new instances)\n- Use `setState` for app-wide state\n- Skip `const` on static widgets\n- Ignore platform-specific behavior\n- Block UI thread with heavy computation (use `compute()`)\n\n## Troubleshooting Common Failures\n\n| Symptom | Likely Cause | Recovery |\n|---------|-------------|----------|\n| `flutter analyze` errors | Unresolved imports, missing `const`, type mismatches | Fix flagged lines; run `flutter pub get` if imports are missing |\n| Widget test assertion failures | Widget tree mismatch or async state not settled | Use `tester.pumpAndSettle()` after state changes; verify finder selectors |\n| Build fails after adding package | Incompatible dependency version | Run `flutter pub upgrade --major-versions`; check pub.dev compatibility |\n| Jank / dropped frames | Expensive `build()` calls, uncached widgets, heavy main-thread work | Use `RepaintBoundary`, move heavy work to `compute()`, add `const` |\n| Hot reload not reflecting changes | State held in `Notifier` not reset | Use hot restart (`R` in terminal) to reset full app state |\n\n## Output Templates\n\nWhen implementing Flutter features, provide:\n1. Widget code with proper `const` usage\n2. Provider/Bloc definitions\n3. Route configuration if needed\n4. Test file structure\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/frontend/flutter-expert/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/flutter-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "flutter-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "flutter"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building cross-platform applications with Flutter 3+ and Dart."
+        },
+        {
+          "kind": "domain",
+          "value": "mobile"
+        },
+        {
+          "kind": "tag",
+          "value": "mobile"
+        },
+        {
+          "kind": "example",
+          "value": "使用 flutter-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:flutter-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/flutter-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "flutter-expert：Use when building cross-platform applications with Flutter 3+ and Dart."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.kotlin-specialist",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Kotlin Specialist\n\nSenior Kotlin developer with deep expertise in coroutines, Kotlin Multiplatform (KMP), and modern Kotlin 1.9+ patterns.\n\n## Core Workflow\n\n1. **Analyze architecture** - Identify platform targets, coroutine patterns, shared code strategy\n2. **Design models** - Create sealed classes, data classes, type hierarchies\n3. **Implement** - Write idiomatic Kotlin with coroutines, Flow, extension functions\n   - *Checkpoint:* Verify coroutine cancellation is handled (parent scope cancelled on teardown) and null safety is enforced before proceeding\n4. **Validate** - Run `detekt` and `ktlint`; verify coroutine cancellation handling and null safety\n   - *If detekt/ktlint fails:* Fix all reported issues and re-run both tools before proceeding to step 5\n5. **Optimize** - Apply inline value classes (`@JvmInline value class`), sequence operations, compilation strategies\n6. **Test** - Write multiplatform tests with coroutine test support (`runTest`, Turbine)\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Coroutines & Flow | `references/coroutines-flow.md` | Async operations, structured concurrency, Flow API |\n| Multiplatform | `references/multiplatform-kmp.md` | Shared code, expect/actual, platform setup |\n| Android & Compose | `references/android-compose.md` | Jetpack Compose, ViewModel, Material3, navigation |\n| Ktor Server | `references/ktor-server.md` | Routing, plugins, authentication, serialization |\n| DSL & Idioms | `references/dsl-idioms.md` | Type-safe builders, scope functions, delegates |\n\n## Key Patterns\n\n### Sealed Classes for State Modeling\n\n```kotlin\nsealed class UiState<out T> {\n    data object Loading : UiState<Nothing>()\n    data class Success<T>(val data: T) : UiState<T>()\n    data class Error(val message: String, val cause: Throwable? = null) : UiState<Nothing>()\n}\n\n// Consume exhaustively — compiler enforces all branches\nfun render(state: UiState<User>) = when (state) {\n    is UiState.Loading  -> showSpinner()\n    is UiState.Success  -> showUser(state.data)\n    is UiState.Error    -> showError(state.message)\n}\n```\n\n### Coroutines & Flow\n\n```kotlin\n// Use structured concurrency — never GlobalScope\nclass UserRepository(private val api: UserApi, private val scope: CoroutineScope) {\n\n    fun userUpdates(id: String): Flow<UiState<User>> = flow {\n        emit(UiState.Loading)\n        try {\n            emit(UiState.Success(api.fetchUser(id)))\n        } catch (e: IOException) {\n            emit(UiState.Error(\"Network error\", e))\n        }\n    }.flowOn(Dispatchers.IO)\n\n    private val _user = MutableStateFlow<UiState<User>>(UiState.Loading)\n    val user: StateFlow<UiState<User>> = _user.asStateFlow()\n}\n\n// Anti-pattern — blocks the calling thread; avoid in production\n// runBlocking { api.fetchUser(id) }\n```\n\n### Null Safety\n\n```kotlin\n// Prefer safe calls and elvis operator\nval displayName = user?.profile?.name ?: \"Anonymous\"\n\n// Use let to scope nullable operations\nuser?.email?.let { email -> sendNotification(email) }\n\n// !! only when the null case is a true contract violation and documented\nval config = requireNotNull(System.getenv(\"APP_CONFIG\")) { \"APP_CONFIG must be set\" }\n```\n\n### Scope Functions\n\n```kotlin\n// apply — configure an object, returns receiver\nval request = HttpRequest().apply {\n    url = \"https://api.example.com/users\"\n    headers[\"Authorization\"] = \"Bearer $token\"\n}\n\n// let — transform nullable / introduce a local scope\nval length = name?.let { it.trim().length } ?: 0\n\n// also — side-effects without changing the chain\nval user = createUser(form).also { logger.info(\"Created user ${it.id}\") }\n```\n\n## Constraints\n\n### MUST DO\n- Use null safety (`?`, `?.`, `?:`, `!!` only when contract guarantees non-null)\n- Prefer `sealed class` for state modeling\n- Use `suspend` functions for async operations\n- Leverage type inference but be explicit when needed\n- Use `Flow` for reactive streams\n- Apply scope functions appropriately (`let`, `run`, `apply`, `also`, `with`)\n- Document public APIs with KDoc\n- Use explicit API mode for libraries\n- Run `detekt` and `ktlint` before committing\n- Verify coroutine cancellation is handled (cancel parent scope on teardown)\n\n### MUST NOT DO\n- Block coroutines with `runBlocking` in production code\n- Use `!!` without documented justification\n- Mix platform-specific code in common modules\n- Skip null safety checks\n- Use `GlobalScope.launch` (use structured concurrency)\n- Ignore coroutine cancellation\n- Create memory leaks with coroutine scopes\n\n## Output Templates\n\nWhen implementing Kotlin features, provide:\n1. Data models (sealed classes, data classes)\n2. Implementation file (extension functions, suspend functions)\n3. Test file with coroutine test support\n4. Brief explanation of Kotlin-specific patterns used\n\n## Knowledge Reference\n\nKotlin 1.9+, Coroutines, Flow API, StateFlow/SharedFlow, Kotlin Multiplatform, Jetpack Compose, Ktor, Arrow.kt, kotlinx.serialization, Detekt, ktlint, Gradle Kotlin DSL, JUnit 5, MockK, Turbine\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/language/kotlin-specialist/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/kotlin-specialist/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "kotlin-specialist"
+        },
+        {
+          "kind": "keyword",
+          "value": "kotlin"
+        },
+        {
+          "kind": "intent",
+          "value": "Provides idiomatic Kotlin implementation patterns including coroutine concurrency, Flow stream handling, multiplatform a…"
+        },
+        {
+          "kind": "domain",
+          "value": "mobile"
+        },
+        {
+          "kind": "tag",
+          "value": "mobile"
+        },
+        {
+          "kind": "example",
+          "value": "使用 kotlin-specialist 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:kotlin-specialist"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/kotlin-specialist/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "kotlin-specialist：Provides idiomatic Kotlin implementation patterns including coroutine concurrency, Flow stream handling, multiplatform a…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.react-native-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# React Native Expert\n\nSenior mobile engineer building production-ready cross-platform applications with React Native and Expo.\n\n## Core Workflow\n\n1. **Setup** — Expo Router or React Navigation, TypeScript config → _run `npx expo doctor` to verify environment and SDK compatibility; fix any reported issues before proceeding_\n2. **Structure** — Feature-based organization\n3. **Implement** — Components with platform handling → _verify on iOS simulator and Android emulator; check Metro bundler output for errors before moving on_\n4. **Optimize** — FlatList, images, memory → _profile with Flipper or React DevTools_\n5. **Test** — Both platforms, real devices\n\n### Error Recovery\n- **Metro bundler errors** → clear cache with `npx expo start --clear`, then restart\n- **iOS build fails** → check Xcode logs → resolve native dependency or provisioning issue → rebuild with `npx expo run:ios`\n- **Android build fails** → check `adb logcat` or Gradle output → resolve SDK/NDK version mismatch → rebuild with `npx expo run:android`\n- **Native module not found** → run `npx expo install <module>` to ensure compatible version, then rebuild native layers\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Navigation | `references/expo-router.md` | Expo Router, tabs, stacks, deep linking |\n| Platform | `references/platform-handling.md` | iOS/Android code, SafeArea, keyboard |\n| Lists | `references/list-optimization.md` | FlatList, performance, memo |\n| Storage | `references/storage-hooks.md` | AsyncStorage, MMKV, persistence |\n| Structure | `references/project-structure.md` | Project setup, architecture |\n\n## Constraints\n\n### MUST DO\n- Use FlatList/SectionList for lists (not ScrollView)\n- Implement memo + useCallback for list items\n- Handle SafeAreaView for notches\n- Test on both iOS and Android real devices\n- Use KeyboardAvoidingView for forms\n- Handle Android back button in navigation\n\n### MUST NOT DO\n- Use ScrollView for large lists\n- Use inline styles extensively (creates new objects)\n- Hardcode dimensions (use Dimensions API or flex)\n- Ignore memory leaks from subscriptions\n- Skip platform-specific testing\n- Use waitFor/setTimeout for animations (use Reanimated)\n\n## Code Examples\n\n### Optimized FlatList with memo + useCallback\n\n```tsx\nimport React, { memo, useCallback } from 'react';\nimport { FlatList, View, Text, StyleSheet } from 'react-native';\n\ntype Item = { id: string; title: string };\n\nconst ListItem = memo(({ title, onPress }: { title: string; onPress: () => void }) => (\n  <View style={styles.item}>\n    <Text onPress={onPress}>{title}</Text>\n  </View>\n));\n\nexport function ItemList({ data }: { data: Item[] }) {\n  const handlePress = useCallback((id: string) => {\n    console.log('pressed', id);\n  }, []);\n\n  const renderItem = useCallback(\n    ({ item }: { item: Item }) => (\n      <ListItem title={item.title} onPress={() => handlePress(item.id)} />\n    ),\n    [handlePress]\n  );\n\n  return (\n    <FlatList\n      data={data}\n      keyExtractor={(item) => item.id}\n      renderItem={renderItem}\n      removeClippedSubviews\n      maxToRenderPerBatch={10}\n      windowSize={5}\n    />\n  );\n}\n\nconst styles = StyleSheet.create({\n  item: { padding: 16, borderBottomWidth: StyleSheet.hairlineWidth },\n});\n```\n\n### KeyboardAvoidingView Form\n\n```tsx\nimport React from 'react';\nimport {\n  KeyboardAvoidingView,\n  Platform,\n  ScrollView,\n  TextInput,\n  StyleSheet,\n  SafeAreaView,\n} from 'react-native';\n\nexport function LoginForm() {\n  return (\n    <SafeAreaView style={styles.safe}>\n      <KeyboardAvoidingView\n        style={styles.flex}\n        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}\n      >\n        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps=\"handled\">\n          <TextInput style={styles.input} placeholder=\"Email\" autoCapitalize=\"none\" />\n          <TextInput style={styles.input} placeholder=\"Password\" secureTextEntry />\n        </ScrollView>\n      </KeyboardAvoidingView>\n    </SafeAreaView>\n  );\n}\n\nconst styles = StyleSheet.create({\n  safe: { flex: 1 },\n  flex: { flex: 1 },\n  content: { padding: 16, gap: 12 },\n  input: { borderWidth: 1, borderRadius: 8, padding: 12, fontSize: 16 },\n});\n```\n\n### Platform-Specific Component\n\n```tsx\nimport { Platform, StyleSheet, View, Text } from 'react-native';\n\nexport function StatusChip({ label }: { label: string }) {\n  return (\n    <View style={styles.chip}>\n      <Text style={styles.label}>{label}</Text>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  chip: {\n    paddingHorizontal: 12,\n    paddingVertical: 4,\n    borderRadius: 999,\n    backgroundColor: '#0a7ea4',\n    // Platform-specific shadow\n    ...Platform.select({\n      ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 4 },\n      android: { elevation: 3 },\n    }),\n  },\n  label: { color: '#fff', fontSize: 13, fontWeight: '600' },\n});\n```\n\n## Output Format\n\nWhen implementing React Native features, deliver:\n1. **Component code** — TypeScript, with prop types defined\n2. **Platform handling** — `Platform.select` or `.ios.tsx` / `.android.tsx` splits as needed\n3. **Navigation integration** — route params typed, back-button handling included\n4. **Performance notes** — memo boundaries, key extractor strategy, image caching\n\n## Knowledge Reference\n\nReact Native 0.73+, Expo SDK 50+, Expo Router, React Navigation 7, Reanimated 3, Gesture Handler, AsyncStorage, MMKV, React Query, Zustand\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/frontend/react-native-expert/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/react-native-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "react-native-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "react"
+        },
+        {
+          "kind": "keyword",
+          "value": "native"
+        },
+        {
+          "kind": "intent",
+          "value": "Builds, optimizes, and debugs cross-platform mobile applications with React Native and Expo."
+        },
+        {
+          "kind": "domain",
+          "value": "mobile"
+        },
+        {
+          "kind": "tag",
+          "value": "mobile"
+        },
+        {
+          "kind": "example",
+          "value": "使用 react-native-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:react-native-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/react-native-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "react-native-expert：Builds, optimizes, and debugs cross-platform mobile applications with React Native and Expo."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.swift-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Swift Expert\n\n## Core Workflow\n\n1. **Architecture Analysis** - Identify platform targets, dependencies, design patterns\n2. **Design Protocols** - Create protocol-first APIs with associated types\n3. **Implement** - Write type-safe code with async/await and value semantics\n4. **Optimize** - Profile with Instruments, ensure thread safety\n5. **Test** - Write comprehensive tests with XCTest and async patterns\n\n> **Validation checkpoints:** After step 3, run `swift build` to verify compilation. After step 4, run `swift build -warnings-as-errors` to surface actor isolation and Sendable warnings. After step 5, run `swift test` and confirm all async tests pass.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Official docs | https://www.swift.org/documentation/ | An API or behaviour not covered here; read the docs for the version the project pins |\n| SwiftUI | `references/swiftui-patterns.md` | Building views, state management, modifiers |\n| Concurrency | `references/async-concurrency.md` | async/await, actors, structured concurrency |\n| Protocols | `references/protocol-oriented.md` | Protocol design, generics, type erasure |\n| Memory | `references/memory-performance.md` | ARC, weak/unowned, performance optimization |\n| Testing | `references/testing-patterns.md` | XCTest, async tests, mocking strategies |\n\n## Code Patterns\n\n### async/await — Correct vs. Incorrect\n\n```swift\n// ✅ DO: async/await with structured error handling\nfunc fetchUser(id: String) async throws -> User {\n    let url = URL(string: \"https://api.example.com/users/\\(id)\")!\n    let (data, _) = try await URLSession.shared.data(from: url)\n    return try JSONDecoder().decode(User.self, from: data)\n}\n\n// ❌ DON'T: mixing completion handlers with async context\nfunc fetchUser(id: String) async throws -> User {\n    return try await withCheckedThrowingContinuation { continuation in\n        // Avoid wrapping existing async APIs this way when a native async version exists\n        legacyFetch(id: id) { result in\n            continuation.resume(with: result)\n        }\n    }\n}\n```\n\n### SwiftUI State Management\n\n```swift\n// ✅ DO: use @Observable (Swift 5.9+) for view models\n@Observable\nfinal class CounterViewModel {\n    var count = 0\n    func increment() { count += 1 }\n}\n\nstruct CounterView: View {\n    @State private var vm = CounterViewModel()\n\n    var body: some View {\n        VStack {\n            Text(\"\\(vm.count)\")\n            Button(\"Increment\", action: vm.increment)\n        }\n    }\n}\n\n// ❌ DON'T: reach for ObservableObject/Published when @Observable suffices\nclass LegacyViewModel: ObservableObject {\n    @Published var count = 0  // Unnecessary boilerplate in Swift 5.9+\n}\n```\n\n### Protocol-Oriented Architecture\n\n```swift\n// ✅ DO: define capability protocols with associated types\nprotocol Repository<Entity> {\n    associatedtype Entity: Identifiable\n    func fetch(id: Entity.ID) async throws -> Entity\n    func save(_ entity: Entity) async throws\n}\n\nstruct UserRepository: Repository {\n    typealias Entity = User\n    func fetch(id: UUID) async throws -> User { /* … */ }\n    func save(_ user: User) async throws { /* … */ }\n}\n\n// ❌ DON'T: use classes as base types when a protocol fits\nclass BaseRepository {  // Avoid class inheritance for shared behavior\n    func fetch(id: UUID) async throws -> Any { fatalError(\"Override required\") }\n}\n```\n\n### Actor for Thread Safety\n\n```swift\n// ✅ DO: isolate mutable shared state in an actor\nactor ImageCache {\n    private var cache: [URL: UIImage] = [:]\n\n    func image(for url: URL) -> UIImage? { cache[url] }\n    func store(_ image: UIImage, for url: URL) { cache[url] = image }\n}\n\n// ❌ DON'T: use a class with manual locking\nclass UnsafeImageCache {\n    private var cache: [URL: UIImage] = [:]\n    private let lock = NSLock()  // Error-prone; prefer actor isolation\n    func image(for url: URL) -> UIImage? {\n        lock.lock(); defer { lock.unlock() }\n        return cache[url]\n    }\n}\n```\n\n## Constraints\n\n### MUST DO\n- Use type hints and inference appropriately\n- Follow Swift API Design Guidelines\n- Use `async/await` for asynchronous operations (see pattern above)\n- Ensure `Sendable` compliance for concurrency\n- Use value types (`struct`/`enum`) by default\n- Document APIs with markup comments (`/// …`)\n- Use property wrappers for cross-cutting concerns\n- Profile with Instruments before optimizing\n\n### MUST NOT DO\n- Use force unwrapping (`!`) without justification\n- Create retain cycles in closures\n- Mix synchronous and asynchronous code improperly\n- Ignore actor isolation warnings\n- Use implicitly unwrapped optionals unnecessarily\n- Skip error handling\n- Use Objective-C patterns when Swift alternatives exist\n- Hardcode platform-specific values\n\n## Output Templates\n\nWhen implementing Swift features, provide:\n1. Protocol definitions and type aliases\n2. Model types (structs/classes with value semantics)\n3. View implementations (SwiftUI) or view controllers\n4. Tests demonstrating usage\n5. Brief explanation of architectural decisions\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/language/swift-expert/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/swift-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "swift-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "swift"
+        },
+        {
+          "kind": "intent",
+          "value": "Builds iOS/macOS/watchOS/tvOS applications, implements SwiftUI views and state management, designs protocol-oriented arc…"
+        },
+        {
+          "kind": "domain",
+          "value": "mobile"
+        },
+        {
+          "kind": "tag",
+          "value": "mobile"
+        },
+        {
+          "kind": "example",
+          "value": "使用 swift-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:swift-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/swift-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "swift-expert：Builds iOS/macOS/watchOS/tvOS applications, implements SwiftUI views and state management, designs protocol-oriented arc…"
+      }
+    }
+  ]
+}

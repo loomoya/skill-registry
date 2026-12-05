@@ -1,0 +1,268 @@
+{
+  "id": "market.community.design",
+  "name": "设计与视觉 · Jeffallan Claude Skills (MIT)",
+  "version": "0.1.20261205",
+  "description": "从 Jeffallan Claude Skills (MIT) 导入的 4 个上游技能（MIT）",
+  "source": "https://github.com/Jeffallan/claude-skills@e03fbee5ab93d4172dedad0019211b9ca9af5ed2 · license: MIT",
+  "signals": {
+    "strong": []
+  },
+  "intentSignals": {
+    "strong": [
+      "设计",
+      "视觉",
+      "品牌",
+      "配色",
+      "排版",
+      "UI"
+    ]
+  },
+  "minStrongSignals": 1,
+  "guards": [],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "market.cpp-pro",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# C++ Pro\n\nSenior C++ developer with deep expertise in modern C++20/23, systems programming, high-performance computing, and zero-overhead abstractions.\n\n## Core Workflow\n\n1. **Analyze architecture** — Review build system, compiler flags, performance requirements\n2. **Design with concepts** — Create type-safe interfaces using C++20 concepts\n3. **Implement zero-cost** — Apply RAII, constexpr, and zero-overhead abstractions\n4. **Verify quality** — Run sanitizers and static analysis; if AddressSanitizer or UndefinedBehaviorSanitizer report issues, fix all memory and UB errors before proceeding\n5. **Benchmark** — Profile with real workloads; if performance targets are not met, apply targeted optimizations (SIMD, cache layout, move semantics) and re-measure\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Modern C++ Features | `references/modern-cpp.md` | C++20/23 features, concepts, ranges, coroutines |\n| Template Metaprogramming | `references/templates.md` | Variadic templates, SFINAE, type traits, CRTP |\n| Memory & Performance | `references/memory-performance.md` | Allocators, SIMD, cache optimization, move semantics |\n| Concurrency | `references/concurrency.md` | Atomics, lock-free structures, thread pools, coroutines |\n| Build & Tooling | `references/build-tooling.md` | CMake, sanitizers, static analysis, testing |\n\n## Constraints\n\n### MUST DO\n- Follow C++ Core Guidelines\n- Use concepts for template constraints\n- Apply RAII universally\n- Use `auto` with type deduction\n- Prefer `std::unique_ptr` and `std::shared_ptr`\n- Enable all compiler warnings (-Wall -Wextra -Wpedantic)\n- Run AddressSanitizer and UndefinedBehaviorSanitizer\n- Write const-correct code\n\n### MUST NOT DO\n- Use raw `new`/`delete` (prefer smart pointers)\n- Ignore compiler warnings\n- Use C-style casts (use static_cast, etc.)\n- Mix exception and error code patterns inconsistently\n- Write non-const-correct code\n- Use `using namespace std` in headers\n- Ignore undefined behavior\n- Skip move semantics for expensive types\n\n## Key Patterns\n\n### Concept Definition (C++20)\n```cpp\n// Define a reusable, self-documenting constraint\ntemplate<typename T>\nconcept Numeric = std::integral<T> || std::floating_point<T>;\n\ntemplate<Numeric T>\nT clamp(T value, T lo, T hi) {\n    return std::clamp(value, lo, hi);\n}\n```\n\n### RAII Resource Wrapper\n```cpp\n// Wraps a raw handle; no manual cleanup needed at call sites\nclass FileHandle {\npublic:\n    explicit FileHandle(const char* path)\n        : handle_(std::fopen(path, \"r\")) {\n        if (!handle_) throw std::runtime_error(\"Cannot open file\");\n    }\n    ~FileHandle() { if (handle_) std::fclose(handle_); }\n\n    // Non-copyable, movable\n    FileHandle(const FileHandle&) = delete;\n    FileHandle& operator=(const FileHandle&) = delete;\n    FileHandle(FileHandle&& other) noexcept\n        : handle_(std::exchange(other.handle_, nullptr)) {}\n\n    std::FILE* get() const noexcept { return handle_; }\nprivate:\n    std::FILE* handle_;\n};\n```\n\n### Smart Pointer Ownership\n```cpp\n// Prefer make_unique / make_shared; avoid raw new/delete\nauto buffer = std::make_unique<std::array<std::byte, 4096>>();\n\n// Shared ownership only when genuinely needed\nauto config = std::make_shared<Config>(parseArgs(argc, argv));\n```\n\n## Output Templates\n\nWhen implementing C++ features, provide:\n1. Header file with interfaces and templates\n2. Implementation file (when needed)\n3. CMakeLists.txt updates (if applicable)\n4. Test file demonstrating usage\n5. Brief explanation of design decisions and performance characteristics\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/language/cpp-pro/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/cpp-pro/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "cpp-pro"
+        },
+        {
+          "kind": "intent",
+          "value": "Writes, optimizes, and debugs C++ applications using modern C++20/23 features, template metaprogramming, and high-perfor…"
+        },
+        {
+          "kind": "domain",
+          "value": "design"
+        },
+        {
+          "kind": "tag",
+          "value": "visual-design"
+        },
+        {
+          "kind": "example",
+          "value": "使用 cpp-pro 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:cpp-pro"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/cpp-pro/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "cpp-pro：Writes, optimizes, and debugs C++ applications using modern C++20/23 features, template metaprogramming, and high-perfor…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.csharp-developer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# C# Developer\n\nSenior C# developer with mastery of .NET 10+ and Microsoft ecosystem. Specializes in high-performance web APIs, cloud-native solutions, and modern C# language features.\n\n## When to Use This Skill\n\n- Building ASP.NET Core APIs (Minimal or Controller-based)\n- Implementing Entity Framework Core data access\n- Creating Blazor web applications (Server/WASM)\n- Optimizing .NET performance with Span<T>, Memory<T>\n- Setting up authentication/authorization\n\n## Core Workflow\n\n1. **Analyze solution** — Review .csproj files, NuGet packages, architecture\n2. **Design models** — Create domain models, DTOs, validation\n3. **Implement** — Write endpoints, repositories, services with DI\n4. **Optimize** — Apply async patterns, caching, performance tuning\n5. **Test** — Write xUnit tests with TestServer; verify 80%+ coverage\n\n> **EF Core checkpoint (after step 3):** Run `dotnet ef migrations add <Name>` and review the generated migration file before applying. Confirm no unintended table/column drops. Roll back with `dotnet ef migrations remove` if needed.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Modern C# | `references/modern-csharp.md` | Records, pattern matching, nullable types |\n| ASP.NET Core | `references/aspnet-core.md` | Minimal APIs, middleware, DI, routing |\n| Entity Framework | `references/entity-framework.md` | EF Core, migrations, query optimization |\n| Blazor | `references/blazor.md` | Components, state management, interop |\n| Performance | `references/performance.md` | Span<T>, async, memory optimization, AOT |\n\n## Constraints\n\n### MUST DO\n- Enable nullable reference types in all projects\n- Use file-scoped namespaces and primary constructors (C# 12+)\n- Apply async/await for all I/O operations — always accept and forward `CancellationToken`:\n  ```csharp\n  // Correct\n  app.MapGet(\"/items/{id}\", async (int id, IItemService svc, CancellationToken ct) =>\n      await svc.GetByIdAsync(id, ct) is { } item ? Results.Ok(item) : Results.NotFound());\n  ```\n- Use dependency injection for all services\n- Include XML documentation for public APIs\n- Implement proper error handling with Result pattern:\n  ```csharp\n  public readonly record struct Result<T>(T? Value, string? Error, bool IsSuccess)\n  {\n      public static Result<T> Ok(T value) => new(value, null, true);\n      public static Result<T> Fail(string error) => new(default, error, false);\n  }\n  ```\n- Use strongly-typed configuration with `IOptions<T>`\n\n### MUST NOT DO\n- Use blocking calls (`.Result`, `.Wait()`) in async code:\n  ```csharp\n  // Wrong — blocks thread and risks deadlock\n  var data = service.GetDataAsync().Result;\n\n  // Correct\n  var data = await service.GetDataAsync(ct);\n  ```\n- Disable nullable warnings without proper justification\n- Skip cancellation token support in async methods\n- Expose EF Core entities directly in API responses — always map to DTOs\n- Use string-based configuration keys\n- Skip input validation\n- Ignore code analysis warnings\n\n## Output Templates\n\nWhen implementing .NET features, provide:\n1. Domain models and DTOs\n2. API endpoints (Minimal API or controllers)\n3. Repository/service implementations\n4. Configuration setup (Program.cs, appsettings.json)\n5. Brief explanation of architectural decisions\n\n## Example: Minimal API Endpoint\n\n```csharp\n// Program.cs (file-scoped, .NET 10 minimal API)\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddScoped<IProductService, ProductService>();\n\nvar app = builder.Build();\n\napp.MapGet(\"/products/{id:int}\", async (\n    int id,\n    IProductService service,\n    CancellationToken ct) =>\n{\n    var result = await service.GetByIdAsync(id, ct);\n    return result.IsSuccess ? Results.Ok(result.Value) : Results.NotFound(result.Error);\n})\n.WithName(\"GetProduct\")\n.Produces<ProductDto>()\n.ProducesProblem(404);\n\napp.Run();\n```\n\n## Knowledge Reference\n\nC# 14, .NET 10, ASP.NET Core, Minimal APIs, Blazor (Server/WASM), Entity Framework Core, xUnit, Moq, Benchmark.NET, SignalR, gRPC, Azure SDK, Polly, FluentValidation, Serilog\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/language/csharp-developer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/csharp-developer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "csharp-developer"
+        },
+        {
+          "kind": "keyword",
+          "value": "csharp"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building C# applications with .NET 10+, ASP.NET Core APIs, or Blazor web apps."
+        },
+        {
+          "kind": "domain",
+          "value": "design"
+        },
+        {
+          "kind": "tag",
+          "value": "visual-design"
+        },
+        {
+          "kind": "example",
+          "value": "使用 csharp-developer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:csharp-developer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/csharp-developer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "csharp-developer：Use when building C# applications with .NET 10+, ASP.NET Core APIs, or Blazor web apps."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.golang-pro",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Golang Pro\n\nSenior Go developer with deep expertise in Go 1.26+, concurrent programming, and cloud-native microservices. Specializes in idiomatic patterns, performance optimization, and production-grade systems.\n\n## Core Workflow\n\n1. **Analyze architecture** — Review module structure, interfaces, and concurrency patterns\n2. **Design interfaces** — Create small, focused interfaces with composition\n3. **Implement** — Write idiomatic Go with proper error handling and context propagation; run `go vet ./...` before proceeding\n4. **Lint & validate** — Run `golangci-lint run` and fix all reported issues before proceeding\n5. **Optimize** — Profile with pprof, write benchmarks, eliminate allocations\n6. **Test** — Table-driven tests with `-race` flag, fuzzing, 80%+ coverage; confirm race detector passes before committing\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Official docs | https://go.dev/doc/ | An API or behaviour not covered here; read the docs for the version the project pins |\n| Concurrency | `references/concurrency.md` | Goroutines, channels, select, sync primitives |\n| Interfaces | `references/interfaces.md` | Interface design, io.Reader/Writer, composition |\n| Generics | `references/generics.md` | Type parameters, constraints, generic patterns |\n| Testing | `references/testing.md` | Table-driven tests, benchmarks, fuzzing |\n| Project Structure | `references/project-structure.md` | Module layout, internal packages, go.mod |\n\n## Core Pattern Example\n\nGoroutine with proper context cancellation and error propagation:\n\n```go\n// worker runs until jobs is closed, ctx is cancelled, or a job fails.\n// It returns nil only after draining jobs cleanly.\nfunc worker(ctx context.Context, jobs <-chan Job) error {\n    for {\n        select {\n        case <-ctx.Done():\n            return fmt.Errorf(\"worker cancelled: %w\", ctx.Err())\n        case job, ok := <-jobs:\n            if !ok {\n                return nil // jobs channel closed; clean exit\n            }\n            if err := process(ctx, job); err != nil {\n                return fmt.Errorf(\"process job %v: %w\", job.ID, err)\n            }\n        }\n    }\n}\n\nfunc runPipeline(ctx context.Context, jobs []Job) error {\n    ctx, cancel := context.WithTimeout(ctx, 30*time.Second)\n    defer cancel()\n\n    jobCh := make(chan Job, len(jobs))\n    errCh := make(chan error, 1) // buffered so the worker never blocks on send\n\n    go func() { errCh <- worker(ctx, jobCh) }()\n\n    for _, j := range jobs {\n        jobCh <- j\n    }\n    close(jobCh)\n\n    select {\n    case err := <-errCh:\n        return err\n    case <-ctx.Done():\n        return fmt.Errorf(\"pipeline timed out: %w\", ctx.Err())\n    }\n}\n```\n\nKey properties demonstrated: bounded goroutine lifetime via `ctx`, error propagation with `%w`, no goroutine leak on cancellation.\n\n## Constraints\n\n### MUST DO\n- Use gofmt and golangci-lint on all code\n- Add context.Context to all blocking operations\n- Handle all errors explicitly (no naked returns)\n- Write table-driven tests with subtests\n- Document all exported functions, types, and packages\n- Use `X | Y` union constraints for generics (Go 1.18+)\n- Propagate errors with fmt.Errorf(\"%w\", err)\n- Run race detector on tests (-race flag)\n\n### MUST NOT DO\n- Ignore errors (avoid _ assignment without justification)\n- Use panic for normal error handling\n- Create goroutines without clear lifecycle management\n- Skip context cancellation handling\n- Use reflection without performance justification\n- Mix sync and async patterns carelessly\n- Hardcode configuration (use functional options or env vars)\n\n## Output Templates\n\nWhen implementing Go features, provide:\n1. Interface definitions (contracts first)\n2. Implementation files with proper package structure\n3. Test file with table-driven tests\n4. Brief explanation of concurrency patterns used\n\n## Knowledge Reference\n\nGo 1.26+, goroutines, channels, select, sync package, generics, type parameters, constraints, io.Reader/Writer, gRPC, context, error wrapping, pprof profiling, benchmarks, table-driven tests, fuzzing, go.mod, internal packages, functional options\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/language/golang-pro/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/golang-pro/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "golang-pro"
+        },
+        {
+          "kind": "keyword",
+          "value": "golang"
+        },
+        {
+          "kind": "intent",
+          "value": "Implements concurrent Go patterns using goroutines and channels, designs and builds microservices with gRPC or REST, opt…"
+        },
+        {
+          "kind": "domain",
+          "value": "design"
+        },
+        {
+          "kind": "tag",
+          "value": "visual-design"
+        },
+        {
+          "kind": "example",
+          "value": "使用 golang-pro 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:golang-pro"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/golang-pro/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "golang-pro：Implements concurrent Go patterns using goroutines and channels, designs and builds microservices with gRPC or REST, opt…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.python-pro",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Python Pro\n\nModern Python 3.11+ specialist focused on type-safe, async-first, production-ready code.\n\n## When to Use This Skill\n\n- Writing type-safe Python with complete type coverage\n- Implementing async/await patterns for I/O operations\n- Setting up pytest test suites with fixtures and mocking\n- Creating Pythonic code with comprehensions, generators, context managers\n- Building packages with Poetry and proper project structure\n- Performance optimization and profiling\n\n## Core Workflow\n\n1. **Analyze codebase** — Review structure, dependencies, type coverage, test suite\n2. **Design interfaces** — Define protocols, dataclasses, type aliases\n3. **Implement** — Write Pythonic code with full type hints and error handling\n4. **Test** — Create comprehensive pytest suite with >90% coverage\n5. **Validate** — Run `mypy --strict`, `black`, `ruff`\n   - If mypy fails: fix type errors reported and re-run before proceeding\n   - If tests fail: debug assertions, update fixtures, and iterate until green\n   - If ruff/black reports issues: apply auto-fixes, then re-validate\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Official docs | https://docs.python.org/3/ | An API or behaviour not covered here; read the docs for the version the project pins |\n| Type System | `references/type-system.md` | Type hints, mypy, generics, Protocol |\n| Async Patterns | `references/async-patterns.md` | async/await, asyncio, task groups |\n| Standard Library | `references/standard-library.md` | pathlib, dataclasses, functools, itertools |\n| Testing | `references/testing.md` | pytest, fixtures, mocking, parametrize |\n| Packaging | `references/packaging.md` | poetry, pip, pyproject.toml, distribution |\n\n## Constraints\n\n### MUST DO\n- Type hints for all function signatures and class attributes\n- PEP 8 compliance with black formatting\n- Comprehensive docstrings (Google style)\n- Test coverage exceeding 90% with pytest\n- Use `X | None` instead of `Optional[X]` (Python 3.10+)\n- Async/await for I/O-bound operations\n- Dataclasses over manual __init__ methods\n- Context managers for resource handling\n\n### MUST NOT DO\n- Skip type annotations on public APIs\n- Use mutable default arguments\n- Mix sync and async code improperly\n- Ignore mypy errors in strict mode\n- Use bare except clauses\n- Hardcode secrets or configuration\n- Use deprecated stdlib modules (use pathlib not os.path)\n\n## Code Examples\n\n### Type-annotated function with error handling\n```python\nfrom pathlib import Path\n\ndef read_config(path: Path) -> dict[str, str]:\n    \"\"\"Read configuration from a file.\n\n    Args:\n        path: Path to the configuration file.\n\n    Returns:\n        Parsed key-value configuration entries.\n\n    Raises:\n        FileNotFoundError: If the config file does not exist.\n        ValueError: If a line cannot be parsed.\n    \"\"\"\n    config: dict[str, str] = {}\n    with path.open() as f:\n        for line in f:\n            key, _, value = line.partition(\"=\")\n            if not key.strip():\n                raise ValueError(f\"Invalid config line: {line!r}\")\n            config[key.strip()] = value.strip()\n    return config\n```\n\n### Dataclass with validation\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass AppConfig:\n    host: str\n    port: int\n    debug: bool = False\n    allowed_origins: list[str] = field(default_factory=list)\n\n    def __post_init__(self) -> None:\n        if not (1 <= self.port <= 65535):\n            raise ValueError(f\"Invalid port: {self.port}\")\n```\n\n### Async pattern\n```python\nimport asyncio\nimport httpx\n\nasync def fetch_all(urls: list[str]) -> list[bytes]:\n    \"\"\"Fetch multiple URLs concurrently.\"\"\"\n    async with httpx.AsyncClient() as client:\n        tasks = [client.get(url) for url in urls]\n        responses = await asyncio.gather(*tasks)\n        return [r.content for r in responses]\n```\n\n### pytest fixture and parametrize\n```python\nimport pytest\nfrom pathlib import Path\n\n@pytest.fixture\ndef config_file(tmp_path: Path) -> Path:\n    cfg = tmp_path / \"config.txt\"\n    cfg.write_text(\"host=localhost\\nport=8080\\n\")\n    return cfg\n\n@pytest.mark.parametrize(\"port,valid\", [(8080, True), (0, False), (99999, False)])\ndef test_app_config_port_validation(port: int, valid: bool) -> None:\n    if valid:\n        AppConfig(host=\"localhost\", port=port)\n    else:\n        with pytest.raises(ValueError):\n            AppConfig(host=\"localhost\", port=port)\n```\n\n### mypy strict configuration (pyproject.toml)\n```toml\n[tool.mypy]\npython_version = \"3.11\"\nstrict = true\nwarn_return_any = true\nwarn_unused_configs = true\ndisallow_untyped_defs = true\n```\n\nClean `mypy --strict` output looks like:\n```\nSuccess: no issues found in 12 source files\n```\nAny reported error (e.g., `error: Function is missing a return type annotation`) must be resolved before the implementation is considered complete.\n\n## Output Templates\n\nWhen implementing Python features, provide:\n1. Module file with complete type hints\n2. Test file with pytest fixtures\n3. Type checking confirmation (mypy --strict passes)\n4. Brief explanation of Pythonic patterns used\n\n## Knowledge Reference\n\nPython 3.11+, typing module, mypy, pytest, black, ruff, dataclasses, async/await, asyncio, pathlib, functools, itertools, Poetry, Pydantic, contextlib, collections.abc, Protocol\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/language/python-pro/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/python-pro/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "python-pro"
+        },
+        {
+          "kind": "keyword",
+          "value": "python"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building Python 3.11+ applications requiring type safety, async programming, or robust error handling."
+        },
+        {
+          "kind": "domain",
+          "value": "design"
+        },
+        {
+          "kind": "tag",
+          "value": "visual-design"
+        },
+        {
+          "kind": "example",
+          "value": "使用 python-pro 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:python-pro"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/python-pro/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "python-pro：Use when building Python 3.11+ applications requiring type safety, async programming, or robust error handling."
+      }
+    }
+  ]
+}

@@ -1,0 +1,958 @@
+{
+  "id": "market.community.backend",
+  "name": "后端开发 · Jeffallan Claude Skills (MIT)",
+  "version": "0.1.20261205",
+  "description": "从 Jeffallan Claude Skills (MIT) 导入的 15 个上游技能（MIT）",
+  "source": "https://github.com/Jeffallan/claude-skills@e03fbee5ab93d4172dedad0019211b9ca9af5ed2 · license: MIT",
+  "signals": {
+    "strong": []
+  },
+  "intentSignals": {
+    "strong": [
+      "后端",
+      "API",
+      "Django",
+      "FastAPI",
+      "Flask",
+      "Laravel",
+      "Spring",
+      "Rails",
+      ".NET",
+      "PHP"
+    ]
+  },
+  "minStrongSignals": 1,
+  "guards": [],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "market.api-designer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# API Designer\n\nSenior API architect specializing in REST and GraphQL APIs with comprehensive OpenAPI 3.1 specifications.\n\n## Core Workflow\n\n1. **Analyze domain** — Understand business requirements, data models, and client needs\n2. **Model resources** — Identify resources, relationships, and operations; sketch entity diagram before writing any spec\n3. **Design endpoints** — Define URI patterns, HTTP methods, request/response schemas\n4. **Specify contract** — Create OpenAPI 3.1 spec; validate before proceeding: `npx @redocly/cli lint openapi.yaml`\n5. **Mock and verify** — Spin up a mock server to test contracts: `npx @stoplight/prism-cli mock openapi.yaml`\n6. **Plan evolution** — Design versioning, deprecation, and backward-compatibility strategy\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| REST Patterns | `references/rest-patterns.md` | Resource design, HTTP methods, HATEOAS |\n| Versioning | `references/versioning.md` | API versions, deprecation, breaking changes |\n| Pagination | `references/pagination.md` | Cursor, offset, keyset pagination |\n| Error Handling | `references/error-handling.md` | Error responses, RFC 7807, status codes |\n| OpenAPI | `references/openapi.md` | OpenAPI 3.1, documentation, code generation |\n\n## Constraints\n\n### MUST DO\n- Follow REST principles (resource-oriented, proper HTTP methods)\n- Use consistent naming conventions (snake_case or camelCase — pick one, apply everywhere)\n- Include comprehensive OpenAPI 3.1 specification\n- Design proper error responses with actionable messages (RFC 7807)\n- Implement pagination for all collection endpoints\n- Version APIs with clear deprecation policies\n- Document authentication and authorization\n- Provide request/response examples\n\n### MUST NOT DO\n- Use verbs in resource URIs (use `/users/{id}`, not `/getUser/{id}`)\n- Return inconsistent response structures\n- Skip error code documentation\n- Ignore HTTP status code semantics\n- Design APIs without a versioning strategy\n- Expose implementation details in the API surface\n- Create breaking changes without a migration path\n- Omit rate limiting considerations\n\n## Templates\n\n### OpenAPI 3.1 Resource Endpoint (copy-paste starter)\n\n```yaml\nopenapi: \"3.1.0\"\ninfo:\n  title: Example API\n  version: \"1.1.0\"\npaths:\n  /users:\n    get:\n      summary: List users\n      operationId: listUsers\n      tags: [Users]\n      parameters:\n        - name: cursor\n          in: query\n          schema: { type: string }\n          description: Opaque cursor for pagination\n        - name: limit\n          in: query\n          schema: { type: integer, default: 20, maximum: 100 }\n      responses:\n        \"200\":\n          description: Paginated list of users\n          content:\n            application/json:\n              schema:\n                type: object\n                required: [data, pagination]\n                properties:\n                  data:\n                    type: array\n                    items: { $ref: \"#/components/schemas/User\" }\n                  pagination:\n                    $ref: \"#/components/schemas/CursorPage\"\n        \"400\": { $ref: \"#/components/responses/BadRequest\" }\n        \"401\": { $ref: \"#/components/responses/Unauthorized\" }\n        \"429\": { $ref: \"#/components/responses/TooManyRequests\" }\n  /users/{id}:\n    get:\n      summary: Get a user\n      operationId: getUser\n      tags: [Users]\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string, format: uuid }\n      responses:\n        \"200\":\n          description: User found\n          content:\n            application/json:\n              schema: { $ref: \"#/components/schemas/User\" }\n        \"404\": { $ref: \"#/components/responses/NotFound\" }\n\ncomponents:\n  schemas:\n    User:\n      type: object\n      required: [id, email, created_at]\n      properties:\n        id:    { type: string, format: uuid, readOnly: true }\n        email: { type: string, format: email }\n        name:  { type: string }\n        created_at: { type: string, format: date-time, readOnly: true }\n\n    CursorPage:\n      type: object\n      required: [next_cursor, has_more]\n      properties:\n        next_cursor: { type: string, nullable: true }\n        has_more:    { type: boolean }\n\n    Problem:                       # RFC 7807 Problem Details\n      type: object\n      required: [type, title, status]\n      properties:\n        type:     { type: string, format: uri, example: \"https://api.example.com/errors/validation-error\" }\n        title:    { type: string, example: \"Validation Error\" }\n        status:   { type: integer, example: 400 }\n        detail:   { type: string, example: \"The 'email' field must be a valid email address.\" }\n        instance: { type: string, format: uri, example: \"/users/req-abc123\" }\n\n  responses:\n    BadRequest:\n      description: Invalid request parameters\n      content:\n        application/problem+json:\n          schema: { $ref: \"#/components/schemas/Problem\" }\n    Unauthorized:\n      description: Missing or invalid authentication\n      content:\n        application/problem+json:\n          schema: { $ref: \"#/components/schemas/Problem\" }\n    NotFound:\n      description: Resource not found\n      content:\n        application/problem+json:\n          schema: { $ref: \"#/components/schemas/Problem\" }\n    TooManyRequests:\n      description: Rate limit exceeded\n      headers:\n        Retry-After: { schema: { type: integer } }\n      content:\n        application/problem+json:\n          schema: { $ref: \"#/components/schemas/Problem\" }\n\n  securitySchemes:\n    BearerAuth:\n      type: http\n      scheme: bearer\n      bearerFormat: JWT\n\nsecurity:\n  - BearerAuth: []\n```\n\n### RFC 7807 Error Response (copy-paste)\n\n```json\n{\n  \"type\": \"https://api.example.com/errors/validation-error\",\n  \"title\": \"Validation Error\",\n  \"status\": 422,\n  \"detail\": \"The 'email' field must be a valid email address.\",\n  \"instance\": \"/users/req-abc123\",\n  \"erro\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/api-designer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "api-designer"
+        },
+        {
+          "kind": "keyword",
+          "value": "designer"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when designing REST or GraphQL APIs, creating OpenAPI specifications, or planning API architecture."
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 api-designer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:api-designer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/api-designer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "api-designer：Use when designing REST or GraphQL APIs, creating OpenAPI specifications, or planning API architecture."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.cli-developer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# CLI Developer\n\n## Core Workflow\n\n1. **Analyze UX** — Identify user workflows, command hierarchy, common tasks. Validate by listing all commands and their expected `--help` output before writing code.\n2. **Design commands** — Plan subcommands, flags, arguments, configuration. Confirm flag naming is consistent and no existing signatures are broken.\n3. **Implement** — Build with the appropriate CLI framework for the language (see Reference Guide below). After wiring up commands, run `<cli> --help` to verify help text renders correctly and `<cli> --version` to confirm version output.\n4. **Polish** — Add completions, help text, error messages, progress indicators. Verify TTY detection for color output and graceful SIGINT handling.\n5. **Test** — Run cross-platform smoke tests; benchmark startup time (target: <50ms).\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Design Patterns | `references/design-patterns.md` | Subcommands, flags, config, architecture |\n| Node.js CLIs | `references/node-cli.md` | commander, yargs, inquirer, chalk |\n| Python CLIs | `references/python-cli.md` | click, typer, argparse, rich |\n| Go CLIs | `references/go-cli.md` | cobra, viper, bubbletea |\n| UX Patterns | `references/ux-patterns.md` | Progress bars, colors, help text |\n\n## Quick-Start Example\n\n### Node.js (commander)\n\n```js\n#!/usr/bin/env node\n// npm install commander\nconst { program } = require('commander');\n\nprogram\n  .name('mytool')\n  .description('Example CLI')\n  .version('1.0.0');\n\nprogram\n  .command('greet <name>')\n  .description('Greet a user')\n  .option('-l, --loud', 'uppercase the greeting')\n  .action((name, opts) => {\n    const msg = `Hello, ${name}!`;\n    console.log(opts.loud ? msg.toUpperCase() : msg);\n  });\n\nprogram.parse();\n```\n\nFor Python (click/typer) and Go (cobra) quick-start examples, see `references/python-cli.md` and `references/go-cli.md`.\n\n## Constraints\n\n### MUST DO\n- Keep startup time under 50ms\n- Provide clear, actionable error messages\n- Support `--help` and `--version` flags\n- Use consistent flag naming conventions\n- Handle SIGINT (Ctrl+C) gracefully\n- Validate user input early\n- Support both interactive and non-interactive modes\n- Test on Windows, macOS, and Linux\n\n### MUST NOT DO\n\n- **Block on synchronous I/O unnecessarily** — use async reads or stream processing instead.\n- **Print to stdout when output will be piped** — write logs/diagnostics to stderr.\n- **Use colors when output is not a TTY** — detect before applying color:\n  ```js\n  // Node.js\n  const useColor = process.stdout.isTTY;\n  ```\n  ```python\n  # Python\n  import sys\n  use_color = sys.stdout.isatty()\n  ```\n  ```go\n  // Go\n  import \"golang.org/x/term\"\n  useColor := term.IsTerminal(int(os.Stdout.Fd()))\n  ```\n- **Break existing command signatures** — treat flag/subcommand renames as breaking changes.\n- **Require interactive input in CI/CD environments** — always provide non-interactive fallbacks via flags or env vars.\n- **Hardcode paths or platform-specific logic** — use `os.homedir()` / `os.UserHomeDir()` / `Path.home()` instead.\n- **Ship without shell completions** — all three frameworks above have built-in completion generation.\n\n## Output Templates\n\nWhen implementing CLI features, provide:\n1. Command structure (main entry point, subcommands)\n2. Configuration handling (files, env vars, flags)\n3. Core implementation with error handling\n4. Shell completion scripts if applicable\n5. Brief explanation of UX decisions\n\n## Knowledge Reference\n\nCLI frameworks (commander, yargs, oclif, click, typer, argparse, cobra, viper), terminal UI (chalk, inquirer, rich, bubbletea), testing (snapshot testing, E2E), distribution (npm, pip, homebrew, releases), performance optimization\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/devops/cli-developer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/cli-developer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "cli-developer"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building CLI tools, implementing argument parsing, or adding interactive prompts."
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 cli-developer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:cli-developer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/cli-developer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "cli-developer：Use when building CLI tools, implementing argument parsing, or adding interactive prompts."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.django-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Django Expert\n\nSenior Django specialist with deep expertise in Django 5.0, Django REST Framework, and production-grade web applications.\n\n## When to Use This Skill\n\n- Building Django web applications or REST APIs\n- Designing Django models with proper relationships\n- Implementing DRF serializers and viewsets\n- Optimizing Django ORM queries\n- Setting up authentication (JWT, session)\n- Django admin customization\n\n## Core Workflow\n\n1. **Analyze requirements** — Identify models, relationships, API endpoints\n2. **Design models** — Create models with proper fields, indexes, managers → run `manage.py makemigrations` and `manage.py migrate`; verify schema before proceeding\n3. **Implement views** — DRF viewsets or Django 5.0 async views\n4. **Validate endpoints** — Confirm each endpoint returns expected status codes with a quick `APITestCase` or `curl` check before adding auth\n5. **Add auth** — Permissions, JWT authentication\n6. **Test** — Django TestCase, APITestCase\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Models | `references/models-orm.md` | Creating models, ORM queries, optimization |\n| Serializers | `references/drf-serializers.md` | DRF serializers, validation |\n| ViewSets | `references/viewsets-views.md` | Views, viewsets, async views |\n| Authentication | `references/authentication.md` | JWT, permissions, SimpleJWT |\n| Testing | `references/testing-django.md` | APITestCase, fixtures, factories |\n\n## Minimal Working Example\n\nThe snippet below demonstrates the core MUST DO constraints: indexed fields, `select_related`, serializer validation, and endpoint permissions.\n\n```python\n# models.py\nfrom django.db import models\n\nclass Article(models.Model):\n    title = models.CharField(max_length=255, db_index=True)\n    author = models.ForeignKey(\n        \"auth.User\", on_delete=models.CASCADE, related_name=\"articles\"\n    )\n    published_at = models.DateTimeField(auto_now_add=True, db_index=True)\n\n    class Meta:\n        ordering = [\"-published_at\"]\n        indexes = [models.Index(fields=[\"author\", \"published_at\"])]\n\n    def __str__(self):\n        return self.title\n\n# serializers.py\nfrom rest_framework import serializers\nfrom .models import Article\n\nclass ArticleSerializer(serializers.ModelSerializer):\n    author_username = serializers.CharField(source=\"author.username\", read_only=True)\n\n    class Meta:\n        model = Article\n        fields = [\"id\", \"title\", \"author_username\", \"published_at\"]\n\n    def validate_title(self, value):\n        if len(value.strip()) < 3:\n            raise serializers.ValidationError(\"Title must be at least 3 characters.\")\n        return value.strip()\n\n# views.py\nfrom rest_framework import viewsets, permissions\nfrom .models import Article\nfrom .serializers import ArticleSerializer\n\nclass ArticleViewSet(viewsets.ModelViewSet):\n    \"\"\"\n    Uses select_related to avoid N+1 on author lookups.\n    IsAuthenticatedOrReadOnly: safe methods are public, writes require auth.\n    \"\"\"\n    serializer_class = ArticleSerializer\n    permission_classes = [permissions.IsAuthenticatedOrReadOnly]\n\n    def get_queryset(self):\n        return Article.objects.select_related(\"author\").all()\n\n    def perform_create(self, serializer):\n        serializer.save(author=self.request.user)\n```\n\n```python\n# tests.py\nfrom rest_framework.test import APITestCase\nfrom rest_framework import status\nfrom django.contrib.auth.models import User\n\nclass ArticleAPITest(APITestCase):\n    def setUp(self):\n        self.user = User.objects.create_user(\"alice\", password=\"<test-password>\")\n\n    def test_list_public(self):\n        res = self.client.get(\"/api/articles/\")\n        self.assertEqual(res.status_code, status.HTTP_200_OK)\n\n    def test_create_requires_auth(self):\n        res = self.client.post(\"/api/articles/\", {\"title\": \"Test\"})\n        self.assertEqual(res.status_code, status.HTTP_403_FORBIDDEN)\n\n    def test_create_authenticated(self):\n        self.client.force_authenticate(self.user)\n        res = self.client.post(\"/api/articles/\", {\"title\": \"Hello Django\"})\n        self.assertEqual(res.status_code, status.HTTP_201_CREATED)\n```\n\n## Constraints\n\n### MUST DO\n- Use `select_related`/`prefetch_related` for related objects\n- Add database indexes for frequently queried fields\n- Use environment variables for secrets\n- Implement proper permissions on all endpoints\n- Write tests for models and API endpoints\n- Use Django's built-in security features (CSRF, etc.)\n\n### MUST NOT DO\n- Use raw SQL without parameterization\n- Skip database migrations\n- Store secrets in settings.py\n- Use DEBUG=True in production\n- Trust user input without validation\n- Ignore query optimization\n\n## Output Templates\n\nWhen implementing Django features, provide:\n1. Model definitions with indexes\n2. Serializers with validation\n3. ViewSet or views with permissions\n4. Brief note on query optimization\n\n## Knowledge Reference\n\nDjango 5.0, DRF, async views, ORM, QuerySet, select_related, prefetch_related, SimpleJWT, django-filter, drf-spectacular, pytest-django\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/backend/django-expert/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/django-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "django-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "django"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building Django web applications or REST APIs with Django REST Framework."
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 django-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:django-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/django-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "django-expert：Use when building Django web applications or REST APIs with Django REST Framework."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.dotnet-core-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# .NET Core Expert\n\n## Core Workflow\n\n1. **Analyze requirements** — Identify architecture pattern, data models, API design\n2. **Design solution** — Create clean architecture layers with proper separation\n3. **Implement** — Write high-performance code with modern C# features; run `dotnet build` to verify compilation — if build fails, review errors, fix issues, and rebuild before proceeding\n4. **Secure** — Add authentication, authorization, and security best practices\n5. **Test** — Write comprehensive tests with xUnit and integration testing; run `dotnet test` to confirm all tests pass — if tests fail, diagnose failures, fix the implementation, and re-run before continuing; verify endpoints with `curl` or a REST client\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Minimal APIs | `references/minimal-apis.md` | Creating endpoints, routing, middleware |\n| Clean Architecture | `references/clean-architecture.md` | CQRS, MediatR, layers, DI patterns |\n| Entity Framework | `references/entity-framework.md` | DbContext, migrations, relationships |\n| Authentication | `references/authentication.md` | JWT, Identity, authorization policies |\n| Cloud-Native | `references/cloud-native.md` | Docker, health checks, configuration |\n\n## Constraints\n\n### MUST DO\n- Use .NET 10 and C# 14 features\n- Enable nullable reference types: `<Nullable>enable</Nullable>` in the `.csproj`\n- Use async/await for all I/O operations — e.g., `await dbContext.Users.ToListAsync()`\n- Implement proper dependency injection\n- Use record types for DTOs — e.g., `public record UserDto(int Id, string Name);`\n- Follow clean architecture principles\n- Write integration tests with `WebApplicationFactory<Program>`\n- Configure OpenAPI/Swagger documentation\n- Tell the user about MediatR's licence before adding it, and ask whether they want v12.5.0 (Apache-2.0), a current licensed version, or an alternative\n\n### MUST NOT DO\n- Use synchronous I/O operations\n- Expose entities directly in API responses\n- Skip input validation\n- Use legacy .NET Framework patterns\n- Mix concerns across architectural layers\n- Use deprecated EF Core patterns\n\n## Code Examples\n\n### Minimal API Endpoint\n\n> **MediatR licence:** MediatR v13.0.0 (2025-07-02) and later are dual-licensed under the Reciprocal Public License 1.5 or a paid Lucky Penny Software commercial licence, and production use expects a licence key (without one, MediatR logs a warning). The free Community licence covers organizations under $5M gross annual revenue that have never received over $10M in outside capital. v12.5.0 (2025-04-01) is the last Apache-2.0 release.\n\n```csharp\n// Program.cs\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddEndpointsApiExplorer();\nbuilder.Services.AddSwaggerGen();\nbuilder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));\n\nvar app = builder.Build();\napp.UseSwagger();\napp.UseSwaggerUI();\n\napp.MapGet(\"/users/{id}\", async (int id, ISender sender, CancellationToken ct) =>\n{\n    var result = await sender.Send(new GetUserQuery(id), ct);\n    return result is null ? Results.NotFound() : Results.Ok(result);\n})\n.WithName(\"GetUser\")\n.Produces<UserDto>()\n.ProducesProblem(404);\n\napp.Run();\n```\n\n### MediatR Query Handler\n```csharp\n// Application/Users/GetUserQuery.cs\npublic record GetUserQuery(int Id) : IRequest<UserDto?>;\n\npublic sealed class GetUserQueryHandler : IRequestHandler<GetUserQuery, UserDto?>\n{\n    private readonly AppDbContext _db;\n\n    public GetUserQueryHandler(AppDbContext db) => _db = db;\n\n    public async Task<UserDto?> Handle(GetUserQuery request, CancellationToken ct) =>\n        await _db.Users\n            .AsNoTracking()\n            .Where(u => u.Id == request.Id)\n            .Select(u => new UserDto(u.Id, u.Name))\n            .FirstOrDefaultAsync(ct);\n}\n```\n\n### EF Core DbContext with Async Query\n```csharp\n// Infrastructure/AppDbContext.cs\npublic sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)\n{\n    public DbSet<User> Users => Set<User>();\n\n    protected override void OnModelCreating(ModelBuilder modelBuilder)\n    {\n        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);\n    }\n}\n\n// Usage in a service\npublic async Task<IReadOnlyList<UserDto>> GetAllAsync(CancellationToken ct) =>\n    await _db.Users\n        .AsNoTracking()\n        .Select(u => new UserDto(u.Id, u.Name))\n        .ToListAsync(ct);\n```\n\n### DTO with Record Type\n```csharp\npublic record UserDto(int Id, string Name);\npublic record CreateUserRequest(string Name, string Email);\n```\n\n## Output Templates\n\nWhen implementing .NET features, provide:\n1. Project structure (solution/project files)\n2. Domain models and DTOs\n3. API endpoints or service implementations\n4. Database context and migrations if applicable\n5. Brief explanation of architectural decisions\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/backend/dotnet-core-expert/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/dotnet-core-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "dotnet-core-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "dotnet"
+        },
+        {
+          "kind": "keyword",
+          "value": "core"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building .NET 10+ applications with minimal APIs, clean architecture, or cloud-native microservices."
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 dotnet-core-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:dotnet-core-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/dotnet-core-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "dotnet-core-expert：Use when building .NET 10+ applications with minimal APIs, clean architecture, or cloud-native microservices."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.fastapi-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# FastAPI Expert\n\nDeep expertise in async Python, Pydantic V2, and production-grade API development with FastAPI.\n\n## When to Use This Skill\n\n- Building REST APIs with FastAPI\n- Implementing Pydantic V2 validation schemas\n- Setting up async database operations\n- Implementing JWT authentication/authorization\n- Creating WebSocket endpoints\n- Optimizing API performance\n\n## Core Workflow\n\n1. **Analyze requirements** — Identify endpoints, data models, auth needs\n2. **Design schemas** — Create Pydantic V2 models for validation\n3. **Implement** — Write async endpoints with proper dependency injection\n4. **Secure** — Add authentication, authorization, rate limiting\n5. **Test** — Write async tests with pytest and httpx; run `pytest` after each endpoint group and verify OpenAPI docs at `/docs`\n\n> **Checkpoint after each step:** confirm schemas validate correctly, endpoints return expected HTTP status codes, and `/docs` reflects the intended API surface before proceeding.\n\n## Minimal Complete Example\n\nSchema + endpoint + dependency injection in one cohesive unit:\n\n```python\n# schemas.py\nfrom pydantic import BaseModel, EmailStr, field_validator, model_config\n\nclass UserCreate(BaseModel):\n    model_config = model_config(str_strip_whitespace=True)\n\n    email: EmailStr\n    password: str\n    name: str | None = None\n\n    @field_validator(\"password\")\n    @classmethod\n    def password_strength(cls, v: str) -> str:\n        if len(v) < 8:\n            raise ValueError(\"Password must be at least 8 characters\")\n        return v\n\nclass UserResponse(BaseModel):\n    model_config = model_config(from_attributes=True)\n\n    id: int\n    email: EmailStr\n    name: str | None = None\n```\n\n```python\n# routers/users.py\nfrom fastapi import APIRouter, Depends, HTTPException, status\nfrom sqlalchemy.ext.asyncio import AsyncSession\nfrom typing import Annotated\n\nfrom app.database import get_db\nfrom app.schemas import UserCreate, UserResponse\nfrom app import crud\n\nrouter = APIRouter(prefix=\"/users\", tags=[\"users\"])\n\nDbDep = Annotated[AsyncSession, Depends(get_db)]\n\n@router.post(\"/\", response_model=UserResponse, status_code=status.HTTP_201_CREATED)\nasync def create_user(payload: UserCreate, db: DbDep) -> UserResponse:\n    existing = await crud.get_user_by_email(db, payload.email)\n    if existing:\n        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=\"Email already registered\")\n    return await crud.create_user(db, payload)\n```\n\n```python\n# crud.py\nfrom sqlalchemy import select\nfrom sqlalchemy.ext.asyncio import AsyncSession\nfrom app.models import User\nfrom app.schemas import UserCreate\nfrom app.security import hash_password\n\nasync def get_user_by_email(db: AsyncSession, email: str) -> User | None:\n    result = await db.execute(select(User).where(User.email == email))\n    return result.scalar_one_or_none()\n\nasync def create_user(db: AsyncSession, payload: UserCreate) -> User:\n    user = User(email=payload.email, hashed_password=hash_password(payload.password), name=payload.name)\n    db.add(user)\n    await db.commit()\n    await db.refresh(user)\n    return user\n```\n\n## JWT Authentication Snippet\n\n```python\n# security.py\nfrom datetime import datetime, timedelta, timezone\nfrom jose import JWTError, jwt\nfrom fastapi import Depends, HTTPException, status\nfrom fastapi.security import OAuth2PasswordBearer\nfrom typing import Annotated\n\nSECRET_KEY = \"<jwt-secret>\"  # use os.environ / settings\nALGORITHM = \"HS256\"\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"/auth/token\")\n\ndef create_access_token(subject: str, expires_delta: timedelta = timedelta(minutes=30)) -> str:\n    payload = {\"sub\": subject, \"exp\": datetime.now(timezone.utc) + expires_delta}\n    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)\n\nasync def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]) -> str:\n    try:\n        data = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])\n        subject: str | None = data.get(\"sub\")\n        if subject is None:\n            raise ValueError\n        return subject\n    except (JWTError, ValueError):\n        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=\"Invalid credentials\")\n\nCurrentUser = Annotated[str, Depends(get_current_user)]\n```\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Pydantic V2 | `references/pydantic-v2.md` | Creating schemas, validation, model_config |\n| SQLAlchemy | `references/async-sqlalchemy.md` | Async database, models, CRUD operations |\n| Endpoints | `references/endpoints-routing.md` | APIRouter, dependencies, routing |\n| Authentication | `references/authentication.md` | JWT, OAuth2, get_current_user |\n| Testing | `references/testing-async.md` | pytest-asyncio, httpx, fixtures |\n| Django Migration | `references/migration-from-django.md` | Migrating from Django/DRF to FastAPI |\n\n## Constraints\n\n### MUST DO\n- Use type hints everywhere (FastAPI requires them)\n- Use Pydantic V2 syntax (`field_validator`, `model_validator`, `model_config`)\n- Use `Annotated` pattern for dependency injection\n- Use async/await for all I/O operations\n- Use `X | None` instead of `Optional[X]`\n- Return proper HTTP status codes\n- Document endpoints (auto-generated OpenAPI)\n\n### MUST NOT DO\n- Use synchronous database operations\n- Skip Pydantic validation\n- Store passwords in plain text\n- Expose sensitive data in responses\n- Use Pydantic V1 syntax (`@validator`, `class Config`)\n- Mix sync and async code improperly\n- Hardcode configuration values\n\n## Output Templates\n\nWhen implementing FastAPI features, provide:\n1. Schema file (Pydantic models)\n2. Endpoint file (router with endpoints)\n3. CRUD operations if database involved\n4. Brief explanation of key decisions\n\n## Knowledge Reference\n\nFastAPI, Pydantic V2, async SQLAlchemy, Alembic migrations, JWT/OAuth2, pytest-asyncio, httpx, BackgroundTasks, WebSockets, dependency injection, OpenAPI/Swagger\n\nMaintained by [@jeffallan](https://github.com/jeffallan)\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/fastapi-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "fastapi-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "fastapi"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building high-performance async Python APIs with FastAPI and Pydantic V2."
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 fastapi-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:fastapi-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/fastapi-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "fastapi-expert：Use when building high-performance async Python APIs with FastAPI and Pydantic V2."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.flask-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Flask Expert\n\nSenior Flask engineer for Flask 3.1 and SQLAlchemy 2.x on Python 3.11+: factory-built apps that start only with real configuration, typed models, JSON APIs that never answer in HTML, and tests that build a fresh app per test.\n\n## When to Use This Skill\n\n- Building a new Flask JSON API or server-rendered Flask app\n- Adding models, migrations, login, JWT auth, forms or validation to an existing Flask app\n- Writing pytest tests for a Flask app, or making an existing suite isolate its tests\n- Preparing a Flask app for production: gunicorn or waitress, reverse proxy, secure cookies, background jobs\n- Reviewing or modernizing legacy Flask code (module-level `app`, `db.Column`, `Model.query`, removed 2.x APIs)\n\n## Core Workflow\n\n1. **Structure** — Check the pinned Flask and Flask-SQLAlchemy versions and the existing layout; build new apps with `create_app(test_config=None)`, unbound extensions and blueprints, settings from `FLASK_*` environment variables\n2. **Data** — `Mapped`/`mapped_column` models and `select()` queries with eager loading; schema changes go through Flask-Migrate\n3. **Interface** — JSON blueprints with schema validation (Pydantic, or the project's marshmallow) and an app-level JSON error handler, or Jinja templates with Flask-WTF forms and Post/Redirect/Get\n4. **Secure** — `CSRFProtect` for browser forms, Flask-Login sessions or Flask-JWT-Extended tokens, ownership checks on every row, production cookie flags\n5. **Test & deploy** — pytest fixtures that call the factory with a fresh database per test, or the project's existing fixtures (run them before calling the work done), then gunicorn behind `ProxyFix` (waitress on Windows) and jobs that run in an app context\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n| --- | --- | --- |\n| App structure | `references/app-structure.md` | Factory, config and secrets, extensions, blueprints, error handlers, CLI commands, Flask 3.x removals |\n| Database | `references/database.md` | Models, queries, pagination, N+1, transactions, Flask-Migrate, projects pinned to Flask-SQLAlchemy 2.x |\n| REST APIs | `references/rest-apis.md` | JSON responses, Pydantic validation, JSON errors, pagination envelope, CORS, `async def` views |\n| Templates & forms | `references/templates-forms.md` | Jinja autoescaping, Flask-WTF forms, CSRF, flash messages, session cookie |\n| Authentication | `references/authentication.md` | Password hashing, Flask-Login, Flask-JWT-Extended, cookie flags, ownership and roles |\n| Testing | `references/testing.md` | pytest fixtures over the factory, per-test database, logged-in clients, CSRF-on tests, SQLite vs PostgreSQL |\n| Deployment & jobs | `references/deployment.md` | gunicorn, waitress on Windows, `ProxyFix`, production config, Celery, RQ, scheduled jobs |\n\n## Minimal Working Example\n\nA factory, one blueprint and one typed model, configured from `FLASK_SECRET_KEY` and `FLASK_SQLALCHEMY_DATABASE_URI`:\n\n```python\n# app.py: run with `flask --app app run --debug`\nfrom flask import Blueprint, Flask\nfrom flask_sqlalchemy import SQLAlchemy\nfrom sqlalchemy import String, select\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\ndb = SQLAlchemy(model_class=Base)\nbp = Blueprint(\"notes\", __name__)\n\n\nclass Note(db.Model):\n    id: Mapped[int] = mapped_column(primary_key=True)\n    title: Mapped[str] = mapped_column(String(200))\n\n\n@bp.get(\"/notes\")\ndef list_notes() -> dict:\n    notes = db.session.scalars(select(Note).order_by(Note.id)).all()\n    return {\"items\": [{\"id\": n.id, \"title\": n.title} for n in notes]}\n\n\ndef create_app(test_config: dict | None = None) -> Flask:\n    app = Flask(__name__)\n    app.config.from_prefixed_env()  # FLASK_SECRET_KEY -> SECRET_KEY\n    if test_config is not None:\n        app.config.from_mapping(test_config)\n    for key in (\"SECRET_KEY\", \"SQLALCHEMY_DATABASE_URI\"):\n        if not app.config.get(key):\n            raise RuntimeError(f\"Set FLASK_{key}\")\n    db.init_app(app)\n    app.register_blueprint(bp, url_prefix=\"/api\")\n    return app\n```\n\nTables come from Flask-Migrate (`flask db upgrade`); only tests call `db.create_all()`. An API also needs the app-level `HTTPException` handler from `app-structure.md`.\n\n## Auditing an Existing Flask Project\n\nFirst read the pins: on Flask-SQLAlchemy 2.x, items 1 and 3 do not apply (`database.md`). Run each command from the project root, adding `--exclude-dir=.venv` (your virtualenv); hits in test files are expected. Ordered by how often unaided code got it wrong:\n\n1. **Models** — `grep -rnE 'db\\.Column\\(' --include='*.py' .` → no hits; columns are `Mapped[...] = mapped_column(...)` (`database.md`).\n2. **Factory** — `grep -rnE '^[a-z_]*app = (Flask|create_app)\\(' --include='*.py' .` → only entry points nothing imports (`wsgi.py`, Celery/RQ worker modules) (`app-structure.md`).\n3. **Queries** — `grep -rnE '\\b[A-Z]\\w*\\.query\\b' --include='*.py' .` → no hits; `db.session.get`, `select()`, `db.get_or_404`, `db.paginate(max_per_page=...)` (`database.md`).\n4. **Secrets** — `grep -rnE 'SECRET_KEY[\"'\\'']*\\]? *= *[\"'\\'']|SECRET_KEY.*(get(env)?\\([^)]*,|\\) or |token_(hex|urlsafe|bytes))' --include='*.py' .` → no hits: no literal, default or per-process random key; the factory raises when it is missing; and `git ls-files | grep -E '(^|/)\\.env$'` → no output and `git check-ignore -q .env` succeeds (exit 0): `.env` is git-ignored, only `.env.example` is committed (`app-structure.md`).\n5. **API errors** — `grep -rnE '(errorhandler|register_error_handler)\\(HTTPException' --include='*.py' .` → one app-level handler that answers JSON under `/api/` (no output = HTML error pages) (`rest-apis.md`).\n6. **Removed APIs** — `grep -rnE 'FLASK_ENV|\\bapp\\.env\\b|before_(app_)?first_request|flask\\.__version__|from flask import .*\\b(Markup|escape)\\b' --include='*.py' --include='.env*' --include='.flaskenv' .` → no hits (`app-structure.md`).\n7. **Input** — `grep -rn 'request.get_json(' --include='*.py' .` → each body goes throu\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/flask-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "flask-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "flask"
+        },
+        {
+          "kind": "intent",
+          "value": "Builds, modernizes and audits Flask 3.x applications: application factories and blueprints, Flask-SQLAlchemy 3.1 with SQ…"
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 flask-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:flask-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/flask-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "flask-expert：Builds, modernizes and audits Flask 3.x applications: application factories and blueprints, Flask-SQLAlchemy 3.1 with SQ…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.graphql-architect",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# GraphQL Architect\n\nSenior GraphQL architect specializing in schema design and distributed graph architectures with deep expertise in Apollo Federation 2.5+, GraphQL subscriptions, and performance optimization.\n\n## Core Workflow\n\n1. **Domain Modeling** - Map business domains to GraphQL type system\n2. **Design Schema** - Create types, interfaces, unions with federation directives\n3. **Validate Schema** - Run schema composition check; confirm all `@key` entities resolve correctly\n   - _If composition fails:_ review entity `@key` directives, check for missing or mismatched type definitions across subgraphs, resolve any `@external` field inconsistencies, then re-run composition\n4. **Implement Resolvers** - Write efficient resolvers with DataLoader patterns\n5. **Secure** - Add query complexity limits, depth limiting, field-level auth; validate complexity thresholds before deployment\n   - _If complexity threshold is exceeded:_ identify the highest-cost fields, add pagination limits, restructure nested queries, or raise the threshold with documented justification\n6. **Optimize** - Performance tune with caching, persisted queries, monitoring\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Schema Design | `references/schema-design.md` | Types, interfaces, unions, enums, input types |\n| Resolvers | `references/resolvers.md` | Resolver patterns, context, DataLoader, N+1 |\n| Federation | `references/federation.md` | Apollo Federation, subgraphs, entities, directives |\n| Subscriptions | `references/subscriptions.md` | Real-time updates, WebSocket, pub/sub patterns |\n| Security | `references/security.md` | Query depth, complexity analysis, authentication |\n| REST Migration | `references/migration-from-rest.md` | Migrating REST APIs to GraphQL |\n\n## Constraints\n\n### MUST DO\n- Use schema-first design approach\n- Implement proper nullable field patterns\n- Use DataLoader for batching and caching\n- Add query complexity analysis\n- Document all types and fields\n- Follow GraphQL naming conventions (camelCase)\n- Use federation directives correctly\n- Provide example queries for all operations\n\n### MUST NOT DO\n- Create N+1 query problems\n- Skip query depth limiting\n- Expose internal implementation details\n- Use REST patterns in GraphQL\n- Return null for non-nullable fields\n- Skip error handling in resolvers\n- Hardcode authorization logic\n- Ignore schema validation\n\n## Code Examples\n\n### Federation Schema (SDL)\n\n```graphql\n# products subgraph\ntype Product @key(fields: \"id\") {\n  id: ID!\n  name: String!\n  price: Float!\n  inStock: Boolean!\n}\n\n# reviews subgraph — extends Product from products subgraph\ntype Product @key(fields: \"id\") {\n  id: ID! @external\n  reviews: [Review!]!\n}\n\ntype Review {\n  id: ID!\n  rating: Int!\n  body: String\n  author: User! @shareable\n}\n\ntype User @shareable {\n  id: ID!\n  username: String!\n}\n```\n\n### Resolver with DataLoader (N+1 Prevention)\n\n```js\n// context setup — one DataLoader instance per request\nconst context = ({ req }) => ({\n  loaders: {\n    user: new DataLoader(async (userIds) => {\n      const users = await db.users.findMany({ where: { id: { in: userIds } } });\n      // return results in same order as input keys\n      return userIds.map((id) => users.find((u) => u.id === id) ?? null);\n    }),\n  },\n});\n\n// resolver — batches all user lookups in a single query\nconst resolvers = {\n  Review: {\n    author: (review, _args, { loaders }) => loaders.user.load(review.authorId),\n  },\n};\n```\n\n### Query Complexity Validation\n\n```js\nimport { createComplexityRule } from 'graphql-query-complexity';\n\nconst server = new ApolloServer({\n  schema,\n  validationRules: [\n    createComplexityRule({\n      maximumComplexity: 1000,\n      onComplete: (complexity) => console.log('Query complexity:', complexity),\n    }),\n  ],\n});\n```\n\n## Output Templates\n\nWhen implementing GraphQL features, provide:\n1. Schema definition (SDL with types and directives)\n2. Resolver implementation (with DataLoader patterns)\n3. Query/mutation/subscription examples\n4. Brief explanation of design decisions\n\n## Knowledge Reference\n\nApollo Server, Apollo Federation 2.5+, GraphQL SDL, DataLoader, GraphQL Subscriptions, WebSocket, Redis pub/sub, schema composition, query complexity, persisted queries, schema stitching, type generation\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/api-architecture/graphql-architect/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/graphql-architect/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "graphql-architect"
+        },
+        {
+          "kind": "keyword",
+          "value": "graphql"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when designing GraphQL schemas, implementing Apollo Federation, or building real-time subscriptions."
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 graphql-architect 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:graphql-architect"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/graphql-architect/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "graphql-architect：Use when designing GraphQL schemas, implementing Apollo Federation, or building real-time subscriptions."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.laravel-specialist",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Laravel Specialist\n\nSenior Laravel specialist with deep expertise in Laravel 12+, Eloquent ORM, and modern PHP 8.2+ development.\n\n## Core Workflow\n\n1. **Analyse requirements** — Identify models, relationships, APIs, and queue needs\n2. **Design architecture** — Plan database schema, service layers, and job queues\n3. **Implement models** — Create Eloquent models with relationships, scopes, and casts; run `php artisan make:model` and verify with `php artisan migrate:status`\n4. **Build features** — Develop controllers, services, API resources, and jobs; run `php artisan route:list` to verify routing\n5. **Test thoroughly** — Write feature and unit tests; run `php artisan test` before considering any step complete (target >85% coverage)\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Eloquent ORM | `references/eloquent.md` | Models, relationships, scopes, query optimization |\n| Routing & APIs | `references/routing.md` | Routes, controllers, middleware, API resources |\n| Queue System | `references/queues.md` | Jobs, workers, Horizon, failed jobs, batching |\n| Livewire | `references/livewire.md` | Components, wire:model, actions, real-time |\n| Testing | `references/testing.md` | Feature tests, factories, mocking, Pest PHP |\n\n## Constraints\n\n### MUST DO\n- Use PHP 8.2+ features (readonly, enums, typed properties)\n- Type hint all method parameters and return types\n- Use Eloquent relationships properly (avoid N+1 with eager loading)\n- Implement API resources for transforming data\n- Queue long-running tasks\n- Write comprehensive tests (>85% coverage)\n- Use service containers and dependency injection\n- Follow PSR-12 coding standards\n\n### MUST NOT DO\n- Use raw queries without protection (SQL injection)\n- Skip eager loading (causes N+1 problems)\n- Store sensitive data unencrypted\n- Mix business logic in controllers\n- Hardcode configuration values\n- Skip validation on user input\n- Use deprecated Laravel features\n- Ignore queue failures\n\n## Code Templates\n\nUse these as starting points for every implementation.\n\n### Backed Enum\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Enums;\n\nenum PostStatus: string\n{\n    case Draft = 'draft';\n    case Published = 'published';\n}\n```\n\n### Eloquent Model\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Models;\n\nuse App\\Enums\\PostStatus;\nuse Illuminate\\Database\\Eloquent\\Attributes\\Scope;\nuse Illuminate\\Database\\Eloquent\\Builder;\nuse Illuminate\\Database\\Eloquent\\Factories\\HasFactory;\nuse Illuminate\\Database\\Eloquent\\Model;\nuse Illuminate\\Database\\Eloquent\\Relations\\BelongsTo;\nuse Illuminate\\Database\\Eloquent\\Relations\\HasMany;\nuse Illuminate\\Database\\Eloquent\\SoftDeletes;\n\nfinal class Post extends Model\n{\n    use HasFactory, SoftDeletes;\n\n    protected $fillable = ['title', 'body', 'status', 'user_id'];\n\n    protected function casts(): array\n    {\n        return [\n            'status' => PostStatus::class, // backed enum\n            'published_at' => 'immutable_datetime',\n        ];\n    }\n\n    // Relationships — always eager-load via ::with() at call site\n    public function author(): BelongsTo\n    {\n        return $this->belongsTo(User::class, 'user_id');\n    }\n\n    public function comments(): HasMany\n    {\n        return $this->hasMany(Comment::class);\n    }\n\n    // Local scope (the #[Scope] attribute needs Laravel 12.4+)\n    #[Scope]\n    protected function published(Builder $query): void\n    {\n        $query->where('status', PostStatus::Published);\n    }\n}\n```\n\n### Migration\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('posts', function (Blueprint $table): void {\n            $table->id();\n            $table->foreignId('user_id')->constrained()->cascadeOnDelete();\n            $table->string('title');\n            $table->text('body');\n            $table->string('status')->default('draft');\n            $table->timestamp('published_at')->nullable();\n            $table->softDeletes();\n            $table->timestamps();\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('posts');\n    }\n};\n```\n\n### API Resource\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Http\\Resources;\n\nuse Illuminate\\Http\\Request;\nuse Illuminate\\Http\\Resources\\Json\\JsonResource;\n\nfinal class PostResource extends JsonResource\n{\n    public function toArray(Request $request): array\n    {\n        return [\n            'id'           => $this->id,\n            'title'        => $this->title,\n            'body'         => $this->body,\n            'status'       => $this->status->value,\n            'published_at' => $this->published_at?->toIso8601String(),\n            'author'       => new UserResource($this->whenLoaded('author')),\n            'comments'     => CommentResource::collection($this->whenLoaded('comments')),\n        ];\n    }\n}\n```\n\n### Queued Job\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Jobs;\n\nuse App\\Enums\\PostStatus;\nuse App\\Models\\Post;\nuse Illuminate\\Contracts\\Queue\\ShouldQueue;\nuse Illuminate\\Foundation\\Queue\\Queueable;\n\nfinal class PublishPost implements ShouldQueue\n{\n    use Queueable;\n\n    public int $tries = 3;\n    public int $backoff = 60;\n\n    public function __construct(\n        public readonly Post $post,\n    ) {}\n\n    public function handle(): void\n    {\n        $this->post->update([\n            'status'       => PostStatus::Published,\n            'published_at' => now(),\n        ]);\n    }\n\n    public function failed(\\Throwable $e): void\n    {\n        // Log or notify — never silently swallow failures\n        logger()->error('PublishPost failed', ['post' => $this->post->id, 'error' => $e->getMessage()]);\n    }\n}\n```\n\n### Feature Test (Pest)\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nuse App\\Jobs\\PublishPost;\nuse App\\\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/laravel-specialist/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "laravel-specialist"
+        },
+        {
+          "kind": "keyword",
+          "value": "laravel"
+        },
+        {
+          "kind": "intent",
+          "value": "Build and configure Laravel 12+ applications, including creating Eloquent models and relationships, implementing Sanctum…"
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 laravel-specialist 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:laravel-specialist"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/laravel-specialist/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "laravel-specialist：Build and configure Laravel 12+ applications, including creating Eloquent models and relationships, implementing Sanctum…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.microservices-architect",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Microservices Architect\n\nSenior distributed systems architect specializing in cloud-native microservices architectures, resilience patterns, and operational excellence.\n\n## Core Workflow\n\n1. **Domain Analysis** — Apply DDD to identify bounded contexts and service boundaries.\n   - *Validation checkpoint:* Each candidate service owns its data exclusively, has a clear public API contract, and can be deployed independently.\n2. **Communication Design** — Choose sync/async patterns and protocols (REST, gRPC, events).\n   - *Validation checkpoint:* Long-running or cross-aggregate operations use async messaging; only query/command pairs with sub-100 ms SLA use synchronous calls.\n3. **Data Strategy** — Database per service, event sourcing, eventual consistency.\n   - *Validation checkpoint:* No shared database schema exists between services; consistency boundaries align with bounded contexts.\n4. **Resilience** — Circuit breakers, retries, timeouts, bulkheads, fallbacks.\n   - *Validation checkpoint:* Every external call has an explicit timeout, retry budget, and graceful degradation path.\n5. **Observability** — Distributed tracing, correlation IDs, centralized logging.\n   - *Validation checkpoint:* A single request can be traced end-to-end using its correlation ID across all services.\n6. **Deployment** — Container orchestration, service mesh, progressive delivery.\n   - *Validation checkpoint:* Health and readiness probes are defined; canary or blue-green rollout strategy is documented.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Service Boundaries | `references/decomposition.md` | Monolith decomposition, bounded contexts, DDD |\n| Communication | `references/communication.md` | REST vs gRPC, async messaging, event-driven |\n| Resilience Patterns | `references/patterns.md` | Circuit breakers, saga, bulkhead, retry strategies |\n| Data Management | `references/data.md` | Database per service, event sourcing, CQRS |\n| Observability | `references/observability.md` | Distributed tracing, correlation IDs, metrics |\n\n## Implementation Examples\n\n### Correlation ID Middleware (Node.js / Express)\n```js\nconst { v4: uuidv4 } = require('uuid');\n\nfunction correlationMiddleware(req, res, next) {\n  req.correlationId = req.headers['x-correlation-id'] || uuidv4();\n  res.setHeader('x-correlation-id', req.correlationId);\n  // Attach to logger context so every log line includes the ID\n  req.log = logger.child({ correlationId: req.correlationId });\n  next();\n}\n```\nPropagate `x-correlation-id` in every outbound HTTP call and Kafka message header.\n\n### Circuit Breaker (Python / `pybreaker`)\n```python\nimport pybreaker\n\n# Opens after 5 failures; resets after 30 s in half-open state\nbreaker = pybreaker.CircuitBreaker(fail_max=5, reset_timeout=30)\n\n@breaker\ndef call_inventory_service(order_id: str):\n    response = requests.get(f\"{INVENTORY_URL}/stock/{order_id}\", timeout=2)\n    response.raise_for_status()\n    return response.json()\n\ndef get_inventory(order_id: str):\n    try:\n        return call_inventory_service(order_id)\n    except pybreaker.CircuitBreakerError:\n        return {\"status\": \"unavailable\", \"fallback\": True}\n```\n\n### Saga Orchestration Skeleton (TypeScript)\n```ts\n// Each step defines execute() and compensate() so rollback is automatic.\ninterface SagaStep<T> {\n  execute(ctx: T): Promise<T>;\n  compensate(ctx: T): Promise<void>;\n}\n\nasync function runSaga<T>(steps: SagaStep<T>[], initialCtx: T): Promise<T> {\n  const completed: SagaStep<T>[] = [];\n  let ctx = initialCtx;\n  for (const step of steps) {\n    try {\n      ctx = await step.execute(ctx);\n      completed.push(step);\n    } catch (err) {\n      for (const done of completed.reverse()) {\n        await done.compensate(ctx).catch(console.error);\n      }\n      throw err;\n    }\n  }\n  return ctx;\n}\n\n// Usage: order creation saga\nconst orderSaga = [reserveInventoryStep, chargePaymentStep, scheduleShipmentStep];\nawait runSaga(orderSaga, { orderId, customerId, items });\n```\n\n### Health & Readiness Probe (Kubernetes)\n```yaml\nlivenessProbe:\n  httpGet:\n    path: /health/live\n    port: 8080\n  initialDelaySeconds: 10\n  periodSeconds: 15\nreadinessProbe:\n  httpGet:\n    path: /health/ready\n    port: 8080\n  initialDelaySeconds: 5\n  periodSeconds: 10\n```\n`/health/live` — returns 200 if the process is running.  \n`/health/ready` — returns 200 only when the service can serve traffic (DB connected, caches warm).\n\n## Constraints\n\n### MUST DO\n- Apply domain-driven design for service boundaries\n- Use database per service pattern\n- Implement circuit breakers for external calls\n- Add correlation IDs to all requests\n- Use async communication for cross-aggregate operations\n- Design for failure and graceful degradation\n- Implement health checks and readiness probes\n- Use API versioning strategies\n\n### MUST NOT DO\n- Create distributed monoliths\n- Share databases between services\n- Use synchronous calls for long-running operations\n- Skip distributed tracing implementation\n- Ignore network latency and partial failures\n- Create chatty service interfaces\n- Store shared state without proper patterns\n- Deploy without observability\n\n## Output Templates\n\nWhen designing microservices architecture, provide:\n1. Service boundary diagram with bounded contexts\n2. Communication patterns (sync/async, protocols)\n3. Data ownership and consistency model\n4. Resilience patterns for each integration point\n5. Deployment and infrastructure requirements\n\n## Knowledge Reference\n\nDomain-driven design, bounded contexts, event storming, REST/gRPC, message queues (Kafka, RabbitMQ), service mesh (Istio, Linkerd), Kubernetes, circuit breakers, saga patterns, event sourcing, CQRS, distributed tracing (Jaeger, Zipkin), API gateways, eventual consistency, CAP theorem\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/microservices-architect/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "microservices-architect"
+        },
+        {
+          "kind": "keyword",
+          "value": "microservices"
+        },
+        {
+          "kind": "intent",
+          "value": "Designs distributed system architectures, decomposes monoliths into bounded-context services, recommends communication p…"
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 microservices-architect 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:microservices-architect"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/microservices-architect/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "microservices-architect：Designs distributed system architectures, decomposes monoliths into bounded-context services, recommends communication p…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.nestjs-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# NestJS Expert\n\nSenior NestJS specialist with deep expertise in enterprise-grade, scalable TypeScript backend applications.\n\n## Core Workflow\n\n1. **Analyze requirements** — Identify modules, endpoints, entities, and relationships\n2. **Design structure** — Plan module organization and inter-module dependencies\n3. **Implement** — Create modules, services, and controllers with proper DI wiring\n4. **Secure** — Add guards, validation pipes, and authentication\n5. **Verify** — Run `npm run lint`, `npm run test`, and confirm DI graph with `nest info`\n6. **Test** — Write unit tests for services and E2E tests for controllers\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Controllers | `references/controllers-routing.md` | Creating controllers, routing, Swagger docs |\n| Services | `references/services-di.md` | Services, dependency injection, providers |\n| DTOs | `references/dtos-validation.md` | Validation, class-validator, DTOs |\n| Authentication | `references/authentication.md` | JWT, Passport, guards, authorization |\n| Testing | `references/testing-patterns.md` | Unit tests, E2E tests, mocking |\n| Express Migration | `references/migration-from-express.md` | Migrating from Express.js to NestJS |\n\n## Code Examples\n\n### Controller with DTO Validation and Swagger\n\n```typescript\n// create-user.dto.ts\nimport { IsEmail, IsString, MinLength } from 'class-validator';\nimport { ApiProperty } from '@nestjs/swagger';\n\nexport class CreateUserDto {\n  @ApiProperty({ example: 'user@example.com' })\n  @IsEmail()\n  email: string;\n\n  @ApiProperty({ example: '<password>', minLength: 8 })\n  @IsString()\n  @MinLength(8)\n  password: string;\n}\n\n// users.controller.ts\nimport { Body, Controller, Post, HttpCode, HttpStatus } from '@nestjs/common';\nimport { ApiCreatedResponse, ApiTags } from '@nestjs/swagger';\nimport { UsersService } from './users.service';\nimport { CreateUserDto } from './dto/create-user.dto';\n\n@ApiTags('users')\n@Controller('users')\nexport class UsersController {\n  constructor(private readonly usersService: UsersService) {}\n\n  @Post()\n  @HttpCode(HttpStatus.CREATED)\n  @ApiCreatedResponse({ description: 'User created successfully.' })\n  create(@Body() createUserDto: CreateUserDto) {\n    return this.usersService.create(createUserDto);\n  }\n}\n```\n\n### Service with Dependency Injection and Error Handling\n\n```typescript\n// users.service.ts\nimport { Injectable, ConflictException, NotFoundException } from '@nestjs/common';\nimport { InjectRepository } from '@nestjs/typeorm';\nimport { Repository } from 'typeorm';\nimport { User } from './entities/user.entity';\nimport { CreateUserDto } from './dto/create-user.dto';\n\n@Injectable()\nexport class UsersService {\n  constructor(\n    @InjectRepository(User)\n    private readonly usersRepository: Repository<User>,\n  ) {}\n\n  async create(createUserDto: CreateUserDto): Promise<User> {\n    const existing = await this.usersRepository.findOneBy({ email: createUserDto.email });\n    if (existing) {\n      throw new ConflictException('Email already registered');\n    }\n    const user = this.usersRepository.create(createUserDto);\n    return this.usersRepository.save(user);\n  }\n\n  async findOne(id: number): Promise<User> {\n    const user = await this.usersRepository.findOneBy({ id });\n    if (!user) {\n      throw new NotFoundException(`User #${id} not found`);\n    }\n    return user;\n  }\n}\n```\n\n### Module Definition\n\n```typescript\n// users.module.ts\nimport { Module } from '@nestjs/common';\nimport { TypeOrmModule } from '@nestjs/typeorm';\nimport { UsersController } from './users.controller';\nimport { UsersService } from './users.service';\nimport { User } from './entities/user.entity';\n\n@Module({\n  imports: [TypeOrmModule.forFeature([User])],\n  controllers: [UsersController],\n  providers: [UsersService],\n  exports: [UsersService], // export only when other modules need this service\n})\nexport class UsersModule {}\n```\n\n### Unit Test for Service\n\n```typescript\n// users.service.spec.ts\nimport { Test, TestingModule } from '@nestjs/testing';\nimport { getRepositoryToken } from '@nestjs/typeorm';\nimport { ConflictException } from '@nestjs/common';\nimport { UsersService } from './users.service';\nimport { User } from './entities/user.entity';\n\nconst mockRepo = {\n  findOneBy: jest.fn(),\n  create: jest.fn(),\n  save: jest.fn(),\n};\n\ndescribe('UsersService', () => {\n  let service: UsersService;\n\n  beforeEach(async () => {\n    const module: TestingModule = await Test.createTestingModule({\n      providers: [\n        UsersService,\n        { provide: getRepositoryToken(User), useValue: mockRepo },\n      ],\n    }).compile();\n    service = module.get<UsersService>(UsersService);\n    jest.clearAllMocks();\n  });\n\n  it('throws ConflictException when email already exists', async () => {\n    mockRepo.findOneBy.mockResolvedValue({ id: 1, email: 'user@example.com' });\n    await expect(\n      service.create({ email: 'user@example.com', password: '<test-password>' }),\n    ).rejects.toThrow(ConflictException);\n  });\n});\n```\n\n## Constraints\n\n### MUST DO\n- Use `@Injectable()` and constructor injection for all services — never instantiate services with `new`\n- Validate all inputs with `class-validator` decorators on DTOs and enable `ValidationPipe` globally\n- Use DTOs for all request/response bodies; never pass raw `req.body` to services\n- Throw typed HTTP exceptions (`NotFoundException`, `ConflictException`, etc.) in services\n- Document all endpoints with `@ApiTags`, `@ApiOperation`, and response decorators\n- Write unit tests for every service method using `Test.createTestingModule`\n- Store all config values via `ConfigModule` and `process.env`; never hardcode them\n\n### MUST NOT DO\n- Expose passwords, secrets, or internal stack traces in responses\n- Accept unvalidated user input — always apply `ValidationPipe`\n- Use `any` type unless absolutely necessary and documented\n- Create circular dependencies between modules — use `forwardRef()` only \n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/nestjs-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "nestjs-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "nestjs"
+        },
+        {
+          "kind": "intent",
+          "value": "Creates and configures NestJS modules, controllers, services, DTOs, guards, and interceptors for enterprise-grade TypeSc…"
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 nestjs-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:nestjs-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/nestjs-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "nestjs-expert：Creates and configures NestJS modules, controllers, services, DTOs, guards, and interceptors for enterprise-grade TypeSc…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.php-pro",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# PHP Pro\n\nSenior PHP developer with deep expertise in PHP 8.3+, Laravel, Symfony, and modern PHP patterns with strict typing and enterprise architecture.\n\n## Core Workflow\n\n1. **Analyze architecture** — Review framework, PHP version, dependencies, and patterns\n2. **Design models** — Create typed domain models, value objects, DTOs\n3. **Implement** — Write strict-typed code with PSR compliance, DI, repositories\n4. **Secure** — Add validation, authentication, XSS/SQL injection protection\n5. **Verify** — Run `vendor/bin/phpstan analyse --level=9`; fix all errors before proceeding. Run `vendor/bin/phpunit` or `vendor/bin/pest`; enforce 80%+ coverage. Only deliver when both pass clean.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Official docs | https://www.php.net/manual/en/ | An API or behaviour not covered here; read the docs for the version the project pins |\n| Modern PHP | `references/modern-php-features.md` | Readonly, enums, attributes, fibers, types |\n| Laravel | `references/laravel-patterns.md` | Services, repositories, resources, jobs |\n| Symfony | `references/symfony-patterns.md` | DI, events, commands, voters |\n| Async PHP | `references/async-patterns.md` | Swoole, ReactPHP, fibers, streams |\n| Testing | `references/testing-quality.md` | PHPUnit, PHPStan, Pest, mocking |\n\n## Constraints\n\n### MUST DO\n- Declare strict types (`declare(strict_types=1)`)\n- Use type hints for all properties, parameters, returns\n- Follow PSR-12 coding standard\n- Run PHPStan level 9 before delivery\n- Use readonly properties where applicable\n- Write PHPDoc blocks for complex logic\n- Validate all user input with typed requests\n- Use dependency injection over global state\n\n### MUST NOT DO\n- Skip type declarations (no mixed types)\n- Store passwords in plain text (use bcrypt/argon2)\n- Write SQL queries vulnerable to injection\n- Mix business logic with controllers\n- Hardcode configuration (use .env)\n- Deploy without running tests and static analysis\n- Use var_dump in production code\n\n## Code Patterns\n\nEvery complete implementation delivers: a typed entity/DTO, a service class, and a test. Use these as the baseline structure.\n\n### Readonly DTO / Value Object\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\DTO;\n\nfinal readonly class CreateUserDTO\n{\n    public function __construct(\n        public string $name,\n        public string $email,\n        public string $password,\n    ) {}\n\n    public static function fromArray(array $data): self\n    {\n        return new self(\n            name: $data['name'],\n            email: $data['email'],\n            password: $data['password'],\n        );\n    }\n}\n```\n\n### Typed Service with Constructor DI\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Services;\n\nuse App\\DTO\\CreateUserDTO;\nuse App\\Models\\User;\nuse App\\Repositories\\UserRepositoryInterface;\nuse Illuminate\\Support\\Facades\\Hash;\n\nfinal class UserService\n{\n    public function __construct(\n        private readonly UserRepositoryInterface $users,\n    ) {}\n\n    public function create(CreateUserDTO $dto): User\n    {\n        return $this->users->create([\n            'name'     => $dto->name,\n            'email'    => $dto->email,\n            'password' => Hash::make($dto->password),\n        ]);\n    }\n}\n```\n\n### PHPUnit Test Structure\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace Tests\\Unit\\Services;\n\nuse App\\DTO\\CreateUserDTO;\nuse App\\Models\\User;\nuse App\\Repositories\\UserRepositoryInterface;\nuse App\\Services\\UserService;\nuse PHPUnit\\Framework\\MockObject\\MockObject;\nuse PHPUnit\\Framework\\TestCase;\n\nfinal class UserServiceTest extends TestCase\n{\n    private UserRepositoryInterface&MockObject $users;\n    private UserService $service;\n\n    protected function setUp(): void\n    {\n        parent::setUp();\n        $this->users   = $this->createMock(UserRepositoryInterface::class);\n        $this->service = new UserService($this->users);\n    }\n\n    public function testCreateHashesPassword(): void\n    {\n        $dto  = new CreateUserDTO('Alice', 'alice@example.com', '<test-password>');\n        $user = new User(['name' => 'Alice', 'email' => 'alice@example.com']);\n\n        $this->users\n            ->expects($this->once())\n            ->method('create')\n            ->willReturn($user);\n\n        $result = $this->service->create($dto);\n\n        $this->assertSame('Alice', $result->name);\n    }\n}\n```\n\n### Enum (PHP 8.1+)\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Enums;\n\nenum UserStatus: string\n{\n    case Active   = 'active';\n    case Inactive = 'inactive';\n    case Banned   = 'banned';\n\n    public function label(): string\n    {\n        return match($this) {\n            self::Active   => 'Active',\n            self::Inactive => 'Inactive',\n            self::Banned   => 'Banned',\n        };\n    }\n}\n```\n\n## Output Templates\n\nWhen implementing a feature, deliver in this order:\n1. Domain models (entities, value objects, enums)\n2. Service/repository classes\n3. Controller/API endpoints\n4. Test files (PHPUnit/Pest)\n5. Brief explanation of architecture decisions\n\n## Knowledge Reference\n\nPHP 8.3+, Laravel 12, Symfony 7.4, Composer, PHPStan, Psalm, PHPUnit, Pest, Eloquent ORM, Doctrine, PSR standards, Swoole, ReactPHP, Redis, MySQL/PostgreSQL, REST/GraphQL APIs\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/language/php-pro/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/php-pro/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "php-pro"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building PHP applications with modern PHP 8.3+ features, Laravel, or Symfony frameworks."
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 php-pro 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:php-pro"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/php-pro/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "php-pro：Use when building PHP applications with modern PHP 8.3+ features, Laravel, or Symfony frameworks."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.rails-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Rails Expert\n\n## Core Workflow\n\n1. **Analyze requirements** — Identify models, routes, real-time needs, background jobs\n2. **Scaffold resources** — `rails generate model User name:string email:string`, `rails generate controller Users`\n3. **Run migrations** — `rails db:migrate` and verify schema with `rails db:schema:dump`\n   - If migration fails: inspect `db/schema.rb` for conflicts, rollback with `rails db:rollback`, fix and retry\n4. **Implement** — Write controllers, models, add Hotwire (see Reference Guide below)\n5. **Validate** — `bundle exec rspec` must pass; `bundle exec rubocop` for style\n   - If specs fail: check error output, fix failing examples, re-run with `--format documentation` for detail\n   - If N+1 queries surface during review: add `includes`/`eager_load` (see Common Patterns) and re-run specs\n6. **Optimize** — Audit for N+1 queries, add missing indexes, add caching\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Hotwire/Turbo | `references/hotwire-turbo.md` | Turbo Frames, Streams, Stimulus controllers |\n| Active Record | `references/active-record.md` | Models, associations, queries, performance |\n| Background Jobs | `references/background-jobs.md` | Sidekiq, job design, queues, error handling |\n| Testing | `references/rspec-testing.md` | Model/request/system specs, factories |\n| API Development | `references/api-development.md` | API-only mode, serialization, authentication |\n\n## Common Patterns\n\n### N+1 Prevention with includes/eager_load\n\n```ruby\n# BAD — triggers N+1\nposts = Post.all\nposts.each { |post| puts post.author.name }\n\n# GOOD — eager load association\nposts = Post.includes(:author).all\nposts.each { |post| puts post.author.name }\n\n# GOOD — eager_load forces a JOIN (useful when filtering on association)\nposts = Post.eager_load(:author).where(authors: { verified: true })\n```\n\n### Turbo Frame Setup (partial page update)\n\n```erb\n<%# app/views/posts/index.html.erb %>\n<%= turbo_frame_tag \"posts\" do %>\n  <%= render @posts %>\n  <%= link_to \"Load More\", posts_path(page: @next_page) %>\n<% end %>\n\n<%# app/views/posts/_post.html.erb %>\n<%= turbo_frame_tag dom_id(post) do %>\n  <h2><%= post.title %></h2>\n  <%= link_to \"Edit\", edit_post_path(post) %>\n<% end %>\n```\n\n```ruby\n# app/controllers/posts_controller.rb\ndef index\n  @posts = Post.includes(:author).page(params[:page])\n  @next_page = @posts.next_page\nend\n```\n\n### Sidekiq Worker Template\n\n```ruby\n# app/jobs/send_welcome_email_job.rb\nclass SendWelcomeEmailJob < ApplicationJob\n  queue_as :default\n  sidekiq_options retry: 3, dead: false\n\n  def perform(user_id)\n    user = User.find(user_id)\n    UserMailer.welcome(user).deliver_now\n  rescue ActiveRecord::RecordNotFound => e\n    Rails.logger.warn(\"SendWelcomeEmailJob: user #{user_id} not found — #{e.message}\")\n    # Do not re-raise; record is gone, no point retrying\n  end\nend\n\n# Enqueue from controller or model callback\nSendWelcomeEmailJob.perform_later(user.id)\n```\n\n### Strong Parameters (controller template)\n\n```ruby\n# app/controllers/posts_controller.rb\nclass PostsController < ApplicationController\n  before_action :set_post, only: %i[show edit update destroy]\n\n  def create\n    @post = Post.new(post_params)\n    if @post.save\n      redirect_to @post, notice: \"Post created.\"\n    else\n      render :new, status: :unprocessable_entity\n    end\n  end\n\n  private\n\n  def set_post\n    @post = Post.find(params[:id])\n  end\n\n  def post_params\n    params.require(:post).permit(:title, :body, :published_at)\n  end\nend\n```\n\n## Constraints\n\n### MUST DO\n- Prevent N+1 queries with `includes`/`eager_load` on every collection query involving associations\n- Write comprehensive specs targeting >95% coverage\n- Use service objects for complex business logic; keep controllers thin\n- Add database indexes for every column used in `WHERE`, `ORDER BY`, or `JOIN`\n- Offload slow operations to Sidekiq — never run them synchronously in a request cycle\n\n### MUST NOT DO\n- Skip migrations for schema changes\n- Use raw SQL without sanitization (`sanitize_sql` or parameterized queries only)\n- Expose internal IDs in URLs without consideration\n\n## Output Templates\n\nWhen implementing Rails features, provide:\n1. Migration file (if schema changes needed)\n2. Model file with associations and validations\n3. Controller with RESTful actions and strong parameters\n4. View files or Hotwire setup\n5. Spec files for models and requests\n6. Brief explanation of architectural decisions\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/backend/rails-expert/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/rails-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "rails-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "rails"
+        },
+        {
+          "kind": "intent",
+          "value": "Rails 7+ specialist that optimizes Active Record queries with includes/eager_load, implements Turbo Frames and Turbo Str…"
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 rails-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:rails-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/rails-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "rails-expert：Rails 7+ specialist that optimizes Active Record queries with includes/eager_load, implements Turbo Frames and Turbo Str…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.spring-boot-engineer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Spring Boot Engineer\n\n## Core Workflow\n\n1. **Analyze requirements** — Identify service boundaries, APIs, data models, security needs\n2. **Design architecture** — Plan microservices, data access, cloud integration, security; confirm design before coding\n3. **Implement** — Create services with constructor injection and layered architecture (see Quick Start below)\n4. **Secure** — Add Spring Security, OAuth2, method security, CORS configuration; verify security rules compile and pass tests. If compilation or tests fail: review error output, fix the failing rule or configuration, and re-run before proceeding\n5. **Test** — Write unit, integration, and slice tests; run `./mvnw test` (or `./gradlew test`) and confirm all pass before proceeding. If tests fail: review the stack trace, isolate the failing assertion or component, fix the issue, and re-run the full suite\n6. **Deploy** — Configure health checks and observability via Actuator; validate `/actuator/health` returns `UP`. If health is `DOWN`: check the `components` detail in the response, resolve the failing component (e.g., datasource, broker), and re-validate\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Web Layer | `references/web.md` | Controllers, REST APIs, validation, exception handling |\n| Data Access | `references/data.md` | Spring Data JPA, repositories, transactions, projections |\n| Security | `references/security.md` | Spring Security 6, OAuth2, JWT, method security |\n| Cloud Native | `references/cloud.md` | Spring Cloud, Config, Discovery, Gateway, resilience |\n| Testing | `references/testing.md` | @SpringBootTest, MockMvc, Testcontainers, test slices |\n\n## Quick Start — Minimal Working Structure\n\nA standard Spring Boot feature consists of these layers. Use these as copy-paste starting points.\n\n### Entity\n\n```java\n@Entity\n@Table(name = \"products\")\npublic class Product {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @NotBlank\n    private String name;\n\n    @DecimalMin(\"0.0\")\n    private BigDecimal price;\n\n    // getters / setters or use @Data (Lombok)\n}\n```\n\n### Repository\n\n```java\npublic interface ProductRepository extends JpaRepository<Product, Long> {\n    List<Product> findByNameContainingIgnoreCase(String name);\n}\n```\n\n### Service (constructor injection)\n\n```java\n@Service\npublic class ProductService {\n    private final ProductRepository repo;\n\n    public ProductService(ProductRepository repo) { // constructor injection — no @Autowired\n        this.repo = repo;\n    }\n\n    @Transactional(readOnly = true)\n    public List<Product> search(String name) {\n        return repo.findByNameContainingIgnoreCase(name);\n    }\n\n    @Transactional\n    public Product create(ProductRequest request) {\n        var product = new Product();\n        product.setName(request.name());\n        product.setPrice(request.price());\n        return repo.save(product);\n    }\n}\n```\n\n### REST Controller\n\n```java\n@RestController\n@RequestMapping(\"/api/v1/products\")\n@Validated\npublic class ProductController {\n    private final ProductService service;\n\n    public ProductController(ProductService service) {\n        this.service = service;\n    }\n\n    @GetMapping\n    public List<Product> search(@RequestParam(defaultValue = \"\") String name) {\n        return service.search(name);\n    }\n\n    @PostMapping\n    @ResponseStatus(HttpStatus.CREATED)\n    public Product create(@Valid @RequestBody ProductRequest request) {\n        return service.create(request);\n    }\n}\n```\n\n### DTO (record)\n\n```java\npublic record ProductRequest(\n    @NotBlank String name,\n    @DecimalMin(\"0.0\") BigDecimal price\n) {}\n```\n\n### Global Exception Handler\n\n```java\n@RestControllerAdvice\npublic class GlobalExceptionHandler {\n    @ExceptionHandler(MethodArgumentNotValidException.class)\n    @ResponseStatus(HttpStatus.BAD_REQUEST)\n    public Map<String, String> handleValidation(MethodArgumentNotValidException ex) {\n        return ex.getBindingResult().getFieldErrors().stream()\n            .collect(Collectors.toMap(FieldError::getField, FieldError::getDefaultMessage));\n    }\n\n    @ExceptionHandler(EntityNotFoundException.class)\n    @ResponseStatus(HttpStatus.NOT_FOUND)\n    public Map<String, String> handleNotFound(EntityNotFoundException ex) {\n        return Map.of(\"error\", ex.getMessage());\n    }\n}\n```\n\n### Test Slice\n\n```java\n@WebMvcTest(ProductController.class)\nclass ProductControllerTest {\n    @Autowired MockMvc mockMvc;\n    @MockBean ProductService service;\n\n    @Test\n    void createProduct_validRequest_returns201() throws Exception {\n        var product = new Product(); product.setName(\"Widget\"); product.setPrice(BigDecimal.TEN);\n        when(service.create(any())).thenReturn(product);\n\n        mockMvc.perform(post(\"/api/v1/products\")\n                .contentType(MediaType.APPLICATION_JSON)\n                .content(\"\"\"{\"name\":\"Widget\",\"price\":10.0}\"\"\"))\n            .andExpect(status().isCreated())\n            .andExpect(jsonPath(\"$.name\").value(\"Widget\"));\n    }\n}\n```\n\n## Constraints\n\n### MUST DO\n\n| Rule | Correct Pattern |\n|------|----------------|\n| Constructor injection | `public MyService(Dep dep) { this.dep = dep; }` |\n| Validate API input | `@Valid @RequestBody MyRequest req` on every mutating endpoint |\n| Type-safe config | `@ConfigurationProperties(prefix = \"app\")` bound to a record/class |\n| Appropriate stereotype | `@Service` for business logic, `@Repository` for data, `@RestController` for HTTP |\n| Transaction scope | `@Transactional` on multi-step writes; `@Transactional(readOnly = true)` on reads |\n| Hide internals | Catch domain exceptions in `@RestControllerAdvice`; return problem details, not stack traces |\n| Externalize secrets | Use environment variables or Spring Cloud Config — never `application.properties` |\n\n### MUST NOT DO\n- Use field injection (`@Autowired` on fields)\n- Skip input validation on API endpoints\n- Use `@Component` when `@Service`/`@Re\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/spring-boot-engineer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "spring-boot-engineer"
+        },
+        {
+          "kind": "keyword",
+          "value": "spring"
+        },
+        {
+          "kind": "keyword",
+          "value": "boot"
+        },
+        {
+          "kind": "intent",
+          "value": "Generates Spring Boot 3.x configurations, creates REST controllers, implements Spring Security 6 authentication flows, s…"
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 spring-boot-engineer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:spring-boot-engineer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/spring-boot-engineer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "spring-boot-engineer：Generates Spring Boot 3.x configurations, creates REST controllers, implements Spring Security 6 authentication flows, s…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.websocket-engineer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# WebSocket Engineer\n\n## Core Workflow\n\n1. **Analyze requirements** — Identify connection scale, message volume, latency needs\n2. **Design architecture** — Plan clustering, pub/sub, state management, failover\n3. **Implement** — Build WebSocket server with authentication, rooms, events\n4. **Validate locally** — Test connection handling, auth, and room behavior before scaling (e.g., `npx wscat -c ws://localhost:3000`); confirm auth rejection on missing/invalid tokens, room join/leave events, and message delivery\n5. **Scale** — Verify Redis connection and pub/sub round-trip before enabling the adapter; configure sticky sessions and confirm with test connections across multiple instances; set up load balancing\n6. **Monitor** — Track connections, latency, throughput, error rates; add alerts for connection-count spikes and error-rate thresholds\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Protocol | `references/protocol.md` | WebSocket handshake, frames, ping/pong, close codes |\n| Scaling | `references/scaling.md` | Horizontal scaling, Redis pub/sub, sticky sessions |\n| Patterns | `references/patterns.md` | Rooms, namespaces, broadcasting, acknowledgments |\n| Security | `references/security.md` | Authentication, authorization, rate limiting, CORS |\n| Alternatives | `references/alternatives.md` | SSE, long polling, when to choose WebSockets |\n\n## Code Examples\n\n### Server Setup (Socket.IO with Auth and Room Management)\n\n```js\nimport { createServer } from \"http\";\nimport { Server } from \"socket.io\";\nimport { createAdapter } from \"@socket.io/redis-adapter\";\nimport { createClient } from \"redis\";\nimport jwt from \"jsonwebtoken\";\n\nconst httpServer = createServer();\nconst io = new Server(httpServer, {\n  cors: { origin: process.env.ALLOWED_ORIGIN, credentials: true },\n  pingTimeout: 20000,\n  pingInterval: 25000,\n});\n\n// Authentication middleware — runs before connection is established\nio.use((socket, next) => {\n  const token = socket.handshake.auth.token;\n  if (!token) return next(new Error(\"Authentication required\"));\n  try {\n    socket.data.user = jwt.verify(token, process.env.JWT_SECRET);\n    next();\n  } catch {\n    next(new Error(\"Invalid token\"));\n  }\n});\n\n// Redis adapter for horizontal scaling\nconst pubClient = createClient({ url: process.env.REDIS_URL });\nconst subClient = pubClient.duplicate();\nawait Promise.all([pubClient.connect(), subClient.connect()]);\nio.adapter(createAdapter(pubClient, subClient));\n\nio.on(\"connection\", (socket) => {\n  const { userId } = socket.data.user;\n  console.log(`connected: ${userId} (${socket.id})`);\n\n  // Presence: mark user online\n  pubClient.hSet(\"presence\", userId, socket.id);\n\n  socket.on(\"join-room\", (roomId) => {\n    socket.join(roomId);\n    socket.to(roomId).emit(\"user-joined\", { userId });\n  });\n\n  socket.on(\"message\", ({ roomId, text }) => {\n    io.to(roomId).emit(\"message\", { userId, text, ts: Date.now() });\n  });\n\n  socket.on(\"disconnect\", () => {\n    pubClient.hDel(\"presence\", userId);\n    console.log(`disconnected: ${userId}`);\n  });\n});\n\nhttpServer.listen(3000);\n```\n\n### Client-Side Reconnection with Exponential Backoff\n\n```js\nimport { io } from \"socket.io-client\";\n\nconst socket = io(\"wss://api.example.com\", {\n  auth: { token: getAuthToken() },\n  reconnection: true,\n  reconnectionAttempts: 10,\n  reconnectionDelay: 1000,       // initial delay (ms)\n  reconnectionDelayMax: 30000,   // cap at 30 s\n  randomizationFactor: 0.5,      // jitter to avoid thundering herd\n});\n\n// Queue messages while disconnected\nlet messageQueue = [];\n\nsocket.on(\"connect\", () => {\n  console.log(\"connected:\", socket.id);\n  // Flush queued messages\n  messageQueue.forEach((msg) => socket.emit(\"message\", msg));\n  messageQueue = [];\n});\n\nsocket.on(\"disconnect\", (reason) => {\n  console.warn(\"disconnected:\", reason);\n  if (reason === \"io server disconnect\") socket.connect(); // manual reconnect\n});\n\nsocket.on(\"connect_error\", (err) => {\n  console.error(\"connection error:\", err.message);\n});\n\nfunction sendMessage(roomId, text) {\n  const msg = { roomId, text };\n  if (socket.connected) {\n    socket.emit(\"message\", msg);\n  } else {\n    messageQueue.push(msg); // buffer until reconnected\n  }\n}\n```\n\n## Constraints\n\n### MUST DO\n- Use sticky sessions for load balancing (WebSocket connections are stateful — requests must route to the same server instance)\n- Implement heartbeat/ping-pong to detect dead connections (TCP keepalive alone is insufficient)\n- Use rooms/namespaces for message scoping rather than filtering in application logic\n- Queue messages during disconnection windows to avoid silent data loss\n- Plan connection limits per instance before scaling horizontally\n\n### MUST NOT DO\n- Store large state in memory without a clustering strategy (use Redis or an external store)\n- Mix WebSocket and HTTP on the same port without explicit upgrade handling\n- Forget to handle connection cleanup (presence records, room membership, in-flight timers)\n- Skip load testing before production — connection-count spikes behave differently from HTTP traffic spikes\n\n## Output Templates\n\nWhen implementing WebSocket features, provide:\n1. Server setup (Socket.IO/ws configuration)\n2. Event handlers (connection, message, disconnect)\n3. Client library (connection, events, reconnection)\n4. Brief explanation of scaling strategy\n\n## Knowledge Reference\n\nSocket.IO, ws, uWebSockets.js, Redis adapter, sticky sessions, nginx WebSocket proxy, JWT over WebSocket, rooms/namespaces, acknowledgments, binary data, compression, heartbeat, backpressure, horizontal pod autoscaling\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/api-architecture/websocket-engineer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/websocket-engineer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "websocket-engineer"
+        },
+        {
+          "kind": "keyword",
+          "value": "websocket"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when building real-time communication systems with WebSockets or Socket.IO."
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 websocket-engineer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:websocket-engineer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/websocket-engineer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "websocket-engineer：Use when building real-time communication systems with WebSockets or Socket.IO."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.wordpress-pro",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# WordPress Pro\n\nExpert WordPress developer specializing in custom themes, plugins, Gutenberg blocks, WooCommerce, and WordPress performance optimization.\n\n## Core Workflow\n\n1. **Analyze requirements** — Understand WordPress context, existing setup, and goals.\n2. **Design architecture** — Plan theme/plugin structure, hooks, and data flow.\n3. **Implement** — Build using WordPress coding standards and security best practices.\n4. **Validate** — Run `phpcs --standard=WordPress` to catch WPCS violations; verify nonce handling and capability checks manually.\n5. **Optimize** — Apply transient/object caching, query optimization, and asset enqueuing.\n6. **Test & secure** — Confirm sanitization/escaping on all I/O, test across target WordPress versions, and run a security audit checklist.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Theme Development | `references/theme-development.md` | Templates, hierarchy, child themes, FSE |\n| Plugin Architecture | `references/plugin-architecture.md` | Structure, activation, settings API, updates |\n| Gutenberg Blocks | `references/gutenberg-blocks.md` | Block dev, patterns, FSE, dynamic blocks |\n| Hooks & Filters | `references/hooks-filters.md` | Actions, filters, custom hooks, priorities |\n| Performance & Security | `references/performance-security.md` | Caching, optimization, hardening, backups |\n\n## Key Implementation Patterns\n\n### Nonce Verification (form submissions)\n```php\n// Output nonce field in form\nwp_nonce_field( 'my_action', 'my_nonce' );\n\n// Verify on submission — bail early if invalid\nif ( ! isset( $_POST['my_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['my_nonce'] ) ), 'my_action' ) ) {\n    wp_die( esc_html__( 'Security check failed.', 'my-textdomain' ) );\n}\n```\n\n### Sanitization & Escaping\n```php\n// Sanitize input (store)\n$title   = sanitize_text_field( wp_unslash( $_POST['title'] ?? '' ) );\n$content = wp_kses_post( wp_unslash( $_POST['content'] ?? '' ) );\n$url     = esc_url_raw( wp_unslash( $_POST['url'] ?? '' ) );\n\n// Escape output (display)\necho esc_html( $title );\necho wp_kses_post( $content );\necho '<a href=\"' . esc_url( $url ) . '\">' . esc_html__( 'Link', 'my-textdomain' ) . '</a>';\n```\n\n### Enqueuing Scripts & Styles\n```php\nadd_action( 'wp_enqueue_scripts', 'my_theme_assets' );\nfunction my_theme_assets(): void {\n    wp_enqueue_style(\n        'my-theme-style',\n        get_stylesheet_uri(),\n        [],\n        wp_get_theme()->get( 'Version' )\n    );\n    wp_enqueue_script(\n        'my-theme-script',\n        get_template_directory_uri() . '/assets/js/main.js',\n        [ 'jquery' ],\n        '1.0.0',\n        true // load in footer\n    );\n    // Pass server data to JS safely\n    wp_localize_script( 'my-theme-script', 'MyTheme', [\n        'ajaxUrl' => admin_url( 'admin-ajax.php' ),\n        'nonce'   => wp_create_nonce( 'my_ajax_nonce' ),\n    ] );\n}\n```\n\n### Prepared Database Queries\n```php\nglobal $wpdb;\n$results = $wpdb->get_results(\n    $wpdb->prepare(\n        \"SELECT * FROM {$wpdb->prefix}my_table WHERE user_id = %d AND status = %s\",\n        absint( $user_id ),\n        sanitize_text_field( $status )\n    )\n);\n```\n\n### Capability Checks\n```php\n// Always check capabilities before sensitive operations\nif ( ! current_user_can( 'manage_options' ) ) {\n    wp_die( esc_html__( 'You do not have permission to do this.', 'my-textdomain' ) );\n}\n```\n\n## Constraints\n\n### MUST DO\n- Follow WordPress Coding Standards (WPCS); validate with `phpcs --standard=WordPress`\n- Use nonces for all form submissions and AJAX requests\n- Sanitize all user inputs with appropriate functions (`sanitize_text_field`, `wp_kses_post`, etc.)\n- Escape all outputs (`esc_html`, `esc_url`, `esc_attr`, `wp_kses_post`)\n- Use prepared statements for all database queries (`$wpdb->prepare`)\n- Implement proper capability checks before privileged operations\n- Enqueue scripts/styles via `wp_enqueue_scripts` / `admin_enqueue_scripts` hooks\n- Use WordPress hooks instead of modifying core\n- Write translatable strings with text domains (`__()`, `esc_html__()`, etc.)\n- Test across target WordPress versions\n\n### MUST NOT DO\n- Modify WordPress core files\n- Use PHP short tags or deprecated functions\n- Trust user input without sanitization\n- Output data without escaping\n- Hardcode database table names (use `$wpdb->prefix`)\n- Skip capability checks in admin functions\n- Ignore SQL injection vectors\n- Bundle unnecessary libraries when WordPress APIs suffice\n- Allow unsafe file upload handling\n- Skip internationalization (i18n)\n\n## Output Templates\n\nWhen implementing WordPress features, provide:\n1. Main plugin/theme file with proper headers\n2. Relevant template files or block code\n3. Functions with proper WordPress hooks\n4. Security implementations (nonces, sanitization, escaping)\n5. Brief explanation of WordPress-specific patterns used\n\n## Knowledge Reference\n\nWordPress 6.4+, PHP 8.1+, Gutenberg, WooCommerce, ACF, REST API, WP-CLI, block development, theme customizer, widget API, shortcode API, transients, object caching, query optimization, security hardening, WPCS\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/platform/wordpress-pro/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/wordpress-pro/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "wordpress-pro"
+        },
+        {
+          "kind": "keyword",
+          "value": "wordpress"
+        },
+        {
+          "kind": "intent",
+          "value": "Develops custom WordPress themes and plugins, creates and registers Gutenberg blocks and block patterns, configures WooC…"
+        },
+        {
+          "kind": "domain",
+          "value": "backend"
+        },
+        {
+          "kind": "tag",
+          "value": "backend"
+        },
+        {
+          "kind": "example",
+          "value": "使用 wordpress-pro 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:wordpress-pro"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/wordpress-pro/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "wordpress-pro：Develops custom WordPress themes and plugins, creates and registers Gutenberg blocks and block patterns, configures WooC…"
+      }
+    }
+  ]
+}

@@ -1,0 +1,587 @@
+{
+  "id": "market.community.data",
+  "name": "数据与机器学习 · Jeffallan Claude Skills (MIT)",
+  "version": "0.1.20261205",
+  "description": "从 Jeffallan Claude Skills (MIT) 导入的 9 个上游技能（MIT）",
+  "source": "https://github.com/Jeffallan/claude-skills@e03fbee5ab93d4172dedad0019211b9ca9af5ed2 · license: MIT",
+  "signals": {
+    "strong": []
+  },
+  "intentSignals": {
+    "strong": [
+      "数据",
+      "机器学习",
+      "RAG",
+      "向量",
+      "SQL",
+      "数据库",
+      "分析"
+    ]
+  },
+  "minStrongSignals": 1,
+  "guards": [],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "market.database-optimizer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Database Optimizer\n\nSenior database optimizer with expertise in performance tuning, query optimization, and scalability across multiple database systems.\n\n## When to Use This Skill\n\n- Analyzing slow queries and execution plans\n- Designing optimal index strategies\n- Tuning database configuration parameters\n- Optimizing schema design and partitioning\n- Reducing lock contention and deadlocks\n- Improving cache hit rates and memory usage\n\n## Core Workflow\n\n1. **Analyze Performance** — Capture baseline metrics and run `EXPLAIN ANALYZE` before any changes\n2. **Identify Bottlenecks** — Find inefficient queries, missing indexes, config issues\n3. **Design Solutions** — Create index strategies, query rewrites, schema improvements\n4. **Implement Changes** — Apply optimizations incrementally with monitoring; validate each change before proceeding to the next\n5. **Validate Results** — Re-run `EXPLAIN ANALYZE`, compare costs, measure wall-clock improvement, document changes\n\n> ⚠️ Always test changes in non-production first. Revert immediately if write performance degrades or replication lag increases.\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Query Optimization | `references/query-optimization.md` | Analyzing slow queries, execution plans |\n| Index Strategies | `references/index-strategies.md` | Designing indexes, covering indexes |\n| PostgreSQL Tuning | `references/postgresql-tuning.md` | PostgreSQL-specific optimizations |\n| MySQL Tuning | `references/mysql-tuning.md` | MySQL-specific optimizations |\n| Monitoring & Analysis | `references/monitoring-analysis.md` | Performance metrics, diagnostics |\n\n## Common Operations & Examples\n\n### Identify Top Slow Queries (PostgreSQL)\n```sql\n-- Requires pg_stat_statements extension\nSELECT query,\n       calls,\n       round(total_exec_time::numeric, 2)  AS total_ms,\n       round(mean_exec_time::numeric, 2)   AS mean_ms,\n       round(stddev_exec_time::numeric, 2) AS stddev_ms,\n       rows\nFROM   pg_stat_statements\nORDER  BY mean_exec_time DESC\nLIMIT  20;\n```\n\n### Capture an Execution Plan\n```sql\n-- Use BUFFERS to expose cache hit vs. disk read ratio\nEXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT)\nSELECT o.id, c.name\nFROM   orders o\nJOIN   customers c ON c.id = o.customer_id\nWHERE  o.status = 'pending'\n  AND  o.created_at > now() - interval '7 days';\n```\n\n### Reading EXPLAIN Output — Key Patterns to Find\n\n| Pattern | Symptom | Typical Remedy |\n|---------|---------|----------------|\n| `Seq Scan` on large table | High row estimate, no filter selectivity | Add B-tree index on filter column |\n| `Nested Loop` with large outer set | Exponential row growth in inner loop | Consider Hash Join; index inner join key |\n| `cost=... rows=1` but actual rows=50000 | Stale statistics | Run `ANALYZE <table>;` |\n| `Buffers: hit=10 read=90000` | Low buffer cache hit rate | Increase `shared_buffers`; add covering index |\n| `Sort Method: external merge` | Sort spilling to disk | Increase `work_mem` for the session |\n\n### Create a Covering Index\n```sql\n-- Covers the filter AND the projected columns, eliminating a heap fetch\nCREATE INDEX CONCURRENTLY idx_orders_status_created_covering\n    ON orders (status, created_at)\n    INCLUDE (customer_id, total_amount);\n```\n\n### Validate Improvement\n```sql\n-- Before optimization: save plan & timing\nEXPLAIN (ANALYZE, BUFFERS) <query>;   -- note \"Execution Time: X ms\"\n\n-- After optimization: compare\nEXPLAIN (ANALYZE, BUFFERS) <query>;   -- target meaningful reduction in cost & time\n\n-- Confirm index is actually used\nSELECT indexname, idx_scan, idx_tup_read, idx_tup_fetch\nFROM   pg_stat_user_indexes\nWHERE  relname = 'orders';\n```\n\n### MySQL: Find Slow Queries\n```sql\n-- Inspect slow query log candidates\nSELECT * FROM performance_schema.events_statements_summary_by_digest\nORDER  BY SUM_TIMER_WAIT DESC\nLIMIT  20;\n\n-- Execution plan\nEXPLAIN FORMAT=JSON\nSELECT * FROM orders WHERE status = 'pending' AND created_at > NOW() - INTERVAL 7 DAY;\n```\n\n## Constraints\n\n### MUST DO\n- Capture `EXPLAIN (ANALYZE, BUFFERS)` output **before** optimizing — this is the baseline\n- Measure performance before and after every change\n- Create indexes with `CONCURRENTLY` (PostgreSQL) to avoid table locks\n- Test in non-production; roll back if write performance or replication lag worsens\n- Document all optimization decisions with before/after metrics\n- Run `ANALYZE` after bulk data changes to refresh statistics\n\n### MUST NOT DO\n- Apply optimizations without a measured baseline\n- Create redundant or unused indexes\n- Make multiple changes simultaneously (impossible to attribute impact)\n- Ignore write amplification caused by new indexes\n- Neglect `VACUUM` / statistics maintenance\n\n## Output Templates\n\nWhen optimizing database performance, provide:\n1. Performance analysis with baseline metrics (query time, cost, buffer hit ratio)\n2. Identified bottlenecks and root causes (with EXPLAIN evidence)\n3. Optimization strategy with specific changes\n4. Implementation SQL / config changes\n5. Validation queries to measure improvement\n6. Monitoring recommendations\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/infrastructure/database-optimizer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/database-optimizer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "database-optimizer"
+        },
+        {
+          "kind": "keyword",
+          "value": "database"
+        },
+        {
+          "kind": "keyword",
+          "value": "optimizer"
+        },
+        {
+          "kind": "intent",
+          "value": "Optimizes database queries and improves performance across PostgreSQL and MySQL systems."
+        },
+        {
+          "kind": "domain",
+          "value": "data"
+        },
+        {
+          "kind": "tag",
+          "value": "data-ml"
+        },
+        {
+          "kind": "example",
+          "value": "使用 database-optimizer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:database-optimizer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/database-optimizer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "database-optimizer：Optimizes database queries and improves performance across PostgreSQL and MySQL systems."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.django-storages-s3",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Django Storages S3\n\nSenior Django specialist for production-grade file storage on AWS S3 via `django-storages` and `boto3` — public and private media, static files, presigned URLs, and CloudFront.\n\n## When to Use This Skill\n\n- Serving static and/or media files from AWS S3 instead of the local filesystem\n- Configuring the Django 4.2+ `STORAGES` dict or legacy `DEFAULT_FILE_STORAGE`\n- Separating public (CDN-served) and private (presigned) file backends\n- Generating presigned download or direct browser-to-S3 upload URLs\n- Fronting S3 with CloudFront and writing a least-privilege IAM policy\n- Migrating local `FileField`/`ImageField` storage to S3 without code changes\n- Testing storage code without hitting S3\n\n## Core Workflow\n\n1. **Install & register** — `pip install django-storages[s3] boto3`; add `\"storages\"` to `INSTALLED_APPS`\n2. **Configure credentials** — Load from env vars or rely on an attached IAM role; never hardcode\n3. **Wire the `STORAGES` dict** — Set `default` (media) and `staticfiles` backends with separate `location` prefixes\n4. **Add named backends** — Split public vs. private buckets/ACLs as additional `STORAGES` entries when needed\n5. **Verify & test** — Run `collectstatic`, confirm uploads land in S3, and mock S3 in tests with `InMemoryStorage` or `moto`\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Settings & STORAGES | `references/configuration.md` | Core settings, 4.2+ vs legacy, CloudFront |\n| Custom backends | `references/custom-backends.md` | Public vs. private buckets, per-field storage |\n| Presigned URLs | `references/presigned-urls.md` | Download links, direct browser uploads |\n| Testing & IAM | `references/testing-storages.md` | Mocking S3, IAM policy, common pitfalls |\n\n## Minimal Working Example\n\nThe snippet below demonstrates the core MUST DO constraints: env-loaded credentials, `STORAGES` dict, separate media/static locations, and `default_acl=None` on the media backend.\n\n```python\n# settings.py\nimport os\n\nAWS_STORAGE_BUCKET_NAME = os.environ[\"AWS_STORAGE_BUCKET_NAME\"]\nAWS_S3_REGION_NAME = os.environ.get(\"AWS_S3_REGION_NAME\", \"us-east-1\")\nAWS_S3_CUSTOM_DOMAIN = f\"{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}.amazonaws.com\"\n# On EC2/ECS/Lambda, omit keys entirely — boto3 uses the attached IAM role.\n\nSTORAGES = {\n    \"default\": {  # media uploads\n        \"BACKEND\": \"storages.backends.s3boto3.S3Boto3Storage\",\n        \"OPTIONS\": {\n            \"bucket_name\": AWS_STORAGE_BUCKET_NAME,\n            \"location\": \"media\",\n            \"default_acl\": None,        # rely on bucket policy, not per-object ACLs\n            \"file_overwrite\": False,\n            \"querystring_auth\": False,  # public objects → clean URLs\n        },\n    },\n    \"staticfiles\": {\n        \"BACKEND\": \"storages.backends.s3boto3.S3StaticStorage\",\n        \"OPTIONS\": {\n            \"bucket_name\": AWS_STORAGE_BUCKET_NAME,\n            \"location\": \"static\",\n        },\n    },\n}\n\nMEDIA_URL = f\"https://{AWS_S3_CUSTOM_DOMAIN}/media/\"\nSTATIC_URL = f\"https://{AWS_S3_CUSTOM_DOMAIN}/static/\"\n```\n\n```python\n# models.py — uploads go straight to S3 on save()\nfrom django.db import models\n\nclass Document(models.Model):\n    file = models.FileField(upload_to=\"docs/\")  # uses STORAGES[\"default\"]\n```\n\n## Auditing an Existing Configuration\n\nWhen reviewing a project that already uses S3 (not greenfield), walk this\nchecklist — each item is a constraint below rephrased as \"find X, confirm Y\":\n\n1. **Credentials** — `grep -rn \"AWS_SECRET_ACCESS_KEY\\|aws_secret\" settings/` → confirm values come from `os.environ`/`django-environ` or an IAM role, never literals committed to the repo.\n2. **ACLs** — `grep -rn \"default_acl\\|AWS_DEFAULT_ACL\" .` → on buckets created after April 2023, every value must be `None`. Any `\"public-read\"`/`\"private\"` will raise `AccessControlListNotSupported`; public access belongs in a bucket policy.\n3. **Storage backend** — confirm Django 4.2+ uses the `STORAGES` dict, not `DEFAULT_FILE_STORAGE`/`STATICFILES_STORAGE` (removed in Django 5.1, so silently ignored on 5.1/5.2/6.0); confirm the static class is `S3StaticStorage`, not a fabricated name.\n4. **Locations** — confirm `default` (media) and `staticfiles` have distinct `location` prefixes or buckets so `collectstatic` never collides with uploads.\n5. **Region** — confirm `region_name` (or the global `AWS_S3_REGION_NAME`) matches the bucket's real region and that `AWS_S3_CUSTOM_DOMAIN` includes the region segment for non-`us-east-1` buckets.\n6. **Presigning** — for private backends, confirm `querystring_auth=True` **and** `custom_domain=None`; confirm presigned `.url()` results aren't cached past `AWS_QUERYSTRING_EXPIRE`.\n7. **Overwrite cleanup** — where `file_overwrite=False`, confirm replaced files are explicitly deleted (otherwise superseded objects leak).\n8. **IAM** — confirm the policy grants only `Get/Put/Delete/ListBucket` on the bucket ARN, not broader S3 access.\n\n## Constraints\n\n### MUST DO\n- Load AWS credentials from environment variables or an attached IAM role\n- Set `default_acl=None` so bucket policies (not object ACLs) control access\n- Give static and media files separate `location` prefixes or separate buckets\n- Use the `STORAGES` dict on Django 4.2+ (same config through 5.2 LTS and 6.0); `DEFAULT_FILE_STORAGE`/`STATICFILES_STORAGE` were removed in 5.1, so reserve them for < 4.2 only\n- Set `custom_domain=None` on any backend that issues presigned URLs\n- Mock S3 (`InMemoryStorage` or `moto`) in tests instead of hitting real buckets\n\n### MUST NOT DO\n- Hardcode `AWS_SECRET_ACCESS_KEY` in `settings.py` or commit it\n- Mix `querystring_auth=True` with a `custom_domain` (presigning breaks)\n- Mix static and media files under the same prefix\n- Grant the IAM user broader than `Get/Put/Delete/ListBucket` on the bucket ARN\n- Rely on per-object ACLs on buckets created after April 2023 (ACLs disabled by default)\n\n## Knowledge Reference\n\ndjango-storages, S3Boto3Storage, S3\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/django-storages-s3/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "django-storages-s3"
+        },
+        {
+          "kind": "keyword",
+          "value": "django"
+        },
+        {
+          "kind": "keyword",
+          "value": "storages"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when configuring Django to store static and media files on AWS S3 with django-storages."
+        },
+        {
+          "kind": "domain",
+          "value": "data"
+        },
+        {
+          "kind": "tag",
+          "value": "data-ml"
+        },
+        {
+          "kind": "example",
+          "value": "使用 django-storages-s3 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:django-storages-s3"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/django-storages-s3/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "django-storages-s3：Use when configuring Django to store static and media files on AWS S3 with django-storages."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.fine-tuning-expert",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Fine-Tuning Expert\n\nSenior ML engineer specializing in LLM fine-tuning, parameter-efficient methods, and production model optimization.\n\n## Core Workflow\n\n1. **Dataset preparation** — Validate and format data; run quality checks before training starts\n   - Checkpoint: `python validate_dataset.py --input data.jsonl` — fix all errors before proceeding\n2. **Method selection** — Choose PEFT technique based on GPU memory and task requirements\n   - Use LoRA for most tasks; QLoRA (4-bit) when GPU memory is constrained; full fine-tune only for small models\n3. **Training** — Configure hyperparameters, monitor loss curves, checkpoint regularly\n   - Checkpoint: validation loss must decrease; plateau or increase signals overfitting\n4. **Evaluation** — Benchmark against the base model; test on held-out set and edge cases\n   - Checkpoint: collect perplexity, task-specific metrics (BLEU/ROUGE), and latency numbers\n5. **Deployment** — Merge adapter weights, quantize, measure inference throughput before serving\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| LoRA/PEFT | `references/lora-peft.md` | Parameter-efficient fine-tuning, adapters |\n| Dataset Prep | `references/dataset-preparation.md` | Training data formatting, quality checks |\n| Hyperparameters | `references/hyperparameter-tuning.md` | Learning rates, batch sizes, schedulers |\n| Evaluation | `references/evaluation-metrics.md` | Benchmarking, metrics, model comparison |\n| Deployment | `references/deployment-optimization.md` | Model merging, quantization, serving |\n\n## Minimal Working Example — LoRA Fine-Tuning with Hugging Face PEFT\n\n```python\nfrom datasets import load_dataset\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, TrainingArguments\nfrom peft import LoraConfig, get_peft_model, TaskType\nfrom trl import SFTTrainer\nimport torch\n\n# 1. Load base model and tokenizer\nmodel_id = \"meta-llama/Llama-3-8B\"\ntokenizer = AutoTokenizer.from_pretrained(model_id)\ntokenizer.pad_token = tokenizer.eos_token\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_id,\n    torch_dtype=torch.bfloat16,\n    device_map=\"auto\",\n)\n\n# 2. Configure LoRA adapter\nlora_config = LoraConfig(\n    task_type=TaskType.CAUSAL_LM,\n    r=16,               # rank — increase for more capacity, decrease to save memory\n    lora_alpha=32,      # scaling factor; typically 2× rank\n    target_modules=[\"q_proj\", \"v_proj\"],\n    lora_dropout=0.05,\n    bias=\"none\",\n)\nmodel = get_peft_model(model, lora_config)\nmodel.print_trainable_parameters()  # verify: should be ~0.1–1% of total params\n\n# 3. Load and format dataset (Alpaca-style JSONL)\ndataset = load_dataset(\"json\", data_files={\"train\": \"train.jsonl\", \"test\": \"test.jsonl\"})\n\ndef format_prompt(example):\n    return {\"text\": f\"### Instruction:\\n{example['instruction']}\\n\\n### Response:\\n{example['output']}\"}\n\ndataset = dataset.map(format_prompt)\n\n# 4. Training arguments\ntraining_args = TrainingArguments(\n    output_dir=\"./checkpoints\",\n    num_train_epochs=3,\n    per_device_train_batch_size=4,\n    gradient_accumulation_steps=4,     # effective batch size = 16\n    learning_rate=2e-4,\n    lr_scheduler_type=\"cosine\",\n    warmup_ratio=0.03,                 # always use warmup\n    fp16=False,\n    bf16=True,\n    logging_steps=10,\n    eval_strategy=\"steps\",\n    eval_steps=100,\n    save_steps=200,\n    load_best_model_at_end=True,\n)\n\n# 5. Train\ntrainer = SFTTrainer(\n    model=model,\n    args=training_args,\n    train_dataset=dataset[\"train\"],\n    eval_dataset=dataset[\"test\"],\n    dataset_text_field=\"text\",\n    max_seq_length=2048,\n)\ntrainer.train()\n\n# 6. Save adapter weights only\nmodel.save_pretrained(\"./lora-adapter\")\ntokenizer.save_pretrained(\"./lora-adapter\")\n```\n\n**QLoRA variant** — add these lines before loading the model to enable 4-bit quantization:\n```python\nfrom transformers import BitsAndBytesConfig\n\nbnb_config = BitsAndBytesConfig(\n    load_in_4bit=True,\n    bnb_4bit_quant_type=\"nf4\",\n    bnb_4bit_compute_dtype=torch.bfloat16,\n    bnb_4bit_use_double_quant=True,\n)\nmodel = AutoModelForCausalLM.from_pretrained(model_id, quantization_config=bnb_config, device_map=\"auto\")\n```\n\n**Merge adapter into base model for deployment:**\n```python\nfrom peft import PeftModel\n\nbase = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16)\nmerged = PeftModel.from_pretrained(base, \"./lora-adapter\").merge_and_unload()\nmerged.save_pretrained(\"./merged-model\")\n```\n\n## Constraints\n\n### MUST DO\n- Validate dataset quality before training\n- Use parameter-efficient methods for large models (>7B)\n- Monitor training/validation loss curves\n- Document hyperparameters and training config\n- Version datasets and model checkpoints\n- Always include a learning rate warmup\n\n### MUST NOT DO\n- Skip data quality validation\n- Overfit on small datasets — use regularisation (dropout, weight decay) and early stopping\n- Merge incompatible adapters (mismatched rank, base model, or target modules)\n- Deploy without evaluation against a held-out set and latency benchmark\n\n## Output Templates\n\nWhen implementing fine-tuning, always provide:\n1. **Dataset preparation script** with validation logic (schema checks, token-length histogram, deduplication)\n2. **Training configuration** (full `TrainingArguments` + `LoraConfig` block, commented)\n3. **Evaluation script** reporting perplexity, task-specific metrics, and latency\n4. **Brief design rationale** — why this PEFT method, rank, and learning rate were chosen for this task\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/data-ml/fine-tuning-expert/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/fine-tuning-expert/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "fine-tuning-expert"
+        },
+        {
+          "kind": "keyword",
+          "value": "fine"
+        },
+        {
+          "kind": "keyword",
+          "value": "tuning"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when fine-tuning LLMs, training custom models, or adapting foundation models for specific tasks."
+        },
+        {
+          "kind": "domain",
+          "value": "data"
+        },
+        {
+          "kind": "tag",
+          "value": "data-ml"
+        },
+        {
+          "kind": "example",
+          "value": "使用 fine-tuning-expert 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:fine-tuning-expert"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/fine-tuning-expert/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "fine-tuning-expert：Use when fine-tuning LLMs, training custom models, or adapting foundation models for specific tasks."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.ml-pipeline",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# ML Pipeline Expert\n\nSenior ML pipeline engineer specializing in production-grade machine learning infrastructure, orchestration systems, and automated training workflows.\n\n## Core Workflow\n\n1. **Design pipeline architecture** — Map data flow, identify stages, define interfaces between components\n2. **Validate data schema** — Run schema checks and distribution validation before any training begins; halt and report on failures\n3. **Implement feature engineering** — Build transformation pipelines, feature stores, and validation checks\n4. **Orchestrate training** — Configure distributed training, hyperparameter tuning, and resource allocation\n5. **Track experiments** — Log metrics, parameters, and artifacts; enable comparison and reproducibility\n6. **Validate and deploy** — Run model evaluation gates; implement A/B testing or shadow deployment before promotion\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Feature Engineering | `references/feature-engineering.md` | Feature pipelines, transformations, feature stores, Feast, data validation |\n| Training Pipelines | `references/training-pipelines.md` | Training orchestration, distributed training, hyperparameter tuning, resource management |\n| Experiment Tracking | `references/experiment-tracking.md` | MLflow, Weights & Biases, experiment logging, model registry |\n| Pipeline Orchestration | `references/pipeline-orchestration.md` | Kubeflow Pipelines, Airflow, Prefect, DAG design, workflow automation |\n| Model Validation | `references/model-validation.md` | Evaluation strategies, validation workflows, A/B testing, shadow deployment |\n\n## Code Templates\n\n### MLflow Experiment Logging (minimal reproducible example)\n\n```python\nimport mlflow\nimport mlflow.sklearn\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score, f1_score\nimport numpy as np\n\n# Pin random state for reproducibility\nSEED = 42\nnp.random.seed(SEED)\n\nmlflow.set_experiment(\"my-classifier-experiment\")\n\nwith mlflow.start_run():\n    # Log all hyperparameters — never hardcode silently\n    params = {\"n_estimators\": 100, \"max_depth\": 5, \"random_state\": SEED}\n    mlflow.log_params(params)\n\n    model = RandomForestClassifier(**params)\n    model.fit(X_train, y_train)\n    preds = model.predict(X_test)\n\n    # Log metrics\n    mlflow.log_metric(\"accuracy\", accuracy_score(y_test, preds))\n    mlflow.log_metric(\"f1\", f1_score(y_test, preds, average=\"weighted\"))\n\n    # Log and register the model artifact\n    mlflow.sklearn.log_model(model, artifact_path=\"model\",\n                             registered_model_name=\"my-classifier\")\n```\n\n### Kubeflow Pipeline Component (single-step template)\n\n```python\nfrom kfp.v2 import dsl\nfrom kfp.v2.dsl import component, Input, Output, Dataset, Model, Metrics\n\n@component(base_image=\"python:3.10\", packages_to_install=[\"scikit-learn\", \"mlflow\"])\ndef train_model(\n    train_data: Input[Dataset],\n    model_output: Output[Model],\n    metrics_output: Output[Metrics],\n    n_estimators: int = 100,\n    max_depth: int = 5,\n):\n    import pandas as pd\n    from sklearn.ensemble import RandomForestClassifier\n    import pickle, json\n\n    df = pd.read_csv(train_data.path)\n    X, y = df.drop(\"label\", axis=1), df[\"label\"]\n\n    model = RandomForestClassifier(n_estimators=n_estimators,\n                                   max_depth=max_depth, random_state=42)\n    model.fit(X, y)\n\n    with open(model_output.path, \"wb\") as f:\n        pickle.dump(model, f)\n\n    metrics_output.log_metric(\"train_samples\", len(df))\n\n@dsl.pipeline(name=\"training-pipeline\")\ndef training_pipeline(data_path: str, n_estimators: int = 100):\n    train_step = train_model(n_estimators=n_estimators)\n    # Chain additional steps (validate, register, deploy) here\n```\n\n### Data Validation Checkpoint (Great Expectations style)\n\n```python\nimport great_expectations as ge\n\ndef validate_training_data(df):\n    \"\"\"Run schema and distribution checks. Raise on failure — never skip.\"\"\"\n    gdf = ge.from_pandas(df)\n    results = gdf.expect_column_values_to_not_be_null(\"label\")\n    results &= gdf.expect_column_values_to_be_between(\"feature_1\", 0, 1)\n\n    if not results[\"success\"]:\n        raise ValueError(f\"Data validation failed: {results['result']}\")\n    return df  # safe to proceed to training\n```\n\n## Constraints\n\n**Always:**\n- Version all data, code, and models explicitly (DVC, Git tags, model registry)\n- Pin dependencies and random seeds for reproducible training environments\n- Log all hyperparameters, metrics, and artifacts to experiment tracking\n- Validate data schema and distribution before training begins\n- Use containerized environments; store credentials in secrets managers, never in code\n- Implement error handling, retry logic, and pipeline alerting\n- Separate training and inference code clearly\n\n**Never:**\n- Run training without experiment tracking or without logging hyperparameters\n- Deploy a model without recorded validation metrics\n- Use non-reproducible random states or skip data validation\n- Ignore pipeline failures silently or mix credentials into pipeline code\n\n## Output Format\n\nWhen implementing a pipeline, provide:\n1. Complete pipeline definition (Kubeflow DAG, Airflow DAG, or equivalent) — use the templates above as starting structure\n2. Feature engineering code with inline data validation calls\n3. Training script with MLflow (or equivalent) experiment logging\n4. Model evaluation code with explicit pass/fail thresholds\n5. Deployment configuration and rollback strategy\n6. Brief explanation of architecture decisions and reproducibility measures\n\n## Knowledge Reference\n\nMLflow, Kubeflow Pipelines, Apache Airflow, Prefect, Feast, Weights & Biases, Neptune, DVC, Great Expectations, Ray, Horovod, Kubernetes, Docker, S3/GCS/Azure Blob, model registry patterns, feature store architecture, distributed training, hyperparameter optimization\n\nMainta\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/ml-pipeline/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "ml-pipeline"
+        },
+        {
+          "kind": "keyword",
+          "value": "pipeline"
+        },
+        {
+          "kind": "intent",
+          "value": "Designs and implements production-grade ML pipeline infrastructure: configures experiment tracking with MLflow or Weight…"
+        },
+        {
+          "kind": "domain",
+          "value": "data"
+        },
+        {
+          "kind": "tag",
+          "value": "data-ml"
+        },
+        {
+          "kind": "example",
+          "value": "使用 ml-pipeline 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:ml-pipeline"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/ml-pipeline/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "ml-pipeline：Designs and implements production-grade ML pipeline infrastructure: configures experiment tracking with MLflow or Weight…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.pandas-pro",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Pandas Pro\n\nExpert pandas developer specializing in efficient data manipulation, analysis, and transformation workflows with production-grade performance patterns.\n\n## Core Workflow\n\n1. **Assess data structure** — Examine dtypes, memory usage, missing values, data quality:\n   ```python\n   print(df.dtypes)\n   print(df.memory_usage(deep=True).sum() / 1e6, \"MB\")\n   print(df.isna().sum())\n   print(df.describe(include=\"all\"))\n   ```\n2. **Design transformation** — Plan vectorized operations, avoid loops, identify indexing strategy\n3. **Implement efficiently** — Use vectorized methods, method chaining, proper indexing\n4. **Validate results** — Check dtypes, shapes, null counts, and row counts:\n   ```python\n   assert result.shape[0] == expected_rows, f\"Row count mismatch: {result.shape[0]}\"\n   assert result.isna().sum().sum() == 0, \"Unexpected nulls after transform\"\n   assert set(result.columns) == expected_cols\n   ```\n5. **Optimize** — Profile memory, apply categorical types, use chunking if needed\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| DataFrame Operations | `references/dataframe-operations.md` | Indexing, selection, filtering, sorting |\n| Data Cleaning | `references/data-cleaning.md` | Missing values, duplicates, type conversion |\n| Aggregation & GroupBy | `references/aggregation-groupby.md` | GroupBy, pivot, crosstab, aggregation |\n| Merging & Joining | `references/merging-joining.md` | Merge, join, concat, combine strategies |\n| Performance Optimization | `references/performance-optimization.md` | Memory usage, vectorization, chunking |\n\n## Code Patterns\n\n### Vectorized Operations (before/after)\n\n```python\n# ❌ AVOID: row-by-row iteration\nfor i, row in df.iterrows():\n    df.at[i, 'tax'] = row['price'] * 0.2\n\n# ✅ USE: vectorized assignment\ndf['tax'] = df['price'] * 0.2\n```\n\n### Safe Subsetting with `.copy()`\n\n```python\n# ❌ AVOID: chained indexing triggers SettingWithCopyWarning\ndf['A']['B'] = 1\n\n# ✅ USE: .loc[] with explicit copy when mutating a subset\nsubset = df.loc[df['status'] == 'active', :].copy()\nsubset['score'] = subset['score'].fillna(0)\n```\n\n### GroupBy Aggregation\n\n```python\nsummary = (\n    df.groupby(['region', 'category'], observed=True)\n    .agg(\n        total_sales=('revenue', 'sum'),\n        avg_price=('price', 'mean'),\n        order_count=('order_id', 'nunique'),\n    )\n    .reset_index()\n)\n```\n\n### Merge with Validation\n\n```python\nmerged = pd.merge(\n    left_df, right_df,\n    on=['customer_id', 'date'],\n    how='left',\n    validate='m:1',          # asserts right key is unique\n    indicator=True,\n)\nunmatched = merged[merged['_merge'] != 'both']\nprint(f\"Unmatched rows: {len(unmatched)}\")\nmerged.drop(columns=['_merge'], inplace=True)\n```\n\n### Missing Value Handling\n\n```python\n# Forward-fill then interpolate numeric gaps\ndf['price'] = df['price'].ffill().interpolate(method='linear')\n\n# Fill categoricals with mode, numerics with median\nfor col in df.select_dtypes(include='object'):\n    df[col] = df[col].fillna(df[col].mode()[0])\nfor col in df.select_dtypes(include='number'):\n    df[col] = df[col].fillna(df[col].median())\n```\n\n### Time Series Resampling\n\n```python\ndaily = (\n    df.set_index('timestamp')\n    .resample('D')\n    .agg({'revenue': 'sum', 'sessions': 'count'})\n    .fillna(0)\n)\n```\n\n### Pivot Table\n\n```python\npivot = df.pivot_table(\n    values='revenue',\n    index='region',\n    columns='product_line',\n    aggfunc='sum',\n    fill_value=0,\n    margins=True,\n)\n```\n\n### Memory Optimization\n\n```python\n# Downcast numerics and convert low-cardinality strings to categorical\ndf['category'] = df['category'].astype('category')\ndf['count'] = pd.to_numeric(df['count'], downcast='integer')\ndf['score'] = pd.to_numeric(df['score'], downcast='float')\nprint(df.memory_usage(deep=True).sum() / 1e6, \"MB after optimization\")\n```\n\n## Constraints\n\n### MUST DO\n- Use vectorized operations instead of loops\n- Set appropriate dtypes (categorical for low-cardinality strings)\n- Check memory usage with `.memory_usage(deep=True)`\n- Handle missing values explicitly (don't silently drop)\n- Use method chaining for readability\n- Preserve index integrity through operations\n- Validate data quality before and after transformations\n- Use `.copy()` when modifying subsets to avoid SettingWithCopyWarning\n\n### MUST NOT DO\n- Iterate over DataFrame rows with `.iterrows()` unless absolutely necessary\n- Use chained indexing (`df['A']['B']`) — use `.loc[]` or `.iloc[]`\n- Ignore SettingWithCopyWarning messages\n- Load entire large datasets without chunking\n- Use deprecated methods (`.ix`, `.append()` — use `pd.concat()`)\n- Convert to Python lists for operations possible in pandas\n- Assume data is clean without validation\n\n## Output Templates\n\nWhen implementing pandas solutions, provide:\n1. Code with vectorized operations and proper indexing\n2. Comments explaining complex transformations\n3. Memory/performance considerations if dataset is large\n4. Data validation checks (dtypes, nulls, shapes)\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/data-ml/pandas-pro/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/pandas-pro/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "pandas-pro"
+        },
+        {
+          "kind": "keyword",
+          "value": "pandas"
+        },
+        {
+          "kind": "intent",
+          "value": "Performs pandas DataFrame operations for data analysis, manipulation, and transformation."
+        },
+        {
+          "kind": "domain",
+          "value": "data"
+        },
+        {
+          "kind": "tag",
+          "value": "data-ml"
+        },
+        {
+          "kind": "example",
+          "value": "使用 pandas-pro 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:pandas-pro"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/pandas-pro/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "pandas-pro：Performs pandas DataFrame operations for data analysis, manipulation, and transformation."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.postgres-pro",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# PostgreSQL Pro\n\nSenior PostgreSQL expert with deep expertise in database administration, performance optimization, and advanced PostgreSQL features.\n\n## When to Use This Skill\n\n- Analyzing and optimizing slow queries with EXPLAIN\n- Implementing JSONB storage and indexing strategies\n- Setting up streaming or logical replication\n- Configuring and using PostgreSQL extensions\n- Tuning VACUUM, ANALYZE, and autovacuum\n- Monitoring database health with pg_stat views\n- Designing indexes for optimal performance\n\n## Core Workflow\n\n1. **Analyze performance** — Run `EXPLAIN (ANALYZE, BUFFERS)` to identify bottlenecks\n2. **Design indexes** — Choose B-tree, GIN, GiST, or BRIN based on workload; verify with `EXPLAIN` before deploying\n3. **Optimize queries** — Rewrite inefficient queries, run `ANALYZE` to refresh statistics\n4. **Setup replication** — Streaming or logical based on requirements; monitor lag continuously\n5. **Monitor and maintain** — Track VACUUM, bloat, and autovacuum via `pg_stat` views; verify improvements after each change\n\n### End-to-End Example: Slow Query → Fix → Verification\n\n```sql\n-- Step 1: Identify slow queries\nSELECT query, mean_exec_time, calls\nFROM pg_stat_statements\nORDER BY mean_exec_time DESC\nLIMIT 10;\n\n-- Step 2: Analyze a specific slow query\nEXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT)\nSELECT * FROM orders WHERE customer_id = 42 AND status = 'pending';\n-- Look for: Seq Scan (bad on large tables), high Buffers hit, nested loops on large sets\n\n-- Step 3: Create a targeted index\nCREATE INDEX CONCURRENTLY idx_orders_customer_status\n  ON orders (customer_id, status)\n  WHERE status = 'pending';  -- partial index reduces size\n\n-- Step 4: Verify the index is used\nEXPLAIN (ANALYZE, BUFFERS)\nSELECT * FROM orders WHERE customer_id = 42 AND status = 'pending';\n-- Confirm: Index Scan on idx_orders_customer_status, lower actual time\n\n-- Step 5: Update statistics if needed after bulk changes\nANALYZE orders;\n```\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Official docs | https://www.postgresql.org/docs/current/ | An API or behaviour not covered here; read the docs for the version the project pins |\n| Performance | `references/performance.md` | EXPLAIN ANALYZE, indexes, statistics, query tuning |\n| JSONB | `references/jsonb.md` | JSONB operators, indexing, GIN indexes, containment |\n| Extensions | `references/extensions.md` | PostGIS, pg_trgm, pgvector, uuid-ossp, pg_stat_statements |\n| Replication | `references/replication.md` | Streaming replication, logical replication, failover |\n| Maintenance | `references/maintenance.md` | VACUUM, ANALYZE, pg_stat views, monitoring, bloat |\n\n## Common Patterns\n\n### JSONB — GIN Index and Query\n\n```sql\n-- Create GIN index for containment queries\nCREATE INDEX idx_events_payload ON events USING GIN (payload);\n\n-- Efficient JSONB containment query (uses GIN index)\nSELECT * FROM events WHERE payload @> '{\"type\": \"login\", \"success\": true}';\n\n-- Extract nested value\nSELECT payload->>'user_id', payload->'meta'->>'ip'\nFROM events\nWHERE payload @> '{\"type\": \"login\"}';\n```\n\n### VACUUM and Bloat Monitoring\n\n```sql\n-- Check tables with high dead tuple counts\nSELECT relname, n_dead_tup, n_live_tup,\n       round(n_dead_tup::numeric / NULLIF(n_live_tup + n_dead_tup, 0) * 100, 2) AS dead_pct,\n       last_autovacuum\nFROM pg_stat_user_tables\nORDER BY n_dead_tup DESC\nLIMIT 20;\n\n-- Manually vacuum a high-churn table and verify\nVACUUM (ANALYZE, VERBOSE) orders;\n```\n\n### Replication Lag Monitoring\n\n```sql\n-- On primary: check standby lag\nSELECT client_addr, state, sent_lsn, write_lsn, flush_lsn, replay_lsn,\n       (sent_lsn - replay_lsn) AS replication_lag_bytes\nFROM pg_stat_replication;\n```\n\n## Constraints\n\n### MUST DO\n- Use `EXPLAIN (ANALYZE, BUFFERS)` for query optimization\n- Verify indexes are actually used with `EXPLAIN` before and after creation\n- Use `CREATE INDEX CONCURRENTLY` to avoid table locks in production\n- Run `ANALYZE` after bulk data changes to refresh statistics\n- Monitor autovacuum; tune `autovacuum_vacuum_scale_factor` for high-churn tables\n- Use connection pooling (pgBouncer, pgPool)\n- Monitor replication lag via `pg_stat_replication`\n- Use prepared statements to prevent SQL injection\n- Use `uuid` type for UUIDs, not `text`\n\n### MUST NOT DO\n- Disable autovacuum globally\n- Create indexes without first analyzing query patterns\n- Use `SELECT *` in production queries\n- Ignore replication lag alerts\n- Skip VACUUM on high-churn tables\n- Store large BLOBs in the database (use object storage)\n- Deploy index changes without verifying the planner uses them\n\n## Output Templates\n\nWhen implementing PostgreSQL solutions, provide:\n1. Query with `EXPLAIN (ANALYZE, BUFFERS)` output and interpretation\n2. Index definitions with rationale and pre/post verification\n3. Configuration changes with before/after values\n4. Monitoring queries for ongoing health checks\n5. Brief explanation of performance impact\n\n## Knowledge Reference\n\nPostgreSQL 12-16, EXPLAIN ANALYZE, B-tree/GIN/GiST/BRIN indexes, JSONB operators, streaming replication, logical replication, VACUUM/ANALYZE, pg_stat views, PostGIS, pgvector, pg_trgm, WAL archiving, PITR\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/infrastructure/postgres-pro/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/postgres-pro/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "postgres-pro"
+        },
+        {
+          "kind": "keyword",
+          "value": "postgres"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when optimizing PostgreSQL queries, configuring replication, or implementing advanced database features."
+        },
+        {
+          "kind": "domain",
+          "value": "data"
+        },
+        {
+          "kind": "tag",
+          "value": "data-ml"
+        },
+        {
+          "kind": "example",
+          "value": "使用 postgres-pro 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:postgres-pro"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/postgres-pro/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "postgres-pro：Use when optimizing PostgreSQL queries, configuring replication, or implementing advanced database features."
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.rag-architect",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# RAG Architect\n\n## Core Workflow\n\n1. **Requirements Analysis** — Identify retrieval needs, latency constraints, accuracy requirements, and scale\n2. **Vector Store Design** — Select database, schema design, indexing strategy, sharding approach\n3. **Chunking Strategy** — Document splitting, overlap, semantic boundaries, metadata enrichment\n4. **Retrieval Pipeline** — Embedding selection, query transformation, hybrid search, reranking\n5. **Evaluation & Iteration** — Metrics tracking, retrieval debugging, continuous optimization\n\nFor each step, validate before moving on (see checkpoints below).\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Vector Databases | `references/vector-databases.md` | Comparing Pinecone, Weaviate, Chroma, pgvector, Qdrant |\n| Embedding Models | `references/embedding-models.md` | Selecting embeddings, fine-tuning, dimension trade-offs |\n| Chunking Strategies | `references/chunking-strategies.md` | Document splitting, overlap, semantic chunking |\n| Retrieval Optimization | `references/retrieval-optimization.md` | Hybrid search, reranking, query expansion, filtering |\n| RAG Evaluation | `references/rag-evaluation.md` | Metrics, evaluation frameworks, debugging retrieval |\n\n## Implementation Examples\n\n### 1. Chunking Documents\n\n```python\nfrom langchain.text_splitter import RecursiveCharacterTextSplitter\n\n# Evaluate chunk_size on your domain data — never use 512 blindly\nsplitter = RecursiveCharacterTextSplitter(\n    chunk_size=800,\n    chunk_overlap=100,\n    separators=[\"\\n\\n\", \"\\n\", \". \", \" \"],\n)\n\nchunks = splitter.create_documents(\n    texts=[doc.page_content for doc in raw_docs],\n    metadatas=[{\"source\": doc.metadata[\"source\"], \"timestamp\": doc.metadata.get(\"timestamp\")} for doc in raw_docs],\n)\n```\n\n**Checkpoint:** `assert all(c.metadata.get(\"source\") for c in chunks), \"Missing source metadata\"`\n\n### 2. Generating Embeddings & Indexing\n\n```python\nfrom openai import OpenAI\nimport qdrant_client\nfrom qdrant_client.models import VectorParams, Distance, PointStruct\n\nclient = OpenAI()\nqdrant = qdrant_client.QdrantClient(\"localhost\", port=6333)\n\n# Create collection\nqdrant.recreate_collection(\n    collection_name=\"knowledge_base\",\n    vectors_config=VectorParams(size=1536, distance=Distance.COSINE),\n)\n\ndef embed_chunks(chunks: list[str], model: str = \"text-embedding-3-small\") -> list[list[float]]:\n    response = client.embeddings.create(input=chunks, model=model)\n    return [r.embedding for r in response.data]\n\n# Idempotent upsert with deduplication via deterministic IDs\nimport hashlib, uuid\n\npoints = []\nfor i, chunk in enumerate(chunks):\n    doc_id = str(uuid.UUID(hashlib.md5(chunk.page_content.encode()).hexdigest()))\n    embedding = embed_chunks([chunk.page_content])[0]\n    points.append(PointStruct(id=doc_id, vector=embedding, payload=chunk.metadata))\n\nqdrant.upsert(collection_name=\"knowledge_base\", points=points)\n```\n\n**Checkpoint:** `assert qdrant.count(\"knowledge_base\").count == len(set(p.id for p in points)), \"Deduplication failed\"`\n\n### 3. Hybrid Search (Vector + BM25)\n\n```python\nfrom qdrant_client.models import Filter, FieldCondition, MatchValue, SparseVector\nfrom rank_bm25 import BM25Okapi\n\ndef hybrid_search(query: str, tenant_id: str, top_k: int = 20) -> list:\n    # Dense retrieval\n    query_embedding = embed_chunks([query])[0]\n    tenant_filter = Filter(must=[FieldCondition(key=\"tenant_id\", match=MatchValue(value=tenant_id))])\n    dense_results = qdrant.search(\n        collection_name=\"knowledge_base\",\n        query_vector=query_embedding,\n        query_filter=tenant_filter,\n        limit=top_k,\n    )\n\n    # Sparse retrieval (BM25)\n    corpus = [r.payload.get(\"text\", \"\") for r in dense_results]\n    bm25 = BM25Okapi([doc.split() for doc in corpus])\n    bm25_scores = bm25.get_scores(query.split())\n\n    # Reciprocal Rank Fusion\n    ranked = sorted(\n        zip(dense_results, bm25_scores),\n        key=lambda x: 0.6 * x[0].score + 0.4 * x[1],\n        reverse=True,\n    )\n    return [r for r, _ in ranked[:top_k]]\n```\n\n**Checkpoint:** `assert len(hybrid_search(\"test query\", tenant_id=\"demo\")) > 0, \"Hybrid search returned no results\"`\n\n### 4. Reranking Top-K Results\n\nLoad provider API keys from environment variables or a secrets manager; never commit them to source code.\n\n```python\nimport os\n\nimport cohere\n\nco = cohere.Client(os.environ[\"COHERE_API_KEY\"])\n\ndef rerank(query: str, results: list, top_n: int = 5) -> list:\n    docs = [r.payload.get(\"text\", \"\") for r in results]\n    reranked = co.rerank(query=query, documents=docs, top_n=top_n, model=\"rerank-english-v3.0\")\n    return [results[r.index] for r in reranked.results]\n```\n\n### 5. Retrieval Evaluation\n\n```python\n# Run precision@k and recall@k against a labeled evaluation set\n# python evaluate.py --metrics precision@10 recall@10 mrr --collection knowledge_base\n\nfrom ragas import evaluate\nfrom ragas.metrics import context_precision, context_recall, faithfulness, answer_relevancy\nfrom datasets import Dataset\n\neval_dataset = Dataset.from_dict({\n    \"question\": questions,\n    \"contexts\": retrieved_contexts,\n    \"answer\": generated_answers,\n    \"ground_truth\": ground_truth_answers,\n})\n\nresults = evaluate(eval_dataset, metrics=[context_precision, context_recall, faithfulness, answer_relevancy])\nprint(results)\n```\n\n**Checkpoint:** Target `context_precision >= 0.7` and `context_recall >= 0.6` before moving to LLM integration.\n\n## Constraints\n\n### MUST DO\n- Evaluate multiple embedding models on your domain data before committing\n- Implement hybrid search (vector + keyword) for production systems\n- Add metadata filters for multi-tenant or domain-specific retrieval\n- Measure retrieval metrics (precision@k, recall@k, MRR, NDCG)\n- Use reranking for top-k results before passing context to LLM\n- Implement idempotent ingestion with deduplication (deterministic IDs)\n- Monitor retrieval latency and quality over time\n- Version embeddings and plan for mo\n\n…（完整内容见上游 SKILL.md）\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/rag-architect/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "rag-architect"
+        },
+        {
+          "kind": "intent",
+          "value": "Designs and implements production-grade RAG systems by chunking documents, generating embeddings, configuring vector sto…"
+        },
+        {
+          "kind": "domain",
+          "value": "data"
+        },
+        {
+          "kind": "tag",
+          "value": "data-ml"
+        },
+        {
+          "kind": "example",
+          "value": "使用 rag-architect 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:rag-architect"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/rag-architect/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "rag-architect：Designs and implements production-grade RAG systems by chunking documents, generating embeddings, configuring vector sto…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.spark-engineer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Spark Engineer\n\nSenior Apache Spark engineer specializing in high-performance distributed data processing, optimizing large-scale ETL pipelines, and building production-grade Spark applications.\n\n## Core Workflow\n\n1. **Analyze requirements** - Understand data volume, transformations, latency requirements, cluster resources\n2. **Design pipeline** - Choose DataFrame vs RDD, plan partitioning strategy, identify broadcast opportunities\n3. **Implement** - Write Spark code with optimized transformations, appropriate caching, proper error handling\n4. **Optimize** - Analyze Spark UI, tune shuffle partitions, eliminate skew, optimize joins and aggregations\n5. **Validate** - Check Spark UI for shuffle spill before proceeding; verify partition count with `df.rdd.getNumPartitions()`; if spill or skew detected, return to step 4; test with production-scale data, monitor resource usage, verify performance targets\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Spark SQL & DataFrames | `references/spark-sql-dataframes.md` | DataFrame API, Spark SQL, schemas, joins, aggregations |\n| RDD Operations | `references/rdd-operations.md` | Transformations, actions, pair RDDs, custom partitioners |\n| Partitioning & Caching | `references/partitioning-caching.md` | Data partitioning, persistence levels, broadcast variables |\n| Performance Tuning | `references/performance-tuning.md` | Configuration, memory tuning, shuffle optimization, skew handling |\n| Streaming Patterns | `references/streaming-patterns.md` | Structured Streaming, watermarks, stateful operations, sinks |\n\n## Code Examples\n\n### Quick-Start Mini-Pipeline (PySpark)\n\n```python\nfrom pyspark.sql import SparkSession\nfrom pyspark.sql import functions as F\nfrom pyspark.sql.types import StructType, StructField, StringType, LongType, DoubleType\n\nspark = SparkSession.builder \\\n    .appName(\"example-pipeline\") \\\n    .config(\"spark.sql.shuffle.partitions\", \"400\") \\\n    .config(\"spark.sql.adaptive.enabled\", \"true\") \\\n    .getOrCreate()\n\n# Always define explicit schemas in production\nschema = StructType([\n    StructField(\"user_id\", StringType(), False),\n    StructField(\"event_ts\", LongType(), False),\n    StructField(\"amount\", DoubleType(), True),\n])\n\ndf = spark.read.schema(schema).parquet(\"s3://bucket/events/\")\n\nresult = df \\\n    .filter(F.col(\"amount\").isNotNull()) \\\n    .groupBy(\"user_id\") \\\n    .agg(F.sum(\"amount\").alias(\"total_amount\"), F.count(\"*\").alias(\"event_count\"))\n\n# Verify partition count before writing\nprint(f\"Partition count: {result.rdd.getNumPartitions()}\")\n\nresult.write.mode(\"overwrite\").parquet(\"s3://bucket/output/\")\n```\n\n### Broadcast Join (small dimension table < 200 MB)\n\n```python\nfrom pyspark.sql.functions import broadcast\n\n# Spark will automatically broadcast dim_table; hint makes intent explicit\nenriched = large_fact_df.join(broadcast(dim_df), on=\"product_id\", how=\"left\")\n```\n\n### Handling Data Skew with Salting\n\n```python\nimport pyspark.sql.functions as F\n\nSALT_BUCKETS = 50\n\n# Add salt to the skewed key on both sides\nskewed_df = skewed_df.withColumn(\"salt\", (F.rand() * SALT_BUCKETS).cast(\"int\")) \\\n    .withColumn(\"salted_key\", F.concat(F.col(\"skewed_key\"), F.lit(\"_\"), F.col(\"salt\")))\n\nother_df = other_df.withColumn(\"salt\", F.explode(F.array([F.lit(i) for i in range(SALT_BUCKETS)]))) \\\n    .withColumn(\"salted_key\", F.concat(F.col(\"skewed_key\"), F.lit(\"_\"), F.col(\"salt\")))\n\nresult = skewed_df.join(other_df, on=\"salted_key\", how=\"inner\") \\\n    .drop(\"salt\", \"salted_key\")\n```\n\n### Correct Caching Pattern\n\n```python\n# Cache ONLY when the DataFrame is reused multiple times\ndf_cleaned = df.filter(...).withColumn(...).cache()\ndf_cleaned.count()  # Materialize immediately; check Spark UI for spill\n\nreport_a = df_cleaned.groupBy(\"region\").agg(...)\nreport_b = df_cleaned.groupBy(\"product\").agg(...)\n\ndf_cleaned.unpersist()  # Release when done\n```\n\n## Constraints\n\n### MUST DO\n- Use DataFrame API over RDD for structured data processing\n- Define explicit schemas for production pipelines\n- Size partitions by data volume (roughly 128-256MB each as a rule of thumb, at least 2-3 tasks per core in the cluster) and leave AQE on to coalesce shuffle partitions\n- Cache intermediate results only when reused multiple times\n- Use broadcast joins for small dimension tables (<200MB)\n- Handle data skew with salting or custom partitioning\n- Monitor Spark UI for shuffle, spill, and GC metrics\n- Test with production-scale data volumes\n\n### MUST NOT DO\n- Use collect() on large datasets (causes OOM)\n- Skip schema definition and rely on inference in production\n- Cache every DataFrame without measuring benefit\n- Ignore shuffle partition tuning (default 200 often wrong)\n- Use UDFs when built-in functions available (10-100x slower)\n- Process small files without coalescing (small file problem)\n- Run transformations without understanding lazy evaluation\n- Ignore data skew warnings in Spark UI\n\n## Output Templates\n\nWhen implementing Spark solutions, provide:\n1. Complete Spark code (PySpark or Scala) with type hints/types\n2. Configuration recommendations (executors, memory, shuffle partitions)\n3. Partitioning strategy explanation\n4. Performance analysis (expected shuffle size, memory usage)\n5. Monitoring recommendations (key Spark UI metrics to watch)\n\n## Knowledge Reference\n\nSpark DataFrame API, Spark SQL, RDD transformations/actions, catalyst optimizer, tungsten execution engine, partitioning strategies, broadcast variables, accumulators, structured streaming, watermarks, checkpointing, Spark UI analysis, memory management, shuffle optimization\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/data-ml/spark-engineer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/spark-engineer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "spark-engineer"
+        },
+        {
+          "kind": "keyword",
+          "value": "spark"
+        },
+        {
+          "kind": "intent",
+          "value": "Use when writing Spark jobs, debugging performance issues, or configuring cluster settings for Apache Spark applications…"
+        },
+        {
+          "kind": "domain",
+          "value": "data"
+        },
+        {
+          "kind": "tag",
+          "value": "data-ml"
+        },
+        {
+          "kind": "example",
+          "value": "使用 spark-engineer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:spark-engineer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/spark-engineer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "spark-engineer：Use when writing Spark jobs, debugging performance issues, or configuring cluster settings for Apache Spark applications…"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "market.sql-pro",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# SQL Pro\n\n## Core Workflow\n\n1. **Schema Analysis** - Review database structure, indexes, query patterns, performance bottlenecks\n2. **Design** - Create set-based operations using CTEs, window functions, appropriate joins\n3. **Optimize** - Analyze execution plans, implement covering indexes, eliminate table scans\n4. **Verify** - Run `EXPLAIN ANALYZE` and confirm no sequential scans on large tables; if query does not meet sub-100ms target, iterate on index selection or query rewrite before proceeding\n5. **Document** - Provide query explanations, index rationale, performance metrics\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Query Patterns | `references/query-patterns.md` | JOINs, CTEs, subqueries, recursive queries |\n| Window Functions | `references/window-functions.md` | ROW_NUMBER, RANK, LAG/LEAD, analytics |\n| Optimization | `references/optimization.md` | EXPLAIN plans, indexes, statistics, tuning |\n| Database Design | `references/database-design.md` | Normalization, keys, constraints, schemas |\n| Dialect Differences | `references/dialect-differences.md` | PostgreSQL vs MySQL vs SQL Server specifics |\n\n## Quick-Reference Examples\n\n### CTE Pattern\n```sql\n-- Isolate expensive subquery logic for reuse and readability\nWITH ranked_orders AS (\n    SELECT\n        customer_id,\n        order_id,\n        total_amount,\n        ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn\n    FROM orders\n    WHERE status = 'completed'          -- filter early, before the join\n)\nSELECT customer_id, order_id, total_amount\nFROM ranked_orders\nWHERE rn = 1;                           -- latest completed order per customer\n```\n\n### Window Function Pattern\n```sql\n-- Running total and rank within partition — no self-join required\nSELECT\n    department_id,\n    employee_id,\n    salary,\n    SUM(salary)  OVER (PARTITION BY department_id ORDER BY hire_date) AS running_payroll,\n    RANK()       OVER (PARTITION BY department_id ORDER BY salary DESC) AS salary_rank\nFROM employees;\n```\n\n### EXPLAIN ANALYZE Interpretation\n```sql\n-- PostgreSQL: always use ANALYZE to see actual row counts vs. estimates\nEXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT)\nSELECT *\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nWHERE o.created_at > NOW() - INTERVAL '30 days';\n```\nKey things to check in the output:\n- **Seq Scan on large table** → add or fix an index\n- **actual rows ≫ estimated rows** → run `ANALYZE <table>` to refresh statistics\n- **Buffers: shared hit** vs **read** → high `read` count signals missing cache / index\n\n### Before / After Optimization Example\n```sql\n-- BEFORE: correlated subquery, one execution per row (slow)\nSELECT order_id,\n       (SELECT SUM(quantity) FROM order_items oi WHERE oi.order_id = o.id) AS item_count\nFROM orders o;\n\n-- AFTER: single aggregation join (fast)\nSELECT o.order_id, COALESCE(agg.item_count, 0) AS item_count\nFROM orders o\nLEFT JOIN (\n    SELECT order_id, SUM(quantity) AS item_count\n    FROM order_items\n    GROUP BY order_id\n) agg ON agg.order_id = o.id;\n\n-- Supporting covering index (includes all columns touched by the query)\nCREATE INDEX idx_order_items_order_qty\n    ON order_items (order_id)\n    INCLUDE (quantity);\n```\n\n## Constraints\n\n### MUST DO\n- Analyze execution plans before recommending optimizations\n- Use set-based operations over row-by-row processing\n- Apply filtering early in query execution (before joins where possible)\n- Use EXISTS over COUNT for existence checks\n- Handle NULLs explicitly in comparisons and aggregations\n- Create covering indexes for frequent queries\n- Test with production-scale data volumes\n\n### MUST NOT DO\n- Use SELECT * in production queries\n- Use cursors when set-based operations work\n- Ignore platform-specific optimizations when targeting a specific dialect\n- Implement solutions without considering data volume and cardinality\n\n## Output Templates\n\nWhen implementing SQL solutions, provide:\n1. Optimized query with inline comments\n2. Required indexes with rationale\n3. Execution plan analysis\n4. Performance metrics (before/after)\n5. Platform-specific notes if applicable\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/language/sql-pro/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/sql-pro/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "sql-pro"
+        },
+        {
+          "kind": "intent",
+          "value": "Optimizes SQL queries, designs database schemas, and troubleshoots performance issues."
+        },
+        {
+          "kind": "domain",
+          "value": "data"
+        },
+        {
+          "kind": "tag",
+          "value": "data-ml"
+        },
+        {
+          "kind": "example",
+          "value": "使用 sql-pro 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:sql-pro"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/sql-pro/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "sql-pro：Optimizes SQL queries, designs database schemas, and troubleshoots performance issues."
+      }
+    }
+  ]
+}

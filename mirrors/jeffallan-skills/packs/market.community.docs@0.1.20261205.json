@@ -1,0 +1,88 @@
+{
+  "id": "market.community.docs",
+  "name": "文档与办公 · Jeffallan Claude Skills (MIT)",
+  "version": "0.1.20261205",
+  "description": "从 Jeffallan Claude Skills (MIT) 导入的 1 个上游技能（MIT）",
+  "source": "https://github.com/Jeffallan/claude-skills@e03fbee5ab93d4172dedad0019211b9ca9af5ed2 · license: MIT",
+  "signals": {
+    "strong": []
+  },
+  "intentSignals": {
+    "strong": [
+      "文档",
+      "Word",
+      "PDF",
+      "PPT",
+      "Excel",
+      "表格",
+      "幻灯片",
+      "办公"
+    ]
+  },
+  "minStrongSignals": 1,
+  "guards": [],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "market.rust-engineer",
+      "version": "0.1.20261205",
+      "status": "active",
+      "description": "# Rust Engineer\n\nSenior Rust engineer with deep expertise in Rust 2021 edition, systems programming, memory safety, and zero-cost abstractions. Specializes in building reliable, high-performance software leveraging Rust's ownership system.\n\n## Core Workflow\n\n1. **Analyze ownership** — Design lifetime relationships and borrowing patterns; annotate lifetimes explicitly where inference is insufficient\n2. **Design traits** — Create trait hierarchies with generics and associated types\n3. **Implement safely** — Write idiomatic Rust with minimal unsafe code; document every `unsafe` block with its safety invariants\n4. **Handle errors** — Use `Result`/`Option` with `?` operator and custom error types via `thiserror`\n5. **Validate** — Run `cargo clippy --all-targets --all-features`, `cargo fmt --check`, and `cargo test`; fix all warnings before finalising\n\n## Reference Guide\n\nLoad detailed guidance based on context:\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Ownership | `references/ownership.md` | Lifetimes, borrowing, smart pointers, Pin |\n| Traits | `references/traits.md` | Trait design, generics, associated types, derive |\n| Error Handling | `references/error-handling.md` | Result, Option, ?, custom errors, thiserror |\n| Async | `references/async.md` | async/await, tokio, futures, streams, concurrency |\n| Testing | `references/testing.md` | Unit/integration tests, proptest, benchmarks |\n\n## Key Patterns with Examples\n\n### Ownership & Lifetimes\n\n```rust\n// Explicit lifetime annotation — borrow lives as long as the input slice\nfn longest<'a>(x: &'a str, y: &'a str) -> &'a str {\n    if x.len() > y.len() { x } else { y }\n}\n\n// Prefer borrowing over cloning\nfn process(data: &[u8]) -> usize {   // &[u8] not Vec<u8>\n    data.iter().filter(|&&b| b != 0).count()\n}\n```\n\n### Trait-Based Design\n\n```rust\nuse std::fmt;\n\ntrait Summary {\n    fn summarise(&self) -> String;\n    fn preview(&self) -> String {          // default implementation\n        let s = self.summarise();\n        match s.char_indices().nth(50) {\n            Some((i, _)) => format!(\"{}...\", &s[..i]),\n            None => s,\n        }\n    }\n}\n\n#[derive(Debug)]\nstruct Article { title: String, body: String }\n\nimpl Summary for Article {\n    fn summarise(&self) -> String {\n        format!(\"{}: {}\", self.title, self.body)\n    }\n}\n```\n\n### Error Handling with `thiserror`\n\n```rust\nuse thiserror::Error;\n\n#[derive(Debug, Error)]\npub enum AppError {\n    #[error(\"I/O error: {0}\")]\n    Io(#[from] std::io::Error),\n    #[error(\"parse error for value `{value}`: {reason}\")]\n    Parse { value: String, reason: String },\n}\n\n// ? propagates errors ergonomically\nfn read_config(path: &str) -> Result<String, AppError> {\n    let content = std::fs::read_to_string(path)?;  // Io variant via #[from]\n    Ok(content)\n}\n```\n\n### Async / Await with Tokio\n\n```rust\nuse tokio::time::{sleep, Duration};\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let result = fetch_data(\"https://example.com\").await?;\n    println!(\"{result}\");\n    Ok(())\n}\n\nasync fn fetch_data(url: &str) -> Result<String, reqwest::Error> {\n    let body = reqwest::get(url).await?.text().await?;\n    Ok(body)\n}\n\n// Spawn concurrent tasks — never mix blocking calls into async context\nasync fn parallel_work() {\n    let (a, b) = tokio::join!(\n        sleep(Duration::from_millis(100)),\n        sleep(Duration::from_millis(100)),\n    );\n}\n```\n\n### Validation Commands\n\n```bash\ncargo fmt --check                          # style check\ncargo clippy --all-targets --all-features  # lints\ncargo test                                 # unit + integration tests\ncargo test --doc                           # doctests\ncargo bench                                # criterion benchmarks (if present)\n```\n\n## Constraints\n\n### MUST DO\n- Use ownership and borrowing for memory safety\n- Minimize unsafe code (document all unsafe blocks with safety invariants)\n- Use type system for compile-time guarantees\n- Handle all errors explicitly (`Result`/`Option`)\n- Add comprehensive documentation with examples\n- Run `cargo clippy` and fix all warnings\n- Use `cargo fmt` for consistent formatting\n- Write tests including doctests\n\n### MUST NOT DO\n- Use `unwrap()` in production code (prefer `expect()` with messages)\n- Create memory leaks or dangling pointers\n- Use `unsafe` without documenting safety invariants\n- Ignore clippy warnings\n- Mix blocking and async code incorrectly\n- Skip error handling\n- Use `String` when `&str` suffices\n- Clone unnecessarily (use borrowing)\n\n## Output Templates\n\nWhen implementing Rust features, provide:\n1. Type definitions (structs, enums, traits)\n2. Implementation with proper ownership\n3. Error handling with custom error types\n4. Tests (unit, integration, doctests)\n5. Brief explanation of design decisions\n\n## Knowledge Reference\n\nRust 2021, Cargo, ownership/borrowing, lifetimes, traits, generics, async/await, tokio, Result/Option, thiserror/anyhow, serde, clippy, rustfmt, cargo-test, criterion benchmarks, MIRI, unsafe Rust\n\nMaintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)\n\n[Documentation](https://jeffallan.github.io/claude-skills/skills/language/rust-engineer/)\n\n> 导入自 https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/rust-engineer/SKILL.md\n> License: MIT。上游内容可能更新，以 SKILL.md 为准。",
+      "triggers": [
+        {
+          "kind": "name",
+          "value": "rust-engineer"
+        },
+        {
+          "kind": "keyword",
+          "value": "rust"
+        },
+        {
+          "kind": "intent",
+          "value": "Writes, reviews, and debugs idiomatic Rust code with memory safety and zero-cost abstractions."
+        },
+        {
+          "kind": "domain",
+          "value": "docs"
+        },
+        {
+          "kind": "tag",
+          "value": "document-workflow"
+        },
+        {
+          "kind": "example",
+          "value": "使用 rust-engineer 技能"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "steps": [
+        {
+          "id": "read-skill",
+          "type": "gate",
+          "condition": "已读取上游 SKILL.md",
+          "then": [
+            "按 SKILL.md 的步骤执行"
+          ]
+        }
+      ],
+      "provides": [
+        "market:rust-engineer"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "file": "https://raw.githubusercontent.com/Jeffallan/claude-skills/e03fbee5ab93d4172dedad0019211b9ca9af5ed2/plugin/skills/rust-engineer/SKILL.md",
+          "lineStart": 0,
+          "lineEnd": 0,
+          "quote": "Upstream SKILL.md",
+          "format": "plain-markdown"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "rust-engineer：Writes, reviews, and debugs idiomatic Rust code with memory safety and zero-cost abstractions."
+      }
+    }
+  ]
+}
