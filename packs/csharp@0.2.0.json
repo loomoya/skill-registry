@@ -1,0 +1,293 @@
+{
+  "id": "csharp",
+  "name": "C# / .NET 安全",
+  "version": "0.2.0",
+  "description": "C# 项目的 SQL 注入与 shell 调用基线",
+  "source": "OWASP .NET 安全清单：参数化查询，不用 cmd / powershell 执行拼接输入",
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "global.json"
+      },
+      {
+        "kind": "extension",
+        "ext": ".cs",
+        "minCount": 5
+      },
+      {
+        "kind": "extension",
+        "ext": ".csproj",
+        "minCount": 1
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "c#",
+      "C#",
+      ".NET",
+      "dotnet",
+      "ASP.NET",
+      "C# 安全"
+    ],
+    "weak": [
+      "后端安全",
+      "unity 脚本"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.csharp.no-sql-concat",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "SQL 命令不要拼接字符串",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.cs"
+        ],
+        "contentPatterns": [
+          "SqlCommand\\s*\\([^)]*\\+"
+        ]
+      },
+      "message": "SQL 拼接用户输入会注入：改用参数化查询（@param / SqlParameter）",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/csharp@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "src/UserRepository.cs",
+        "hit": "var cmd = new SqlCommand(\"SELECT * FROM users WHERE id = \" + id, conn);\n",
+        "miss": "var cmd = new SqlCommand(\"SELECT * FROM users WHERE id = @id\", conn);\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.csharp.no-process-shell",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不要用 cmd / powershell 执行拼接输入",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.cs"
+        ],
+        "contentPatterns": [
+          "Process\\.Start\\s*\\(\\s*\"(?:cmd|powershell|sh|bash)\""
+        ]
+      },
+      "message": "把用户输入交给 cmd / powershell 会命令注入：改用参数数组或固定可执行文件",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/csharp@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "src/ShellRunner.cs",
+        "hit": "Process.Start(\"cmd\", \"/c \" + input);\n",
+        "miss": "Process.Start(\"notepad.exe\");\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.csharp.no-weak-hash",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "安全场景不使用 MD5",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.cs"
+        ],
+        "contentPatterns": [
+          "MD5\\.Create\\s*\\(",
+          "new\\s+MD5CryptoServiceProvider\\s*\\("
+        ]
+      },
+      "message": "MD5 已不适合安全场景：改用 SHA256.Create()",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/csharp@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "src/Hash.cs",
+        "hit": "var hash = MD5.Create();\n",
+        "miss": "var hash = SHA256.Create();\n"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "catalog.csharp.fix-sql-injection",
+      "version": "0.1.0",
+      "description": "把 C# 的 SQL 拼接改成参数化查询。\n\n步骤：\n  1. search \"SqlCommand\" 找出带 + 拼接的命令字符串\n  2. 把用户输入改成 @param，并补 SqlParameter（类型与长度按列定义）\n  3. Process.Start(\"cmd\"/\"powershell\") → 参数数组或固定可执行文件\n  4. MD5.Create() → SHA256.Create()\n  5. 改完 re-search 确认拼接与弱哈希都没有残留",
+      "triggers": [
+        {
+          "kind": "keyword",
+          "value": "SqlCommand"
+        },
+        {
+          "kind": "intent",
+          "value": "修复 SQL 注入"
+        },
+        {
+          "kind": "path",
+          "value": "**/*.cs",
+          "glob": "**/*.cs"
+        },
+        {
+          "kind": "domain",
+          "value": "csharp"
+        },
+        {
+          "kind": "tag",
+          "value": "sql-injection"
+        },
+        {
+          "kind": "example",
+          "value": "把 SqlCommand 拼接改成参数化查询"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "file",
+          "type": "string",
+          "description": "目标 C# 文件",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "patches",
+          "type": "array",
+          "description": "产生的 edit patches"
+        }
+      ],
+      "steps": [
+        {
+          "id": "scan",
+          "type": "verify",
+          "verifier": "catalog.csharp.no-sql-concat"
+        },
+        {
+          "id": "rewrite",
+          "type": "gate",
+          "condition": "扫描有命中",
+          "then": [
+            "parameterize-query"
+          ]
+        }
+      ],
+      "provides": [
+        "csharp:sql-safety"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/csharp@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "把 C# 的 SqlCommand 拼接改成参数化查询"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "kind": "agent",
+      "id": "catalog.csharp.security-auditor",
+      "version": "0.1.0",
+      "role": "C# / .NET 安全审计员",
+      "description": "扫描 C# 应用的 SQL 拼接、shell 调用与弱哈希",
+      "modelPolicy": {
+        "prefer": "auto",
+        "minCapabilities": [
+          "code_review",
+          "tool_call"
+        ]
+      },
+      "context": {
+        "scope": [
+          "**/*.cs"
+        ],
+        "budgetTokens": 8000,
+        "compaction": "summarize",
+        "isolation": "workspace"
+      },
+      "tools": {
+        "allow": [
+          "read",
+          "grep",
+          "glob"
+        ],
+        "deny": [
+          "bash",
+          "shell",
+          "eval",
+          "exec",
+          "system",
+          "subprocess"
+        ]
+      },
+      "protocol": {
+        "input": [
+          {
+            "name": "files",
+            "type": "array",
+            "description": "待审计的文件列表"
+          }
+        ],
+        "output": [
+          {
+            "name": "findings",
+            "type": "array",
+            "description": "安全问题清单"
+          }
+        ],
+        "doneWhen": "findings 覆盖 SqlCommand 拼接、Process.Start shell、MD5 三类入口"
+      },
+      "budget": {
+        "maxSteps": 15,
+        "maxTokens": 4000,
+        "wallClockSeconds": 90
+      },
+      "memory": {
+        "read": [],
+        "write": []
+      },
+      "onFailure": {
+        "classify": true,
+        "retry": 1,
+        "escalateTo": "larger_model"
+      },
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/csharp@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "checks": [
+          {
+            "capability": "code_review",
+            "reason": "需要识别注入与弱哈希"
+          },
+          {
+            "capability": "tool_call",
+            "reason": "需要 grep 扫描调用点"
+          }
+        ]
+      }
+    }
+  ]
+}

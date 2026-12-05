@@ -1,7 +1,7 @@
 {
   "id": "dart",
   "name": "Dart / Flutter 安全",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Dart 项目的类型逃逸与明文传输基线",
   "source": "Effective Dart / Flutter 安全实践：避免 dynamic 与 http://",
   "signals": {
@@ -54,7 +54,7 @@
       "sourceRefs": [
         {
           "protocol": "builtin://",
-          "file": "packs/dart@0.1.0.json"
+          "file": "packs/dart@0.2.0.json"
         }
       ],
       "fixtures": {
@@ -82,13 +82,92 @@
       "sourceRefs": [
         {
           "protocol": "builtin://",
-          "file": "packs/dart@0.1.0.json"
+          "file": "packs/dart@0.2.0.json"
         }
       ],
       "fixtures": {
         "file": "lib/api.dart",
         "hit": "final url = \"http://api.example.com\";\n",
         "miss": "final url = \"https://api.example.com\";\n"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "catalog.dart.fix-dynamic",
+      "version": "0.1.0",
+      "description": "把 Dart 的 dynamic 与明文 HTTP 改成可检查的写法。\n\n步骤：\n  1. search \"dynamic \" 找出所有 dynamic 标注\n  2. 能推断的换成具体类型；推断不了先换 Object? 再做类型收窄\n  3. search \"http://\" 把生产地址换成 https，调试地址移入配置\n  4. 改完 re-search 确认 dynamic 与 http:// 都没有残留",
+      "triggers": [
+        {
+          "kind": "keyword",
+          "value": "dynamic"
+        },
+        {
+          "kind": "intent",
+          "value": "修复 Dart 类型逃逸"
+        },
+        {
+          "kind": "path",
+          "value": "**/*.dart",
+          "glob": "**/*.dart"
+        },
+        {
+          "kind": "domain",
+          "value": "dart"
+        },
+        {
+          "kind": "tag",
+          "value": "type-safety"
+        },
+        {
+          "kind": "example",
+          "value": "把 dynamic 改成具体类型"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "file",
+          "type": "string",
+          "description": "目标 Dart 文件",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "patches",
+          "type": "array",
+          "description": "产生的 edit patches"
+        }
+      ],
+      "steps": [
+        {
+          "id": "scan",
+          "type": "verify",
+          "verifier": "catalog.dart.no-dynamic"
+        },
+        {
+          "id": "rewrite",
+          "type": "gate",
+          "condition": "扫描有命中",
+          "then": [
+            "replace-dynamic"
+          ]
+        }
+      ],
+      "provides": [
+        "dart:type-safety"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/dart@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "把 Dart 的 dynamic 改成具体类型"
       }
     }
   ]

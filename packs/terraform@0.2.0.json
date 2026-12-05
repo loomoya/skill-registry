@@ -1,0 +1,291 @@
+{
+  "id": "terraform",
+  "name": "Terraform 基础设施安全",
+  "version": "0.2.0",
+  "description": "Terraform 资源的公开访问基线",
+  "source": "AWS / Terraform 安全最佳实践：不对公网开放存储与安全组",
+  "minStrongSignals": 1,
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "main.tf"
+      },
+      {
+        "kind": "extension",
+        "ext": ".tf",
+        "minCount": 3
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "terraform",
+      "Terraform",
+      "IaC",
+      "HCL",
+      "基础设施即代码"
+    ],
+    "weak": [
+      "云资源",
+      "aws 安全"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.terraform.no-public-acl",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "存储资源不使用公开读写 ACL",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.tf"
+        ],
+        "contentPatterns": [
+          "acl\\s*=\\s*\"(?:public-read|public-read-write)\""
+        ]
+      },
+      "message": "public-read / public-read-write 会让对象对全网可读：改用 private + 签名 URL",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/terraform@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "infra/storage.tf",
+        "hit": "acl = \"public-read\"\n",
+        "miss": "acl = \"private\"\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.terraform.no-open-cidr",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "安全组不对 0.0.0.0/0 开放",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.tf"
+        ],
+        "contentPatterns": [
+          "cidr_blocks\\s*=\\s*\\[\\s*\"0\\.0\\.0\\.0/0\""
+        ]
+      },
+      "message": "0.0.0.0/0 等于对全网开放：收窄到办公网 / VPC 网段，或走堡垒机",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/terraform@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "infra/network.tf",
+        "hit": "cidr_blocks = [\"0.0.0.0/0\"]\n",
+        "miss": "cidr_blocks = [\"10.0.0.0/8\"]\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.terraform.no-unencrypted-storage",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "存储资源显式开启加密",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.tf"
+        ],
+        "contentPatterns": [
+          "encrypted\\s*=\\s*false"
+        ]
+      },
+      "message": "encrypted = false 会明文落盘：改成 true，或依赖账号级默认加密并删除这行",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/terraform@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "infra/storage.tf",
+        "hit": "encrypted = false\n",
+        "miss": "encrypted = true\n"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "catalog.terraform.fix-public-access",
+      "version": "0.1.0",
+      "description": "把 Terraform 里的公开访问收紧到最小范围。\n\n步骤：\n  1. search \"public-read\" 与 \"0.0.0.0/0\" 找出公开入口\n  2. 存储 ACL → private，对外访问改用签名 URL / CDN\n  3. 安全组 CIDR → 具体网段或引用变量，只保留必要端口\n  4. encrypted = false → true\n  5. 改完 re-search 确认三类公开配置都没有残留",
+      "triggers": [
+        {
+          "kind": "keyword",
+          "value": "public-read"
+        },
+        {
+          "kind": "keyword",
+          "value": "0.0.0.0/0"
+        },
+        {
+          "kind": "intent",
+          "value": "修复 Terraform 公开访问"
+        },
+        {
+          "kind": "path",
+          "value": "**/*.tf",
+          "glob": "**/*.tf"
+        },
+        {
+          "kind": "domain",
+          "value": "terraform"
+        },
+        {
+          "kind": "tag",
+          "value": "iac-security"
+        },
+        {
+          "kind": "example",
+          "value": "把公开 ACL 改成 private"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "file",
+          "type": "string",
+          "description": "目标 .tf 文件",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "patches",
+          "type": "array",
+          "description": "产生的 edit patches"
+        }
+      ],
+      "steps": [
+        {
+          "id": "scan",
+          "type": "verify",
+          "verifier": "catalog.terraform.no-public-acl"
+        },
+        {
+          "id": "rewrite",
+          "type": "gate",
+          "condition": "扫描有命中",
+          "then": [
+            "narrow-public-access"
+          ]
+        }
+      ],
+      "provides": [
+        "terraform:least-privilege"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/terraform@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "把 Terraform 的 public-read 和 0.0.0.0/0 收窄"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "kind": "agent",
+      "id": "catalog.terraform.iac-auditor",
+      "version": "0.1.0",
+      "role": "Terraform IaC 审查员",
+      "description": "审查 Terraform 资源的公开访问、未加密存储与过宽 CIDR",
+      "modelPolicy": {
+        "prefer": "auto",
+        "minCapabilities": [
+          "code_review",
+          "tool_call"
+        ]
+      },
+      "context": {
+        "scope": [
+          "**/*.tf"
+        ],
+        "budgetTokens": 8000,
+        "compaction": "summarize",
+        "isolation": "workspace"
+      },
+      "tools": {
+        "allow": [
+          "read",
+          "grep",
+          "glob"
+        ],
+        "deny": [
+          "bash",
+          "shell",
+          "eval",
+          "exec",
+          "system",
+          "subprocess"
+        ]
+      },
+      "protocol": {
+        "input": [
+          {
+            "name": "files",
+            "type": "array",
+            "description": "待审查的 .tf 文件列表"
+          }
+        ],
+        "output": [
+          {
+            "name": "findings",
+            "type": "array",
+            "description": "基础设施安全问题清单"
+          }
+        ],
+        "doneWhen": "findings 覆盖公开 ACL、0.0.0.0/0 与未加密存储三类配置"
+      },
+      "budget": {
+        "maxSteps": 15,
+        "maxTokens": 4000,
+        "wallClockSeconds": 90
+      },
+      "memory": {
+        "read": [],
+        "write": []
+      },
+      "onFailure": {
+        "classify": true,
+        "retry": 1,
+        "escalateTo": "larger_model"
+      },
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/terraform@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "checks": [
+          {
+            "capability": "code_review",
+            "reason": "需要判断资源暴露面"
+          },
+          {
+            "capability": "tool_call",
+            "reason": "需要 grep 扫描 CIDR 与 ACL"
+          }
+        ]
+      }
+    }
+  ]
+}

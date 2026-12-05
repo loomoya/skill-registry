@@ -1,0 +1,207 @@
+{
+  "id": "php",
+  "name": "PHP 运行时安全",
+  "version": "0.2.0",
+  "description": "PHP 项目的动态求值与命令执行基线",
+  "source": "OWASP PHP 安全清单：避免 eval 与 shell_exec 拼接",
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "composer.json"
+      },
+      {
+        "kind": "file",
+        "path": "index.php"
+      },
+      {
+        "kind": "extension",
+        "ext": ".php",
+        "minCount": 5
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "php",
+      "PHP",
+      "Laravel",
+      "Composer",
+      "WordPress",
+      "PHP 安全"
+    ],
+    "weak": [
+      "后端安全",
+      "web 安全"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.php.no-eval",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不使用 eval 动态执行字符串",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.php"
+        ],
+        "contentPatterns": [
+          "\\beval\\s*\\("
+        ]
+      },
+      "message": "eval 会把字符串当代码执行：改用显式分派或白名单映射",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/php@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "app/example.php",
+        "hit": "eval($code);\n",
+        "miss": "$result = evaluate($code);\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.php.no-shell-exec",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "shell_exec / system 不要接收拼接输入",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.php"
+        ],
+        "contentPatterns": [
+          "\\b(?:shell_exec|system|passthru|proc_open)\\s*\\("
+        ]
+      },
+      "message": "shell_exec / system 会执行拼接后的字符串：改用参数数组 + escapeshellarg",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/php@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "app/example.php",
+        "hit": "shell_exec($cmd);\n",
+        "miss": "$cmd = escapeshellarg($raw);\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.php.no-unserialize",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不要反序列化不可信输入",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.php"
+        ],
+        "contentPatterns": [
+          "\\bunserialize\\s*\\("
+        ]
+      },
+      "message": "unserialize 可触发对象注入：改用 json_decode，或加 allowed_classes 白名单",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/php@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "app/session.php",
+        "hit": "$data = unserialize($_COOKIE[\"state\"]);\n",
+        "miss": "$data = json_decode($_COOKIE[\"state\"], true);\n"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "catalog.php.fix-dynamic-exec",
+      "version": "0.1.0",
+      "description": "把 PHP 的动态执行与不安全反序列化改成白名单分派。\n\n步骤：\n  1. search \"eval(\" / \"shell_exec\" / \"unserialize\"\n  2. eval → 显式 match/switch 分派，不执行用户字符串\n  3. shell_exec / system → 参数数组 + escapeshellarg\n  4. unserialize → json_decode；必须保留时设置 allowed_classes\n  5. 改完 re-search 确认三类入口都没有残留",
+      "triggers": [
+        {
+          "kind": "keyword",
+          "value": "eval"
+        },
+        {
+          "kind": "keyword",
+          "value": "shell_exec"
+        },
+        {
+          "kind": "intent",
+          "value": "修复 PHP 命令执行"
+        },
+        {
+          "kind": "path",
+          "value": "**/*.php",
+          "glob": "**/*.php"
+        },
+        {
+          "kind": "domain",
+          "value": "php"
+        },
+        {
+          "kind": "tag",
+          "value": "command-injection"
+        },
+        {
+          "kind": "example",
+          "value": "把 eval 和 shell_exec 改成白名单分派"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "file",
+          "type": "string",
+          "description": "目标 PHP 文件",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "patches",
+          "type": "array",
+          "description": "产生的 edit patches"
+        }
+      ],
+      "steps": [
+        {
+          "id": "scan",
+          "type": "verify",
+          "verifier": "catalog.php.no-eval"
+        },
+        {
+          "id": "rewrite",
+          "type": "gate",
+          "condition": "扫描有命中",
+          "then": [
+            "replace-dynamic-exec"
+          ]
+        }
+      ],
+      "provides": [
+        "php:command-safety"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/php@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "把 PHP 的 eval 和 shell_exec 改成白名单分派"
+      }
+    }
+  ]
+}

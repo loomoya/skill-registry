@@ -1,7 +1,7 @@
 {
   "id": "kotlin",
   "name": "Kotlin / Android 安全",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Android 应用的明文流量与 WebView 基线",
   "source": "Android 官方安全指南：优先 HTTPS，WebView 谨慎开启 JavaScript",
   "signals": {
@@ -55,7 +55,7 @@
       "sourceRefs": [
         {
           "protocol": "builtin://",
-          "file": "packs/kotlin@0.1.0.json"
+          "file": "packs/kotlin@0.2.0.json"
         }
       ],
       "fixtures": {
@@ -83,13 +83,92 @@
       "sourceRefs": [
         {
           "protocol": "builtin://",
-          "file": "packs/kotlin@0.1.0.json"
+          "file": "packs/kotlin@0.2.0.json"
         }
       ],
       "fixtures": {
         "file": "app/src/main/java/WebViewSetup.kt",
         "hit": "settings.javaScriptEnabled = true\n",
         "miss": "settings.javaScriptEnabled = false\n"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "catalog.kotlin.fix-cleartext",
+      "version": "0.1.0",
+      "description": "把 Android 的明文流量与 WebView JS 配置收回到安全默认值。\n\n步骤：\n  1. 读 AndroidManifest.xml，检查 android:usesCleartextTraffic\n  2. 去掉全局 true；调试需要明文时改用 networkSecurityConfig，只白名单测试域名\n  3. search \"javaScriptEnabled = true\"，确认 WebView 只加载可信来源\n  4. 同时确认 allowFileAccess 没有对远程内容开放",
+      "triggers": [
+        {
+          "kind": "keyword",
+          "value": "usesCleartextTraffic"
+        },
+        {
+          "kind": "intent",
+          "value": "修复 Android 明文流量"
+        },
+        {
+          "kind": "path",
+          "value": "**/AndroidManifest.xml",
+          "glob": "**/AndroidManifest.xml"
+        },
+        {
+          "kind": "domain",
+          "value": "android"
+        },
+        {
+          "kind": "tag",
+          "value": "network-security"
+        },
+        {
+          "kind": "example",
+          "value": "把 usesCleartextTraffic 改成 networkSecurityConfig"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "file",
+          "type": "string",
+          "description": "AndroidManifest.xml 路径",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "patches",
+          "type": "array",
+          "description": "产生的 edit patches"
+        }
+      ],
+      "steps": [
+        {
+          "id": "scan",
+          "type": "verify",
+          "verifier": "catalog.kotlin.no-cleartext-traffic"
+        },
+        {
+          "id": "rewrite",
+          "type": "gate",
+          "condition": "扫描有命中",
+          "then": [
+            "replace-cleartext-config"
+          ]
+        }
+      ],
+      "provides": [
+        "android:network-hardening"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/kotlin@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "修复 Android 的 usesCleartextTraffic 明文流量"
       }
     }
   ]

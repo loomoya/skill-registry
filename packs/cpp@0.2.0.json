@@ -1,7 +1,7 @@
 {
   "id": "cpp",
   "name": "C / C++ 内存安全",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "C/C++ 项目的缓冲区与命令执行基线",
   "source": "CERT C / C++ 编码规范：不用 strcpy/gets/system",
   "signals": {
@@ -63,7 +63,7 @@
       "sourceRefs": [
         {
           "protocol": "builtin://",
-          "file": "packs/cpp@0.1.0.json"
+          "file": "packs/cpp@0.2.0.json"
         }
       ],
       "fixtures": {
@@ -93,13 +93,96 @@
       "sourceRefs": [
         {
           "protocol": "builtin://",
-          "file": "packs/cpp@0.1.0.json"
+          "file": "packs/cpp@0.2.0.json"
         }
       ],
       "fixtures": {
         "file": "src/example.cpp",
         "hit": "system(user_input);\n",
         "miss": "execve(argv[0], argv, envp);\n"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "catalog.cpp.fix-buffer-apis",
+      "version": "0.1.0",
+      "description": "把 C/C++ 的无边界 API 与 shell 调用换成安全版本。\n\n步骤：\n  1. search \"strcpy(\" / \"strcat(\" / \"sprintf(\" / \"gets(\" / \"system(\"\n  2. 字符串函数 → strncpy / snprintf，并显式保留结尾 \\0\n  3. system → execve / posix_spawn 的参数数组\n  4. 改完 re-search 确认不安全的函数已清零",
+      "triggers": [
+        {
+          "kind": "keyword",
+          "value": "strcpy"
+        },
+        {
+          "kind": "keyword",
+          "value": "system"
+        },
+        {
+          "kind": "intent",
+          "value": "修复 C++ 内存安全"
+        },
+        {
+          "kind": "path",
+          "value": "**/*.cpp",
+          "glob": "**/*.cpp"
+        },
+        {
+          "kind": "domain",
+          "value": "cpp"
+        },
+        {
+          "kind": "tag",
+          "value": "memory-safety"
+        },
+        {
+          "kind": "example",
+          "value": "把 strcpy 换成 strncpy"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "file",
+          "type": "string",
+          "description": "目标 C/C++ 文件",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "patches",
+          "type": "array",
+          "description": "产生的 edit patches"
+        }
+      ],
+      "steps": [
+        {
+          "id": "scan",
+          "type": "verify",
+          "verifier": "catalog.cpp.no-unsafe-str-functions"
+        },
+        {
+          "id": "rewrite",
+          "type": "gate",
+          "condition": "扫描有命中",
+          "then": [
+            "replace-buffer-apis"
+          ]
+        }
+      ],
+      "provides": [
+        "cpp:memory-safety"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/cpp@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "把 C++ 的 strcpy 换成安全字符串函数"
       }
     }
   ]

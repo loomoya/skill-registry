@@ -1,0 +1,301 @@
+{
+  "id": "java",
+  "name": "Java 运行时安全",
+  "version": "0.2.0",
+  "description": "Java 项目的命令执行与反序列化基线",
+  "source": "OWASP Java 安全清单：避免 Runtime.exec 拼接与不可信 ObjectInputStream",
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "pom.xml"
+      },
+      {
+        "kind": "file",
+        "path": "build.gradle"
+      },
+      {
+        "kind": "file",
+        "path": "build.gradle.kts"
+      },
+      {
+        "kind": "extension",
+        "ext": ".java",
+        "minCount": 5
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "java",
+      "Java",
+      "JVM",
+      "Maven",
+      "Gradle",
+      "Spring",
+      "Java 安全"
+    ],
+    "weak": [
+      "后端安全",
+      "JVM 调优"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.java.no-runtime-exec-string",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "Runtime.exec 不要接收拼接后的命令字符串",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.java"
+        ],
+        "contentPatterns": [
+          "Runtime\\.getRuntime\\(\\)\\.exec\\s*\\("
+        ]
+      },
+      "message": "Runtime.exec 接收单个字符串会按空格拆分：改用 ProcessBuilder 的参数数组",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/java@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "src/main/java/App.java",
+        "hit": "Runtime.getRuntime().exec(cmd);\n",
+        "miss": "new ProcessBuilder(cmd.split(\" \")).start();\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.java.no-untrusted-object-input",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不要反序列化不可信来源的 ObjectInputStream",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.java"
+        ],
+        "contentPatterns": [
+          "new\\s+ObjectInputStream\\s*\\("
+        ]
+      },
+      "message": "原生反序列化不可信数据可导致 RCE：改用 JSON + 类型白名单，或设置 ObjectInputFilter",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/java@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "src/main/java/App.java",
+        "hit": "ObjectInputStream in = new ObjectInputStream(input);\n",
+        "miss": "ObjectMapper mapper = new ObjectMapper();\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.java.no-weak-hash",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "安全场景不使用 MD5 / SHA-1",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.java"
+        ],
+        "contentPatterns": [
+          "MessageDigest\\.getInstance\\s*\\(\\s*\"(?:MD5|SHA-1)\""
+        ]
+      },
+      "message": "MD5 / SHA-1 已不适合安全场景：改用 SHA-256 或更强的算法",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/java@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "src/main/java/Hash.java",
+        "hit": "MessageDigest md = MessageDigest.getInstance(\"MD5\");\n",
+        "miss": "MessageDigest md = MessageDigest.getInstance(\"SHA-256\");\n"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "catalog.java.fix-command-injection",
+      "version": "0.1.0",
+      "description": "把 Java 里的命令执行与不安全反序列化改成参数化调用。\n\n步骤：\n  1. search \"Runtime.getRuntime().exec\" 与 \"new ObjectInputStream\"\n  2. Runtime.exec → new ProcessBuilder(argv)，不要把整条命令拼成一个字符串\n  3. ObjectInputStream → JSON + 类型白名单；必须保留时设置 ObjectInputFilter\n  4. MessageDigest 的 MD5 / SHA-1 → SHA-256\n  5. 改完 re-search 确认三类入口都没有残留",
+      "triggers": [
+        {
+          "kind": "keyword",
+          "value": "Runtime.exec"
+        },
+        {
+          "kind": "keyword",
+          "value": "ObjectInputStream"
+        },
+        {
+          "kind": "intent",
+          "value": "修复 Java 命令注入"
+        },
+        {
+          "kind": "path",
+          "value": "**/*.java",
+          "glob": "**/*.java"
+        },
+        {
+          "kind": "domain",
+          "value": "java"
+        },
+        {
+          "kind": "tag",
+          "value": "command-injection"
+        },
+        {
+          "kind": "example",
+          "value": "把 Runtime.exec 改成 ProcessBuilder 参数数组"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "file",
+          "type": "string",
+          "description": "目标 Java 文件",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "patches",
+          "type": "array",
+          "description": "产生的 edit patches"
+        }
+      ],
+      "steps": [
+        {
+          "id": "scan",
+          "type": "verify",
+          "verifier": "catalog.java.no-runtime-exec-string"
+        },
+        {
+          "id": "rewrite",
+          "type": "gate",
+          "condition": "扫描有命中",
+          "then": [
+            "rewrite-exec",
+            "replace-deserialization"
+          ]
+        }
+      ],
+      "provides": [
+        "java:command-safety"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/java@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "把 Java 的 Runtime.exec 改成 ProcessBuilder 参数数组"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "kind": "agent",
+      "id": "catalog.java.security-auditor",
+      "version": "0.1.0",
+      "role": "Java 安全审计员",
+      "description": "扫描 Java 应用的危险调用 —— Runtime.exec、ObjectInputStream、弱哈希",
+      "modelPolicy": {
+        "prefer": "auto",
+        "minCapabilities": [
+          "code_review",
+          "tool_call"
+        ]
+      },
+      "context": {
+        "scope": [
+          "**/*.java"
+        ],
+        "budgetTokens": 8000,
+        "compaction": "summarize",
+        "isolation": "workspace"
+      },
+      "tools": {
+        "allow": [
+          "read",
+          "grep",
+          "glob"
+        ],
+        "deny": [
+          "bash",
+          "shell",
+          "eval",
+          "exec",
+          "system",
+          "subprocess"
+        ]
+      },
+      "protocol": {
+        "input": [
+          {
+            "name": "files",
+            "type": "array",
+            "description": "待审计的文件列表"
+          }
+        ],
+        "output": [
+          {
+            "name": "findings",
+            "type": "array",
+            "description": "安全问题清单"
+          }
+        ],
+        "doneWhen": "findings 覆盖 Runtime.exec、ObjectInputStream、MessageDigest 弱算法三类入口"
+      },
+      "budget": {
+        "maxSteps": 15,
+        "maxTokens": 4000,
+        "wallClockSeconds": 90
+      },
+      "memory": {
+        "read": [],
+        "write": []
+      },
+      "onFailure": {
+        "classify": true,
+        "retry": 1,
+        "escalateTo": "larger_model"
+      },
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/java@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "checks": [
+          {
+            "capability": "code_review",
+            "reason": "需要识别危险调用"
+          },
+          {
+            "capability": "tool_call",
+            "reason": "需要 grep 扫描入口"
+          }
+        ]
+      }
+    }
+  ]
+}

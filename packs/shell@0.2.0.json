@@ -1,0 +1,205 @@
+{
+  "id": "shell",
+  "name": "Shell 脚本安全",
+  "version": "0.2.0",
+  "description": "Shell 脚本的远程执行与 eval 基线",
+  "source": "ShellCheck / CI 安全实践：不要 curl | sh，不要 eval 拼接变量",
+  "minStrongSignals": 1,
+  "signals": {
+    "strong": [
+      {
+        "kind": "extension",
+        "ext": ".sh",
+        "minCount": 3
+      },
+      {
+        "kind": "file",
+        "path": "install.sh"
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "shell",
+      "bash",
+      "sh 脚本",
+      "Shell 安全"
+    ],
+    "weak": [
+      "脚本安全",
+      "运维脚本"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.shell.no-curl-pipe",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不要把网络内容直接交给 shell 执行",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.sh",
+          "**/*.bash"
+        ],
+        "contentPatterns": [
+          "curl\\b[^|\\n]*\\|\\s*(?:sudo\\s+)?(?:ba|z)?sh\\b"
+        ]
+      },
+      "message": "curl | sh 等于远程代码执行：先下载、校验 sha256，再本地执行",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/shell@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "scripts/install.sh",
+        "hit": "curl -fsSL https://example.com/install.sh | bash\n",
+        "miss": "curl -fsSL https://example.com/install.sh -o install.sh\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.shell.no-eval-var",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不要用 eval 二次解析变量",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.sh",
+          "**/*.bash"
+        ],
+        "contentPatterns": [
+          "\\beval\\s+\"?\\$"
+        ]
+      },
+      "message": "eval 拼变量会二次解析：改用数组参数或显式 case 分派",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/shell@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "scripts/run.sh",
+        "hit": "eval \"$cmd\"\n",
+        "miss": "echo \"$cmd\"\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.shell.no-unquoted-rm",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "rm -rf 的变量路径必须加引号",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.sh",
+          "**/*.bash"
+        ],
+        "contentPatterns": [
+          "rm\\s+-rf\\s+\\$\\w+(?!\\s*\")"
+        ]
+      },
+      "message": "未加引号的变量在为空或含空格时会误删：改用 rm -rf -- \"${TARGET:?}\"",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/shell@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "scripts/clean.sh",
+        "hit": "rm -rf $TARGET\n",
+        "miss": "rm -rf \"$TARGET\"\n"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "catalog.shell.fix-unsafe-script",
+      "version": "0.1.0",
+      "description": "把 shell 脚本里的远程执行与 eval 改成可审计写法。\n\n步骤：\n  1. search \"curl\" 找出 curl | sh 形式的远程执行\n  2. 改成先下载到临时文件、校验 sha256、再执行\n  3. eval \"$var\" → 数组参数或显式 case 分派\n  4. rm -rf $VAR → rm -rf -- \"${VAR:?}\"（引号 + 非空校验）\n  5. 改完 re-search 确认三类模式都没有残留",
+      "triggers": [
+        {
+          "kind": "keyword",
+          "value": "curl | sh"
+        },
+        {
+          "kind": "keyword",
+          "value": "eval"
+        },
+        {
+          "kind": "intent",
+          "value": "修复 shell 脚本安全"
+        },
+        {
+          "kind": "path",
+          "value": "**/*.sh",
+          "glob": "**/*.sh"
+        },
+        {
+          "kind": "domain",
+          "value": "shell"
+        },
+        {
+          "kind": "tag",
+          "value": "shell-safety"
+        },
+        {
+          "kind": "example",
+          "value": "把 curl | sh 改成下载校验后执行"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "file",
+          "type": "string",
+          "description": "目标 shell 脚本",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "patches",
+          "type": "array",
+          "description": "产生的 edit patches"
+        }
+      ],
+      "steps": [
+        {
+          "id": "scan",
+          "type": "verify",
+          "verifier": "catalog.shell.no-curl-pipe"
+        },
+        {
+          "id": "rewrite",
+          "type": "gate",
+          "condition": "扫描有命中",
+          "then": [
+            "replace-remote-exec"
+          ]
+        }
+      ],
+      "provides": [
+        "shell:safety"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/shell@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "把 shell 里的 curl | sh 改成下载校验后执行"
+      }
+    }
+  ]
+}

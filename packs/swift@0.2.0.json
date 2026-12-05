@@ -1,0 +1,212 @@
+{
+  "id": "swift",
+  "name": "Swift / iOS 安全",
+  "version": "0.2.0",
+  "description": "Swift 项目的强制解包与 ATS 基线",
+  "source": "Apple 安全文档：避免 try! 崩溃与 NSAllowsArbitraryLoads",
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "Package.swift"
+      },
+      {
+        "kind": "file",
+        "path": "Podfile"
+      },
+      {
+        "kind": "extension",
+        "ext": ".swift",
+        "minCount": 5
+      },
+      {
+        "kind": "extension",
+        "ext": ".pbxproj",
+        "minCount": 1
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "swift",
+      "Swift",
+      "iOS",
+      "Xcode",
+      "SwiftUI",
+      "UIKit"
+    ],
+    "weak": [
+      "apple 安全",
+      "mobile 安全"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.swift.no-force-try",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不要用 try! 忽略可恢复错误",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.swift"
+        ],
+        "contentPatterns": [
+          "\\btry!\\s"
+        ]
+      },
+      "message": "try! 遇到错误会直接崩溃：改用 do/catch，或 try? 加显式失败分支",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/swift@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "Sources/App/Loader.swift",
+        "hit": "let data = try! JSONDecoder().decode(User.self, from: raw)\n",
+        "miss": "let data = try JSONDecoder().decode(User.self, from: raw)\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.swift.no-ats-arbitrary-loads",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "Info.plist 不全局放开 ATS",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/Info.plist"
+        ],
+        "contentPatterns": [
+          "NSAllowsArbitraryLoads<"
+        ]
+      },
+      "message": "ATS 全局放开会同时放开所有域名：改用 NSExceptionDomains 只白名单必要域名",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/swift@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "App/Info.plist",
+        "hit": "<key>NSAllowsArbitraryLoads</key>\n<true/>\n",
+        "miss": "<key>NSAllowsLocalNetworking</key>\n<true/>\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.swift.no-force-cast",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不要用 as! 强制类型转换",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.swift"
+        ],
+        "contentPatterns": [
+          "\\bas!\\s"
+        ]
+      },
+      "message": "as! 类型不符会直接崩溃：改用 as? + guard let，或先做类型检查",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/swift@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "Sources/App/Parser.swift",
+        "hit": "let user = value as! User\n",
+        "miss": "guard let user = value as? User else { return }\n"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "catalog.swift.fix-force-unwrap",
+      "version": "0.1.0",
+      "description": "把 Swift 的强制解包改成可恢复的安全写法。\n\n步骤：\n  1. search \"try!\" / \"as!\" 找出所有强制解包\n  2. try! → do/catch；只在不关心错误时用 try? + 显式 fallback\n  3. as! → as? + guard let\n  4. 改完 re-search 确认强制解包清零",
+      "triggers": [
+        {
+          "kind": "keyword",
+          "value": "try!"
+        },
+        {
+          "kind": "keyword",
+          "value": "as!"
+        },
+        {
+          "kind": "intent",
+          "value": "修复 Swift 强制解包"
+        },
+        {
+          "kind": "path",
+          "value": "**/*.swift",
+          "glob": "**/*.swift"
+        },
+        {
+          "kind": "domain",
+          "value": "swift"
+        },
+        {
+          "kind": "tag",
+          "value": "crash-safety"
+        },
+        {
+          "kind": "example",
+          "value": "把 try! 和 as! 改成安全解包"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "file",
+          "type": "string",
+          "description": "目标 Swift 文件",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "patches",
+          "type": "array",
+          "description": "产生的 edit patches"
+        }
+      ],
+      "steps": [
+        {
+          "id": "scan",
+          "type": "verify",
+          "verifier": "catalog.swift.no-force-try"
+        },
+        {
+          "id": "rewrite",
+          "type": "gate",
+          "condition": "扫描有命中",
+          "then": [
+            "replace-force-unwrap"
+          ]
+        }
+      ],
+      "provides": [
+        "swift:crash-safety"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/swift@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "把 Swift 的 try! 和 as! 改成安全解包"
+      }
+    }
+  ]
+}

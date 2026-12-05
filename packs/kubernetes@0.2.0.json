@@ -1,0 +1,302 @@
+{
+  "id": "kubernetes",
+  "name": "Kubernetes 清单安全",
+  "version": "0.2.0",
+  "description": "K8s 工作负载的特权模式与镜像固定基线",
+  "source": "Kubernetes 安全最佳实践：禁止 privileged，镜像固定版本",
+  "minStrongSignals": 1,
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "Chart.yaml"
+      },
+      {
+        "kind": "file",
+        "path": "kustomization.yaml"
+      },
+      {
+        "kind": "file",
+        "path": "deployment.yaml"
+      },
+      {
+        "kind": "file",
+        "path": "k8s.yaml"
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "kubernetes",
+      "k8s",
+      "helm",
+      "kubectl",
+      "Kubernetes 安全"
+    ],
+    "weak": [
+      "容器编排",
+      "云原生"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.kubernetes.no-privileged",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "容器不开启 privileged",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.yaml",
+          "**/*.yml"
+        ],
+        "contentPatterns": [
+          "privileged\\s*:\\s*true"
+        ]
+      },
+      "message": "privileged 容器几乎等同宿主机 root：删掉它，按需补 capabilities",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/kubernetes@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "manifests/deployment.yaml",
+        "hit": "        privileged: true\n",
+        "miss": "        privileged: false\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.kubernetes.no-latest-image",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "镜像不使用 latest 标签",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.yaml",
+          "**/*.yml"
+        ],
+        "contentPatterns": [
+          "image\\s*:\\s*[^\\s:]+:latest\\b"
+        ]
+      },
+      "message": "latest 会随时间漂移：固定到具体版本或 digest",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/kubernetes@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "manifests/deployment.yaml",
+        "hit": "        image: nginx:latest\n",
+        "miss": "        image: nginx:1.27\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.kubernetes.no-host-network",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "工作负载不直接使用宿主机网络",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.yaml",
+          "**/*.yml"
+        ],
+        "contentPatterns": [
+          "hostNetwork\\s*:\\s*true"
+        ]
+      },
+      "message": "hostNetwork 会绕过 NetworkPolicy 与端口隔离：改用 Service / Ingress 暴露",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/kubernetes@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "manifests/deployment.yaml",
+        "hit": "      hostNetwork: true\n",
+        "miss": "      hostNetwork: false\n"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "catalog.kubernetes.fix-workload-hardening",
+      "version": "0.1.0",
+      "description": "把 Kubernetes 工作负载的权限与镜像固定到安全默认值。\n\n步骤：\n  1. search \"privileged: true\" / \"hostNetwork: true\"\n  2. privileged → false，按需补 capabilities（不要给 SYS_ADMIN）\n  3. hostNetwork → false，改用 Service / Ingress\n  4. image:xxx:latest → 固定版本或 digest\n  5. 改完 re-search 确认三类配置都没有残留",
+      "triggers": [
+        {
+          "kind": "keyword",
+          "value": "privileged"
+        },
+        {
+          "kind": "keyword",
+          "value": "hostNetwork"
+        },
+        {
+          "kind": "intent",
+          "value": "修复 K8s 工作负载"
+        },
+        {
+          "kind": "path",
+          "value": "**/*.yaml",
+          "glob": "**/*.yaml"
+        },
+        {
+          "kind": "domain",
+          "value": "kubernetes"
+        },
+        {
+          "kind": "tag",
+          "value": "container-security"
+        },
+        {
+          "kind": "example",
+          "value": "关掉 privileged 和 hostNetwork"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "file",
+          "type": "string",
+          "description": "目标 K8s 清单",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "patches",
+          "type": "array",
+          "description": "产生的 edit patches"
+        }
+      ],
+      "steps": [
+        {
+          "id": "scan",
+          "type": "verify",
+          "verifier": "catalog.kubernetes.no-privileged"
+        },
+        {
+          "id": "rewrite",
+          "type": "gate",
+          "condition": "扫描有命中",
+          "then": [
+            "harden-workload"
+          ]
+        }
+      ],
+      "provides": [
+        "kubernetes:workload-hardening"
+      ],
+      "needs": [],
+      "scripts": [],
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/kubernetes@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "exampleQuery": "把 Kubernetes 的 privileged 和 hostNetwork 关掉"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "kind": "agent",
+      "id": "catalog.kubernetes.manifest-auditor",
+      "version": "0.1.0",
+      "role": "Kubernetes 清单审查员",
+      "description": "审查工作负载的 privileged、hostNetwork 与镜像固定",
+      "modelPolicy": {
+        "prefer": "auto",
+        "minCapabilities": [
+          "code_review",
+          "tool_call"
+        ]
+      },
+      "context": {
+        "scope": [
+          "**/*.yaml",
+          "**/*.yml"
+        ],
+        "budgetTokens": 8000,
+        "compaction": "summarize",
+        "isolation": "workspace"
+      },
+      "tools": {
+        "allow": [
+          "read",
+          "grep",
+          "glob"
+        ],
+        "deny": [
+          "bash",
+          "shell",
+          "eval",
+          "exec",
+          "system",
+          "subprocess"
+        ]
+      },
+      "protocol": {
+        "input": [
+          {
+            "name": "files",
+            "type": "array",
+            "description": "待审查的清单文件列表"
+          }
+        ],
+        "output": [
+          {
+            "name": "findings",
+            "type": "array",
+            "description": "清单安全问题清单"
+          }
+        ],
+        "doneWhen": "findings 覆盖 privileged、hostNetwork、latest 镜像三类配置"
+      },
+      "budget": {
+        "maxSteps": 15,
+        "maxTokens": 4000,
+        "wallClockSeconds": 90
+      },
+      "memory": {
+        "read": [],
+        "write": []
+      },
+      "onFailure": {
+        "classify": true,
+        "retry": 1,
+        "escalateTo": "larger_model"
+      },
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/kubernetes@0.2.0.json"
+        }
+      ],
+      "fixtures": {
+        "checks": [
+          {
+            "capability": "code_review",
+            "reason": "需要判断工作负载权限"
+          },
+          {
+            "capability": "tool_call",
+            "reason": "需要 grep 扫描清单字段"
+          }
+        ]
+      }
+    }
+  ]
+}
