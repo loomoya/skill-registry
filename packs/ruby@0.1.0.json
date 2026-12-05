@@ -1,0 +1,95 @@
+{
+  "id": "ruby",
+  "name": "Ruby 运行时安全",
+  "version": "0.1.0",
+  "description": "Ruby 项目的动态求值与 YAML 反序列化基线",
+  "source": "Ruby 安全指南：避免 eval 与 YAML.load（用 safe_load）",
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "Gemfile"
+      },
+      {
+        "kind": "file",
+        "path": ".ruby-version"
+      },
+      {
+        "kind": "extension",
+        "ext": ".rb",
+        "minCount": 5
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "ruby",
+      "Ruby",
+      "Rails",
+      "Gemfile",
+      "Ruby 安全"
+    ],
+    "weak": [
+      "后端安全",
+      "gem"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.ruby.no-eval",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不使用 eval 动态执行字符串",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.rb"
+        ],
+        "contentPatterns": [
+          "\\beval\\s*\\("
+        ]
+      },
+      "message": "eval 会把字符串当代码执行：改用显式分派或白名单映射",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/ruby@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "app/example.rb",
+        "hit": "eval(params[:code])\n",
+        "miss": "value = evaluate(params[:code])\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.ruby.no-unsafe-yaml-load",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "解析不可信 YAML 使用 safe_load",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.rb"
+        ],
+        "contentPatterns": [
+          "YAML\\.load\\s*\\("
+        ]
+      },
+      "message": "YAML.load 可实例化任意对象：改用 YAML.safe_load 并限制 permitted_classes",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/ruby@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "app/example.rb",
+        "hit": "config = YAML.load(params[:yaml])\n",
+        "miss": "config = YAML.safe_load(params[:yaml])\n"
+      }
+    }
+  ]
+}

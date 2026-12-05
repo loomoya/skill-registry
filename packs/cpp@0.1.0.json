@@ -1,0 +1,106 @@
+{
+  "id": "cpp",
+  "name": "C / C++ 内存安全",
+  "version": "0.1.0",
+  "description": "C/C++ 项目的缓冲区与命令执行基线",
+  "source": "CERT C / C++ 编码规范：不用 strcpy/gets/system",
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "CMakeLists.txt"
+      },
+      {
+        "kind": "file",
+        "path": "Makefile"
+      },
+      {
+        "kind": "extension",
+        "ext": ".cpp",
+        "minCount": 5
+      },
+      {
+        "kind": "extension",
+        "ext": ".cc",
+        "minCount": 3
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "c++",
+      "C++",
+      "CMake",
+      "内存安全",
+      "C 语言"
+    ],
+    "weak": [
+      "系统编程安全",
+      "native"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.cpp.no-unsafe-str-functions",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不使用无边界检查的字符串函数",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.c",
+          "**/*.cc",
+          "**/*.cpp",
+          "**/*.h",
+          "**/*.hpp"
+        ],
+        "contentPatterns": [
+          "\\b(?:strcpy|strcat|sprintf|gets)\\s*\\("
+        ]
+      },
+      "message": "strcpy / strcat / sprintf / gets 不检查边界：改用带长度参数的版本或 std::string",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/cpp@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "src/example.cpp",
+        "hit": "strcpy(dst, src);\n",
+        "miss": "strncpy(dst, src, sizeof(dst) - 1);\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.cpp.no-system",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不要用 system 执行拼接命令",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.c",
+          "**/*.cc",
+          "**/*.cpp"
+        ],
+        "contentPatterns": [
+          "\\bsystem\\s*\\("
+        ]
+      },
+      "message": "system 走 shell 解析会命令注入：改用 execve 参数数组",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/cpp@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "src/example.cpp",
+        "hit": "system(user_input);\n",
+        "miss": "execve(argv[0], argv, envp);\n"
+      }
+    }
+  ]
+}

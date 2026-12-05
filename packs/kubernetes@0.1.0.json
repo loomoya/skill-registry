@@ -1,0 +1,101 @@
+{
+  "id": "kubernetes",
+  "name": "Kubernetes 清单安全",
+  "version": "0.1.0",
+  "description": "K8s 工作负载的特权模式与镜像固定基线",
+  "source": "Kubernetes 安全最佳实践：禁止 privileged，镜像固定版本",
+  "minStrongSignals": 1,
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "Chart.yaml"
+      },
+      {
+        "kind": "file",
+        "path": "kustomization.yaml"
+      },
+      {
+        "kind": "file",
+        "path": "deployment.yaml"
+      },
+      {
+        "kind": "file",
+        "path": "k8s.yaml"
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "kubernetes",
+      "k8s",
+      "helm",
+      "kubectl",
+      "Kubernetes 安全"
+    ],
+    "weak": [
+      "容器编排",
+      "云原生"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.kubernetes.no-privileged",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "容器不开启 privileged",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.yaml",
+          "**/*.yml"
+        ],
+        "contentPatterns": [
+          "privileged\\s*:\\s*true"
+        ]
+      },
+      "message": "privileged 容器几乎等同宿主机 root：删掉它，按需补 capabilities",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/kubernetes@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "manifests/deployment.yaml",
+        "hit": "        privileged: true\n",
+        "miss": "        privileged: false\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.kubernetes.no-latest-image",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "镜像不使用 latest 标签",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.yaml",
+          "**/*.yml"
+        ],
+        "contentPatterns": [
+          "image\\s*:\\s*[^\\s:]+:latest\\b"
+        ]
+      },
+      "message": "latest 会随时间漂移：固定到具体版本或 digest",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/kubernetes@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "manifests/deployment.yaml",
+        "hit": "        image: nginx:latest\n",
+        "miss": "        image: nginx:1.27\n"
+      }
+    }
+  ]
+}

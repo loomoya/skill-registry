@@ -1,0 +1,96 @@
+{
+  "id": "kotlin",
+  "name": "Kotlin / Android 安全",
+  "version": "0.1.0",
+  "description": "Android 应用的明文流量与 WebView 基线",
+  "source": "Android 官方安全指南：优先 HTTPS，WebView 谨慎开启 JavaScript",
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "AndroidManifest.xml"
+      },
+      {
+        "kind": "file",
+        "path": "build.gradle.kts"
+      },
+      {
+        "kind": "extension",
+        "ext": ".kt",
+        "minCount": 5
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "kotlin",
+      "Kotlin",
+      "Android",
+      "Jetpack",
+      "Compose",
+      "Android 安全"
+    ],
+    "weak": [
+      "安卓",
+      "mobile 安全"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.kotlin.no-cleartext-traffic",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "AndroidManifest 不全局放开明文流量",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/AndroidManifest.xml"
+        ],
+        "contentPatterns": [
+          "android:usesCleartextTraffic\\s*=\\s*\"true\""
+        ]
+      },
+      "message": "全局放开明文流量会让所有请求可被中间人篡改：改用 networkSecurityConfig 只白名单测试域名",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/kotlin@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "app/src/main/AndroidManifest.xml",
+        "hit": "<application android:usesCleartextTraffic=\"true\">\n",
+        "miss": "<application android:usesCleartextTraffic=\"false\">\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.kotlin.no-webview-js",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "WebView 开启 JavaScript 时必须限制加载来源",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.kt"
+        ],
+        "contentPatterns": [
+          "javaScriptEnabled\\s*=\\s*true"
+        ]
+      },
+      "message": "WebView 开 JS 后加载远程内容风险高：限制域名、关闭 file 访问，或改用 Custom Tabs",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/kotlin@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "app/src/main/java/WebViewSetup.kt",
+        "hit": "settings.javaScriptEnabled = true\n",
+        "miss": "settings.javaScriptEnabled = false\n"
+      }
+    }
+  ]
+}

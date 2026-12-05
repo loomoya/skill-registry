@@ -1,0 +1,95 @@
+{
+  "id": "dart",
+  "name": "Dart / Flutter 安全",
+  "version": "0.1.0",
+  "description": "Dart 项目的类型逃逸与明文传输基线",
+  "source": "Effective Dart / Flutter 安全实践：避免 dynamic 与 http://",
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "pubspec.yaml"
+      },
+      {
+        "kind": "file",
+        "path": "analysis_options.yaml"
+      },
+      {
+        "kind": "extension",
+        "ext": ".dart",
+        "minCount": 5
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "dart",
+      "Dart",
+      "Flutter",
+      "pubspec",
+      "Flutter 安全"
+    ],
+    "weak": [
+      "mobile 安全",
+      "跨平台"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.dart.no-dynamic",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "避免 dynamic 关闭静态检查",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.dart"
+        ],
+        "contentPatterns": [
+          "\\bdynamic\\s+\\w+"
+        ]
+      },
+      "message": "dynamic 会关闭静态检查：优先 Object? + 类型收窄，或定义具体类型",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/dart@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "lib/parser.dart",
+        "hit": "dynamic parse(dynamic input) {\n",
+        "miss": "Object? parse(Object? input) {\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.dart.no-cleartext-http",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "不要在生产代码里写死 http:// 地址",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.dart"
+        ],
+        "contentPatterns": [
+          "[\"']http://"
+        ]
+      },
+      "message": "明文 HTTP 可被中间人篡改：改用 https；调试地址放进配置并限定 debug 构建",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/dart@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "lib/api.dart",
+        "hit": "final url = \"http://api.example.com\";\n",
+        "miss": "final url = \"https://api.example.com\";\n"
+      }
+    }
+  ]
+}

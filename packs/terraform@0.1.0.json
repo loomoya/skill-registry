@@ -1,0 +1,92 @@
+{
+  "id": "terraform",
+  "name": "Terraform 基础设施安全",
+  "version": "0.1.0",
+  "description": "Terraform 资源的公开访问基线",
+  "source": "AWS / Terraform 安全最佳实践：不对公网开放存储与安全组",
+  "minStrongSignals": 1,
+  "signals": {
+    "strong": [
+      {
+        "kind": "file",
+        "path": "main.tf"
+      },
+      {
+        "kind": "extension",
+        "ext": ".tf",
+        "minCount": 3
+      }
+    ]
+  },
+  "intentSignals": {
+    "strong": [
+      "terraform",
+      "Terraform",
+      "IaC",
+      "HCL",
+      "基础设施即代码"
+    ],
+    "weak": [
+      "云资源",
+      "aws 安全"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "guard",
+      "id": "catalog.terraform.no-public-acl",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "存储资源不使用公开读写 ACL",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.tf"
+        ],
+        "contentPatterns": [
+          "acl\\s*=\\s*\"(?:public-read|public-read-write)\""
+        ]
+      },
+      "message": "public-read / public-read-write 会让对象对全网可读：改用 private + 签名 URL",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/terraform@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "infra/storage.tf",
+        "hit": "acl = \"public-read\"\n",
+        "miss": "acl = \"private\"\n"
+      }
+    },
+    {
+      "kind": "guard",
+      "id": "catalog.terraform.no-open-cidr",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "安全组不对 0.0.0.0/0 开放",
+      "enforce": "warn",
+      "match": {
+        "pathGlobs": [
+          "**/*.tf"
+        ],
+        "contentPatterns": [
+          "cidr_blocks\\s*=\\s*\\[\\s*\"0\\.0\\.0\\.0/0\""
+        ]
+      },
+      "message": "0.0.0.0/0 等于对全网开放：收窄到办公网 / VPC 网段，或走堡垒机",
+      "sourceRefs": [
+        {
+          "protocol": "builtin://",
+          "file": "packs/terraform@0.1.0.json"
+        }
+      ],
+      "fixtures": {
+        "file": "infra/network.tf",
+        "hit": "cidr_blocks = [\"0.0.0.0/0\"]\n",
+        "miss": "cidr_blocks = [\"10.0.0.0/8\"]\n"
+      }
+    }
+  ]
+}
