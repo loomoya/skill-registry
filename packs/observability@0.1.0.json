@@ -1,0 +1,408 @@
+{
+ "id": "observability",
+ "minStrongSignals": 1,
+ "name": "可观测性",
+ "version": "0.1.0",
+ "description": "结构化日志、trace 贯通、SLO 告警 —— 线上出问题之前先把「能查」铺好。",
+ "source": "OpenTelemetry 规范；Google SRE Workbook：Alerting on SLOs",
+ "signals": {
+  "strong": [
+   {
+    "kind": "dependency",
+    "name": "pino"
+   },
+   {
+    "kind": "dependency",
+    "name": "winston"
+   },
+   {
+    "kind": "dependency",
+    "name": "prom-client"
+   },
+   {
+    "kind": "dependency",
+    "name": "@opentelemetry/api"
+   },
+   {
+    "kind": "dependency",
+    "name": "structlog"
+   }
+  ]
+ },
+ "intentSignals": {
+  "strong": [
+   "结构化日志",
+   "日志规范",
+   "trace",
+   "链路追踪",
+   "slo",
+   "告警"
+  ]
+ },
+ "weights": {
+  "debug": 1.3,
+  "release": 1.2
+ },
+ "guards": [
+  {
+   "kind": "guard",
+   "id": "catalog.observability.no-console-log",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "业务代码用结构化日志器，不要直接 console.log（没有级别、没有字段、线上关不掉）",
+   "enforce": "warn",
+   "match": {
+    "contentPatterns": [
+     "\\bconsole\\.(?:log|debug)\\("
+    ]
+   },
+   "message": "换成本项目的日志器并带上关键字段（请求 id / 用户 / 耗时）；临时调试语句不要提交",
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/observability@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "file": "src/app.ts",
+    "hit": "console.log(\"user\", id);\n",
+    "miss": "logger.info({ userId: id }, \"user loaded\");\n"
+   }
+  }
+ ],
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "catalog.observability.structured-log",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "一条日志 = 一行 JSON + 稳定字段：时间、级别、消息、以及可检索的上下文字段（请求 id、路由、耗时）；错误日志要带 stack 和输入摘要，但绝不打印密钥、令牌和整段请求体。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "结构化日志"
+    },
+    {
+     "kind": "keyword",
+     "value": "日志规范"
+    },
+    {
+     "kind": "keyword",
+     "value": "structured log"
+    },
+    {
+     "kind": "keyword",
+     "value": "打日志"
+    },
+    {
+     "kind": "intent",
+     "value": "统一项目的日志格式"
+    },
+    {
+     "kind": "path",
+     "value": "src/**/*.ts",
+     "glob": "src/**/*.ts"
+    },
+    {
+     "kind": "path",
+     "value": "src/**/*.js",
+     "glob": "src/**/*.js"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.log",
+     "glob": "**/*.log"
+    },
+    {
+     "kind": "domain",
+     "value": "observability"
+    },
+    {
+     "kind": "tag",
+     "value": "logging"
+    },
+    {
+     "kind": "example",
+     "value": "我们的日志太乱，帮我定一套结构化日志字段"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "no-console",
+     "type": "verify",
+     "verifier": "catalog.observability.no-console-log"
+    },
+    {
+     "id": "fields",
+     "type": "gate",
+     "condition": "已确定固定字段集合与脱敏规则",
+     "then": [
+      "统一日志器 + 每行带 traceId"
+     ]
+    }
+   ],
+   "provides": [
+    "obs:structured-log"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/observability@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "我们的日志太乱，帮我定一套结构化日志字段"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.observability.trace-context",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "链路可追的前提是 traceId 一路传下去：入口生成或读取上游 header，进程内用上下文传递，跨服务写进 header，每条日志都带上它 —— 否则三个服务各打各的日志，永远拼不出一次请求。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "trace"
+    },
+    {
+     "kind": "keyword",
+     "value": "链路追踪"
+    },
+    {
+     "kind": "keyword",
+     "value": "traceId"
+    },
+    {
+     "kind": "keyword",
+     "value": "请求 id"
+    },
+    {
+     "kind": "intent",
+     "value": "把一次请求的日志串起来"
+    },
+    {
+     "kind": "path",
+     "value": "src/**/*.ts",
+     "glob": "src/**/*.ts"
+    },
+    {
+     "kind": "path",
+     "value": "src/**/*.js",
+     "glob": "src/**/*.js"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.log",
+     "glob": "**/*.log"
+    },
+    {
+     "kind": "domain",
+     "value": "observability"
+    },
+    {
+     "kind": "tag",
+     "value": "tracing"
+    },
+    {
+     "kind": "example",
+     "value": "跨服务的日志串不起来，traceId 要怎么传"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "entry",
+     "type": "gate",
+     "condition": "已确定入口处的 traceId 生成/透传位置",
+     "then": [
+      "上下文传递 + header 透传 + 日志带 traceId"
+     ]
+    }
+   ],
+   "provides": [
+    "obs:trace-context"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/observability@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "跨服务的日志串不起来，traceId 要怎么传"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.observability.triage",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "线上出问题按固定顺序看：先确认影响面（多少人、哪些接口、什么时间开始），再看指标（错误率/延迟是不是同时变了），再看日志与链路找出第一个出错的服务，最后对齐最近一次发布与配置变更 —— 顺序反了会在下游症状里绕很久。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "线上排查"
+    },
+    {
+     "kind": "keyword",
+     "value": "故障定位"
+    },
+    {
+     "kind": "keyword",
+     "value": "triage"
+    },
+    {
+     "kind": "keyword",
+     "value": "影响面"
+    },
+    {
+     "kind": "intent",
+     "value": "按顺序排查一次线上故障"
+    },
+    {
+     "kind": "path",
+     "value": "src/**/*.ts",
+     "glob": "src/**/*.ts"
+    },
+    {
+     "kind": "path",
+     "value": "src/**/*.js",
+     "glob": "src/**/*.js"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.log",
+     "glob": "**/*.log"
+    },
+    {
+     "kind": "domain",
+     "value": "observability"
+    },
+    {
+     "kind": "tag",
+     "value": "troubleshooting"
+    },
+    {
+     "kind": "example",
+     "value": "线上接口开始报错，按什么顺序排查"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "impact",
+     "type": "gate",
+     "condition": "已确认影响面：范围、开始时间、是否与最近发布对齐",
+     "then": [
+      "指标 → 日志 → 链路 → 最近变更"
+     ]
+    }
+   ],
+   "provides": [
+    "obs:triage"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/observability@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "线上接口开始报错，按什么顺序排查"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.observability.slo-alert",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "告警要挂在 SLO 上而不是挂单点指标：先定「错误率 < 1%、P99 < 300ms」这类目标，再用窗口化比率触发，避免一次抖动就打醒人；每条告警都要写清处置动作和负责人。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "告警"
+    },
+    {
+     "kind": "keyword",
+     "value": "slo"
+    },
+    {
+     "kind": "keyword",
+     "value": "错误率"
+    },
+    {
+     "kind": "keyword",
+     "value": "监控阈值"
+    },
+    {
+     "kind": "intent",
+     "value": "给服务设计告警规则"
+    },
+    {
+     "kind": "path",
+     "value": "src/**/*.ts",
+     "glob": "src/**/*.ts"
+    },
+    {
+     "kind": "path",
+     "value": "src/**/*.js",
+     "glob": "src/**/*.js"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.log",
+     "glob": "**/*.log"
+    },
+    {
+     "kind": "domain",
+     "value": "observability"
+    },
+    {
+     "kind": "tag",
+     "value": "monitoring"
+    },
+    {
+     "kind": "example",
+     "value": "线上经常半夜误报告警，阈值应该怎么定"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "slo",
+     "type": "gate",
+     "condition": "已写下可量化的 SLO 与统计窗口",
+     "then": [
+      "按窗口化比率设阈值 + 写处置动作"
+     ]
+    }
+   ],
+   "provides": [
+    "obs:slo-alert"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/observability@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "线上经常半夜误报告警，阈值应该怎么定"
+   }
+  }
+ ]
+}

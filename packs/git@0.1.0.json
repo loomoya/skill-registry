@@ -1,0 +1,358 @@
+{
+ "id": "git",
+ "minStrongSignals": 1,
+ "name": "Git 历史与协作",
+ "version": "0.1.0",
+ "description": "提交信息、冲突解决、安全撤销、二分定位 —— 改历史之前先想清楚哪条历史是公共的。",
+ "source": "Git 官方文档：git-commit / git-rebase / git-bisect / git-revert",
+ "signals": {
+  "strong": [
+   {
+    "kind": "git"
+   }
+  ]
+ },
+ "intentSignals": {
+  "strong": [
+   "提交信息",
+   "commit message",
+   "合并冲突",
+   "rebase",
+   "撤销提交",
+   "bisect",
+   "git 历史"
+  ]
+ },
+ "weights": {
+  "implement": 1.1,
+  "debug": 1.2,
+  "release": 1.3
+ },
+ "guards": [
+  {
+   "kind": "guard",
+   "id": "catalog.git.no-conflict-markers",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "提交里不能残留合并冲突标记",
+   "enforce": "block",
+   "match": {
+    "contentPatterns": [
+     "^<<<<<<< ",
+     "^>>>>>>> "
+    ]
+   },
+   "message": "检测到冲突标记：先解决冲突并删掉标记再提交，不要用「取一侧」蒙过去",
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/git@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "file": "src/app.ts",
+    "hit": "<<<<<<< HEAD\nconst a = 1;\n",
+    "miss": "const a = 1;\n"
+   }
+  }
+ ],
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "catalog.git.write-commit-message",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "写一条能独立看懂的提交信息：主题行用祈使句、不超过 50 字符、结尾不加句号；正文只写「为什么改」和「为什么不那样改」，改了什么由 diff 自己说；一个提交只讲一件事，混了两件事就拆开。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "提交信息"
+    },
+    {
+     "kind": "keyword",
+     "value": "commit message"
+    },
+    {
+     "kind": "keyword",
+     "value": "commit msg"
+    },
+    {
+     "kind": "keyword",
+     "value": "写提交"
+    },
+    {
+     "kind": "intent",
+     "value": "为一段改动写提交信息"
+    },
+    {
+     "kind": "path",
+     "value": "**/*",
+     "glob": "**/*"
+    },
+    {
+     "kind": "domain",
+     "value": "git"
+    },
+    {
+     "kind": "tag",
+     "value": "git"
+    },
+    {
+     "kind": "example",
+     "value": "帮我写这条 diff 的提交信息"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "review-diff",
+     "type": "gate",
+     "condition": "已确认这段 diff 只包含同一主题的改动",
+     "then": [
+      "按主题写主题行，混入的无关改动拆成另一个提交"
+     ]
+    }
+   ],
+   "provides": [
+    "git:commit-message"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/git@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "帮我写这条 diff 的提交信息"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.git.resolve-conflict",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "解决冲突先读两边的意图，不要机械取一侧：先看 base 到两边各自改了什么，再决定合成结果；解决后必须跑一遍测试并搜索是否还有冲突标记，标记残留会被护栏拦下。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "合并冲突"
+    },
+    {
+     "kind": "keyword",
+     "value": "解决冲突"
+    },
+    {
+     "kind": "keyword",
+     "value": "merge conflict"
+    },
+    {
+     "kind": "keyword",
+     "value": "冲突标记"
+    },
+    {
+     "kind": "intent",
+     "value": "解决合并或 rebase 产生的冲突"
+    },
+    {
+     "kind": "path",
+     "value": "**/*",
+     "glob": "**/*"
+    },
+    {
+     "kind": "domain",
+     "value": "git"
+    },
+    {
+     "kind": "tag",
+     "value": "git"
+    },
+    {
+     "kind": "example",
+     "value": "帮我解决 rebase 时遇到的合并冲突"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "no-markers",
+     "type": "verify",
+     "verifier": "catalog.git.no-conflict-markers"
+    },
+    {
+     "id": "intent",
+     "type": "gate",
+     "condition": "已看清 base 与两边的改动意图（不是随手取一侧）",
+     "then": [
+      "合成两边语义，跑测试"
+     ]
+    }
+   ],
+   "provides": [
+    "git:conflict-resolved"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/git@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "帮我解决 rebase 时遇到的合并冲突"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.git.undo-safely",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "撤销分两种情况：还没推送的本地提交用 reset（--soft 保留改动、--mixed 保留工作区、--hard 丢弃），已经推送的历史只能用 revert 追加反向提交，不改写公共历史；force push 前先确认没有别人的提交。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "撤销提交"
+    },
+    {
+     "kind": "keyword",
+     "value": "回滚提交"
+    },
+    {
+     "kind": "keyword",
+     "value": "reset --hard"
+    },
+    {
+     "kind": "keyword",
+     "value": "revert"
+    },
+    {
+     "kind": "keyword",
+     "value": "git 撤销"
+    },
+    {
+     "kind": "intent",
+     "value": "撤销错误的提交或回滚改动"
+    },
+    {
+     "kind": "path",
+     "value": "**/*",
+     "glob": "**/*"
+    },
+    {
+     "kind": "domain",
+     "value": "git"
+    },
+    {
+     "kind": "tag",
+     "value": "git"
+    },
+    {
+     "kind": "example",
+     "value": "我不小心提交错了，想撤销最后一次提交"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "pushed",
+     "type": "gate",
+     "condition": "已确认目标提交是否已经推送",
+     "then": [
+      "未推送 → reset；已推送 → revert"
+     ]
+    }
+   ],
+   "provides": [
+    "git:undo-safely"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/git@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "我不小心提交错了，想撤销最后一次提交"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.git.find-regression",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "用 git bisect 定位引入缺陷的提交：先写一个能在坏版本复现、在好版本通过的命令，再 bisect run 自动二分；二分区间要包含一个已知 good 和一个已知 bad 的提交。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "bisect"
+    },
+    {
+     "kind": "keyword",
+     "value": "哪个提交引入"
+    },
+    {
+     "kind": "keyword",
+     "value": "regression"
+    },
+    {
+     "kind": "keyword",
+     "value": "二分查找"
+    },
+    {
+     "kind": "intent",
+     "value": "定位是哪个提交引入了缺陷"
+    },
+    {
+     "kind": "path",
+     "value": "**/*",
+     "glob": "**/*"
+    },
+    {
+     "kind": "domain",
+     "value": "git"
+    },
+    {
+     "kind": "tag",
+     "value": "git"
+    },
+    {
+     "kind": "example",
+     "value": "用 bisect 找是哪个提交引入的报错"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "repro",
+     "type": "gate",
+     "condition": "已有一个能区分好坏版本的复现命令（退出码可判定）",
+     "then": [
+      "git bisect run <命令>"
+     ]
+    }
+   ],
+   "provides": [
+    "git:regression-found"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/git@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "用 bisect 找是哪个提交引入的报错"
+   }
+  }
+ ]
+}

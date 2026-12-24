@@ -30,7 +30,7 @@ handful of requests instead of one request per pack:
 
 ```json
 "shards": [
-  { "url": "shards/part-000@1.jsonl.gz", "count": 24, "sha256": "b7f13fbe…" }
+  { "url": "shards/part-000@1.jsonl.gz", "count": 30, "sha256": "756e1a74…" }
 ]
 ```
 

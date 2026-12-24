@@ -1,0 +1,349 @@
+{
+ "id": "sql",
+ "minStrongSignals": 1,
+ "name": "SQL 查询与迁移",
+ "version": "0.1.0",
+ "description": "执行计划、索引设计、安全迁移、N+1 —— 先看行数再看耗时，改结构先想回滚。",
+ "source": "PostgreSQL 官方文档：EXPLAIN / CREATE INDEX；MySQL 参考手册：索引与在线 DDL",
+ "signals": {
+  "strong": [
+   {
+    "kind": "extension",
+    "ext": ".sql",
+    "minCount": 1
+   }
+  ]
+ },
+ "intentSignals": {
+  "strong": [
+   "慢查询",
+   "执行计划",
+   "加索引",
+   "数据库迁移",
+   "N+1",
+   "sql 优化"
+  ]
+ },
+ "weights": {
+  "implement": 1.2,
+  "debug": 1.2,
+  "design": 1.1
+ },
+ "guards": [
+  {
+   "kind": "guard",
+   "id": "catalog.sql.no-select-star",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "查询里不要用 SELECT *（列结构一变就静默多取或少取）",
+   "enforce": "warn",
+   "match": {
+    "contentPatterns": [
+     "(?i)\\bselect\\s+\\*\\s+from\\b"
+    ]
+   },
+   "message": "改成显式列名：多取一列在大表上就是多一次 IO，列改名时 SELECT * 会静默错位",
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/sql@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "file": "db/report.sql",
+    "hit": "select * from orders where id = 1;\n",
+    "miss": "select id, total from orders where id = 1;\n"
+   }
+  }
+ ],
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "catalog.sql.read-explain",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "读执行计划只看三件事：有没有走索引、扫描/返回行数差多少、有没有额外排序或临时表；耗时是结果不是原因，先看 rows 再看 time。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "慢查询"
+    },
+    {
+     "kind": "keyword",
+     "value": "执行计划"
+    },
+    {
+     "kind": "keyword",
+     "value": "explain"
+    },
+    {
+     "kind": "keyword",
+     "value": "走索引"
+    },
+    {
+     "kind": "intent",
+     "value": "分析一条慢 SQL 为什么慢"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.sql",
+     "glob": "**/*.sql"
+    },
+    {
+     "kind": "domain",
+     "value": "sql"
+    },
+    {
+     "kind": "tag",
+     "value": "database"
+    },
+    {
+     "kind": "example",
+     "value": "这条查询很慢，帮我看执行计划为什么没走索引"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "plan",
+     "type": "gate",
+     "condition": "已拿到真实数据量下的 EXPLAIN（不是空表上的计划）",
+     "then": [
+      "按扫描行数与索引命中判定瓶颈"
+     ]
+    }
+   ],
+   "provides": [
+    "sql:explain-read"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/sql@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "这条查询很慢，帮我看执行计划为什么没走索引"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.sql.add-index",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "索引列顺序按「等值 → 范围 → 排序」排，等值列放前面；区分度低的列单独建索引通常没用；写多的表每加一个索引都要算一次写放大，加之前先跑 EXPLAIN 对比。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "加索引"
+    },
+    {
+     "kind": "keyword",
+     "value": "索引优化"
+    },
+    {
+     "kind": "keyword",
+     "value": "create index"
+    },
+    {
+     "kind": "keyword",
+     "value": "联合索引"
+    },
+    {
+     "kind": "intent",
+     "value": "为慢查询设计索引"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.sql",
+     "glob": "**/*.sql"
+    },
+    {
+     "kind": "domain",
+     "value": "sql"
+    },
+    {
+     "kind": "tag",
+     "value": "database"
+    },
+    {
+     "kind": "example",
+     "value": "这个查询要不要加联合索引，列顺序怎么排"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "measured",
+     "type": "gate",
+     "condition": "已有加索引前后的 EXPLAIN 对比（不是凭感觉加）",
+     "then": [
+      "按等值→范围→排序排列索引列"
+     ]
+    }
+   ],
+   "provides": [
+    "sql:index-designed"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/sql@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "这个查询要不要加联合索引，列顺序怎么排"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.sql.safe-migration",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "迁移三步走：先加可空列或带默认值的新列、再双写回填、最后切换读写并删旧列；大表改结构要分批并避免长事务锁表，每个迁移都写清回滚动作。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "数据库迁移"
+    },
+    {
+     "kind": "keyword",
+     "value": "migration"
+    },
+    {
+     "kind": "keyword",
+     "value": "改表结构"
+    },
+    {
+     "kind": "keyword",
+     "value": "回填数据"
+    },
+    {
+     "kind": "intent",
+     "value": "安全地做一次表结构变更"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.sql",
+     "glob": "**/*.sql"
+    },
+    {
+     "kind": "domain",
+     "value": "sql"
+    },
+    {
+     "kind": "tag",
+     "value": "database"
+    },
+    {
+     "kind": "example",
+     "value": "生产库要加一列并回填历史数据，怎么做才不锁表"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "rollback",
+     "type": "gate",
+     "condition": "已写下这次迁移的回滚动作",
+     "then": [
+      "加列 → 双写 → 回填 → 切换 → 删旧列"
+     ]
+    }
+   ],
+   "provides": [
+    "sql:migration-safe"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/sql@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "生产库要加一列并回填历史数据，怎么做才不锁表"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.sql.avoid-n-plus-one",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "循环里查库就是 N+1：改成一次性批量取（IN / join）再在内存里归并；确认方法看日志里同一形状的查询次数是否随数据量线性增长。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "n+1"
+    },
+    {
+     "kind": "keyword",
+     "value": "循环查库"
+    },
+    {
+     "kind": "keyword",
+     "value": "批量查询"
+    },
+    {
+     "kind": "keyword",
+     "value": "查询次数"
+    },
+    {
+     "kind": "intent",
+     "value": "消除接口里的 N+1 查询"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.sql",
+     "glob": "**/*.sql"
+    },
+    {
+     "kind": "domain",
+     "value": "sql"
+    },
+    {
+     "kind": "tag",
+     "value": "database"
+    },
+    {
+     "kind": "example",
+     "value": "列表接口查了 200 次数据库，怀疑是 N+1"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "counted",
+     "type": "gate",
+     "condition": "已在日志里确认同一形状查询的次数随行数增长",
+     "then": [
+      "改批量取 + 内存归并"
+     ]
+    }
+   ],
+   "provides": [
+    "sql:n-plus-one-fixed"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/sql@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "列表接口查了 200 次数据库，怀疑是 N+1"
+   }
+  }
+ ]
+}

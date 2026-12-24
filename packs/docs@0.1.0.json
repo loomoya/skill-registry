@@ -1,0 +1,323 @@
+{
+ "id": "docs",
+ "minStrongSignals": 1,
+ "name": "技术文档",
+ "version": "0.1.0",
+ "description": "README、ADR、变更日志、运维手册 —— 文档写「决定和代价」，不写「我们做了什么」。",
+ "source": "Keep a Changelog 1.1.0；Michael Nygard《Documenting Architecture Decisions》",
+ "signals": {
+  "strong": [
+   {
+    "kind": "extension",
+    "ext": ".md",
+    "minCount": 3
+   }
+  ]
+ },
+ "intentSignals": {
+  "strong": [
+   "写文档",
+   "readme",
+   "adr",
+   "变更日志",
+   "runbook",
+   "文档结构"
+  ]
+ },
+ "weights": {
+  "doc": 1.6,
+  "release": 1.1,
+  "design": 1.1
+ },
+ "guards": [],
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "catalog.docs.readme",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "README 只回答五个问题：这是什么、为什么用它、怎么跑起来、怎么配置、有哪些已知限制。第一屏要给一条能复制就成功的最短路径，而不是先讲架构。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "写 readme"
+    },
+    {
+     "kind": "keyword",
+     "value": "readme 结构"
+    },
+    {
+     "kind": "keyword",
+     "value": "readme 怎么写"
+    },
+    {
+     "kind": "keyword",
+     "value": "项目说明"
+    },
+    {
+     "kind": "intent",
+     "value": "写或重写一个项目的 README"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.md",
+     "glob": "**/*.md"
+    },
+    {
+     "kind": "domain",
+     "value": "docs"
+    },
+    {
+     "kind": "tag",
+     "value": "documentation"
+    },
+    {
+     "kind": "example",
+     "value": "帮我写一个能让新人三分钟跑起来的 README"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "shortest",
+     "type": "gate",
+     "condition": "已有一条从零到跑通的最短路径，并在干净环境验过",
+     "then": [
+      "是什么/为什么/怎么跑/怎么配/限制"
+     ]
+    }
+   ],
+   "provides": [
+    "docs:readme"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/docs@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "帮我写一个能让新人三分钟跑起来的 README"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.docs.adr",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "ADR 记的是决定不是方案：写清背景约束、考虑过的选项、最终选择、以及接受的代价；被否掉的方案必须写原因，否则半年后一定有人再提一遍。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "adr"
+    },
+    {
+     "kind": "keyword",
+     "value": "架构决策"
+    },
+    {
+     "kind": "keyword",
+     "value": "技术选型记录"
+    },
+    {
+     "kind": "keyword",
+     "value": "决策记录"
+    },
+    {
+     "kind": "intent",
+     "value": "记录一次技术决策"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.md",
+     "glob": "**/*.md"
+    },
+    {
+     "kind": "domain",
+     "value": "docs"
+    },
+    {
+     "kind": "tag",
+     "value": "documentation"
+    },
+    {
+     "kind": "example",
+     "value": "我们要选一个消息队列，怎么把这次决策记下来"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "options",
+     "type": "gate",
+     "condition": "已列出至少两个被认真考虑过的选项及否决原因",
+     "then": [
+      "背景/选项/决定/代价 四段式"
+     ]
+    }
+   ],
+   "provides": [
+    "docs:adr"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/docs@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "我们要选一个消息队列，怎么把这次决策记下来"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.docs.changelog",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "变更日志写行为变化，不写提交记录：按 Added / Changed / Fixed / Removed 分组，每条写清「用户会感知到什么不同」和需要做的迁移动作。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "变更日志"
+    },
+    {
+     "kind": "keyword",
+     "value": "changelog"
+    },
+    {
+     "kind": "keyword",
+     "value": "release notes"
+    },
+    {
+     "kind": "keyword",
+     "value": "发版说明"
+    },
+    {
+     "kind": "intent",
+     "value": "整理一个版本的变更说明"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.md",
+     "glob": "**/*.md"
+    },
+    {
+     "kind": "domain",
+     "value": "docs"
+    },
+    {
+     "kind": "tag",
+     "value": "documentation"
+    },
+    {
+     "kind": "example",
+     "value": "这次发版要写 changelog，怎么组织条目"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "grouped",
+     "type": "gate",
+     "condition": "已按 Added/Changed/Fixed/Removed 归好类",
+     "then": [
+      "每条写用户感知 + 迁移动作"
+     ]
+    }
+   ],
+   "provides": [
+    "docs:changelog"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/docs@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "这次发版要写 changelog，怎么组织条目"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.docs.runbook",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "运维手册按「症状 → 怎么确认 → 怎么处置 → 怎么回滚」四段写，每条命令都要能直接复制粘贴（带上环境变量与前置条件），不要写「重启一下服务」这种模糊指令。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "runbook"
+    },
+    {
+     "kind": "keyword",
+     "value": "运维手册"
+    },
+    {
+     "kind": "keyword",
+     "value": "故障处理"
+    },
+    {
+     "kind": "keyword",
+     "value": "值班文档"
+    },
+    {
+     "kind": "intent",
+     "value": "为线上故障写处置手册"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.md",
+     "glob": "**/*.md"
+    },
+    {
+     "kind": "domain",
+     "value": "docs"
+    },
+    {
+     "kind": "tag",
+     "value": "documentation"
+    },
+    {
+     "kind": "example",
+     "value": "线上这个告警该怎么处理，帮我写个 runbook"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "rehearsed",
+     "type": "gate",
+     "condition": "已在预发环境按手册走通过一次",
+     "then": [
+      "症状→确认→处置→回滚 四段式"
+     ]
+    }
+   ],
+   "provides": [
+    "docs:runbook"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/docs@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "线上这个告警该怎么处理，帮我写个 runbook"
+   }
+  }
+ ]
+}

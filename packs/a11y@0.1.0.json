@@ -1,0 +1,420 @@
+{
+ "id": "a11y",
+ "minStrongSignals": 1,
+ "name": "可访问性",
+ "version": "0.1.0",
+ "description": "语义元素、键盘可达、对比度、表单标注 —— 无障碍不是加个 aria 标签，是别挡住键盘和读屏。",
+ "source": "W3C WCAG 2.2；WAI-ARIA Authoring Practices",
+ "signals": {
+  "strong": [
+   {
+    "kind": "extension",
+    "ext": ".tsx",
+    "minCount": 1
+   },
+   {
+    "kind": "extension",
+    "ext": ".jsx",
+    "minCount": 1
+   },
+   {
+    "kind": "extension",
+    "ext": ".vue",
+    "minCount": 1
+   },
+   {
+    "kind": "file",
+    "path": "index.html"
+   }
+  ]
+ },
+ "intentSignals": {
+  "strong": [
+   "无障碍",
+   "a11y",
+   "键盘可达",
+   "对比度",
+   "aria",
+   "读屏"
+  ]
+ },
+ "weights": {
+  "implement": 1.2,
+  "review": 1.3,
+  "design": 1.2
+ },
+ "guards": [
+  {
+   "kind": "guard",
+   "id": "catalog.a11y.no-click-on-div",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "可点击元素不要用 div + onClick（键盘不可达、读屏不识别）",
+   "enforce": "warn",
+   "match": {
+    "contentPatterns": [
+     "<div[^>]*\\bonClick="
+    ]
+   },
+   "message": "改用 <button>（或 <a href>）；确实需要自定义控件时补 role/tabIndex/键盘事件",
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/a11y@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "file": "src/Button.tsx",
+    "hit": "<div onClick={save}>保存</div>\n",
+    "miss": "<button onClick={save}>保存</button>\n"
+   }
+  }
+ ],
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "catalog.a11y.semantics",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "先用语义元素：能点的是 button、能跳的是 a[href]、表单控件配 label。给 div 加 onClick 等于同时丢掉键盘操作和读屏的角色信息。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "无障碍"
+    },
+    {
+     "kind": "keyword",
+     "value": "语义化"
+    },
+    {
+     "kind": "keyword",
+     "value": "a11y"
+    },
+    {
+     "kind": "keyword",
+     "value": "button 还是 div"
+    },
+    {
+     "kind": "intent",
+     "value": "让界面元素对读屏和键盘可用"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.tsx",
+     "glob": "**/*.tsx"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.jsx",
+     "glob": "**/*.jsx"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.vue",
+     "glob": "**/*.vue"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.html",
+     "glob": "**/*.html"
+    },
+    {
+     "kind": "domain",
+     "value": "a11y"
+    },
+    {
+     "kind": "tag",
+     "value": "accessibility"
+    },
+    {
+     "kind": "example",
+     "value": "这个 div 加了点击事件，无障碍上有什么问题"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "no-div-click",
+     "type": "verify",
+     "verifier": "catalog.a11y.no-click-on-div"
+    }
+   ],
+   "provides": [
+    "a11y:semantics"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/a11y@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "这个 div 加了点击事件，无障碍上有什么问题"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.a11y.keyboard",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "键盘可达四条：Tab 顺序与视觉顺序一致、焦点环可见且不被 outline:none 抹掉、弹层打开后焦点进入弹层且 Esc 能关、Tab 不会跑到弹层后面的内容上。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "键盘可达"
+    },
+    {
+     "kind": "keyword",
+     "value": "焦点"
+    },
+    {
+     "kind": "keyword",
+     "value": "focus trap"
+    },
+    {
+     "kind": "keyword",
+     "value": "tab 顺序"
+    },
+    {
+     "kind": "intent",
+     "value": "检查界面的键盘可用性"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.tsx",
+     "glob": "**/*.tsx"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.jsx",
+     "glob": "**/*.jsx"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.vue",
+     "glob": "**/*.vue"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.html",
+     "glob": "**/*.html"
+    },
+    {
+     "kind": "domain",
+     "value": "a11y"
+    },
+    {
+     "kind": "tag",
+     "value": "accessibility"
+    },
+    {
+     "kind": "example",
+     "value": "弹窗打开后 Tab 还能跑到后面的按钮上，怎么修"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "order",
+     "type": "gate",
+     "condition": "已按 Tab 走完整条主流程并记录焦点走向",
+     "then": [
+      "修焦点陷阱 + 恢复可见焦点环"
+     ]
+    }
+   ],
+   "provides": [
+    "a11y:keyboard"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/a11y@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "弹窗打开后 Tab 还能跑到后面的按钮上，怎么修"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.a11y.contrast",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "正文对比度至少 4.5:1、大字至少 3:1；状态不能只靠颜色区分（红/绿）——同时给图标或文字，否则色盲用户看不出差别。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "对比度"
+    },
+    {
+     "kind": "keyword",
+     "value": "颜色对比"
+    },
+    {
+     "kind": "keyword",
+     "value": "contrast"
+    },
+    {
+     "kind": "keyword",
+     "value": "色盲"
+    },
+    {
+     "kind": "intent",
+     "value": "检查配色的可读性"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.tsx",
+     "glob": "**/*.tsx"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.jsx",
+     "glob": "**/*.jsx"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.vue",
+     "glob": "**/*.vue"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.html",
+     "glob": "**/*.html"
+    },
+    {
+     "kind": "domain",
+     "value": "a11y"
+    },
+    {
+     "kind": "tag",
+     "value": "accessibility"
+    },
+    {
+     "kind": "example",
+     "value": "这个灰色文字在浅底上对比度够吗"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "measured",
+     "type": "gate",
+     "condition": "已用工具量出实际对比度数值（不是肉眼判断）",
+     "then": [
+      "按 4.5:1 / 3:1 调整，状态补图标或文字"
+     ]
+    }
+   ],
+   "provides": [
+    "a11y:contrast"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/a11y@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "这个灰色文字在浅底上对比度够吗"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.a11y.form-label",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "表单三件事：每个控件有可关联的 label、错误信息用 aria-describedby 挂到控件上、必填用 aria-required 而不是只画个星号；错误提示要能被读屏读出来。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "表单无障碍"
+    },
+    {
+     "kind": "keyword",
+     "value": "label"
+    },
+    {
+     "kind": "keyword",
+     "value": "aria"
+    },
+    {
+     "kind": "keyword",
+     "value": "表单报错"
+    },
+    {
+     "kind": "intent",
+     "value": "让表单对读屏可用"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.tsx",
+     "glob": "**/*.tsx"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.jsx",
+     "glob": "**/*.jsx"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.vue",
+     "glob": "**/*.vue"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.html",
+     "glob": "**/*.html"
+    },
+    {
+     "kind": "domain",
+     "value": "a11y"
+    },
+    {
+     "kind": "tag",
+     "value": "accessibility"
+    },
+    {
+     "kind": "example",
+     "value": "表单的错误提示读屏读不到，aria 要怎么加"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "linked",
+     "type": "gate",
+     "condition": "已确认每个控件都能被 label 关联",
+     "then": [
+      "补 aria-describedby / aria-required"
+     ]
+    }
+   ],
+   "provides": [
+    "a11y:form-label"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/a11y@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "表单的错误提示读屏读不到，aria 要怎么加"
+   }
+  }
+ ]
+}

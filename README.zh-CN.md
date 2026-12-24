@@ -26,7 +26,7 @@ shards/part-<n>@<rev>.jsonl.gz  # 同一批包，打成分片便于快速拉取
 
 ```json
 "shards": [
-  { "url": "shards/part-000@1.jsonl.gz", "count": 24, "sha256": "b7f13fbe…" }
+  { "url": "shards/part-000@1.jsonl.gz", "count": 30, "sha256": "756e1a74…" }
 ]
 ```
 

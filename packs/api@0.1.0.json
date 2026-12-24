@@ -1,0 +1,338 @@
+{
+ "id": "api",
+ "minStrongSignals": 1,
+ "name": "接口契约设计",
+ "version": "0.1.0",
+ "description": "错误结构与状态码、幂等写、游标分页、兼容演进 —— 接口是契约，改之前先算兼容性。",
+ "source": "RFC 9110（HTTP 语义）；Google API Design Guide；Stripe API 幂等与版本化实践",
+ "signals": {
+  "strong": [
+   {
+    "kind": "dependency",
+    "name": "express"
+   },
+   {
+    "kind": "dependency",
+    "name": "fastify"
+   },
+   {
+    "kind": "dependency",
+    "name": "@nestjs/core"
+   },
+   {
+    "kind": "dependency",
+    "name": "fastapi"
+   },
+   {
+    "kind": "dependency",
+    "name": "gin"
+   }
+  ]
+ },
+ "intentSignals": {
+  "strong": [
+   "接口设计",
+   "rest api",
+   "错误码",
+   "幂等",
+   "分页",
+   "接口版本"
+  ]
+ },
+ "weights": {
+  "design": 1.3,
+  "implement": 1.2,
+  "review": 1.2
+ },
+ "guards": [],
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "catalog.api.error-shape",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "错误响应统一成机器可读的形状：稳定的 code、给人看的 message、可回溯的 traceId；HTTP 状态码要表达语义（400 参数错 / 401 未认证 / 403 无权限 / 404 不存在 / 409 状态冲突 / 429 限流 / 5xx 服务端），别所有错误都返回 200 或 500。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "错误码"
+    },
+    {
+     "kind": "keyword",
+     "value": "error response"
+    },
+    {
+     "kind": "keyword",
+     "value": "统一错误"
+    },
+    {
+     "kind": "keyword",
+     "value": "接口报错"
+    },
+    {
+     "kind": "intent",
+     "value": "设计接口的统一错误响应"
+    },
+    {
+     "kind": "path",
+     "value": "**/*",
+     "glob": "**/*"
+    },
+    {
+     "kind": "domain",
+     "value": "api"
+    },
+    {
+     "kind": "tag",
+     "value": "api"
+    },
+    {
+     "kind": "example",
+     "value": "接口错误返回格式不统一，帮我设计一个统一错误结构"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "mapped",
+     "type": "gate",
+     "condition": "已把现有错误逐条映射到状态码 + code",
+     "then": [
+      "统一 code/message/traceId 三字段"
+     ]
+    }
+   ],
+   "provides": [
+    "api:error-shape"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/api@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "接口错误返回格式不统一，帮我设计一个统一错误结构"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.api.idempotency",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "写接口要能安全重试：创建类请求带 Idempotency-Key，服务端按 key 缓存首次结果，重放返回同一份响应而不是再建一条；更新类用版本号或条件更新避免覆盖别人的修改。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "幂等"
+    },
+    {
+     "kind": "keyword",
+     "value": "idempotency"
+    },
+    {
+     "kind": "keyword",
+     "value": "重复请求"
+    },
+    {
+     "kind": "keyword",
+     "value": "重试"
+    },
+    {
+     "kind": "intent",
+     "value": "让写接口可以安全重试"
+    },
+    {
+     "kind": "path",
+     "value": "**/*",
+     "glob": "**/*"
+    },
+    {
+     "kind": "domain",
+     "value": "api"
+    },
+    {
+     "kind": "tag",
+     "value": "api"
+    },
+    {
+     "kind": "example",
+     "value": "客户端超时重试导致重复下单，怎么加幂等"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "key",
+     "type": "gate",
+     "condition": "已确定幂等键的来源与有效期",
+     "then": [
+      "按 key 缓存首次结果，重放返回同一响应"
+     ]
+    }
+   ],
+   "provides": [
+    "api:idempotent-write"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/api@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "客户端超时重试导致重复下单，怎么加幂等"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.api.pagination",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "列表接口优先用游标分页（cursor + limit），offset 在深翻页时会越翻越慢且会漏行；响应里返回 nextCursor 与 hasMore，limit 要有服务端上限。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "分页"
+    },
+    {
+     "kind": "keyword",
+     "value": "pagination"
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor"
+    },
+    {
+     "kind": "keyword",
+     "value": "offset 翻页"
+    },
+    {
+     "kind": "intent",
+     "value": "给列表接口设计分页"
+    },
+    {
+     "kind": "path",
+     "value": "**/*",
+     "glob": "**/*"
+    },
+    {
+     "kind": "domain",
+     "value": "api"
+    },
+    {
+     "kind": "tag",
+     "value": "api"
+    },
+    {
+     "kind": "example",
+     "value": "列表接口翻到后面越来越慢，分页要怎么改"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "order",
+     "type": "gate",
+     "condition": "已确定一个稳定且唯一的排序键（游标基础）",
+     "then": [
+      "改 cursor 分页 + 返回 nextCursor/hasMore"
+     ]
+    }
+   ],
+   "provides": [
+    "api:pagination"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/api@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "列表接口翻到后面越来越慢，分页要怎么改"
+   }
+  },
+  {
+   "kind": "skill",
+   "id": "catalog.api.versioning",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "接口演进只加不改：新增可选字段是兼容的；删字段、改类型、改语义都是破坏性变更，要走新版本端点或先双写过渡，并在响应头标记 Deprecation 与下线时间。",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "接口版本"
+    },
+    {
+     "kind": "keyword",
+     "value": "api versioning"
+    },
+    {
+     "kind": "keyword",
+     "value": "破坏性变更"
+    },
+    {
+     "kind": "keyword",
+     "value": "兼容"
+    },
+    {
+     "kind": "intent",
+     "value": "演进接口又不弄坏老客户端"
+    },
+    {
+     "kind": "path",
+     "value": "**/*",
+     "glob": "**/*"
+    },
+    {
+     "kind": "domain",
+     "value": "api"
+    },
+    {
+     "kind": "tag",
+     "value": "api"
+    },
+    {
+     "kind": "example",
+     "value": "要给接口加个字段又怕老客户端崩，怎么判断兼容性"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "classified",
+     "type": "gate",
+     "condition": "已判断这次改动是加字段还是改语义",
+     "then": [
+      "加字段直接上；改语义走新版本 + Deprecation"
+     ]
+    }
+   ],
+   "provides": [
+    "api:compatible-evolution"
+   ],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "builtin://",
+     "file": "packs/api@0.1.0.json"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "要给接口加个字段又怕老客户端崩，怎么判断兼容性"
+   }
+  }
+ ]
+}
