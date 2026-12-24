@@ -14,7 +14,7 @@ Loomoya 实践包的机器可读目录，供 [`loomoya-cli`](https://github.com/
 ```
 index.json                    # 注册表清单：version、updatedAt、packs[]、shards[]
 packs/<id>@<version>.json     # 每个文件一个实践包（留给老客户端）
-shards/part-<n>@<rev>.jsonl.gz  # 同一批包，打成分片便于快速拉取
+shards/part-<n>@<rev>-<sha8>.jsonl.gz  # 同一批包，打成分片便于快速拉取
 ```
 
 `index.json` 列出所有可用包的 `id`、`version` 与相对 `url`。包文件一旦发布即不可变，
@@ -26,7 +26,7 @@ shards/part-<n>@<rev>.jsonl.gz  # 同一批包，打成分片便于快速拉取
 
 ```json
 "shards": [
-  { "url": "shards/part-000@1.jsonl.gz", "count": 30, "sha256": "756e1a74…" }
+  { "url": "shards/part-000@1-756e1a74.jsonl.gz", "count": 30, "sha256": "756e1a74…" }
 ]
 ```
 

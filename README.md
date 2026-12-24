@@ -17,7 +17,7 @@ stacks can be added without shipping a new CLI version.
 ```
 index.json                    # registry manifest: version, updatedAt, packs[], shards[]
 packs/<id>@<version>.json     # one practice pack per file (kept for older clients)
-shards/part-<n>@<rev>.jsonl.gz  # the same packs, batched for fast fetching
+shards/part-<n>@<rev>-<sha8>.jsonl.gz  # the same packs, batched for fast fetching
 ```
 
 `index.json` lists every available pack with its `id`, `version` and relative
@@ -30,7 +30,7 @@ handful of requests instead of one request per pack:
 
 ```json
 "shards": [
-  { "url": "shards/part-000@1.jsonl.gz", "count": 30, "sha256": "756e1a74…" }
+  { "url": "shards/part-000@1-756e1a74.jsonl.gz", "count": 30, "sha256": "756e1a74…" }
 ]
 ```
 
