@@ -15,18 +15,48 @@ stacks can be added without shipping a new CLI version.
 ## Layout
 
 ```
-index.json                    # registry manifest: version, updatedAt, packs[]
-packs/<id>@<version>.json     # one practice pack per file
+index.json                    # registry manifest: version, updatedAt, packs[], shards[]
+packs/<id>@<version>.json     # one practice pack per file (kept for older clients)
+shards/part-<n>@<rev>.jsonl.gz  # the same packs, batched for fast fetching
 ```
 
 `index.json` lists every available pack with its `id`, `version` and relative
 `url`. Pack files are immutable once published; a change means a new version.
 
+## Shards
+
+`index.json` also declares `shards`, so a client can pull the whole catalog in a
+handful of requests instead of one request per pack:
+
+```json
+"shards": [
+  { "url": "shards/part-000@1.jsonl.gz", "count": 24, "sha256": "b7f13fbe…" }
+]
+```
+
+- Each shard is gzip JSONL — one complete pack per line, identical to the
+  corresponding `packs/<id>@<version>.json`; `.gz` and JSON arrays are supported too.
+- `sha256` and `count` are verified by clients that understand shards. A mismatch
+  fails the whole source instead of quietly serving fewer rules, because "fewer
+  packs" and "these packs never existed" look the same to the user.
+- `packs[]` stays in place: older CLI versions keep fetching per-pack files, and
+  removing `shards` rolls the whole thing back.
+
+Shards are generated from a `loomoya-cli` checkout, which rewrites `index.json`
+and writes `shards/`:
+
+```bash
+node scripts/build-shards.mjs . --per-shard 500
+```
+
+The script refuses to finish if `packs[]` and the shards disagree on the pack set.
+
 ## How the CLI uses it
 
 1. Fetch `index.json` and cache it locally.
 2. Select packs that match repo signals or the user's stated intent.
-3. Download only the matching pack files.
+3. Download only the matching pack files — or, when the index declares
+   `shards`, the few shard files that carry them.
 4. If the registry is unreachable, silently fall back to the packs built into
    the CLI — a network failure never blocks a local run.
 

@@ -12,12 +12,37 @@ Loomoya 实践包的机器可读目录，供 [`loomoya-cli`](https://github.com/
 ## 目录结构
 
 ```
-index.json                    # 注册表清单：version、updatedAt、packs[]
-packs/<id>@<version>.json     # 每个文件一个实践包
+index.json                    # 注册表清单：version、updatedAt、packs[]、shards[]
+packs/<id>@<version>.json     # 每个文件一个实践包（留给老客户端）
+shards/part-<n>@<rev>.jsonl.gz  # 同一批包，打成分片便于快速拉取
 ```
 
 `index.json` 列出所有可用包的 `id`、`version` 与相对 `url`。包文件一旦发布即不可变，
 有改动就发新版本。
+
+## 分片
+
+`index.json` 同时声明 `shards`，客户端用几个请求就能把整份目录拉下来，不必一包一请求：
+
+```json
+"shards": [
+  { "url": "shards/part-000@1.jsonl.gz", "count": 24, "sha256": "b7f13fbe…" }
+]
+```
+
+- 每片是 gzip 的 JSONL —— 一行一个完整实践包，内容与对应的
+  `packs/<id>@<version>.json` 完全一致（也支持未压缩与 JSON 数组）。
+- `sha256` 与 `count` 给了就由认分片的客户端校验。对不上则整源失败，而不是悄悄少给几条
+  规则 —— 对用户来说「少几个包」和「这些包本来就不存在」长得一模一样。
+- `packs[]` 继续保留：老版本 CLI 照旧逐包拉取；删掉 `shards` 就能整体回滚。
+
+分片由 `loomoya-cli` 的脚本生成，会重写 `index.json` 并写出 `shards/`：
+
+```bash
+node scripts/build-shards.mjs . --per-shard 500
+```
+
+若 `packs[]` 与分片覆盖的包集合不一致，脚本直接失败，不会产出缺包的索引。
 
 ## CLI 如何使用
 
