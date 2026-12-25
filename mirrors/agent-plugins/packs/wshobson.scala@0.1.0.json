@@ -1,0 +1,556 @@
+{
+ "id": "wshobson.scala",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · scala",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket scala: 4 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "scala",
+   "akka",
+   "spark"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.spark-optimization",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Optimize Apache Spark jobs with partitioning, caching, shuffle optimization, and memory tuning. Use when improving Spark performance, debugging slow jobs, or scaling data processing pipelines.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "spark",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "optimization",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "optimize",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "apache",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jobs",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "partitioning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "caching",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "shuffle",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Optimize Apache Spark jobs with partitioning, caching, shuffle optimization, and memory tuning. Use when improving Spark performance, debugging slow jobs, or sc"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Apache Spark Optimization Production patterns for optimizing Apache Spark jobs including partitioning strategies, memory management, shuffle optimization, and performance tuning."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Optimizing slow Spark jobs - Tuning memory and executor configuration - Implementing efficient partitioning strategies - Debugging Spark performance issues - Scaling Spark pipelines for large datasets - Reducing shuffle and data skew"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Spark Execution Model — Driver Program ↓ Job (triggered by action) ↓ Stages (separated by shuffles) ↓ Tasks (one per partition)"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Key Performance Factors — | Factor | Impact | Solution | | ----------------- | --------------------- | ----------------------------- | | Shuffle | Network I/O, disk I/O | Minimize wide transformations | | Data Skew | Uneven task duration | Salting, broadcast joins | | Serialization | CPU overhead | DataFrame/SQL: columnar formats, avoid Python UDFs; Kryo only helps RDD code | | Memory | GC pres"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Spark 4 Behavior to Plan For — - ANSI mode is on by default (spark.sql.ansi.enabled=true since 4.0): invalid casts, integer overflow and division by zero raise errors instead of returning NULL. Use trycast, trydivide, tryadd where bad input is expected, rather than disabling ANSI globally. - Python function cost order: built-in functions < pandas UDFs / Arrow-optimized Python UDFs (@udf(useArro"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Quick Start — python from pyspark.sql import SparkSession from pyspark.sql import functions as F Create optimized Spark session AQE (adaptive.enabled, coalescePartitions, skewJoin) is on by default since Spark 3.2, so it needs no config. KryoSerializer only affects RDD/shuffle of JVM objects, not DataFrame/SQL (Tungsten binary format), so it is left out here. spark = (SparkSession.builder .appName"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Do's — - Keep AQE on - Default since Spark 3.2; check nobody disabled it - Use Parquet/Delta - Columnar formats with compression - Broadcast small tables - Avoid shuffle for small joins - Monitor Spark UI - Check for skew, spills, GC - Right-size task partitions - ~128MB - 256MB of data per in-memory (task) partition; output file size and Parquet row-group size are separate knobs"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Don'ts — - Don't collect large data - Keep data distributed - Don't use UDFs unnecessarily - Use built-in functions - Don't over-cache - Memory is limited - Don't ignore data skew - It dominates job time - Don't use .count() for existence - Use .take(1) or .isEmpty()"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/data-engineering/skills/spark-optimization/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Optimize Apache Spark jobs with partitioning, caching, shuffle optimization, and memory tuning. Use when improving Spark performance, debugging slow jobs, or sc"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.spark-environment-setup",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Set up a working ML training/inference environment on NVIDIA DGX Spark (GB10, aarch64, CUDA 13). Use when installing PyTorch/Unsloth/TRL/vLLM on DGX Spark, hitting libcudart or wheel-ABI errors on aarch64, or choosing between NGC containers and bare pip installs.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "spark",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "environment",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "setup",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "set",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "working",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "training",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "inference",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "nvidia",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Set up a working ML training/inference environment on NVIDIA DGX Spark (GB10, aarch64, CUDA 13). Use when installing PyTorch/Unsloth/TRL/vLLM on DGX Spark, hitt"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Spark Environment Setup DGX Spark ships a GB10 Grace Blackwell chip: aarch64 CPU, SM121 GPU, 128GB unified memory, CUDA 13. This is a narrower and younger platform than a standard x86 CUDA 12 box, so package selection and ABI matching matter more than usual — the wheel ecosystem for aarch64 + CUDA 13 is still filling in."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Setting up a fresh Spark box for training or inference. - Hitting an import error mentioning libcudart, a missing symbol, or a wheel that \"installed fine but won't load.\" - A framework install (PyTorch, Unsloth, TRL, vLLM, xformers) fails, hangs, or silently falls back to CPU. - Deciding whether to use an NGC container or bare pip. - Restoring a working setup after an OS"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Container-First Rule — Quick decision, before the detail below: - Standard training/inference work → NGC PyTorch container. - Unsloth-centric fine-tuning → Unsloth container (it ships the pinned Triton/xformers/transformers combination already validated for that path). - Neither fits (custom system package, local IDE interpreter) → bare pip, following the exact sequence further down. Default to a "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "The ABI Rule — The single most common failure on Spark is a CUDA 12/13 ABI mismatch: a wheel built against libcudart.so.12 loaded on a system that only has libcudart.so.13. The install usually succeeds; the failure surfaces later as a missing-symbol error or a segfault that doesn't obviously point at CUDA. Fix: pull wheels from download.pytorch.org/whl/cu130 (the cu130-tagged aarch64 builds), or u"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Component Quick Table — Condensed status for the components most likely to come up. Full table with wheel URLs, build flags, the sm121 vs sm121a distinction, and the dated known-good version matrix: references/stack-matrix.md. | Component | Status | |---|---| | PyTorch | ✅ official cu130 aarch64 wheels | | bitsandbytes | ✅ works out of the box | | Triton | ✅ needs the TRITONPTXASPATH parameter set"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Verification Commands — Confirm the environment can actually see the GPU before running anything expensive: python import torch print(torch.cuda.isavailable(), torch.version.cuda) This call returns two values; the exact output format is one line, <bool <cuda-version: text True 13.0 If it prints False instead, don't jump straight to a wheel reinstall — ABI mismatch is one cause among several: | Hyp"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Next Steps — A verified environment is only the starting point. See also: spark-training-gotchas for failure preflights before a training run, and spark-memory-thermal-ops for unified-memory OOMs and thermal throttling during long ones."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/dgx-spark-ops/skills/spark-environment-setup/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Set up a working ML training/inference environment on NVIDIA DGX Spark (GB10, aarch64, CUDA 13). Use when installing PyTorch/Unsloth/TRL/vLLM on DGX Spark, hitt"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.spark-memory-thermal-ops",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Manage unified memory and thermals during long-running ML jobs on NVIDIA DGX Spark. Use when planning memory headroom for a training run on GB10, when a job OOMs on unified memory, or when monitoring temperature and power during multi-hour training.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "spark",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "memory",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "thermal",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "ops",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "manage",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "unified",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "thermals",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "during",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Manage unified memory and thermals during long-running ML jobs on NVIDIA DGX Spark. Use when planning memory headroom for a training run on GB10, when a job OOM"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Spark Memory & Thermal Ops DGX Spark's GB10 chip has one 128GB unified memory (UMA) pool shared by CPU and GPU, and a sustained power ceiling well below its rated figure. Both break discrete-GPU assumptions: headroom isn't what nvidia-smi reports, and a run that starts fast will slow down mid-job with nothing misconfigured. This skill covers planning memory headroom, working an actual OOM, and wat"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Common Issues Quick Reference — | Situation | Do this | |---|---| | Planning headroom before launch | Budget against free -g, not nvidia-smi — see UMA Memory Model | | Job OOMs on unified memory | Work the OOM Ladder in order: flush, then batch/pack, then method downgrade | | Throughput drops mid-run | Check the power/temp log before assuming a config bug — see Thermal Monitoring | | Trainer + inf"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Sizing a training run against the 128GB pool before launch — will this model, method, and batch/pack combination fit. - A run OOMs mid-load or mid-step and the remediation order matters — what to try first, second, third. - Watching temperature and power during a multi-hour job, deciding whether a slowdown is thermal throttling or something else. - Planning to run a trai"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "UMA Memory Model — Spark has no separate GPU VRAM — the GPU and CPU share one 128GB pool. Two consequences: - nvidia-smi and cudaMemGetInfo underreport pressure — or report nothing at all. Both report CUDA-allocator-visible memory, not the pool's actual state — a box can show headroom in nvidia-smi and still OOM, because page-cache and mmap'd pages the allocator doesn't see consume the same pool. "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Planning Sequence — Before launch, work through these in order: 1. Read free -g; subtract OS/driver overhead for the budget. 2. Estimate weights + optimizer + gradients + activations from references/uma-accounting.md. 3. Compare against the closest anchor (70B QLoRA, 27B LoRA, 9B full FT), not the estimate alone. 4. If the estimate is close to the budget, start with shorter packing or a smaller ba"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Example: Sizing a 70B QLoRA Run — A sanity check of the worksheet formula against the ≈40GB anchor: python params = 70e9 weightsgb = params 0.5 / 1e9 NF4, step 1 adaptergb = 0.5 step 5, negligible totalgb = weightsgb + adaptergb + activations print(f\"{totalgb:.0f}GB before activations\") Weights alone land near the ≈40GB anchor — a plan estimating far above that for the same model class is a signal"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "The OOM Ladder — When a job OOMs on unified memory, work this ladder in order. Each step is more disruptive than the last — don't skip ahead: reducing batch size is never step 1. 1. Flush the buffer cache. Page cache from a previous run or a large dataset read often accounts for GB of the \"missing\" headroom. This costs nothing but a rerun and doesn't touch the job's configuration: bash sync; echo "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Thermal Monitoring — Multi-hour runs push into Spark's sustained power ceiling, well under the rated figure — expected platform behavior, not a symptom to explain away: - Sample temperature and power alongside the training logs, not after a slowdown is noticed — every 30-60 seconds correlates a throughput drop with a thermal event. Keep the CSV output format assets/thermal-sample.sh writes, so tim"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Concurrent Workloads — Because the 128GB pool is global, eviction happens without either process's logs showing an OOM: - The one-heavy-job rule applies to uncapped or near-capacity workloads — an uncapped trainer and inference server (vLLM, Ollama) compete for the same pool. A small, capped workload doesn't: a <4GB LoRA fine-tune coexists fine alongside vLLM capped at gpu-memory-utilization<=0.5 "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/dgx-spark-ops/skills/spark-memory-thermal-ops/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Manage unified memory and thermals during long-running ML jobs on NVIDIA DGX Spark. Use when planning memory headroom for a training run on GB10, when a job OOM"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.spark-training-gotchas",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Preflight and diagnose the ten known failure modes for ML training on NVIDIA DGX Spark. Use when a training run on DGX Spark fails to start, OOMs below the 128GB limit, slows down mid-run, or before any multi-hour training job on GB10.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "spark",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "training",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "gotchas",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "preflight",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "diagnose",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ten",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "known",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "failure",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Preflight and diagnose the ten known failure modes for ML training on NVIDIA DGX Spark. Use when a training run on DGX Spark fails to start, OOMs below the 128G"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Spark Training Gotchas DGX Spark's GB10 chip (Grace Blackwell, SM121, 128GB unified memory, aarch64) has ten recurring failure modes across launch, memory, thermals, bandwidth, and precision. Each is named G1–G10 so it can be checked by number — the numbering is load-bearing for tooling that runs these checks. Read this before a long run, not after hour six."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - A training run fails to start, with an import error or a segfault that doesn't point at the real cause. - A run OOMs while nvidia-smi still shows headroom. - Throughput degrades partway through a run that started fine. - Before any multi-hour or multi-epoch job on GB10. - Wiring two Sparks together, before picking a parallelism strategy. - Choosing between FP8 and NVFP4 "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Common Issues Quick Reference — | | Symptom | Fix | |---|---|---| | G1 | undefined symbol / segfault | cu130 wheel or container | | G2 | flash-attn wrong backend used | skip pip build; monkeypatch on NGC | | G3 | OOM despite headroom | drop page cache | | G4 | throughput drop / reboot | expect ~100W sustained cap | | G5 | memory-bound step slow | budget 180–192 GB/s | | G6 | cache evicted mid-run "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "The Ten Gotchas — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "G1: CUDA 12/13 ABI Mismatch — - SYMPTOM: ImportError: undefined symbol naming a CUDA function, or a segfault on the first .cuda() call. - CAUSE: most PyPI wheels link libcudart.so.12; Spark ships CUDA 13. pip never checks CUDA ABI, so it surfaces only at import or first kernel launch. - CHECK: references/gotcha-checks.md G1 — the wheel's CUDA build tag. - FIX: reinstall from download.pytorch.org/w"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "G2: flash-attn — Skip the pip Build, Watch Unsloth's Auto-Detect — - SYMPTOM: pip install flash-attn still fails/hangs. Unsloth may also silently train flash-attn over an explicitly requested SDPA. - CAUSE: no aarch64/sm121 wheel for bare pip — but NGC containers ship a working SM121 flash-attn, and Unsloth auto-prefers it, dropping attnimplementation=\"sdpa\". - CHECK: references/gotcha-checks.md G"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "G3: UMA OOM Below 128GB — - SYMPTOM: OOM during model load/training while nvidia-smi still reports free memory under the 128GB cap — or, on some setups, [N/A] outright instead of a number. - CAUSE: mmap and the CUDA allocator double-count pages during safetensors load; QLoRA can OOM earlier than bf16 since dequantization adds transient allocs. - CHECK: references/gotcha-checks.md G3 — read free -g"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "G4: Thermal Throttling — - SYMPTOM: throughput drops partway through a multi-hour run, or the box spontaneously reboots under sustained load. - CAUSE: sustained power draw caps around 100W versus the 240W rated figure; long runs push into that ceiling and throttle or, sometimes, reboot. - CHECK: references/gotcha-checks.md G4 — sample nvidia-smi --query-gpu=temperature.gpu,power.draw. - FIX: if po"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "G5: Bandwidth Ceiling — - SYMPTOM: memory-bound workloads, decode-heavy RL loops especially, plateau well below expected throughput. - CAUSE: 273 GB/s is a spec ceiling, not sustained; measured bandwidth runs 180–192 GB/s. - CHECK: references/gotcha-checks.md G5 — observed step time vs. the measured range, not spec. - FIX: budget throughput from 180–192 GB/s; revise a plan built on the 273 GB/s fi"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "G6: Global UMA Resource Contention — - SYMPTOM: a process's KV cache/weights get evicted mid-run silently, no OOM in its own logs. - CAUSE: unified memory is one global pool; an uncapped or near-capacity process competes with anything else and can evict it. A small, bounded workload doesn't — a <4GB LoRA coexists fine alongside vLLM capped at gpu-memory-utilization<=0.5. - CHECK: references/gotcha"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "G7: NVFP4 Slower Than FP8 on SM121 — - SYMPTOM: switching an inference workload from FP8 to NVFP4 on Spark makes it slower, not faster. - CAUSE: SM121 lacks cvt.e2m1x2 unless kernels target sm121a; NVFP4 runs ~32% slower without it. - CHECK: references/gotcha-checks.md G7 — capability reports (12, 1); does the build target sm121a? - FIX: stay on FP8 unless the build targets sm121a."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "G8: Stale Official Playbooks — - SYMPTOM: following an official DGX Spark playbook still fails, with no local misconfiguration explaining it. - CAUSE: official playbooks have shipped broken before; the stack moves faster than the docs. - CHECK: references/gotcha-checks.md G8 — the playbook repo's recent issues. - FIX: check github.com/NVIDIA/dgx-spark-playbooks issues before trusting a recipe for "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "G9: Container-First, Not Bare Pip — - SYMPTOM: a bare-pip environment that worked yesterday breaks after an unrelated pip install, or two \"identical\" environments behave differently. - CAUSE: bare pip lets Triton, xformers, and transformers drift independently; nothing pins them to GB10's SM121 target. - CHECK: references/gotcha-checks.md G9 — container or bare pip? - FIX: prefer an NGC container "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "G10: Dual-Spark Is DDP/FSDP Only — - SYMPTOM: a tensor-parallel launch across two Sparks hangs, runs far slower than single-Spark, or errors out. - CAUSE: ConnectX-7 is fast enough for gradient/parameter sync (DDP, FSDP) but too thin for TP's fine-grained traffic. - CHECK: references/gotcha-checks.md G10 — the configured parallelism strategy. - FIX: on a two-Spark setup, choose DDP or FSDP, never "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Fast Triage — The cheapest checks to run before anything else: bash python3 -c \"import torch; print(torch.version.cuda)\" expect 13.x (G1); NGC builds have no +cu130 tag — that's not a failure python import torch; print(torch.cuda.getdevicecapability()) expect (12, 1) (G7) bash { [ -f /.dockerenv -o -f /run/.containerenv ] || grep -qE 'docker|containerd' /proc/1/cgroup; } 2/dev/null && echo contain"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/dgx-spark-ops/skills/spark-training-gotchas/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Preflight and diagnose the ten known failure modes for ML training on NVIDIA DGX Spark. Use when a training run on DGX Spark fails to start, OOMs below the 128G"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-25T18:19:36.431Z"
+ },
+ "tier": "imported"
+}

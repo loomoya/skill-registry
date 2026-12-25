@@ -1,0 +1,189 @@
+{
+ "id": "wshobson.angular",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · angular",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket angular: 1 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "angular",
+   "rxjs",
+   "ngrx"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.angular-migration",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Migrate from AngularJS to Angular using hybrid mode, incremental component rewriting, and dependency injection updates. Use when upgrading AngularJS applications, planning framework migrations, or modernizing legacy Angular code.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "angular",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "migration",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "migrate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "angularjs",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "hybrid",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mode",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "incremental",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "component",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Migrate from AngularJS to Angular using hybrid mode, incremental component rewriting, and dependency injection updates. Use when upgrading AngularJS application"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Angular Migration Master AngularJS to Angular migration, including hybrid apps, component conversion, dependency injection changes, and routing migration."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Migrating AngularJS (1.x) applications to Angular (2+) - Running hybrid AngularJS/Angular applications - Converting directives to components - Modernizing dependency injection - Migrating routing systems - Updating to latest Angular versions - Implementing Angular best practices"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Migration Strategies — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Big Bang (Complete Rewrite) — - Rewrite entire app in Angular - Parallel development - Switch over at once - Best for: Small apps, green field projects"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Incremental (Hybrid Approach) — - Run AngularJS and Angular side-by-side - Migrate feature by feature - ngUpgrade for interop - Best for: Large apps, continuous delivery"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Vertical Slice — - Migrate one feature completely - New features in Angular, maintain old in AngularJS - Gradually replace - Best for: Medium apps, distinct features"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Hybrid App Setup — typescript // main.ts - Bootstrap hybrid app import { platformBrowserDynamic } from \"@angular/platform-browser-dynamic\"; import { UpgradeModule } from \"@angular/upgrade/static\"; import { AppModule } from \"./app/app.module\"; platformBrowserDynamic() .bootstrapModule(AppModule) .then((platformRef) = { const upgrade = platformRef.injector.get(UpgradeModule); // Bootstrap AngularJS "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Component Migration — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "AngularJS Controller → Angular Component — javascript // Before: AngularJS controller angular .module(\"myApp\") .controller(\"UserController\", function ($scope, UserService) { $scope.user = {}; $scope.loadUser = function (id) { UserService.getUser(id).then(function (user) { $scope.user = user; }); }; $scope.saveUser = function () { UserService.saveUser($scope.user); }; }); typescript // After: Angul"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "AngularJS Directive → Angular Component — javascript // Before: AngularJS directive angular.module(\"myApp\").directive(\"userCard\", function () { return { restrict: \"E\", scope: { user: \"=\", onDelete: \"&\", }, template: <div class=\"card\" <h3{{ user.name }}</h3 <button ng-click=\"onDelete()\"Delete</button </div , }; }); typescript // After: Angular component import { Component, Input, Output, EventEmitt"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Service Migration — javascript // Before: AngularJS service angular.module(\"myApp\").factory(\"UserService\", function ($http) { return { getUser: function (id) { return $http.get(\"/api/users/\" + id); }, saveUser: function (user) { return $http.post(\"/api/users\", user); }, }; }); typescript // After: Angular service import { Injectable } from \"@angular/core\"; import { HttpClient } from \"@angular/comm"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Dependency Injection Changes — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Downgrading Angular → AngularJS — typescript // Angular service import { Injectable } from \"@angular/core\"; @Injectable({ providedIn: \"root\" }) export class NewService { getData() { return \"data from Angular\"; } } // Make available to AngularJS import { downgradeInjectable } from \"@angular/upgrade/static\"; angular.module(\"myApp\").factory(\"newService\", downgradeInjectable(NewService)); // Use in An"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Upgrading AngularJS → Angular — typescript // AngularJS service angular.module('myApp').factory('oldService', function() { return { getData: function() { return 'data from AngularJS'; } }; }); // Make available to Angular import { InjectionToken } from '@angular/core'; export const OLDSERVICE = new InjectionToken<any('oldService'); @NgModule({ providers: [ { provide: OLDSERVICE, useFactory: (i: an"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Routing Migration — javascript // Before: AngularJS routing angular.module(\"myApp\").config(function ($routeProvider) { $routeProvider .when(\"/users\", { template: \"<user-list</user-list\", }) .when(\"/users/:id\", { template: \"<user-detail</user-detail\", }); }); typescript // After: Angular routing import { NgModule } from \"@angular/core\"; import { RouterModule, Routes } from \"@angular/router\"; const "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Additional patterns and templates — More detailed templates and worked examples live in references/details.md. Read that file for the full pattern library."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/framework-migration/skills/angular-migration/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Migrate from AngularJS to Angular using hybrid mode, incremental component rewriting, and dependency injection updates. Use when upgrading AngularJS application"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-25T18:19:36.431Z"
+ },
+ "tier": "imported"
+}

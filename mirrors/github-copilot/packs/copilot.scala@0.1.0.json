@@ -2,7 +2,7 @@
  "id": "copilot.scala",
  "name": "GitHub Copilot instructions and skills · scala",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 499 skills admitted by the gate. Bucket scala: 2 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket scala: 2 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -109,22 +109,98 @@
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "SBT — scala val sparkVersion = \"3.5.1\" libraryDependencies ++= Seq( \"org.apache.spark\" %% \"spark-core\" % sparkVersion % \"provided\", \"org.apache.spark\" %% \"spark-sql\" % sparkVersion % \"provided\", \"org.apache.spark\" %% \"sp"
+     "prompt": "SBT — scala val sparkVersion = \"3.5.1\" libraryDependencies ++= Seq( \"org.apache.spark\" %% \"spark-core\" % sparkVersion % \"provided\", \"org.apache.spark\" %% \"spark-sql\" % sparkVersion % \"provided\", \"org.apache.spark\" %% \"spark-mllib\" % sparkVersion % \"provided\", \"org.apache.spark\" %% \"spark-streaming\" % sparkVersion % \"provided\" )"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Maven — xml <properties <spark.version3.5.1</spark.version <scala.binary.version2.13</scala.binary.version </properties <dependencies <dependency <groupIdorg.apache.spark</groupId <artifactIdspark-core${scala.binary.vers"
+     "prompt": "Maven — xml <properties <spark.version3.5.1</spark.version <scala.binary.version2.13</scala.binary.version </properties <dependencies <dependency <groupIdorg.apache.spark</groupId <artifactIdspark-core${scala.binary.version}</artifactId <version${spark.version}</version <scopeprovided</scope </dependency <dependency <groupIdorg.apache.spark</groupId <artifactIdspark-sql${scala.binary.version}</art"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "SparkSession Setup — Always use SparkSession as the single entry point: scala import org.apache.spark.sql.SparkSession val spark: SparkSession = SparkSession.builder() .appName(\"MyApplication\") .config(\"spark.sql.shuffle"
+     "prompt": "SparkSession Setup — Always use SparkSession as the single entry point: scala import org.apache.spark.sql.SparkSession val spark: SparkSession = SparkSession.builder() .appName(\"MyApplication\") .config(\"spark.sql.shuffle.partitions\", \"200\") .config(\"spark.serializer\", \"org.apache.spark.serializer.KryoSerializer\") .getOrCreate() import spark.implicits. - Do not create multiple SparkSession instance"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "DataFrames vs Datasets vs RDDs — Prefer the DataFrame API (untyped Dataset[Row]) for most workloads. Use Datasets (typed) when compile-time type safety justifies the serialization overhead. Avoid raw RDDs unless you need"
+     "prompt": "DataFrames vs Datasets vs RDDs — Prefer the DataFrame API (untyped Dataset[Row]) for most workloads. Use Datasets (typed) when compile-time type safety justifies the serialization overhead. Avoid raw RDDs unless you need low-level control. scala import org.apache.spark.sql.{DataFrame, Dataset} // Preferred — DataFrame API val df: DataFrame = spark.read.parquet(\"data/events\") val result = df .filte"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Schema Management — Always define schemas explicitly when reading semi-structured data instead of relying on schema inference: scala import org.apache.spark.sql.types. val schema = StructType(Seq( StructField(\"id\", LongType, nullable = false), StructField(\"name\", StringType, nullable = true), StructField(\"timestamp\", TimestampType, nullable = false), StructField(\"amount\", DecimalType(18, 2), nulla"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Column Expressions — Prefer col() or $\"\" over string column names in transformations for early error detection: scala import org.apache.spark.sql.functions. // Good — type-checked column references df.select(col(\"name\"), $\"amount\" 1.1 as \"adjustedamount\") // Avoid — string-only references delay errors to runtime df.select(\"name\", \"amount\")"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Joins — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Broadcast Joins — Broadcast the smaller side of a join when it fits in executor memory (typically < 100 MB): scala import org.apache.spark.sql.functions.broadcast val enriched = largeDF.join( broadcast(smallLookupDF), Seq(\"key\"), \"left\" )"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Avoiding Cartesian Products — Never use cross joins unless intentional. Enable the safeguard: scala spark.conf.set(\"spark.sql.crossJoin.enabled\", \"false\")"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Skew Handling — For joins on skewed keys, salt the key to distribute load: scala import org.apache.spark.sql.functions. val saltBuckets = 10 val saltedLeft = leftDF.withColumn(\"salt\", (rand() saltBuckets).cast(\"int\")) val saltedRight = rightDF .crossJoin((0 until saltBuckets).toDF(\"salt\")) val result = saltedLeft .join(saltedRight, Seq(\"joinkey\", \"salt\")) .drop(\"salt\") The tradeoff is that the rig"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Partitioning and Bucketing — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Write Partitioning — Partition output by high-cardinality filter columns (e.g., date): scala df.write .partitionBy(\"year\", \"month\") .mode(\"overwrite\") .parquet(\"output/events\") - Avoid partitioning on high-cardinality columns (e.g., user ID) which creates millions of small files."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Shuffle Partitions — Tune spark.sql.shuffle.partitions based on data volume: scala // Default is 200; adjust based on data size // Rule of thumb: target 128 MB per partition spark.conf.set(\"spark.sql.shuffle.partitions\", \"400\")"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Repartition vs Coalesce — scala // Repartition — full shuffle, use to increase or evenly distribute partitions df.repartition(100, $\"key\") // Coalesce — no shuffle, use only to reduce partition count df.coalesce(10) Never use coalesce(1) on large datasets — it forces all data through a single task."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Caching and Persistence — Cache only when a DataFrame is reused multiple times: scala import org.apache.spark.storage.StorageLevel val cached = expensiveDF.persist(StorageLevel.MEMORYANDDISK) cached.count() // materialize the cache // Use cached DF multiple times val summary = cached.groupBy(\"region\").count() val filtered = cached.filter($\"amount\" 1000) // Always unpersist when done cached.unpersi"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "UDFs — Use Sparingly — Prefer built-in Spark SQL functions over UDFs. UDFs disable Catalyst optimizations and require serialization: scala import org.apache.spark.sql.functions. // Good — use built-in functions df.withColumn(\"uppername\", upper($\"name\")) .withColumn(\"namelength\", length($\"name\")) // Avoid — UDF for something built-in functions handle val upperUdf = udf((s: String) = s.toUpperCase) "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Window Functions — Use window functions for ranking, running totals, and lag/lead calculations: scala import org.apache.spark.sql.expressions.Window val windowSpec = Window .partitionBy(\"department\") .orderBy($\"salary\".desc) val ranked = df .withColumn(\"rank\", rank().over(windowSpec)) .withColumn(\"denserank\", denserank().over(windowSpec)) .withColumn(\"rownumber\", rownumber().over(windowSpec)) .wit"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 13 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -238,17 +314,93 @@
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Immutability by Default — - Always prefer val over var - Use immutable collections from scala.collection.immutable - Case class constructor parameters should NOT be mutable - Use copy constructor to create modified insta"
+     "prompt": "Immutability by Default — - Always prefer val over var - Use immutable collections from scala.collection.immutable - Case class constructor parameters should NOT be mutable - Use copy constructor to create modified instances scala // Good - Immutable case class case class Person(name: String, age: Int) // Bad - Mutable case class case class Person(name: String, var age: Int) // To change values, u"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Pure Functions — - Functions should be deterministic and side-effect free - Separate pure logic from effects - Use explicit types for methods with effects scala // Good - Pure function def calculateTotal(items: List[Item"
+     "prompt": "Pure Functions — - Functions should be deterministic and side-effect free - Separate pure logic from effects - Use explicit types for methods with effects scala // Good - Pure function def calculateTotal(items: List[Item]): BigDecimal = items.map(.price).sum // Bad - Impure function with side effects def calculateTotal(items: List[Item]): BigDecimal = { println(s\"Calculating total for ${items.size"
     },
     {
      "id": "note-6",
      "type": "human",
      "prompt": "Naming Conventions — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Classes and Objects — scala // Classes, traits, objects - PascalCase class ClusterManager trait Expression object Configuration // Packages - all lowercase ASCII package com.databricks.resourcemanager // Methods/functions - camelCase def getUserById(id: Long): Option[User] def processData(input: String): Result // Constants - uppercase in companion object object Configuration { val DEFAULTPORT = 1"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Variables and Parameters — scala // Variables - camelCase, self-evident names val serverPort = 1000 val clientPort = 2000 val maxRetryAttempts = 3 // One-character names OK in small, localized scope for (i <- 0 until 10) { // ... } // Do NOT use \"l\" (Larry) - looks like \"1\", \"|\", \"I\""
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Enumerations — scala // Enumeration object - PascalCase // Values - UPPERCASE with underscores private object ParseState extends Enumeration { type ParseState = Value val PREFIX, TRIMBEFORESIGN, SIGN, VALUE, UNITBEGIN, UNITEND = Value }"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Syntactic Style — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Line Length and Spacing — scala // Limit lines to 100 characters // One space before and after operators def add(int1: Int, int2: Int): Int = int1 + int2 // One space after commas val list = List(\"a\", \"b\", \"c\") // One space after colons def getConf(key: String, defaultValue: String): String = { // code } // Use 2-space indentation if (true) { println(\"Wow!\") } // 4-space indentation for long param"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Rule of 30 — - A method should contain less than 30 lines of code - A class should contain less than 30 methods"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Curly Braces — scala // Always use curly braces for multi-line blocks if (true) { println(\"Wow!\") } // Exception: one-line ternary (side-effect free) val result = if (condition) value1 else value2 // Always use braces for try-catch try { foo() } catch { case e: Exception = handle(e) }"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Long Literals — scala // Use uppercase L for long literals val longValue = 5432L // Do this val badValue = 5432l // Don't do this - hard to see"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Parentheses — scala // Methods with side-effects - use parentheses class Job { def killJob(): Unit = { ... } // Correct - changes state def getStatus: JobStatus = { ... } // Correct - no side-effect } // Callsite should match declaration new Job().killJob() // Correct new Job().getStatus // Correct"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Imports — scala // Avoid wildcard imports unless importing 6+ entities import scala.collection.mutable.{Map, HashMap, ArrayBuffer} // OK to use wildcard for implicits or 6+ items import scala.collection.JavaConverters. import java.util.{Map, HashMap, List, ArrayList, Set, HashSet} // Always use absolute paths import scala.util.Random // Good // import util.Random // Don't use relative // Import or"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Pattern Matching — scala // Put match on same line if method is entirely pattern match def test(msg: Message): Unit = msg match { case TextMessage(text) = handleText(text) case ImageMessage(url) = handleImage(url) } // Single case closures - same line list.zipWithIndex.map { case (elem, i) = // process } // Multiple cases - indent and wrap list.map { case a: Foo = processFoo(a) case b: Bar = proce"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Anonymous Functions — scala // Avoid excessive parentheses // Correct list.map { item = transform(item) } // Correct list.map(item = transform(item)) // Wrong - unnecessary braces list.map(item = { transform(item) }) // Wrong - excessive nesting list.map({ item = ... })"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Infix Methods — scala // Avoid infix for non-symbolic methods list.map(func) // Correct list map func // Wrong // OK for operators arrayBuffer += elem"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Language Features — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 26 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -272,7 +424,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T05:11:35.582Z"
+  "fetchedAt": "2026-12-25T18:19:26.918Z"
  },
  "tier": "imported"
 }

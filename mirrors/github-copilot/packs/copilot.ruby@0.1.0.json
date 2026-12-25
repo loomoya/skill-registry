@@ -2,7 +2,7 @@
  "id": "copilot.ruby",
  "name": "GitHub Copilot instructions and skills · ruby",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 499 skills admitted by the gate. Bucket ruby: 3 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket ruby: 4 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -124,12 +124,88 @@
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Tool as Class — ruby class GreetTool < MCP::Tool toolname 'greet' description 'Generate a greeting message' inputschema( properties: { name: { type: 'string', description: 'Name to greet' } }, required: ['name'] ) output"
+     "prompt": "Tool as Class — ruby class GreetTool < MCP::Tool toolname 'greet' description 'Generate a greeting message' inputschema( properties: { name: { type: 'string', description: 'Name to greet' } }, required: ['name'] ) outputschema( properties: { message: { type: 'string' }, timestamp: { type: 'string', format: 'date-time' } }, required: ['message'] ) annotations( readonlyhint: true, idempotenthint: tr"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Tool with Block — ruby server.definetool( name: 'calculate', description: 'Perform mathematical calculations', inputschema: { properties: { operation: { type: 'string', enum: ['add', 'subtract', 'multiply', 'divide'] }, "
+     "prompt": "Tool with Block — ruby server.definetool( name: 'calculate', description: 'Perform mathematical calculations', inputschema: { properties: { operation: { type: 'string', enum: ['add', 'subtract', 'multiply', 'divide'] }, a: { type: 'number' }, b: { type: 'number' } }, required: ['operation', 'a', 'b'] }, annotations: { readonlyhint: true, idempotenthint: true } ) do |args, servercontext| operation "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Adding Resources — Define resources for data access: ruby Register resources resource = MCP::Resource.new( uri: 'resource://data/example', name: 'example-data', description: 'Example resource data', mimetype: 'application/json' ) server = MCP::Server.new( name: 'myserver', resources: [resource] ) Define read handler server.resourcesreadhandler do |params| case params[:uri] when 'resource://data/ex"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Adding Prompts — Define prompt templates:"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Prompt as Class — ruby class CodeReviewPrompt < MCP::Prompt promptname 'codereview' description 'Generate a code review prompt' arguments [ MCP::Prompt::Argument.new( name: 'language', description: 'Programming language', required: true ), MCP::Prompt::Argument.new( name: 'focus', description: 'Review focus area', required: false ) ] def self.template(args, servercontext:) language = args['languag"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Prompt with Block — ruby server.defineprompt( name: 'analyze', description: 'Analyze a topic', arguments: [ MCP::Prompt::Argument.new(name: 'topic', description: 'Topic to analyze', required: true), MCP::Prompt::Argument.new(name: 'depth', description: 'Analysis depth', required: false) ] ) do |args, servercontext:| topic = args['topic'] depth = args['depth'] || 'basic' MCP::Prompt::Result.new( de"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Transport Configuration — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Stdio Transport — For local command-line applications: ruby require 'mcp' server = MCP::Server.new( name: 'myserver', tools: [MyTool] ) transport = MCP::Server::Transports::StdioTransport.new(server) transport.open"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "HTTP Transport (Rails) — For Rails applications: ruby class McpController < ApplicationController def index server = MCP::Server.new( name: 'railsserver', version: '1.0.0', tools: [SomeTool], prompts: [MyPrompt], servercontext: { userid: currentuser.id } ) render json: server.handlejson(request.body.read) end end"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Streamable HTTP Transport — For Server-Sent Events: ruby server = MCP::Server.new(name: 'myserver') transport = MCP::Server::Transports::StreamableHTTPTransport.new(server) server.transport = transport When tools change, notify clients server.definetool(name: 'newtool') { |args| { result: 'ok' } } server.notifytoolslistchanged"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Server Context — Pass contextual information to tools and prompts: ruby server = MCP::Server.new( name: 'myserver', tools: [AuthenticatedTool], servercontext: { userid: currentuser.id, requestid: request.uuid, authtoken: session[:token] } ) class AuthenticatedTool < MCP::Tool def self.call(query:, servercontext:) userid = servercontext[:userid] Use userid for authorization MCP::Tool::Response.new("
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Configuration — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Exception Reporting — Configure exception reporting: ruby MCP.configure do |config| config.exceptionreporter = -(exception, servercontext) { Report to your error tracking service Bugsnag.notify(exception) do |report| report.addmetadata(:mcp, servercontext) end } end"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Instrumentation — Monitor MCP server performance: ruby MCP.configure do |config| config.instrumentationcallback = -(data) { Log instrumentation data Rails.logger.info(\"MCP: {data.inspect}\") Or send to metrics service StatsD.timing(\"mcp.{data[:method]}.duration\", data[:duration]) StatsD.increment(\"mcp.{data[:method]}.count\") } end The instrumentation data includes: - method: Protocol method called "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Protocol Version — Override the protocol version: ruby configuration = MCP::Configuration.new(protocolversion: '2025-06-18') server = MCP::Server.new(name: 'myserver', configuration: configuration)"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Tool Annotations — Provide metadata about tool behavior: ruby class DataTool < MCP::Tool annotations( readonlyhint: true, Tool only reads data destructivehint: false, Tool doesn't destroy data idempotenthint: true, Same input = same output openworldhint: false Tool operates in closed context ) def self.call(args, servercontext:) Implementation end end"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 13 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -223,27 +299,37 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Version and Application Context — - Read Gemfile.lock, config.loaddefaults, and environment configuration before choosing APIs or changing infrastructure. Preserve the application's supported Rails and Ruby versions. - N"
+     "prompt": "Version and Application Context — - Read Gemfile.lock, config.loaddefaults, and environment configuration before choosing APIs or changing infrastructure. Preserve the application's supported Rails and Ruby versions. - New Rails 8 applications default to Propshaft and include production configuration for Solid Queue, Solid Cache, and Solid Cable. Existing apps may retain other asset, job, cache, o"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "General Guidelines — - Follow the RuboCop Style Guide and use tools like rubocop, standardrb, or rufo for consistent formatting. - Use snakecase for variables/methods and CamelCase for classes/modules. - Keep methods sho"
+     "prompt": "General Guidelines — - Follow the RuboCop Style Guide and use tools like rubocop, standardrb, or rufo for consistent formatting. - Use snakecase for variables/methods and CamelCase for classes/modules. - Keep methods short and focused; use early returns, guard clauses, and private methods to reduce complexity. - Favor meaningful names over short or generic ones. - Comment only when necessary — avo"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "App Directory Structure — - Put service objects in app/services when needed; do not create extra application layers by default. - Use form objects located in app/forms to manage validation and submission logic. - Impleme"
+     "prompt": "App Directory Structure — - Put service objects in app/services when needed; do not create extra application layers by default. - Use form objects located in app/forms to manage validation and submission logic. - Implement JSON serializers in the app/serializers directory to format API responses. - Define authorization policies in app/policies to control user access to resources. - Structure the G"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Commands — - Use rails generate to create new models, controllers, and migrations. - Use rails db:migrate to apply database migrations. - Use rails db:seed to populate the database with initial data. - Use rails db:rollb"
+     "prompt": "Commands — - Use rails generate to create new models, controllers, and migrations. - Use rails db:migrate to apply database migrations. - Use rails db:seed to populate the database with initial data. - Use rails db:rollback to revert the last migration. - Use rails console to interact with the Rails application in a REPL environment. - Use rails server to start the development server. - Use rails "
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "API Development Best Practices — - Structure routes using Rails' resources to follow RESTful conventions. - Use namespaced routes (e.g., /api/v1/) for versioning and forward compatibility. - Serialize responses using Act"
+     "prompt": "API Development Best Practices — - Structure routes using Rails' resources to follow RESTful conventions. - Use namespaced routes (e.g., /api/v1/) for versioning and forward compatibility. - Serialize responses using ActiveModel::Serializer or fastjsonapi for consistent output. - Return proper HTTP status codes for each response (e.g., 200 OK, 201 Created, 422 Unprocessable Entity). - Use beforeac"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Frontend Development Best Practices — - Use the application's existing JavaScript setup under app/javascript. Modern Rails supports import maps or JavaScript bundling; follow the configured approach rather than introducing Webpacker. See [Working with JavaScript in Rails](https://guides.rubyonrails.org/workingwithjavascriptinrails.html). - Structure your JavaScript by components or domains, not by"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Testing Guidelines — - Write unit tests for models using test/models (Minitest) or spec/models (RSpec) to validate business logic. - Use fixtures (Minitest) or factories with FactoryBot (RSpec) to manage test data cleanly and consistently. - Organize controller specs under test/controllers or spec/requests to test RESTful API behavior. - Prefer before blocks in RSpec or setup in Minitest to initia"
     }
    ],
    "provides": [],
@@ -327,12 +413,12 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Legacy Circuit Mockups A skill for creating breadboard circuit mockups and visual diagrams for retro computing and electronics projects. This skill leverages HTML5 Canvas drawing mechanisms to render interactive circuit "
+     "prompt": "Legacy Circuit Mockups A skill for creating breadboard circuit mockups and visual diagrams for retro computing and electronics projects. This skill leverages HTML5 Canvas drawing mechanisms to render interactive circuit layouts featuring vintage components like the 6502 microprocessor, 555 timer ICs, EEPROMs, and 7400-series logic gates."
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "When to Use This Skill — - User asks to \"create a breadboard layout\" or \"mockup a circuit\" - User wants to visualize component placement on a breadboard - User needs a visual reference for building a 6502 computer - User"
+     "prompt": "When to Use This Skill — - User asks to \"create a breadboard layout\" or \"mockup a circuit\" - User wants to visualize component placement on a breadboard - User needs a visual reference for building a 6502 computer - User asks to \"draw a circuit\" or \"diagram electronics\" - User wants to create educational electronics visuals - User mentions Ben Eater tutorials or retro computing projects - User ask"
     },
     {
      "id": "note-3",
@@ -347,12 +433,88 @@
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Microprocessors & Memory — | Component | Pins | Description | |-----------|------|-------------| | W65C02S | 40-pin DIP | 8-bit microprocessor with 16-bit address bus | | 28C256 | 28-pin DIP | 32KB parallel EEPROM | | W6"
+     "prompt": "Microprocessors & Memory — | Component | Pins | Description | |-----------|------|-------------| | W65C02S | 40-pin DIP | 8-bit microprocessor with 16-bit address bus | | 28C256 | 28-pin DIP | 32KB parallel EEPROM | | W65C22 | 40-pin DIP | Versatile Interface Adapter (VIA) | | 62256 | 28-pin DIP | 32KB static RAM |"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Logic & Timer ICs — | Component | Pins | Description | |-----------|------|-------------| | NE555 | 8-pin DIP | Timer IC for timing and oscillation | | 7400 | 14-pin DIP | Quad 2-input NAND gate | | 7402 | 14-pin DIP | Q"
+     "prompt": "Logic & Timer ICs — | Component | Pins | Description | |-----------|------|-------------| | NE555 | 8-pin DIP | Timer IC for timing and oscillation | | 7400 | 14-pin DIP | Quad 2-input NAND gate | | 7402 | 14-pin DIP | Quad 2-input NOR gate | | 7404 | 14-pin DIP | Hex inverter (NOT gate) | | 7408 | 14-pin DIP | Quad 2-input AND gate | | 7432 | 14-pin DIP | Quad 2-input OR gate |"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Passive & Active Components — | Component | Description | |-----------|-------------| | LED | Light emitting diode (various colors) | | Resistor | Current limiting (configurable values) | | Capacitor | Filtering and timing (ceramic/electrolytic) | | Crystal | Clock oscillator | | Switch | Toggle switch (latching) | | Button | Momentary push button | | Potentiometer | Variable resistor | | Photores"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Grid System — javascript // Standard breadboard grid: 20px spacing const gridSize = 20; const cellX = Math.floor(x / gridSize) gridSize; const cellY = Math.floor(y / gridSize) gridSize;"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Component Rendering Pattern — javascript // All components follow this structure: { type: 'component-type', x: gridX, y: gridY, width: componentWidth, height: componentHeight, rotation: 0, // 0, 90, 180, 270 properties: { / component-specific data / } }"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Wire Connections — javascript // Wire connection format: { start: { x: startX, y: startY }, end: { x: endX, y: endY }, color: 'ff0000' // Wire color coding }"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Step-by-Step Workflows — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Creating a Basic LED Circuit Mockup — 1. Define breadboard dimensions and grid 2. Place power rail connections (+5V and GND) 3. Add LED component with anode/cathode orientation 4. Place current-limiting resistor 5. Draw wire connections between components 6. Add labels and annotations"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Creating a 555 Timer Circuit — 1. Place NE555 IC on breadboard (pins 1-4 left, 5-8 right) 2. Connect pin 1 (GND) to ground rail 3. Connect pin 8 (Vcc) to power rail 4. Add timing resistors and capacitors 5. Wire trigger and threshold connections 6. Connect output to LED or other load"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Creating a 6502 Microprocessor Layout — 1. Place W65C02S centered on breadboard 2. Add 28C256 EEPROM for program storage 3. Place W65C22 VIA for I/O 4. Add 7400-series logic for address decoding 5. Wire address bus (A0-A15) 6. Wire data bus (D0-D7) 7. Connect control signals (R/W, PHI2, RESB) 8. Add reset button and clock crystal"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Component Pinout Quick Reference — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "555 Timer (8-pin DIP) — | Pin | Name | Function | |:---:|:-----|:---------| | 1 | GND | Ground (0V) | | 2 | TRIG | Trigger (< 1/3 Vcc starts timing) | | 3 | OUT | Output (source/sink 200mA) | | 4 | RESET | Active-low reset | | 5 | CTRL | Control voltage (bypass with 10nF) | | 6 | THR | Threshold ( 2/3 Vcc resets) | | 7 | DIS | Discharge (open collector) | | 8 | Vcc | Supply (+4.5V to +16V) |"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "W65C02S (40-pin DIP) - Key Pins — | Pin | Name | Function | |:---:|:-----|:---------| | 8 | VDD | Power supply | | 21 | VSS | Ground | | 37 | PHI2 | System clock input | | 40 | RESB | Active-low reset | | 34 | RWB | Read/Write signal | | 9-25 | A0-A15 | Address bus | | 26-33 | D0-D7 | Data bus |"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "28C256 EEPROM (28-pin DIP) - Key Pins — | Pin | Name | Function | |:---:|:-----|:---------| | 14 | GND | Ground | | 28 | VCC | Power supply | | 20 | CE | Chip enable (active-low) | | 22 | OE | Output enable (active-low) | | 27 | WE | Write enable (active-low) | | 1-10, 21-26 | A0-A14 | Address inputs | | 11-19 | I/O0-I/O7 | Data bus |"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Formulas Reference — "
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Resistor Calculations — - Ohm's Law: V = I × R - LED Current: R = (Vcc - Vled) / Iled - Power: P = V × I = I² × R"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 10 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -369,6 +531,191 @@
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.ruby-mcp-server-generator",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generate a complete Model Context Protocol server project in Ruby using the official MCP Ruby SDK gem.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "ruby",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generator",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "complete",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generate a complete Model Context Protocol server project in Ruby using the official MCP Ruby SDK gem."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Ruby MCP Server Generator Generate a complete, production-ready MCP server in Ruby using the official Ruby SDK."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Project Generation — When asked to create a Ruby MCP server, generate a complete project with this structure: my-mcp-server/ ├── Gemfile ├── Rakefile ├── lib/ │ ├── mymcpserver.rb │ ├── mymcpserver/ │ │ ├── server.rb │ │ ├── tools/ │ │ │ ├── greettool.rb │ │ │ └── calculatetool.rb │ │ ├── prompts/ │ │ │ └── codereviewprompt.rb │ │ └── resources/ │ │ └── exampleresource.rb ├── bin/ │ └── mcp-server"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Gemfile Template — ruby source 'https://rubygems.org' gem 'mcp', '~ 0.4.0' group :development, :test do gem 'minitest', '~ 5.0' gem 'rake', '~ 13.0' gem 'rubocop', '~ 1.50' end"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Rakefile Template — ruby require 'rake/testtask' require 'rubocop/raketask' Rake::TestTask.new(:test) do |t| t.libs << 'test' t.libs << 'lib' t.testfiles = FileList['test//test.rb'] end RuboCop::RakeTask.new task default: %i[test rubocop]"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "lib/my_mcp_server.rb Template — ruby frozenstringliteral: true require 'mcp' requirerelative 'mymcpserver/server' requirerelative 'mymcpserver/tools/greettool' requirerelative 'mymcpserver/tools/calculatetool' requirerelative 'mymcpserver/prompts/codereviewprompt' requirerelative 'mymcpserver/resources/exampleresource' module MyMcpServer VERSION = '1.0.0' end"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "lib/my_mcp_server/server.rb Template — ruby frozenstringliteral: true module MyMcpServer class Server attrreader :mcpserver def initialize(servercontext: {}) @mcpserver = MCP::Server.new( name: 'mymcpserver', version: MyMcpServer::VERSION, tools: [ Tools::GreetTool, Tools::CalculateTool ], prompts: [ Prompts::CodeReviewPrompt ], resources: [ Resources::ExampleResource.resource ], servercontext: se"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "lib/my_mcp_server/tools/greet_tool.rb Template — ruby frozenstringliteral: true module MyMcpServer module Tools class GreetTool < MCP::Tool toolname 'greet' description 'Generate a greeting message' inputschema( properties: { name: { type: 'string', description: 'Name to greet' } }, required: ['name'] ) outputschema( properties: { message: { type: 'string' }, timestamp: { type: 'string', format: '"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "lib/my_mcp_server/tools/calculate_tool.rb Template — ruby frozenstringliteral: true module MyMcpServer module Tools class CalculateTool < MCP::Tool toolname 'calculate' description 'Perform mathematical calculations' inputschema( properties: { operation: { type: 'string', description: 'Operation to perform', enum: ['add', 'subtract', 'multiply', 'divide'] }, a: { type: 'number', description: 'Firs"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "lib/my_mcp_server/prompts/code_review_prompt.rb Template — ruby frozenstringliteral: true module MyMcpServer module Prompts class CodeReviewPrompt < MCP::Prompt promptname 'codereview' description 'Generate a code review prompt' arguments [ MCP::Prompt::Argument.new( name: 'language', description: 'Programming language', required: true ), MCP::Prompt::Argument.new( name: 'focus', description: 'Rev"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "lib/my_mcp_server/resources/example_resource.rb Template — ruby frozenstringliteral: true module MyMcpServer module Resources class ExampleResource RESOURCEURI = 'resource://data/example' def self.resource MCP::Resource.new( uri: RESOURCEURI, name: 'example-data', description: 'Example resource data', mimetype: 'application/json' ) end def self.read(uri) return [] unless uri == RESOURCEURI data = "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "bin/mcp-server Template — ruby !/usr/bin/env ruby frozenstringliteral: true requirerelative '../lib/mymcpserver' begin server = MyMcpServer::Server.new server.startstdio rescue Interrupt warn \"\\nShutting down server...\" exit 0 rescue StandardError = e warn \"Error: {e.message}\" warn e.backtrace.join(\"\\n\") exit 1 end Make the file executable: bash chmod +x bin/mcp-server"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "test/test_helper.rb Template — ruby frozenstringliteral: true $LOADPATH.unshift File.expandpath('../lib', dir) require 'mymcpserver' require 'minitest/autorun'"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "test/tools/greet_tool_test.rb Template — ruby frozenstringliteral: true require 'testhelper' module MyMcpServer module Tools class GreetToolTest < Minitest::Test def testgreetwithname response = GreetTool.call( name: 'Ruby', servercontext: {} ) refute response.iserror assertequal 1, response.content.length assertmatch(/Ruby/, response.content.first[:text]) assert response.structuredcontent asserte"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "test/tools/calculate_tool_test.rb Template — ruby frozenstringliteral: true require 'testhelper' module MyMcpServer module Tools class CalculateToolTest < Minitest::Test def testaddition response = CalculateTool.call( operation: 'add', a: 5, b: 3, servercontext: {} ) refute response.iserror assertequal 8, response.structuredcontent[:result] end def testsubtraction response = CalculateTool.call( op"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "README.md Template — markdown My MCP Server A Model Context Protocol server built with Ruby and the official MCP Ruby SDK."
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Features — - ✅ Tools: greet, calculate - ✅ Prompts: codereview - ✅ Resources: example-data - ✅ Input/output schemas - ✅ Tool annotations - ✅ Structured content - ✅ Full test coverage"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Requirements — - Ruby 3.0 or later"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Installation — bash bundle install"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Usage — "
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Stdio Transport — Run the server: bash bundle exec bin/mcp-server Then send JSON-RPC requests: bash {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"method\":\"ping\"} {\"jsonrpc\":\"2.0\",\"id\":\"2\",\"method\":\"tools/list\"} {\"jsonrpc\":\"2.0\",\"id\":\"3\",\"method\":\"tools/call\",\"params\":{\"name\":\"greet\",\"arguments\":{\"name\":\"Ruby\"}}}"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/ruby-mcp-server-generator/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generate a complete Model Context Protocol server project in Ruby using the official MCP Ruby SDK gem."
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -376,7 +723,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T05:11:35.582Z"
+  "fetchedAt": "2026-12-25T18:19:26.918Z"
  },
  "tier": "imported"
 }

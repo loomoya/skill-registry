@@ -84,7 +84,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "The game is based on a 10x10 grid, each square has a 10x10 grid inside of it. There must be random map generation that smartly calculates where resources are located and how the map is generated. The player does not cont"
+     "prompt": "The game is based on a 10x10 grid, each square has a 10x10 grid inside of it. There must be random map generation that smartly calculates where resources are located and how the map is generated. The player does not control anything in the game the player is simply an observer, therefore there should be logs for almost everything in the game and it should be turn based. All nations should operate "
     }
    ],
    "provides": [],
@@ -190,27 +190,32 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Code Organization — - Keep object event code short and move reusable behavior into scripts or functions. - Use clear prefixes or naming conventions for scripts, objects, sprites, rooms, and globals. - Prefer functions ov"
+     "prompt": "Code Organization — - Keep object event code short and move reusable behavior into scripts or functions. - Use clear prefixes or naming conventions for scripts, objects, sprites, rooms, and globals. - Prefer functions over copy-pasted event blocks. - Keep create-step-draw responsibilities separate. - Put initialization in Create, simulation in Step, and rendering-only work in Draw."
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "GML Style — - Use descriptive variable names and avoid one-letter names outside small loops. - Prefer local variables with var or function-scoped declarations over unnecessary instance variables. - Use constants, enums, "
+     "prompt": "GML Style — - Use descriptive variable names and avoid one-letter names outside small loops. - Prefer local variables with var or function-scoped declarations over unnecessary instance variables. - Use constants, enums, and macros for repeated identifiers, layer names, states, and collision groups. - Guard optional instance references with instanceexists. - Keep global state minimal and document i"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Gameplay Architecture — - Use finite state machines for player, enemy, UI, and game-flow states. - Keep collision logic explicit and deterministic. - Separate input collection from action execution. - Use alarms, timelin"
+     "prompt": "Gameplay Architecture — - Use finite state machines for player, enemy, UI, and game-flow states. - Keep collision logic explicit and deterministic. - Separate input collection from action execution. - Use alarms, timelines, or explicit timers consistently; do not mix patterns without reason. - Store save data through structured maps/structs and version the save format."
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Performance — - Avoid expensive searches such as broad instancefind or repeated collision scans in every Step event. - Cache frequently used asset IDs, layer IDs, and object references when safe. - Destroy data structure"
+     "prompt": "Performance — - Avoid expensive searches such as broad instancefind or repeated collision scans in every Step event. - Cache frequently used asset IDs, layer IDs, and object references when safe. - Destroy data structures when no longer needed. - Use object pooling for frequent projectiles, particles, or short-lived effects when allocation becomes costly. - Profile before optimizing and keep hot-p"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Debugging and Testing — - Add debug overlays for collision boxes, state, velocity, and AI decisions when useful. - Use assertions or explicit guard clauses for impossible states. - Test room transitions, pause/resume, sa"
+     "prompt": "Debugging and Testing — - Add debug overlays for collision boxes, state, velocity, and AI decisions when useful. - Use assertions or explicit guard clauses for impossible states. - Test room transitions, pause/resume, save/load, and controller/keyboard input separately. - Keep reproducible test rooms for complex mechanics."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Common Mistakes — - Do not put game logic in Draw events. - Do not create data structures without destroying them. - Do not rely on room editor instance order for critical behavior. - Do not hardcode magic numeric state IDs."
     }
    ],
    "provides": [],
@@ -234,7 +239,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-25T05:11:33.029Z"
+  "fetchedAt": "2026-12-25T18:19:25.064Z"
  },
  "tier": "imported"
 }

@@ -2,7 +2,7 @@
  "id": "copilot.svelte",
  "name": "GitHub Copilot instructions and skills · svelte",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 499 skills admitted by the gate. Bucket svelte: 1 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket svelte: 1 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -103,12 +103,12 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Svelte 5 and SvelteKit Development Instructions Instructions for building high-quality Svelte 5 and SvelteKit applications with modern runes-based reactivity, TypeScript, and performance optimization. [!NOTE] Examples an"
+     "prompt": "Svelte 5 and SvelteKit Development Instructions Instructions for building high-quality Svelte 5 and SvelteKit applications with modern runes-based reactivity, TypeScript, and performance optimization. [!NOTE] Examples and APIs in this guide target Svelte 5.x and SvelteKit 2.x. Features noted as experimental (await expressions and remote functions) require opt-in config flags and may change before "
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Project Context — - Svelte 5.x with runes system ($state, $derived, $effect, $props, $bindable) - SvelteKit 2.x for full-stack applications with file-based routing - TypeScript for type safety and better developer experi"
+     "prompt": "Project Context — - Svelte 5.x with runes system ($state, $derived, $effect, $props, $bindable) - SvelteKit 2.x for full-stack applications with file-based routing - TypeScript for type safety and better developer experience - Component-scoped styling with CSS custom properties - Progressive enhancement and performance-first approach - Modern build tooling (Vite) with optimizations"
     },
     {
      "id": "note-3",
@@ -118,17 +118,93 @@
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Architecture — - Use Svelte 5 runes system for all reactivity instead of legacy stores - Organize components by feature or domain for scalability - Separate presentation components from logic-heavy components - Extract r"
+     "prompt": "Architecture — - Use Svelte 5 runes system for all reactivity instead of legacy stores - Organize components by feature or domain for scalability - Separate presentation components from logic-heavy components - Extract reusable logic into composable functions - Implement proper component composition with slots and snippets - Use SvelteKit's file-based routing with proper load functions"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Component Design — - Follow single responsibility principle for components - Use <script lang=\"ts\" with runes syntax as default - Keep components small and focused on one concern - Implement proper prop validation with T"
+     "prompt": "Component Design — - Follow single responsibility principle for components - Use <script lang=\"ts\" with runes syntax as default - Keep components small and focused on one concern - Implement proper prop validation with TypeScript annotations - Use {snippet} blocks for reusable template logic within components - Use slots for component composition and content projection - Pass children snippet for "
     },
     {
      "id": "note-6",
      "type": "human",
      "prompt": "Reactivity and State — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Svelte 5 Runes System — - Use $state() for reactive local state management - Implement $derived() for computed values and expensive calculations - Use $derived.by() for complex computations beyond simple expressions - Use $effect() sparingly - prefer $derived or function bindings for state sync - Implement $effect.pre() for running code before DOM updates - Use untrack() to prevent infinite loops "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "State Management — - Use $state() for local component state - Implement type-safe context with createContext() helper over raw setContext/getContext - Use context API for sharing reactive state down component trees - Avoid global $state modules for SSR - use context to prevent cross-request data leaks - Read SvelteKit app and navigation state from $app/state (page, navigating, updated); $app/store"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Effect Best Practices — - Avoid using $effect() to synchronize state - use $derived() instead - Do use $effect() for side effects: analytics, logging, DOM manipulation - Do return cleanup functions from effects for proper teardown - Use $effect.pre() when code must run before DOM updates (e.g., scroll position) - Use $effect.root() for manually controlled effects outside component lifecycle - Use "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "SvelteKit Patterns — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Routing and Layouts — - Use +page.svelte for page components with proper SEO - Implement +layout.svelte for shared layouts and navigation - Handle routing with SvelteKit's file-based system"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Data Loading and Mutations — - Use +page.server.ts for server-side data loading and API calls - Implement form actions in +page.server.ts for data mutations - Use +server.ts for API endpoints and server-side logic - Use SvelteKit's load functions for server-side and universal data fetching - Implement proper loading, error, and success states - Handle streaming data with promises in server load fu"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Remote Functions (experimental) — - Use remote functions (SvelteKit 2.27+) for type-safe client-server calls that always run on the server; define them in .remote.ts files as one of query, form, command, or prerender - Opt in by setting kit.experimental.remoteFunctions and compilerOptions.experimental.async in svelte.config.js - Read data with query and resolve it directly in markup with await get"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Forms and Validation — - Use SvelteKit's form actions for server-side form handling - Implement progressive enhancement with use:enhance - Use bind:value for controlled form inputs - Validate data both client-side and server-side - Handle file uploads and complex form scenarios - Implement proper accessibility with labels and ARIA attributes"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "UI and Styling — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Styling — - Use component-scoped styles with <style blocks - Implement CSS custom properties for theming and design systems - Use class: directive for conditional styling - Follow BEM or utility-first CSS conventions - Implement responsive design with mobile-first approach - Use :global() sparingly for truly global styles"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Transitions and Animations — - Use transition: directive for enter/exit animations (fade, slide, scale, fly) - Use in: and out: for separate enter/exit transitions - Implement animate: directive with flip for smooth list reordering - Create custom transitions for branded motion design - Use |local modifier to trigger transitions only on direct changes - Combine transitions with keyed {each} blocks"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "TypeScript Integration — - Enable strict mode in tsconfig.json for maximum type safety - Annotate props with TypeScript: let { name }: { name: string } = $props() - Type event handlers, refs, and SvelteKit's generated types - Use generic types for reusable components - Leverage $types.ts files generated by SvelteKit - Implement proper type checking with svelte-check - Use type inference where poss"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Code Quality — "
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Performance Optimization — - Use keyed {each} blocks for efficient list rendering - Implement lazy loading with dynamic import(); in Svelte 5 components are dynamic by default — assign the imported component to a capitalized variable and render <Component / (<svelte:component is no longer needed in runes mode) - Use $derived() for expensive computations to avoid unnecessary recalculations - Use $d"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 3 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -152,7 +228,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T05:11:35.582Z"
+  "fetchedAt": "2026-12-25T18:19:26.918Z"
  },
  "tier": "imported"
 }

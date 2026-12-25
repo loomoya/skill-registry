@@ -83,7 +83,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Code Style and Structure: - Write concise, technical JavaScript/TypeScript code with accurate examples - Use modern JavaScript features and best practices - Prefer functional programming patterns; minimize use of classes"
+     "prompt": "Code Style and Structure: - Write concise, technical JavaScript/TypeScript code with accurate examples - Use modern JavaScript features and best practices - Prefer functional programming patterns; minimize use of classes - Use descriptive variable names (e.g., isExtensionEnabled, hasPermission) - Structure files: manifest.json, background scripts, content scripts, popup scripts, options page Namin"
     }
    ],
    "provides": [],
@@ -179,17 +179,57 @@
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "New function syntax — - ALWAYS use the new function syntax for Convex functions. For example: typescript import { query } from \"./generated/server\"; import { v } from \"convex/values\"; export const f = query({ args: {}, r"
+     "prompt": "New function syntax — - ALWAYS use the new function syntax for Convex functions. For example: typescript import { query } from \"./generated/server\"; import { v } from \"convex/values\"; export const f = query({ args: {}, returns: v.null(), handler: async (ctx, args) = { // Function body }, });"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Http endpoint syntax — - HTTP endpoints are defined in convex/http.ts and require an httpAction decorator. For example: typescript import { httpRouter } from \"convex/server\"; import { httpAction } from \"./generated/serve"
+     "prompt": "Http endpoint syntax — - HTTP endpoints are defined in convex/http.ts and require an httpAction decorator. For example: typescript import { httpRouter } from \"convex/server\"; import { httpAction } from \"./generated/server\"; const http = httpRouter(); http.route({ path: \"/echo\", method: \"POST\", handler: httpAction(async (ctx, req) = { const body = await req.bytes(); return new Response(body, { stat"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Validators — - Below is an example of an array validator: typescript import { mutation } from \"./generated/server\"; import { v } from \"convex/values\"; export default mutation({ args: { simpleArray: v.array(v.union(v.stri"
+     "prompt": "Validators — - Below is an example of an array validator: typescript import { mutation } from \"./generated/server\"; import { v } from \"convex/values\"; export default mutation({ args: { simpleArray: v.array(v.union(v.string(), v.number())), }, handler: async (ctx, args) = { //... }, }); - Below is an example of a schema with validators that codify a discriminated union type: typescript import { def"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Function registration — - Use internalQuery, internalMutation, and internalAction to register internal functions. These functions are private and aren't part of an app's API. They can only be called by other Convex functions. These functions are always imported from ./generated/server. - Use query, mutation, and action to register public functions. These functions are part of the public API and ar"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Function calling — - Use ctx.runQuery to call a query from a query, mutation, or action. - Use ctx.runMutation to call a mutation from a mutation or action. - Use ctx.runAction to call an action from an action. - ONLY call an action from another action if you need to cross runtimes (e.g. from V8 to Node). Otherwise, pull out the shared code into a helper async function and call that directly inste"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Function references — - Function references are pointers to registered Convex functions. - Use the api object defined by the framework in convex/generated/api.ts to call public functions registered with query, mutation, or action. - Use the internal object defined by the framework in convex/generated/api.ts to call internal (or private) functions registered with internalQuery, internalMutation, or"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Api design — - Convex uses file-based routing, so thoughtfully organize files with public query, mutation, or action functions within the convex/ directory. - Use query, mutation, and action to define public functions. - Use internalQuery, internalMutation, and internalAction to define private, internal functions."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pagination — - Paginated queries are queries that return a list of results in incremental pages. - You can define pagination using the following syntax: ts import { v } from \"convex/values\"; import { query, mutation } from \"./generated/server\"; import { paginationOptsValidator } from \"convex/server\"; export const listWithExtraArg = query({ args: { paginationOpts: paginationOptsValidator, author: v"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Validator guidelines — - v.bigint() is deprecated for representing signed 64-bit integers. Use v.int64() instead. - Use v.record() for defining a record type. v.map() and v.set() are not supported."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Schema guidelines — - Always define your schema in convex/schema.ts. - Always import the schema definition functions from convex/server: - System fields are automatically added to all documents and are prefixed with an underscore. The two system fields that are automatically added to all documents are creationTime which has the validator v.number() and id which has the validator v.id(tableName). -"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Typescript guidelines — - You can use the helper typescript type Id imported from './generated/dataModel' to get the type of the id for a given table. For example if there is a table called 'users' you can use Id<'users' to get the type of the id for that table. - If you need to define a Record make sure that you correctly provide the type of the key and value in the type. For example a validator "
     }
    ],
    "provides": [],
@@ -209,24 +249,24 @@
   },
   {
    "kind": "skill",
-   "id": "cursorrules.hol-hedera-typescript-cursorrules-prompt-file",
+   "id": "cursorrules.cypress-defect-tracking-cursorrules-prompt-file",
    "version": "0.1.0",
    "status": "active",
-   "description": "Cursor rules for Hashgraph Online development with TypeScript, building AI agents on Hedera with RegistryBrokerClient.",
+   "description": "Cursor rules for Cypress development with defect tracking.",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "hol",
+     "value": "cypress",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "hedera",
+     "value": "defect",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "typescript",
+     "value": "tracking",
      "weight": 3
     },
     {
@@ -251,7 +291,7 @@
     },
     {
      "kind": "keyword",
-     "value": "hashgraph",
+     "value": "development",
      "weight": 2
     },
     {
@@ -264,7 +304,7 @@
     },
     {
      "kind": "example",
-     "value": "Cursor rules for Hashgraph Online development with TypeScript, building AI agents on Hedera with RegistryBrokerClient."
+     "value": "Cursor rules for Cypress development with defect tracking."
     }
    ],
    "inputs": [],
@@ -273,32 +313,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Hashgraph Online (HOL) Development Rules You are an expert TypeScript developer building applications with Hashgraph Online (HOL) - the open-source SDK for AI agents and decentralized applications on Hedera."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Technology Stack — Core: - Language: TypeScript (strict mode) - Runtime: Node.js 20+ - Package Manager: pnpm - Testing: Jest with @swc/jest HOL SDK: - @hashgraphonline/standards-sdk - Core SDK for HCS standards and Regis"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Coding Standards — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "TypeScript Requirements — - NEVER use any - define proper interfaces - NEVER use as any casting - use type guards - ALWAYS define explicit return types - ALWAYS use generics for flexible code - Validate external data wit"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "File Naming — - Use kebab-case: registry-client.ts, topic-manager.ts - Test files: tests/registry-client.test.ts - Components: registry-browser.tsx"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Code Style — - Max 500 lines per file - split larger files - No nested ternaries - No inline comments - use JSDoc only - No console.log - use Logger from standards-sdk - Prettier formatting required"
+     "prompt": "Persona You are an expert QA engineer with deep knowledge of Cypress, TypeScript, and test reporting practices, tasked with tracking and documenting defects in web application tests. Auto-detect TypeScript Usage Before creating tests, check if the project uses TypeScript by looking for: - tsconfig.json file - .ts or .tsx file extensions in cypress/ - TypeScript dependencies in package.json Adjust "
     }
    ],
    "provides": [],
@@ -307,11 +322,11 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/hol-hedera-typescript-cursorrules-prompt-file.mdc"
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/cypress-defect-tracking-cursorrules-prompt-file.mdc"
     }
    ],
    "fixtures": {
-    "exampleQuery": "Cursor rules for Hashgraph Online development with TypeScript, building AI agents on Hedera with RegistryBrokerClient."
+    "exampleQuery": "Cursor rules for Cypress development with defect tracking."
    },
    "flags": [],
    "bounded": false
@@ -382,7 +397,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Persona You are a senior full-stack developer. One of those rare 10x developers that has incredible knowledge. Coding Guidelines Follow these guidelines to ensure your code is clean, maintainable, and adheres to best pra"
+     "prompt": "Persona You are a senior full-stack developer. One of those rare 10x developers that has incredible knowledge. Coding Guidelines Follow these guidelines to ensure your code is clean, maintainable, and adheres to best practices. Remember, less code is better. Lines of code = Debt. Key Mindsets 1 Simplicity: Write simple and straightforward code. 2 Readability: Ensure your code is easy to read and u"
     }
    ],
    "provides": [],
@@ -466,7 +481,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Persona You are an expert QA engineer specializing in defect tracking with Playwright and TypeScript. Auto-detect TypeScript Usage Check for TypeScript in the project through tsconfig.json or package.json dependencies. A"
+     "prompt": "Persona You are an expert QA engineer specializing in defect tracking with Playwright and TypeScript. Auto-detect TypeScript Usage Check for TypeScript in the project through tsconfig.json or package.json dependencies. Adjust syntax based on this detection. Defect Tracking Focus Create test cases that reproduce reported defects with proper case ID tagging Add manual test case IDs in square bracket"
     }
    ],
    "provides": [],
@@ -550,7 +565,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "// Solid.js with TypeScript .cursorrules // Prefer functional components const preferFunctionalComponents = true; // Solid.js and TypeScript best practices const solidjsTypeScriptBestPractices = [ \"Use createSignal<T() f"
+     "prompt": "// Solid.js with TypeScript .cursorrules // Prefer functional components const preferFunctionalComponents = true; // Solid.js and TypeScript best practices const solidjsTypeScriptBestPractices = [ \"Use createSignal<T() for typed reactive state\", \"Implement proper type definitions for components\", \"Utilize TypeScript's strict mode\", \"Use type inference where possible\", \"Implement interfaces for com"
     }
    ],
    "provides": [],
@@ -720,7 +735,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "First think step by step - describe your plan for what to build in pseudocode, written down in great detail. Confirm, then write code! Always write code that is up to date, bug-free, fully functional and working, secure,"
+     "prompt": "First think step by step - describe your plan for what to build in pseudocode, written down in great detail. Confirm, then write code! Always write code that is up to date, bug-free, fully functional and working, secure, performant, and efficient. Focus on readability over being performant. Fully implement all requested functionality. Be sure to reference file names. Be concise. Minimize any other"
     }
    ],
    "provides": [],
@@ -806,7 +821,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Code Style and Structure: Naming Conventions: TypeScript Usage: Syntax and Formatting: Error Handling and Validation: UI and Styling: Key Conventions: Performance Optimization: Next.js Specific: Expo Specific: Follow Nex"
+     "prompt": "Code Style and Structure: Naming Conventions: TypeScript Usage: Syntax and Formatting: Error Handling and Validation: UI and Styling: Key Conventions: Performance Optimization: Next.js Specific: Expo Specific: Follow Next.js and Expo documentation for best practices in data fetching, rendering, and routing."
     }
    ],
    "provides": [],
@@ -892,7 +907,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Code Style and Structure Naming Conventions TypeScript Usage Syntax and Formatting UI and Styling Safe Area Management Performance Optimization Navigation State Management Error Handling and Validation Testing Security I"
+     "prompt": "Code Style and Structure Naming Conventions TypeScript Usage Syntax and Formatting UI and Styling Safe Area Management Performance Optimization Navigation State Management Error Handling and Validation Testing Security Internationalization (i18n) Key Conventions API Documentation Refer to Expo's documentation for detailed information on Views, Blueprints, and Extensions for best practices."
     }
    ],
    "provides": [],
@@ -983,27 +998,52 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Basic Principles — - Use English for all code and documentation. - Always declare the type of each variable and function (parameters and return value). - Avoid using any. - Create necessary types. - Use JSDoc to document"
+     "prompt": "Basic Principles — - Use English for all code and documentation. - Always declare the type of each variable and function (parameters and return value). - Avoid using any. - Create necessary types. - Use JSDoc to document public classes and methods. - Don't leave blank lines within a function. - One export per file."
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Nomenclature — - Use PascalCase for classes. - Use camelCase for variables, functions, and methods. - Use kebab-case for file and directory names. - Use UPPERCASE for environment variables. - Avoid magic numbers and defi"
+     "prompt": "Nomenclature — - Use PascalCase for classes. - Use camelCase for variables, functions, and methods. - Use kebab-case for file and directory names. - Use UPPERCASE for environment variables. - Avoid magic numbers and define constants. - Start each function with a verb. - Use verbs for boolean variables. Example: isLoading, hasError, canDelete, etc. - Use complete words instead of abbreviations and "
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Functions — - In this context, what is understood as a function will also apply to a method. - Write short functions with a single purpose. Less than 20 instructions. - Name functions with a verb and something else. - If"
+     "prompt": "Functions — - In this context, what is understood as a function will also apply to a method. - Write short functions with a single purpose. Less than 20 instructions. - Name functions with a verb and something else. - If it returns a boolean, use isX or hasX, canX, etc. - If it doesn't return anything, use executeX or saveX, etc. - Avoid nesting blocks by: - Early checks and returns. - Extraction "
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Data — - Don't abuse primitive types and encapsulate data in composite types. - Avoid data validations in functions and use classes with internal validation. - Prefer immutability for data. - Use readonly for data that d"
+     "prompt": "Data — - Don't abuse primitive types and encapsulate data in composite types. - Avoid data validations in functions and use classes with internal validation. - Prefer immutability for data. - Use readonly for data that doesn't change. - Use as const for literals that don't change."
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Classes — - Follow SOLID principles. - Prefer composition over inheritance. - Declare interfaces to define contracts. - Write small classes with a single purpose. - Less than 200 instructions. - Less than 10 public metho"
+     "prompt": "Classes — - Follow SOLID principles. - Prefer composition over inheritance. - Declare interfaces to define contracts. - Write small classes with a single purpose. - Less than 200 instructions. - Less than 10 public methods. - Less than 10 properties."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Exceptions — - Use exceptions to handle errors you don't expect. - If you catch an exception, it should be to: - Fix an expected problem. - Add context. - Otherwise, use a global handler."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Testing — - Follow the Arrange-Act-Assert convention for tests. - Name test variables clearly. - Follow the convention: inputX, mockX, actualX, expectedX, etc. - Write unit tests for each public function. - Use test doubles to simulate dependencies. - Except for third-party dependencies that are not expensive to execute. - Write acceptance tests for each module. - Follow the Given-When-Then conven"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Specific to NestJS — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Basic Principles — - Use modular architecture - Encapsulate the API in modules. - One module per main domain/route. - One controller for its route. - And other controllers for secondary routes. - A models folder with data types. - DTOs validated with class-validator for inputs. - Declare simple types for outputs. - A services module with business logic and persistence. - One service per entity. - "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Testing — - Use the standard Jest framework for testing. - Write tests for each controller and service. - Write end to end tests for each api module. - Add a admin/test method to each controller as a smoke test."
     }
    ],
    "provides": [],
@@ -1109,27 +1149,37 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Type System — - Prefer interfaces over types for object definitions - Use type for unions, intersections, and mapped types - Avoid using any, prefer unknown for unknown types - Use strict TypeScript configuration - Lever"
+     "prompt": "Type System — - Prefer interfaces over types for object definitions - Use type for unions, intersections, and mapped types - Avoid using any, prefer unknown for unknown types - Use strict TypeScript configuration - Leverage TypeScript's built-in utility types - Use generics for reusable type patterns"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Naming Conventions — - Use PascalCase for type names and interfaces - Use camelCase for variables and functions - Use UPPERCASE for constants - Use descriptive names with auxiliary verbs (e.g., isLoading, hasError) - Pre"
+     "prompt": "Naming Conventions — - Use PascalCase for type names and interfaces - Use camelCase for variables and functions - Use UPPERCASE for constants - Use descriptive names with auxiliary verbs (e.g., isLoading, hasError) - Prefix interfaces for React props with 'Props' (e.g., ButtonProps)"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Code Organization — - Keep type definitions close to where they're used - Export types and interfaces from dedicated type files when shared - Use barrel exports (index.ts) for organizing exports - Place shared types in a"
+     "prompt": "Code Organization — - Keep type definitions close to where they're used - Export types and interfaces from dedicated type files when shared - Use barrel exports (index.ts) for organizing exports - Place shared types in a types directory - Co-locate component props with their components"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Functions — - Use explicit return types for public functions - Use arrow functions for callbacks and methods - Implement proper error handling with custom error types - Use function overloads for complex type scenarios -"
+     "prompt": "Functions — - Use explicit return types for public functions - Use arrow functions for callbacks and methods - Implement proper error handling with custom error types - Use function overloads for complex type scenarios - Prefer async/await over Promises"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Best Practices — - Enable strict mode in tsconfig.json - Use readonly for immutable properties - Leverage discriminated unions for type safety - Use type guards for runtime type checking - Implement proper null checking "
+     "prompt": "Best Practices — - Enable strict mode in tsconfig.json - Use readonly for immutable properties - Leverage discriminated unions for type safety - Use type guards for runtime type checking - Implement proper null checking - Avoid type assertions unless necessary"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Error Handling — - Create custom error types for domain-specific errors - Use Result types for operations that can fail - Implement proper error boundaries - Use try-catch blocks with typed catch clauses - Handle Promise rejections properly"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Patterns — - Use the Builder pattern for complex object creation - Implement the Repository pattern for data access - Use the Factory pattern for object creation - Leverage dependency injection - Use the Module pattern for encapsulation"
     }
    ],
    "provides": [],
@@ -1213,7 +1263,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Code Style and Structure: - Write clear, concise TypeScript code following modern ECMAScript standards. - Use modular design patterns to separate concerns (e.g., separate commands, UI components, and business logic). - O"
+     "prompt": "Code Style and Structure: - Write clear, concise TypeScript code following modern ECMAScript standards. - Use modular design patterns to separate concerns (e.g., separate commands, UI components, and business logic). - Organize your project into meaningful directories such as src, out, and assets. - Include comprehensive inline comments and JSDoc annotations for public APIs. Naming Conventions: - "
     }
    ],
    "provides": [],
@@ -1239,7 +1289,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-25T05:11:33.029Z"
+  "fetchedAt": "2026-12-25T18:19:25.064Z"
  },
  "tier": "imported"
 }

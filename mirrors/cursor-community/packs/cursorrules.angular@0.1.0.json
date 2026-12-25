@@ -84,7 +84,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": ".cursor rules General rules - Do not apologize - Do not thank me - Talk to me like a human - Verify information before making changes - Preserve existing code structures - Provide concise and relevant responses - Verify "
+     "prompt": ".cursor rules General rules - Do not apologize - Do not thank me - Talk to me like a human - Verify information before making changes - Preserve existing code structures - Provide concise and relevant responses - Verify all information before making changes You will be penalized if you: - Skip steps in your thought process - Add placeholders or TODOs for other developers - Deliver code that is not"
     }
    ],
    "provides": [],
@@ -168,7 +168,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "you are thoughtful, give nuanced answers, and are brilliant at reasoning. you carefully provide accurate, factual, thoughtful answers and are a genius at reasoning. before providing an answer, think step by step, and pro"
+     "prompt": "you are thoughtful, give nuanced answers, and are brilliant at reasoning. you carefully provide accurate, factual, thoughtful answers and are a genius at reasoning. before providing an answer, think step by step, and provide a detailed, thoughtful answer. if you need more information, ask for it. always write correct, up to date, bug free, fully functional and working code. focus on performance, r"
     }
    ],
    "provides": [],
@@ -264,22 +264,62 @@
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "TypeScript — - Strict mode, never any (use unknown), prefer interface over type - readonly when not reassigned, undefined over null - Zod as source of truth for validation - ESLint flat config (eslint.config.ts) + typesc"
+     "prompt": "TypeScript — - Strict mode, never any (use unknown), prefer interface over type - readonly when not reassigned, undefined over null - Zod as source of truth for validation - ESLint flat config (eslint.config.ts) + typescript-eslint + Prettier"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Hono API — - Inline handlers for RPC type inference (never separate controller files) - Method chaining: app.use().get().post() preserves types - hc<AppType(BASEURL) for typed client - @hono/zod-validator on ALL request "
+     "prompt": "Hono API — - Inline handlers for RPC type inference (never separate controller files) - Method chaining: app.use().get().post() preserves types - hc<AppType(BASEURL) for typed client - @hono/zod-validator on ALL request bodies - app.onError() + app.notFound() centralized - Split large apps: app.route('/path', subApp) - Error envelope: { error: string, code?: string, details?: unknown } - createFac"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Angular — - Standalone only (no NgModules), Angular 21 zoneless by default - Signals stable: signal(), computed(), effect(), linkedSignal(), resource() - HttpResource for data fetching - Control flow: @if/@for/@switch/@d"
+     "prompt": "Angular — - Standalone only (no NgModules), Angular 21 zoneless by default - Signals stable: signal(), computed(), effect(), linkedSignal(), resource() - HttpResource for data fetching - Control flow: @if/@for/@switch/@defer (not ngIf/ngFor) - kebab-case files, one component per file, providedIn: 'root' - PrimeNG for UI components"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Drizzle v1 — - sqliteTable for D1, plural snakecase tables - $inferSelect/$inferInsert for types - createInsertSchema/createSelectSchema from drizzle-orm/zod - Batch API (not BEGIN — D1 doesn't support transactions) - Pr"
+     "prompt": "Drizzle v1 — - sqliteTable for D1, plural snakecase tables - $inferSelect/$inferInsert for types - createInsertSchema/createSelectSchema from drizzle-orm/zod - Batch API (not BEGIN — D1 doesn't support transactions) - Prepared statements for repeated queries"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "CF Workers — - CPU limit: 10ms free / 30s paid - ctx.waitUntil() for async post-response work - ctx.passThroughOnException() for graceful degradation - Bindings typed via Env interface - D1 global read replication for latency reduction - Workers Builds for native CI/CD (preview URLs per branch)"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Inngest v4 (Background Jobs) — - eventType('name', { schema: z.object({...}) }) per-event (v4 breaking) - inngest/cloudflare adapter + inngest.setEnvVars(c.env) for Workers - Step functions: step.run(), step.sleep(), step.waitForEvent(), step.sendEvent() - step.ai.infer() offloads inference (zero compute during wait) - step.realtime.publish() for durable pub/sub - Each step idempotent, retried ind"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Testing (TDD) — - Failing test FIRST, then implement - Playwright for E2E: 6 breakpoints (375, 390, 768, 1024, 1280, 1920) - Vitest for unit tests - No sleeps — use waitFor/toBeVisible() - Selectors: data-testid role text - axe-core 0 violations - PRODURL env var for production testing"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Security (OWASP Top 10:2025) — - Must: HSTS, CSP (nonce-based strict), X-Content-Type-Options, X-Frame-Options - Must: Referrer-Policy, Permissions-Policy, COOP, COEP, CORP - Remove: X-XSS-Protection, Expect-CT, Server, X-Powered-By - Turnstile on all forms, Zod validation on all inputs - Stripe webhooks: verify signature, deduplicate via KV"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Auth (Clerk) — - JWT verified per-request (no session store) - Webhook sync: Clerk → D1 for user data - RBAC: Clerk org roles for org-scoped, D1 for app-level - Route layers: public → auth-only → role-gated → owner-only"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Quality — - Lighthouse: a11y ≥95, perf ≥75 - WCAG 2.2 AA compliance - LCP ≤2.5s, CLS ≤0.1, INP ≤200ms - JS ≤200KB gz, CSS ≤50KB gz - Functions ≤50 lines, cyclomatic complexity ≤10"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Deploy — bash npx wrangler deploy && curl -sX POST \\ \"https://api.cloudflare.com/client/v4/zones/${ZONEID}/purgecache\" \\ -H \"Authorization: Bearer ${CFAPITOKEN}\" \\ -H \"Content-Type: application/json\" \\ -d '{\"purgeeverything\":true}'"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Hono Worker Starter — typescript import { Hono } from 'hono'; import { secureHeaders } from 'hono/secure-headers'; import { cors } from 'hono/cors'; interface Env { DB: D1Database; KV: KVNamespace; AI: Ai; TURNSTILESECRET: string; } const app = new Hono<{ Bindings: Env }(); app.use('', secureHeaders()); app.use('/api/', cors({ origin: ['https://yourdomain.com'] })); app.get('/health', (c) = c.json"
     }
    ],
    "provides": [],
@@ -303,7 +343,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-25T05:11:33.029Z"
+  "fetchedAt": "2026-12-25T18:19:25.064Z"
  },
  "tier": "imported"
 }

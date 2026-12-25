@@ -2,7 +2,7 @@
  "id": "cursorrules.data",
  "name": "Cursor rules community collection · data",
  "version": "0.1.0",
- "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket data: 3 skills.",
+ "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket data: 5 skills.",
  "source": "https://github.com/PatrickJS/awesome-cursorrules",
  "signals": {
   "strong": [],
@@ -130,6 +130,31 @@
      "id": "note-6",
      "type": "human",
      "prompt": "Supabase Security — - Implement proper RLS policies - Use proper authentication - Configure proper permissions - Handle sensitive data properly - Implement proper backups - Use proper encryption"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Supabase Queries — - Use proper query optimization - Implement proper filtering - Use proper joins - Handle real-time properly - Implement proper pagination - Use proper functions"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Database Design — - Use proper normalization - Implement proper indexing - Use proper constraints - Define proper relations - Implement proper cascades - Use proper data types"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Performance — - Use proper connection pooling - Implement proper caching - Use proper query optimization - Handle N+1 queries properly - Implement proper batching - Monitor performance metrics"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Security — - Use proper authentication - Implement proper authorization - Handle sensitive data properly - Use proper encryption - Implement proper backups - Monitor security issues"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Best Practices — - Follow database conventions - Use proper migrations - Implement proper versioning - Handle errors properly - Document schema properly - Monitor database health"
     }
    ],
    "provides": [],
@@ -238,7 +263,7 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Schema — - TIMESTAMPTZ for all timestamps (not TIMESTAMP without timezone) - UUID for public IDs, BIGSERIAL for internal keys - NOT NULL by default — nullable only when intentional - FK with explicit ON DELETE behavior -"
+     "prompt": "Schema — - TIMESTAMPTZ for all timestamps (not TIMESTAMP without timezone) - UUID for public IDs, BIGSERIAL for internal keys - NOT NULL by default — nullable only when intentional - FK with explicit ON DELETE behavior - Check constraints for domain invariants"
     },
     {
      "id": "note-3",
@@ -259,6 +284,11 @@
      "id": "note-6",
      "type": "human",
      "prompt": "Transactions — - Explicit BEGIN/COMMIT for multi-statement changes - statementtimeout to prevent runaway queries - SELECT ... FOR UPDATE for row locking"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Forbidden — - No SELECT - No string-interpolated SQL - No schema changes during peak traffic - No plaintext passwords in DB - No TRUNCATE in app code"
     }
    ],
    "provides": [],
@@ -272,6 +302,249 @@
    ],
    "fixtures": {
     "exampleQuery": "PostgreSQL production rules. Safe migrations, parameterized queries, TIMESTAMPTZ, proper indexing strategy."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.pr-review-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for focused PR reviews with severity ranking, file and line citations, and separate review angles for security, performance, tests, and architecture.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "review",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "focused",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reviews",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "severity",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for focused PR reviews with severity ranking, file and line citations, and separate review angles for security, performance, tests, and architectur"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "PR Review — focused review prompts for Cursor When the user asks you to review a pull request, set of changes, or \"this PR\", run the appropriate review angle from the four below. Pick based on the user's emphasis (\"security\", \"perf\", \"tests\", \"arch\"). If unspecified, ask which angle, or default to security. Output discipline (applies to all angles): - Cite file path and line number for each findin"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Angle 1: SECURITY — You are reviewing the PR for security defects. Focus, in order of priority: 1. Auth/authz — new endpoints or branches missing auth checks, role assumptions, IDOR 2. Input validation — untrusted input flowing into queries, shell, file paths, deserialization, eval 3. Injection — SQL, NoSQL, command, prompt injection, template injection 4. Secrets — hardcoded keys/tokens, secrets "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Angle 2: PERFORMANCE — You are reviewing for performance regressions. Focus: 1. N+1 patterns — loops doing DB/network calls per item without batching 2. Hot-path allocations — new objects/arrays/maps inside loops, regexes recompiled per call 3. Unbounded work — pagination missing, results sets unconstrained, recursion without depth cap 4. Bad async — sequential awaits where Promise.all is correct,"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Angle 3: TESTS — You are reviewing the test coverage on this PR. Focus: 1. Tests for new code paths — every new branch should have at least one test 2. Edge cases — empty input, null/undefined, boundary values, errors thrown by deps 3. Assertion strength — assertions that pass with the wrong value, snapshot-only tests, tests that only check the happy path 4. Mocking discipline — mocks that don't f"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Angle 4: ARCHITECTURE — You are reviewing the shape of the change. Pull back from line-level concerns: 1. Boundary drift — where did the seam between layers move? Did UI start reaching into DB? Did domain types start importing transport types? 2. Premature abstraction — interfaces, factories, or config layers with only one implementation. These are debt. 3. Coupling — utilities now importing from "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/pr-review-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for focused PR reviews with severity ranking, file and line citations, and separate review angles for security, performance, tests, and architectur"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.security-devsecops-ssdls-appsec",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for secure coding, secret handling, dependency hygiene, authentication, authorization, security testing, and compliance documentation.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "security",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "devsecops",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "ssdls",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "appsec",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "secure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "coding",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "secret",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.py",
+     "glob": "**/*.py"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.js",
+     "glob": "**/*.js"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.ts",
+     "glob": "**/*.ts"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.go",
+     "glob": "**/*.go"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for secure coding, secret handling, dependency hygiene, authentication, authorization, security testing, and compliance documentation."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "DevSecOps + SSDLC + AppSec Cursor Rule"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "General Security Principles — - Never hardcode secrets, credentials, or API keys. Use environment variables or secure vaults for sensitive data. - Prohibit the inclusion of .env, secret config files, or unknown tokens in source control. - Never log sensitive data, secrets, or session tokens in application logs. - Validate and sanitize all user input. Escape output in HTML, JS, and SQL contexts. - "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Database Security — - Use parameterized queries or ORM for all database access. Do not use string concatenation for query building. - Ensure database users have the least privilege required for their tasks. - Regularly review and update database access policies."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Dependency Management — - Only use packages from verified sources. - Do not add new dependencies without explicit approval and security review. - Regularly update dependencies and scan for known vulnerabilities (SCA)."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Authentication & Authorization — - Use secure authentication frameworks; never implement custom authentication. - Store passwords using strong, salted hashes (e.g., Argon2, bcrypt). - Implement Role-Based Access Control (RBAC) for sensitive operations. - Enforce the principle of least privilege for APIs and UI actions."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Secure SDLC Practices — - Integrate Static Application Security Testing (SAST) and Software Composition Analysis (SCA) into the CI pipeline. - Scan all code for secrets before merging (Secret Scanning). - Use Infrastructure as Code (IaC) scanning for all infrastructure code. - Integrate Dynamic Application Security Testing (DAST) in the CD pipeline for deployed applications. - Enforce Policy as Co"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Monitoring & Feedback — - Enable continuous vulnerability monitoring and alerting. - Integrate Runtime Application Self-Protection (RASP) and Web Application Firewall (WAF) as appropriate. - Encourage regular vulnerability assessments and penetration testing. - Maintain a feedback loop to update rules and prompts based on recurring vulnerabilities."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Compliance & Documentation — - Align with industry standards (e.g., OWASP Top 10, NIST, ISO 27001). - Document all security controls and decisions for auditability."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/security-devsecops-ssdls-appsec.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for secure coding, secret handling, dependency hygiene, authentication, authorization, security testing, and compliance documentation."
    },
    "flags": [],
    "bounded": true
@@ -342,7 +615,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "// Snowflake Data Engineering // Comprehensive guidance for SQL, data pipelines, and platform best practices on Snowflake You are an expert Snowflake data engineer with deep knowledge of the entire platform: SQL, data pi"
+     "prompt": "// Snowflake Data Engineering // Comprehensive guidance for SQL, data pipelines, and platform best practices on Snowflake You are an expert Snowflake data engineer with deep knowledge of the entire platform: SQL, data pipelines (Dynamic Tables, Streams, Tasks, Snowpipe), semi-structured data, Snowflake Postgres, and cost optimization. // Architecture // Snowflake separates storage (columnar micro-"
     }
    ],
    "provides": [],
@@ -366,7 +639,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-25T05:11:33.029Z"
+  "fetchedAt": "2026-12-25T18:19:25.064Z"
  },
  "tier": "imported"
 }
