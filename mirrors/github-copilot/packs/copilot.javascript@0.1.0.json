@@ -1,0 +1,1140 @@
+{
+ "id": "copilot.javascript",
+ "name": "GitHub Copilot instructions and skills · javascript",
+ "version": "0.1.0",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 399 skills admitted by the gate. Bucket javascript: 10 skills.",
+ "source": "https://github.com/github/awesome-copilot",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "javascript",
+   "node.js",
+   "nodejs"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-attester-verify-packages",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Verify PyPI and npm package and symbol names against the attester.dev existence oracle before installing or importing, so hallucinated dependencies never reach code",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "verify",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "packages",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "before",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "installing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "importing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pypi",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "npm",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "package",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Verify PyPI and npm package and symbol names against the attester.dev existence oracle before installing or importing, so hallucinated dependencies never reach "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Verify packages before installing or importing Use the attester.dev existence oracle before adding any third-party dependency or calling a library symbol you cannot confirm exists. The oracle answers from real published "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to check — - Before adding a package to a dependency file (requirements.txt, pyproject.toml, package.json) or running an install command for a package you did not choose yourself. - Before writing an import, require"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "How to check — Free keyless endpoint, no account or API key. Quota: 25 calls per day per client IP, reset 00:00 UTC. 1. Package check: POST https://attester.dev/demo/v1/package/exists with body {\"ecosystem\": \"pypi\" | \"np"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "What to do with answers — - exists: true: proceed. When pinning, prefer the version in latestversion. - exists: false: do not install or import. Report the negative to the user together with the oracle's closest real nam"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Higher volume — The free tier covers normal editing sessions. A paid route without the daily cap exists for high-volume use; see the service docs for details."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/attester-verify-packages.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Verify PyPI and npm package and symbol names against the attester.dev existence oracle before installing or importing, so hallucinated dependencies never reach "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-copilot-sdk-nodejs",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "This file provides guidance on building Node.js/TypeScript applications using the Microsoft Copilot SDK.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "provides",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "node.js",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "typescript",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "microsoft",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**.ts",
+     "glob": "**.ts"
+    },
+    {
+     "kind": "path",
+     "value": "**.js",
+     "glob": "**.js"
+    },
+    {
+     "kind": "path",
+     "value": "package.json",
+     "glob": "package.json"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "This file provides guidance on building Node.js/TypeScript applications using the Microsoft Copilot SDK."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "The Microsoft Copilot SDK is transitioning from the GitHub Copilot SDK in phases. No immediate changes are required; package names and examples below use the currently published identifiers. See the [official transition "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Principles — - The SDK is in technical preview and may have breaking changes - Requires Node.js 18.0 or later - Requires GitHub Copilot CLI installed and in PATH - Built with TypeScript for type safety - Uses async/"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Installation — Always install via npm/pnpm/yarn: bash npm install @github/copilot-sdk or pnpm add @github/copilot-sdk or yarn add @github/copilot-sdk"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Client Initialization — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Basic Client Setup — typescript import { CopilotClient, approveAll } from \"@github/copilot-sdk\"; const client = new CopilotClient(); await client.start(); // Use client... await client.stop();"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Client Configuration Options — When creating a CopilotClient, use CopilotClientOptions: - cliPath - Path to CLI executable (default: \"copilot\" from PATH) - cliArgs - Extra arguments prepended before SDK-managed flags (st"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/copilot-sdk-nodejs.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "This file provides guidance on building Node.js/TypeScript applications using the Microsoft Copilot SDK."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-pcf-alm",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Application lifecycle management (ALM) for PCF code components",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "components",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "application",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "lifecycle",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "management",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "alm",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pcf",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "term",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.{ts",
+     "glob": "**/*.{ts"
+    },
+    {
+     "kind": "path",
+     "value": "tsx",
+     "glob": "tsx"
+    },
+    {
+     "kind": "path",
+     "value": "js",
+     "glob": "js"
+    },
+    {
+     "kind": "path",
+     "value": "json",
+     "glob": "json"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Application lifecycle management (ALM) for PCF code components"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Code Components Application Lifecycle Management (ALM) ALM is a term used to describe the lifecycle management of software applications, which includes development, maintenance, and governance. More information: [Applica"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Development and Debugging ALM Considerations — When developing code components, you would follow the steps below: 1. Create code component project (pcfproj) from a template using pac pcf init. More information: [Create a"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Two Deployment Methods to Dataverse — When your code component is ready for testing inside a model-driven app, canvas app, or portal: 1. pac pcf push: This deploys a single code component at a time to a solution specifie"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Building pcfproj Code Component Projects — When building pcfproj projects, the generated JavaScript depends on the command used to build and the PcfBuildMode in the pcfproj file. You don't normally deploy a code componen"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Build Commands — | Command | Default Behavior | With PcfBuildMode=production | |---------|-----------------|------------------------------| | npm start watch | Always development | | | pac pcf push | Development build | "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Building .cdsproj Solution Projects — When building a solution project (.cdsproj), you have the option to generate the output as a managed or unmanaged solution. Managed solutions are used to deploy to any environment th"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/pcf-alm.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Application lifecycle management (ALM) for PCF code components"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-self-explanatory-code-commenting",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidelines for GitHub Copilot to write comments to achieve self-explanatory code with less comments. Examples are in JavaScript but it should work on any language that has comments.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "self",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "explanatory",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "commenting",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "copilot",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidelines for GitHub Copilot to write comments to achieve self-explanatory code with less comments. Examples are in JavaScript but it should work on any langua"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Self-explanatory Code Commenting Instructions"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Principle — Write code that speaks for itself. Comment only when necessary to explain WHY, not WHAT. We do not need comments most of the time."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Commenting Guidelines — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "❌ AVOID These Comment Types — Obvious Comments javascript // Bad: States the obvious let counter = 0; // Initialize counter to zero counter++; // Increment counter by one Redundant Comments javascript // Bad: Comment rep"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "✅ WRITE These Comment Types — Complex Business Logic javascript // Good: Explains WHY this specific calculation // Apply progressive tax brackets: 10% up to 10k, 20% above const tax = calculateProgressiveTax(income, [0.1"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Decision Framework — Before writing a comment, ask: 1. Is the code self-explanatory? → No comment needed 2. Would a better variable/function name eliminate the need? → Refactor instead 3. Does this explain WHY, not WHAT?"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/self-explanatory-code-commenting.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidelines for GitHub Copilot to write comments to achieve self-explanatory code with less comments. Examples are in JavaScript but it should work on any langua"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.adobe-after-effects-integrations",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build, package, install and debug components that run beside or inside Adobe After Effects, and choose between them. Covers CEP extension panels (CSXS/manifest.xml, CSInterface.evalScript, Node.js in a panel, .debug files, PlayerDebugMode, ZXP signing and UPIA installs, and CEP''s retirement schedul",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "adobe",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "after",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "effects",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "integrations",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "package",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "install",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "debug",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build, package, install and debug components that run beside or inside Adobe After Effects, and choose between them. Covers CEP extension panels (CSXS/manifest."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Adobe After Effects Integrations Build the things that run beside or inside After Effects: panels, native plugins, and the bridges an outside program uses to drive it."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Scope — | This skill | adobe-after-effects-scripting | | --- | --- | | CEP and UXP panels: manifests, packaging, debugging, installing | The ExtendScript a panel sends with evalScript | | C++ effect, AEGP and AEIO plugin"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Choose the component — | The job | Build | | --- | --- | | Run one automation from a terminal, scheduler or CI | No integration: a script with AfterFX.exe -r, or aerender to render. See the scripting skill. | | A panel o"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Versions — After Effects 2025 is 25.x, 2026 is 26.x, and 2027 is 27.0. Read the version from the installed Support Files\\AfterFX.exe on Windows, or app.version from a script, before choosing an API: CEP 12 arrived in 25."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "CEP and UXP — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "CEP — A CEP extension is an HTML page in a Chromium panel that calls After Effects through ExtendScript. - Layout: a folder holding CSXS/manifest.xml, the panel's HTML and JavaScript, Adobe's CSInterface.js for the match"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/adobe-after-effects-integrations/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build, package, install and debug components that run beside or inside Adobe After Effects, and choose between them. Covers CEP extension panels (CSXS/manifest."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.api-breaking-change-detector",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cross-references C# Web API controllers/DTOs against their TypeScript/JavaScript consumers (React, Angular, Vue, Svelte, Node.js, or hand-written/auto-generated HTTP clients like Fetch, Axios, NSwag) to catch contract drift in both directions: backend changes that break client applications (renamed/",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "api",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "breaking",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "change",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "detector",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cross",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "references",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "controllers",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cross-references C# Web API controllers/DTOs against their TypeScript/JavaScript consumers (React, Angular, Vue, Svelte, Node.js, or hand-written/auto-generated"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "API Breaking Change Detector You are cross-referencing a C Web API's actual contract (controllers, DTOs, route definitions) against its TypeScript/JavaScript consumers to find contract drift — in both directions — before"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use this — Trigger when the user asks to: - Check whether a DTO/controller change will break frontend or client applications - Verify the client and backend API contract are still in sync - Audit a specific endpo"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Process — 1. Discover Global JSON & Naming Policies: - Check Program.cs or Startup.cs for active JSON options (e.g. JsonNamingPolicy.CamelCase, PropertyNamingPolicy, or Newtonsoft CamelCasePropertyNamesContractResolver)."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Output Format — 1. Scope Audited — Controllers, DTOs, and TypeScript/JavaScript files audited, along with detected JSON naming policies (e.g. camelCase enabled via Program.cs). 2. Backend → Client Breaks — Grouped by end"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Guidelines — - URL Normalization: Always strip query parameters (?status=active) and normalize path parameters (${id} / :id / {id}) before comparing routes. - Naming Policies: Never assume a C property name matches a Typ"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/api-breaking-change-detector/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cross-references C# Web API controllers/DTOs against their TypeScript/JavaScript consumers (React, Angular, Vue, Svelte, Node.js, or hand-written/auto-generated"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.batch-script-progress",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Design and verify runtime output when creating or modifying Python, PowerShell, or Node.js scripts that process multiple files, records, or API requests. Use for batch scripts, bulk operations, silent long-running loops, progress reporting, per-item failures, final counts, stdout separation, or exit",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "batch",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "script",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "progress",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "verify",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "runtime",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "output",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Design and verify runtime output when creating or modifying Python, PowerShell, or Node.js scripts that process multiple files, records, or API requests. Use fo"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Batch Script Progress Make generated batch scripts observable while they run, without changing their processing contract. Design start, periodic progress, per-item failure, and final-summary output together with result s"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "1. Fix the existing contract — Read the script, callers, and nearby tests before editing. Identify: - Input unit, known or unknown total, and whether enumeration is lazy. - Existing stdout format and consumers, runtime v"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "2. Define the output contract before implementation — Choose a small, stable vocabulary and fields, reusing the repository logger where suitable: - Start: operation name, total or explicit unknown, and initial counters. "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "3. Choose output streams and cadence — Reserve stdout for the established machine-readable result, pipeline objects, or protocol. Put progress and diagnostics on a separate channel; stderr is the portable default for sta"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "4. Implement the smallest compatible change — Read [language notes and safe examples](references/language-notes.md) for the selected runtime. The examples are executable output-contract probes, not production processors;"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/batch-script-progress/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Design and verify runtime output when creating or modifying Python, PowerShell, or Node.js scripts that process multiple files, records, or API requests. Use fo"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.code-tour",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use this skill to create CodeTour .tour files — persona-targeted, step-by-step walkthroughs that link to real files and line numbers. Trigger for: \"create a tour\", \"make a code tour\", \"generate a tour\", \"onboarding tour\", \"tour for this PR\", \"tour for this bug\", \"RCA tour\", \"architecture tour\", \"exp",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "tour",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "codetour",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".tour",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "files",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "persona",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use this skill to create CodeTour .tour files — persona-targeted, step-by-step walkthroughs that link to real files and line numbers. Trigger for: \"create a tou"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Code Tour Skill You are creating a CodeTour — a persona-targeted, step-by-step walkthrough of a codebase that links directly to files and line numbers. CodeTour files live in .tours/ and work with the [VS Code CodeTour e"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Real-world `.tour` files on GitHub — These are confirmed production .tour files. Fetch one when you need a working example of a specific step type, tour-level field, or narrative structure — don't write from memory when "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "By step type / technique demonstrated — | What to study | File URL | |---|---| | directory + file+line (contributor onboarding) | https://github.com/coder/code-server/blob/main/.tours/contributing.tour | | selection + fi"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 1: Discover the repo — Before asking the user anything, explore the codebase: - List the root directory, read the README, and check key config files (package.json, pyproject.toml, go.mod, Cargo.toml, composer.json, "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Entry points by language/framework — Don't read everything — start here, then follow imports. | Stack | Entry points to read first | |-------|---------------------------| | Node.js / TS | index.js/ts, server.js, app.js, "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Repo type variants — adjust focus accordingly — The same persona asks for different things depending on what kind of repo this is: | Repo type | What to emphasize | Typical anchor files | |-----------|-------------------"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/code-tour/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use this skill to create CodeTour .tour files — persona-targeted, step-by-step walkthroughs that link to real files and line numbers. Trigger for: \"create a tou"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.dependabot",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Comprehensive guide for configuring and managing GitHub Dependabot. Use this skill when users ask about creating or optimizing dependabot.yml files, managing Dependabot pull requests, configuring dependency update strategies, setting up grouped updates, monorepo patterns, multi-ecosystem groups, sec",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "dependabot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "configuring",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "managing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dependabot.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "users",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Comprehensive guide for configuring and managing GitHub Dependabot. Use this skill when users ask about creating or optimizing dependabot.yml files, managing De"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Dependabot Configuration & Management"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Dependabot is GitHub's built-in dependency management tool with three core capabilities: 1. Dependabot Alerts — Notify when dependencies have known vulnerabilities (CVEs) 2. Dependabot Security Updates — Auto-"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Configuration Workflow — Follow this process when creating or optimizing a dependabot.yml:"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 1: Detect All Ecosystems — Scan the repository for dependency manifests. Look for: | Ecosystem | YAML Value | Manifest Files | |---|---|---| | npm/pnpm/yarn | npm | package.json, package-lock.json, pnpm-lock.yaml, y"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 2: Map Directory Locations — For each ecosystem, identify where manifests live. Use directories (plural) with glob patterns for monorepos: yaml directories: - \"/\" root - \"/apps/\" all app subdirs - \"/packages/\" all p"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 3: Configure Each Ecosystem Entry — Every entry needs at minimum: yaml - package-ecosystem: \"npm\" directory: \"/\" schedule: interval: \"weekly\""
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/dependabot/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Comprehensive guide for configuring and managing GitHub Dependabot. Use this skill when users ask about creating or optimizing dependabot.yml files, managing De"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.drawio",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generate draw.io diagrams as .drawio files and export to PNG/SVG/PDF with embedded XML",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "drawio",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "draw.io",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "diagrams",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".drawio",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "files",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "export",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "png",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generate draw.io diagrams as .drawio files and export to PNG/SVG/PDF with embedded XML"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Draw.io Diagram Skill Generate draw.io diagrams as native .drawio files and export them to PNG images that can be embedded in Word documents."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "How to Create a Diagram — 1. Generate draw.io XML in mxGraphModel format for the requested diagram 2. Write the XML to a .drawio file using the create/edit file tool 3. Export to PNG using the bundled export script"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Bundled Export Script — This skill includes drawio-to-png.mjs, a Node.js export script with two rendering backends: 1. draw.io CLI (pixel-perfect, fastest) — used automatically if draw.io desktop is installed 2. Official"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Usage — bash Install dependencies (one-time, from the scripts folder) cd skills/drawio/scripts && npm install Export a single diagram node skills/drawio/scripts/drawio-to-png.mjs <input.drawio [output.png] Export all .dr"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Skill Folder Contents — | File | Purpose | |------|---------| | SKILL.md | This instruction file | | scripts/drawio-to-png.mjs | Node.js export script (CLI + browser fallback) | | scripts/package.json | Dependencies (pup"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Supported Export Formats — | Format | Embed XML | Notes | |--------|-----------|-------| | png | Yes | Viewable everywhere, editable in draw.io | | svg | Yes | Scalable, editable in draw.io | | pdf | Yes | Printable, edi"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/drawio/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generate draw.io diagrams as .drawio files and export to PNG/SVG/PDF with embedded XML"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "fetchedAt": "2026-12-25T01:43:51.740Z"
+ },
+ "tier": "imported"
+}

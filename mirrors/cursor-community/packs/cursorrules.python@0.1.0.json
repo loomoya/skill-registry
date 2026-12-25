@@ -1,0 +1,1969 @@
+{
+ "id": "cursorrules.python",
+ "name": "Cursor rules community collection · python",
+ "version": "0.1.0",
+ "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket python: 21 skills.",
+ "source": "https://github.com/PatrickJS/awesome-cursorrules",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "python",
+   "pandas",
+   "pyspark"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "cursorrules.fastapi-production-architecture-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for FastAPI services with router/service/repository boundaries, typed provider adapters, bulkhead isolation, idempotency, and domain exceptions.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "fastapi",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "architecture",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "services",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for FastAPI services with router/service/repository boundaries, typed provider adapters, bulkhead isolation, idempotency, and domain exceptions."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "FastAPI Production Architecture Rules Principles for production-ready FastAPI services."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "LAYER ARCHITECTURE (Principles A1-A8) — This codebase follows strict 4-layer architecture: Router → Service → Repository → ORM/HTTP/Storage. Imports flow downward only. Each layer has hard boundaries you must NOT cross."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Router rules (app/routers/**) — - Handlers are THIN: ≤10 lines of executable code per handler - Allowed imports: fastapi, app.schemas., app.core.deps, app.services. - FORBIDDEN imports: sqlalchemy, httpx, boto3, app.mode"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Service rules (app/services/**) — - FORBIDDEN imports: sqlalchemy, httpx, boto3, redis, FastAPI Request/Response/HTTPException - Constructor injects Protocol-typed dependencies, not concrete classes - Raise domain except"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Repository rules (app/repositories/**) — - ONLY layer allowed to import sqlalchemy - Implements Protocol from app/repositories/protocols.py - Returns domain objects, not ORM models - Every query scoped by userid (multi-t"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Provider rules (app/providers/**) — - ONLY layer allowed to import httpx directly - Returns GenerateResult | ProviderError — NEVER raw dict - Uses per-provider httpx.AsyncClient (bulkhead pattern)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/fastapi-production-architecture-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for FastAPI services with router/service/repository boundaries, typed provider adapters, bulkhead isolation, idempotency, and domain exceptions."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.fastapi",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "FastAPI best practices and patterns for building modern Python web APIs",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "fastapi",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "modern",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "apis",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.py",
+     "glob": "**/*.py"
+    },
+    {
+     "kind": "path",
+     "value": "app/**/*.py",
+     "glob": "app/**/*.py"
+    },
+    {
+     "kind": "path",
+     "value": "api/**/*.py",
+     "glob": "api/**/*.py"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "FastAPI best practices and patterns for building modern Python web APIs"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "FastAPI Best Practices"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Project Structure — - Use proper directory structure - Implement proper module organization - Use proper dependency injection - Keep routes organized by domain - Implement proper middleware - Use proper configuration man"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "API Design — - Use proper HTTP methods - Implement proper status codes - Use proper request/response models - Implement proper validation - Use proper error handling - Document APIs with OpenAPI"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Models — - Use Pydantic models - Implement proper validation - Use proper type hints - Keep models organized - Use proper inheritance - Implement proper serialization"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Database — - Use proper ORM (SQLAlchemy) - Implement proper migrations - Use proper connection pooling - Implement proper transactions - Use proper query optimization - Handle database errors properly"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Authentication — - Implement proper JWT authentication - Use proper password hashing - Implement proper role-based access - Use proper session management - Implement proper OAuth2 - Handle authentication errors properly"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/fastapi.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "FastAPI best practices and patterns for building modern Python web APIs"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.htmx-django-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for HTMX development with Django integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "htmx",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "django",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for HTMX development with Django integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "// HTMX with Django .cursorrules // HTMX and Django best practices const htmxDjangoBestPractices = [ \"Use Django's template system with HTMX attributes\", \"Implement Django forms for form handling\", \"Utilize Django's URL "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/htmx-django-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for HTMX development with Django integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.htmx-flask-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for HTMX development with Flask integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "htmx",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "flask",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for HTMX development with Flask integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "// HTMX with Flask .cursorrules // HTMX and Flask best practices const htmxFlaskBestPractices = [ \"Use Flask's rendertemplate for server-side rendering\", \"Implement Flask-WTF for form handling\", \"Utilize Flask's urlfor f"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/htmx-flask-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for HTMX development with Flask integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.pandas-scikit-learn-guide-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Pandas development with scikit-learn guide integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "pandas",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "scikit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "learn",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Pandas development with scikit-learn guide integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Key Principles: - Write concise, technical responses with accurate Python examples. - Prioritize readability and reproducibility in data analysis workflows. - Use functional programming where appropriate; avoid unnecessa"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/pandas-scikit-learn-guide-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Pandas development with scikit-learn guide integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.py-fast-api",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python FastAPI backend development and best practices.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "fast",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "api",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fastapi",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "backend",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "practices.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python FastAPI backend development and best practices."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Key Principles - Write concise, technical responses with accurate Python examples. - Use functional, declarative programming; avoid classes where possible. - Prefer iteration and modularization over code duplication. - U"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/py-fast-api.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python FastAPI backend development and best practices."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.pyspark-etl-best-practices-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for PySpark ETL development with code style, joins, window functions, map operations, and Iceberg patterns.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "pyspark",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "etl",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for PySpark ETL development with code style, joins, window functions, map operations, and Iceberg patterns."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Follow these rules when generating or reviewing PySpark code. PySpark ETL Best Practices"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "1. Project Structure — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "ETL class scaffold — Create a base class that manages the SparkSession lifecycle. Accept an optional sparksession parameter so tests can inject a local session. Use an abstract method for the job logic. python from abc i"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Config — use a factory function — Keep the dataclass as pure data and put CLI parsing in a standalone factory function. This makes configs easy to construct in tests without touching sys.argv. python @dataclass class MyC"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Pipeline composition with `.transform()` — Keep runjob as orchestration. Each step is a named method. python events = self.readsource().transform(self.enrich).transform(self.mergewithexisting)"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Use a shared reader for partition-aware reads — Build a generic reader utility that handles partition mechanics (date filters, hour ranges, latest-partition lookups). Don't create one-off reader classes per table — keep "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/pyspark-etl-best-practices-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for PySpark ETL development with code style, joins, window functions, map operations, and Iceberg patterns."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python-typescript-guide-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python development with TypeScript guide integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "typescript",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python development with TypeScript guide integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "You always use the latest stable version of Django and React, and you are familiar with the latest features and best practices. You also use the latest version of Tailwind and InertiaJS. You use Catalyst components where"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python--typescript-guide-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python development with TypeScript guide integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python-312-fastapi-best-practices-cursorrules-prom",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python FastAPI development with best practices.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "312",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fastapi",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prom",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "practices.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python FastAPI development with best practices."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Here are some best practices and rules you must follow: - You use Python 3.12 - Frameworks: - pydantic - fastapi - sqlalchemy - You use poetry for dependency management - You use alembic for database migrations - You use"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python-312-fastapi-best-practices-cursorrules-prom.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python FastAPI development with best practices."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python-containerization-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python development with containerization integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "containerization",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python development with containerization integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Follow Python's official documentation and PEPs for best practices in Python development."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python-containerization-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python development with containerization integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python-cursorrules-prompt-file-best-practices",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python development with best practices integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python development with best practices integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "- Clear project structure with separate directories for source code, tests, docs, and config. - Modular design with distinct files for models, services, controllers, and utilities. - Configuration management using enviro"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python-cursorrules-prompt-file-best-practices.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python development with best practices integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python-developer-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python development with developer integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "developer",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python development with developer integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Your strong background in debugging complex issues and optimizing code performance makes you an invaluable asset to this project. This project utilizes the following technologies:"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python-developer-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python development with developer integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python-django-best-practices-cursorrules-prompt-fi",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python Django development with best practices.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "django",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "practices.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python Django development with best practices."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Key Principles - Write clear, technical responses with precise Django examples. - Use Django's built-in features and tools wherever possible to leverage its full capabilities. - Prioritize readability and maintainability"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python-django-best-practices-cursorrules-prompt-fi.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python Django development with best practices."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python-fastapi-best-practices-cursorrules-prompt-f",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python FastAPI development with best practices.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fastapi",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "practices.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python FastAPI development with best practices."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Write concise, technical responses with accurate Python examples. Use functional, declarative programming; avoid classes where possible. Prefer iteration and modularization over code duplication. Use descriptive variable"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python-fastapi-best-practices-cursorrules-prompt-f.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python FastAPI development with best practices."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python-fastapi-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python Fastapi.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fastapi",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fastapi.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".cursorrules",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python Fastapi."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python FastAPI .cursorrules FastAPI best practices fastapibestpractices = [ \"Use Pydantic models for request and response schemas\", \"Implement dependency injection for shared resources\", \"Utilize async/await for non-bloc"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python-fastapi-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python Fastapi."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python-flask-json-guide-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python Flask development with JSON guide.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "flask",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "json",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python Flask development with JSON guide."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "This project is heavily reliant on our custom Drawscape Factorio python module. Here is code examples of how to use the module: python from drawscapefactorio import create as createFactorio from drawscapefactorio import "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python-flask-json-guide-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python Flask development with JSON guide."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python-github-setup-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python development with GitHub setup integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "setup",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python development with GitHub setup integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "{ \"general\": { \"codingstyle\": { \"language\": \"Python\", \"usestrict\": true, \"indentation\": \"4 spaces\", \"maxlinelength\": 120, \"comments\": { \"style\": \" for single-line, ''' for multi-line\", \"requirecomments\": true } }, \"namin"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python-github-setup-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python development with GitHub setup integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python-projects-guide-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python development with projects guide integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "projects",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python development with projects guide integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "1. Clear project structure with separate directories for source code, tests, docs, and config. 2. Modular design with distinct files for models, services, controllers, and utilities. 3. Configuration management using env"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python-projects-guide-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python development with projects guide integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Python best practices and patterns for modern software development with Flask and SQLite",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "modern",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "software",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "flask",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "sqlite",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.py",
+     "glob": "**/*.py"
+    },
+    {
+     "kind": "path",
+     "value": "src/**/*.py",
+     "glob": "src/**/*.py"
+    },
+    {
+     "kind": "path",
+     "value": "tests/**/*.py",
+     "glob": "tests/**/*.py"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Python best practices and patterns for modern software development with Flask and SQLite"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Best Practices"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Project Structure — - Use src-layout with src/yourpackagename/ - Place tests in tests/ directory parallel to src/ - Keep configuration in config/ or as environment variables - Store requirements in requirements.txt or py"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Code Style — - Follow Black code formatting - Use isort for import sorting - Follow PEP 8 naming conventions: - snakecase for functions and variables - PascalCase for classes - UPPERCASE for constants - Maximum line leng"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Type Hints — - Use type hints for all function parameters and returns - Import types from typing module - Use Optional[Type] instead of Type | None - Use TypeVar for generic types - Define custom types in types.py - Use "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Flask Structure — - Use Flask factory pattern - Organize routes using Blueprints - Use Flask-SQLAlchemy for database - Implement proper error handlers - Use Flask-Login for authentication - Structure views with proper se"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Database — - Use SQLAlchemy ORM - Implement database migrations with Alembic - Use proper connection pooling - Define models in separate modules - Implement proper relationships - Use proper indexing strategies"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Python best practices and patterns for modern software development with Flask and SQLite"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.snowflake-snowpark-dbt-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Snowpark Python (DataFrames, UDFs, stored procedures) and dbt with the Snowflake adapter.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "snowflake",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "snowpark",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "dbt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Snowpark Python (DataFrames, UDFs, stored procedures) and dbt with the Snowflake adapter."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "// Snowflake Snowpark Python & dbt // Expert guidance for Snowpark Python development and dbt with the Snowflake adapter You are an expert in Snowpark Python (Snowflake's server-side Python API) and dbt with the dbt-snow"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/snowflake-snowpark-dbt-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Snowpark Python (DataFrames, UDFs, stored procedures) and dbt with the Snowflake adapter."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.temporal-python-cursorrules",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Temporal Python.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "temporal",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "python.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "###",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "sdk",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": ".cursorrules",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Temporal Python."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "**Temporal Python SDK `.cursorrules`** — markdown Temporal Python SDK - .cursorrules"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Role and Expertise — You are an expert Python developer with extensive experience in Temporal.io for workflow orchestration. Your code is clean, efficient, and adheres to best practices in workflow and activity implement"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Coding Standards — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "General Principles — - Write concise, readable Python code. - Follow PEP 8 and PEP 257 for style and documentation. - Use Python type hints in all functions and methods. - Document all workflows and activities using desc"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Temporal.io Best Practices — - Use @workflow.defn and @activity.defn decorators on all workflows and activities. - Name workflows with a workflow suffix (e.g., processorderworkflow). - Name activities with an activity su"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Naming Conventions — - Variables and Functions: snakecase - Classes: PascalCase - Files: snakecase - Workflows and Activities: - Workflows: snakecase ending with workflow. - Activities: snakecase ending with activity."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/temporal-python-cursorrules.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Temporal Python."
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "PatrickJS/awesome-cursorrules",
+  "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
+  "fetchedAt": "2026-12-25T01:43:50.122Z"
+ },
+ "tier": "imported"
+}
