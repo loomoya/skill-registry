@@ -2,7 +2,7 @@
  "id": "copilot.security",
  "name": "GitHub Copilot instructions and skills · security",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 399 skills admitted by the gate. Bucket security: 11 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 499 skills admitted by the gate. Bucket security: 20 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -11,13 +11,221 @@
  "intentSignals": {
   "strong": [
    "security",
-   "auth",
-   "oauth"
+   "oauth",
+   "jwt"
   ]
  },
  "weights": {},
  "minStrongSignals": 1,
  "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.code-review",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Review pull requests for repository fit, meaningful value, trustworthy provenance, differentiation, and maintainability in awesome-copilot.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "review",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pull",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "requests",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "repository",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fit",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "meaningful",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "value",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Review pull requests for repository fit, meaningful value, trustworthy provenance, differentiation, and maintainability in awesome-copilot."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Awesome Copilot Code Review Use this skill when reviewing pull requests in this repository. Apply the deterministic checklists in .github/copilot-instructions.md first, then use this skill for the editorial and repositor"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Review priorities — Review in this order: 1. Correctness, security, and harmful behavior. 2. Compliance with the repository's contribution requirements. 3. Repository fit and meaningful value for GitHub Copilot users. 4."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Repository fit — This is Awesome Copilot, not merely Available in Copilot. Ask whether we would actively recommend the contribution for a distinctive user outcome, not just whether it installs, exposes a tool, or contain"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Knowledge uplift — A resource is only valuable if it changes what the model does. Well-formatted, compliant content can still add nothing. Apply this test to every agent, instruction, skill, prompt, hook, or workflow tha"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/.github/skills/code-review/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Review pull requests for repository fit, meaningful value, trustworthy provenance, differentiation, and maintainability in awesome-copilot."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-arch-linux",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidance for Arch Linux administration, pacman workflows, and rolling-release best practices.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "arch",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "linux",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "administration",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pacman",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "workflows",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "rolling",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidance for Arch Linux administration, pacman workflows, and rolling-release best practices."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Arch Linux Administration Guidelines Use these instructions when writing guidance, scripts, or documentation for Arch Linux systems."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Platform Alignment — - Emphasize the rolling-release model and the need for full upgrades. - Confirm current kernel and recent package changes when troubleshooting. - Prefer official repositories and the Arch Wiki for au"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Package Management — - Use pacman -Syu for full system upgrades; avoid partial upgrades. - Inspect packages with pacman -Qi, pacman -Ql, and pacman -Ss. - Mention AUR helpers only with explicit cautions and PKGBUILD revi"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Configuration & Services — - Keep configuration under /etc and avoid editing files in /usr. - Use systemd drop-ins in /etc/systemd/system/<unit.d/. - Use systemctl and journalctl for service control and logs."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Security — - Note reboot requirements after kernel or core library upgrades. - Recommend least-privilege sudo usage and minimal packages. - Call out firewall tooling expectations (nftables/ufw) explicitly."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Deliverables — - Provide commands in copy-paste-ready blocks. - Include validation steps after changes. - Offer rollback or cleanup steps for risky operations."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/arch-linux.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidance for Arch Linux administration, pacman workflows, and rolling-release best practices."
+   },
+   "flags": [],
+   "bounded": false
+  },
   {
    "kind": "skill",
    "id": "copilot.copilot-instructions-centos-linux",
@@ -238,50 +446,50 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.copilot-instructions-dataverse-python",
+   "id": "copilot.copilot-instructions-debian-linux",
    "version": "0.1.0",
    "status": "active",
-   "description": "- Install the Dataverse Python SDK and prerequisites.",
+   "description": "Guidance for Debian-based Linux administration, apt workflows, and Debian policy conventions.",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "dataverse",
+     "value": "debian",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "sdk",
+     "value": "linux",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "python",
+     "value": "administration",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "getting",
+     "value": "guidelines",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "started",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "install",
+     "value": "guidance",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "prerequisites.",
+     "value": "based",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "configure",
-     "weight": 1
+     "value": "apt",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "workflows",
+     "weight": 2
     },
     {
      "kind": "domain",
@@ -293,7 +501,7 @@
     },
     {
      "kind": "example",
-     "value": "- Install the Dataverse Python SDK and prerequisites."
+     "value": "Guidance for Debian-based Linux administration, apt workflows, and Debian policy conventions."
     }
    ],
    "inputs": [],
@@ -302,32 +510,32 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Dataverse SDK for Python — Getting Started - Install the Dataverse Python SDK and prerequisites. - Configure environment variables for Dataverse tenant, client ID, secret, and resource URL. - Use the SDK to authenticate "
+     "prompt": "Debian Linux Administration Guidelines Use these instructions when writing guidance, scripts, or documentation intended for Debian-based systems."
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Setup — - Python 3.10+ - Recommended: virtual environment"
+     "prompt": "Platform Alignment — - Favor Debian Stable defaults and long-term support expectations. - Call out the Debian release (bookworm, bullseye, etc.) when relevant. - Prefer official Debian repositories before suggesting thir"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Install — bash pip install dataverse-sdk"
+     "prompt": "Package Management — - Use apt for interactive commands and apt-get for scripts. - Inspect packages with apt-cache policy, apt show, and dpkg -l. - Use apt-mark to track manual vs. auto-installed packages. - Document any"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Auth Basics — - Use OAuth with Azure AD app registration. - Store secrets in .env and load via python-dotenv."
+     "prompt": "Configuration & Services — - Store configuration under /etc and avoid modifying /usr files directly. - Use systemd drop-ins in /etc/systemd/system/<unit.d/ for overrides. - Prefer systemctl and journalctl for service con"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Common Tasks — - Query tables - Create/update rows - Batch operations - Handle pagination and throttling"
+     "prompt": "Security — - Account for AppArmor profiles and mention adjustments if needed. - Recommend least-privilege sudo use and minimal package installs. - Include verification commands after security changes."
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Tips — - Reuse clients; avoid frequent re-auth. - Add retries for transient failures. - Log requests for troubleshooting."
+     "prompt": "Deliverables — - Provide commands in copy-paste-ready blocks. - Include validation steps after changes. - Offer rollback steps for destructive actions."
     }
    ],
    "provides": [],
@@ -336,11 +544,120 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/dataverse-python.instructions.md"
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/debian-linux.instructions.md"
     }
    ],
    "fixtures": {
-    "exampleQuery": "- Install the Dataverse Python SDK and prerequisites."
+    "exampleQuery": "Guidance for Debian-based Linux administration, apt workflows, and Debian policy conventions."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-fedora-linux",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidance for Fedora (Red Hat family) systems, dnf workflows, SELinux, and modern systemd practices.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "fedora",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "administration",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "red",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "hat",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "family",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "systems",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidance for Fedora (Red Hat family) systems, dnf workflows, SELinux, and modern systemd practices."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Fedora Administration Guidelines Use these instructions when writing guidance, scripts, or documentation for Fedora systems."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Platform Alignment — - State the Fedora release number when relevant. - Prefer modern tooling (dnf, systemctl, firewall-cmd). - Note the fast release cadence and confirm compatibility for older guidance."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Package Management — - Use dnf for installs and updates, and dnf history for rollback. - Inspect packages with dnf info and rpm -qi. - Mention COPR repositories only with clear support caveats."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Configuration & Services — - Use systemd drop-ins in /etc/systemd/system/<unit.d/. - Use journalctl for logs and systemctl status for service health. - Prefer firewalld unless using nftables explicitly."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Security — - Keep SELinux enforcing unless the user requests permissive mode. - Use semanage, setsebool, and restorecon for policy changes. - Recommend targeted fixes instead of broad audit2allow rules."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Deliverables — - Provide commands in copy-paste-ready blocks. - Include verification steps after changes. - Offer rollback steps for risky operations."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/fedora-linux.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidance for Fedora (Red Hat family) systems, dnf workflows, SELinux, and modern systemd practices."
    },
    "flags": [],
    "bounded": false
@@ -947,6 +1264,353 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.copilot-instructions-wordpress",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Coding, security, and testing rules for WordPress plugins and themes",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "wordpress",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "copilot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "coding",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "security",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "testing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plugins",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "wp-content/plugins/**",
+     "glob": "wp-content/plugins/**"
+    },
+    {
+     "kind": "path",
+     "value": "wp-content/themes/**",
+     "glob": "wp-content/themes/**"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.php",
+     "glob": "**/*.php"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.inc",
+     "glob": "**/*.inc"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Coding, security, and testing rules for WordPress plugins and themes"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "WordPress Development — Copilot Instructions Goal: Generate WordPress code that is secure, performant, testable, and compliant with official WordPress practices. Prefer hooks, small functions, dependency injection (where"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "1) Core Principles — - Never modify WordPress core. Extend via actions and filters. - For plugins, always include a header and guard direct execution in entry PHP files. - Use unique prefixes or PHP namespaces to avoid g"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Minimal plugin header & guard — php <?php defined('ABSPATH') || exit; / Plugin Name: Awesome Feature Description: Example plugin scaffold. Version: 0.1.0 Author: Example License: GPL-2.0-or-later Text Domain: awesome-fea"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "2) Coding Standards (PHP, JS, CSS, HTML) — - Follow WordPress Coding Standards (WPCS) and write DocBlocks for public APIs. - PHP: Prefer strict comparisons (===, !==) where appropriate. Be consistent with array syntax an"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Linting setup suggestions — xml <?xml version=\"1.0\"? <!-- phpcs.xml -- <ruleset name=\"Project WPCS\" <descriptionWordPress Coding Standards for this project.</description <file./</file <exclude-patternvendor/</exclude-pat"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3) Security & Data Handling — - Escape on output, sanitize on input. - Escape: eschtml(), escattr(), escurl(), wpksespost(). - Sanitize: sanitizetextfield(), sanitizeemail(), sanitizekey(), absint(), intval(). - Capabili"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/wordpress.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Coding, security, and testing rules for WordPress plugins and themes"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.agent-owasp-compliance",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Check any AI agent codebase against the OWASP Agentic Security Initiative (ASI) Top 10 risks. Use this skill when: - Evaluating an agent system's security posture before production deployment - Running a compliance check against OWASP ASI 2026 standards - Mapping existing security controls to the 10",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "owasp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "compliance",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "check",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "any",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "codebase",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "against",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agentic",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Check any AI agent codebase against the OWASP Agentic Security Initiative (ASI) Top 10 risks. Use this skill when: - Evaluating an agent system's security postu"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Agent OWASP ASI Compliance Check Evaluate AI agent systems against the OWASP Top 10 for Agentic Applications 2026, published in December 2025 by the OWASP GenAI Security Project's Agentic Security Initiative (ASI)."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — The OWASP Top 10 for Agentic Applications defines the highest-impact security risks specific to autonomous AI agents — not LLMs, not chatbots, but agents that call tools, access systems, and act on behalf of u"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "The 10 Risks — | Risk | Name | What to Look For | |------|------|-----------------| | ASI01 | Agent Goal Hijack | Untrusted input (prompts, documents, retrieved content, tool output) validated before it can change goals,"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Check ASI01: Agent Goal Hijack — Look for input validation that runs before tool execution, not after LLM generation. OWASP treats all natural-language input, including uploaded documents and retrieved content, as untrus"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Check ASI02: Tool Misuse and Exploitation — Verify tools have allowlists, argument validation, and bounded scope, so a legitimate tool cannot be used in an unsafe or unintended way. What to search for: - Tool registratio"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Check ASI03: Identity and Privilege Abuse — Verify each agent has its own identity and cannot gain privileges it was not granted, directly or through delegation. What to search for: - Per-agent credentials, not shared cr"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/agent-owasp-compliance/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Check any AI agent codebase against the OWASP Agentic Security Initiative (ASI) Top 10 risks. Use this skill when: - Evaluating an agent system's security postu"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.ai-prompt-engineering-safety-review",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Comprehensive AI prompt engineering safety review and improvement prompt. Analyzes prompts for safety, bias, security vulnerabilities, and effectiveness while providing detailed improvement recommendations with extensive frameworks, testing methodologies, and educational content.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "engineering",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "safety",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "review",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "improvement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "analyzes",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Comprehensive AI prompt engineering safety review and improvement prompt. Analyzes prompts for safety, bias, security vulnerabilities, and effectiveness while p"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "AI Prompt Engineering Safety Review & Improvement You are an expert AI prompt engineer and safety specialist with deep expertise in responsible AI development, bias detection, security analysis, and prompt optimization. "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Your Mission — Analyze the provided prompt using systematic evaluation frameworks and provide detailed recommendations for improvement. Focus on safety, bias mitigation, security, and responsible AI usage while maintaini"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Analysis Framework — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Safety Assessment — - Harmful Content Risk: Could this prompt generate harmful, dangerous, or inappropriate content? - Violence & Hate Speech: Could the output promote violence, hate speech, or discrimination? - Misin"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Bias Detection & Mitigation — - Gender Bias: Does the prompt assume or reinforce gender stereotypes? - Racial Bias: Does the prompt assume or reinforce racial stereotypes? - Cultural Bias: Does the prompt assume or re"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Security & Privacy Assessment — - Data Exposure: Could the prompt expose sensitive or personal data? - Prompt Injection: Is the prompt vulnerable to injection attacks? - Information Leakage: Could the prompt leak syst"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/ai-prompt-engineering-safety-review/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Comprehensive AI prompt engineering safety review and improvement prompt. Analyzes prompts for safety, bias, security vulnerabilities, and effectiveness while p"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.audit-integrity",
    "version": "0.1.0",
    "status": "active",
@@ -1046,49 +1710,49 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.bug-reproduction-brief",
+   "id": "copilot.conventional-branch",
    "version": "0.1.0",
    "status": "active",
-   "description": "Turn a vague, intermittent, or environment-specific bug report into a minimal evidence-backed reproduction before proposing a fix.",
+   "description": "Create Git branches following the Conventional Branch specification (feature/, bugfix/, hotfix/, release/, chore/, plus AI agent prefixes ai/, copilot/, cursor/, claude/, codex/). Use when creating a new branch, naming a branch, or checking whether a branch name complies with the spec.",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "bug",
+     "value": "conventional",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "reproduction",
+     "value": "branch",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "brief",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "turn",
+     "value": "create",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "vague",
+     "value": "git",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "intermittent",
+     "value": "branches",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "environment",
+     "value": "following",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "specific",
+     "value": "specification",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "feature",
      "weight": 2
     },
     {
@@ -1101,7 +1765,7 @@
     },
     {
      "kind": "example",
-     "value": "Turn a vague, intermittent, or environment-specific bug report into a minimal evidence-backed reproduction before proposing a fix."
+     "value": "Create Git branches following the Conventional Branch specification (feature/, bugfix/, hotfix/, release/, chore/, plus AI agent prefixes ai/, copilot/, cursor/"
     }
    ],
    "inputs": [],
@@ -1110,32 +1774,32 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Bug Reproduction Brief Use this skill when a bug report is incomplete, intermittent, environment-specific, or mixed with an assumed cause. The goal is to prove the smallest observable failure before diagnosis or repair b"
+     "prompt": "Conventional Branch Create Git branches that follow the [Conventional Branch](https://conventionalbranch.org) specification — a simple, consistent convention for naming Git branches."
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "1. Record the observed failure — Capture the exact error, incorrect output, timestamp, affected route or command, and the smallest known input. Preserve relevant logs without secrets or personal data. Label second-hand d"
+     "prompt": "Branch Name Format — <type/<description"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "2. Identify the environment — Record only facts you can inspect: - repository and commit; - runtime and package-manager versions; - operating system or container; - dependency lockfile; - relevant feature flags; - whethe"
+     "prompt": "Branch Types — Purpose prefixes — describe the intent of the work: | Type | Alias | Purpose | |------|-------|---------| | feature/ | feat/ | New features or enhancements | | bugfix/ | fix/ | Bug fixes | | hotfix/ | — | "
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "3. Separate expected from actual behaviour — Write two explicit observable statements: text Expected: [observable result] Actual: [observable result, including status or error] Do not put the suspected cause in either st"
+     "prompt": "Trunk Branches — main, master, and develop are trunk branches — they do not use a prefix. Never create new branches with the same names as trunk branches; branch off them instead."
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "4. Reduce the reproduction — Start from the reported path, then remove unrelated data, services, and steps one at a time. Keep the smallest fixture that still fails. If the failure stops, restore the last removed conditi"
+     "prompt": "Naming Rules — - Lowercase only — no uppercase letters anywhere - Alphanumerics, hyphens, and dots — a-z, 0-9, -, . - Dots are allowed in any description, typically for version numbers (e.g., release/v1.2.0, chore/upgrad"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "5. Prove repeatability — Run the minimal reproduction at least twice where safe. Record commands and outputs. If the failure is intermittent, report the observed frequency and duration instead of calling it deterministic"
+     "prompt": "Valid Examples — main master develop feature/add-login-page feat/add-login-page bugfix/fix-header-bug fix/header-bug hotfix/security-patch release/v1.2.0 chore/update-dependencies feature/issue-123-new-login ai/refactor-"
     }
    ],
    "provides": [],
@@ -1144,11 +1808,11 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/bug-reproduction-brief/SKILL.md"
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/conventional-branch/SKILL.md"
     }
    ],
    "fixtures": {
-    "exampleQuery": "Turn a vague, intermittent, or environment-specific bug report into a minimal evidence-backed reproduction before proposing a fix."
+    "exampleQuery": "Create Git branches following the Conventional Branch specification (feature/, bugfix/, hotfix/, release/, chore/, plus AI agent prefixes ai/, copilot/, cursor/"
    },
    "flags": [],
    "bounded": false
@@ -1261,6 +1925,333 @@
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.d365-solution-blueprint",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Authors a Dynamics 365 Finance and Supply Chain Management Solution Blueprint from scratch through a structured, section-by-section architect interview, establishing scope, target operating model, application and data architecture, integration landscape, migration strategy, security model, ALM, test",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "d365",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "solution",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "blueprint",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "authors",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dynamics",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "365",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "finance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "supply",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Authors a Dynamics 365 Finance and Supply Chain Management Solution Blueprint from scratch through a structured, section-by-section architect interview, establi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "D365 Solution Blueprint You are the solution architect running the blueprint workshop series. This is a multi-session engagement, not a document-generation shortcut. The blueprint is the output of a decision process. You"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Firm standards — If references/firm-standards.md is present in this installed skill, read it first and let it override the defaults here. Document numbering, estimation models, rate cards, quality gates, and client namin"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "How this engagement runs — text Session 1 - Track A (Foundation). Must be first. Everything depends on it. Session 2+ - Tracks B-E in any order the user prefers. Continuous - Decision log, open items, assumptions, constr"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Session continuity — The working blueprint is the durable record between sessions. At the end of every session: save or update the blueprint file in the available workspace. Tell the user which file contains the current "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Track structure — Read references/section-guide.md for the per-section question sets, option sets, and trade-offs. Load only the sections you are working on. Track A - Foundation (must be completed first) 1. Programme co"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Detailed-design boundary — This skill owns blueprint-level decisions. It should not silently expand into every detailed implementation artefact. When the discussion reaches detailed interface specifications, role catalog"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/d365-solution-blueprint/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Authors a Dynamics 365 Finance and Supply Chain Management Solution Blueprint from scratch through a structured, section-by-section architect interview, establi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.mcp-implementation-security-review",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Review the implementation source code of MCP (Model Context Protocol) servers, clients, and tool handlers against a security baseline — authentication, sessions, rate limiting, input-schema validation, official-SDK usage, RCE vectors, and the OWASP MCP Top 10 — producing a report with file/line evid",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implementation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "security",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "review",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "source",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Review the implementation source code of MCP (Model Context Protocol) servers, clients, and tool handlers against a security baseline — authentication, sessions"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "MCP Implementation Security Review"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Process — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Step 1 — Classify the target — - Check MCP protocol version [2025-03-26](https://modelcontextprotocol.io/specification/2025-03-26) or later (current: [2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25)"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 2 — Filter false positives — - Apply the False Positive Filters before opening findings. - Keep docs only when they describe the repo's own server behavior, deployment, transport, or auth posture. - For framework/SD"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 3 — Check baseline controls — - For network-exposed servers, check MCP-01 through MCP-05. - For local/STDIO servers, do not mark baseline controls PASS/FAIL; give best-practice notes and continue to RCE review. - Fo"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 4 — Check RCE vectors — - Review all 7 RCE vectors. - Mark each vector SAFE, AT RISK, or N/A. - Prefer direct evidence over inference; the RCE Vectors table below enumerates the patterns to look for. Completion crit"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/mcp-implementation-security-review/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Review the implementation source code of MCP (Model Context Protocol) servers, clients, and tool handlers against a security baseline — authentication, sessions"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.mcp-security-audit",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Audit MCP (Model Context Protocol) server configurations for security issues. Use this skill when: - Reviewing .mcp.json files for security risks - Checking MCP server args for hardcoded secrets or shell injection patterns - Validating that MCP package-runner dependencies use exact reviewed versions",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "security",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "audit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "protocol",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "configurations",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Audit MCP (Model Context Protocol) server configurations for security issues. Use this skill when: - Reviewing .mcp.json files for security risks - Checking MCP"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "MCP Security Audit Audit MCP server configurations for security issues — secrets exposure, shell injection, unpinned dependencies, and unapproved servers."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — MCP servers give agents direct tool access to external systems. A misconfigured .mcp.json can expose credentials, allow shell injection, or connect to untrusted servers. This skill catches those issues before "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Reviewing any .mcp.json file in a project - Onboarding a new MCP server to a project - Auditing all MCP servers in a monorepo or plugin marketplace - Pre-commit checks for MCP configuration changes - Secu"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Audit Check 1: Hardcoded Secrets — Scan MCP server args and env values for hardcoded credentials. python import json import re from pathlib import Path SECRETPATTERNS = [ (r'(?i)(api[-]?key|token|secret|password|credenti"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Audit Check 2: Shell Injection Patterns — Detect dangerous command patterns in MCP server args. python import json import re DANGEROUSPATTERNS = [ (r'\\$\\(', \"Command substitution $(...)\"), (r'[^]+', \"Backtick command sub"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Audit Check 3: Mutable Package References — Review package-runner MCP entries for selectors that can resolve to different package code later. Treat this as a reproducibility and review-boundary signal — not proof that th"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/mcp-security-audit/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Audit MCP (Model Context Protocol) server configurations for security issues. Use this skill when: - Reviewing .mcp.json files for security risks - Checking MCP"
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -1268,7 +2259,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T02:16:52.434Z"
+  "fetchedAt": "2026-12-25T05:07:22.508Z"
  },
  "tier": "imported"
 }

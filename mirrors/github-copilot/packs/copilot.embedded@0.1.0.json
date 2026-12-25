@@ -2,7 +2,7 @@
  "id": "copilot.embedded",
  "name": "GitHub Copilot instructions and skills · embedded",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 399 skills admitted by the gate. Bucket embedded: 1 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 499 skills admitted by the gate. Bucket embedded: 2 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -126,6 +126,115 @@
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.markdown-to-word-mermaid",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Export Markdown containing Mermaid code fences to Word (.docx) with embedded SVG diagrams and PNG fallbacks. Use when diagram sharpness, Office-compatible labels, or page-aware placement matters. Not for Word-to-Markdown conversion, editable Office shapes, or general slide creation.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "markdown",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "word",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mermaid",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "export",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "containing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fences",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".docx",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Export Markdown containing Mermaid code fences to Word (.docx) with embedded SVG diagrams and PNG fallbacks. Use when diagram sharpness, Office-compatible label"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Markdown to Word with Mermaid Export technical documents without manually replacing Mermaid fences with screenshots. The bundled converter renders each diagram locally, embeds the SVG through Office OOXML relationships, "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use — - A design document, runbook, or report contains Mermaid code fences and must be delivered as DOCX. - Diagram labels must remain sharp when zoomed or printed. - A tall diagram needs page-aware placement rat"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Requirements and setup — - Python 3.10+ and the packages in [scripts/requirements.txt](scripts/requirements.txt). - Node.js compatible with the chosen Mermaid CLI release, plus @mermaid-js/mermaid-cli. - A local browser "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Workflow — 1. Confirm the input Markdown file, output destination, and font. If no destination is provided, use the input path with a .docx extension. 2. Check that the output does not exist. Never delete or overwrite an"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Conversion behavior — - Headings, paragraphs, emphasis, lists (preserving ordered list start numbers and separate list boundaries), blockquotes, tables, and code blocks become Word content. - Each Mermaid fence renders t"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Stop conditions and limitations — - Missing input, wrong extensions, an existing output, missing CLI, invalid Mermaid, rendering failure, or unusable SVG dimensions stop the conversion with an error. - The converter does"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/markdown-to-word-mermaid/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Export Markdown containing Mermaid code fences to Word (.docx) with embedded SVG diagrams and PNG fallbacks. Use when diagram sharpness, Office-compatible label"
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -133,7 +242,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T02:16:52.434Z"
+  "fetchedAt": "2026-12-25T05:07:22.508Z"
  },
  "tier": "imported"
 }

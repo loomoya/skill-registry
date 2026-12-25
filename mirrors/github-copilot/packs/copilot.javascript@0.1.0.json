@@ -2,7 +2,7 @@
  "id": "copilot.javascript",
  "name": "GitHub Copilot instructions and skills · javascript",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 399 skills admitted by the gate. Bucket javascript: 10 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 499 skills admitted by the gate. Bucket javascript: 17 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -242,6 +242,234 @@
    ],
    "fixtures": {
     "exampleQuery": "This file provides guidance on building Node.js/TypeScript applications using the Microsoft Copilot SDK."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-no-heredoc",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Prevents terminal heredoc file corruption in VS Code Copilot by enforcing use of file editing tools instead of shell redirections",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "mandatory",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "operation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "override",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prevents",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "terminal",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "heredoc",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "corruption",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Prevents terminal heredoc file corruption in VS Code Copilot by enforcing use of file editing tools instead of shell redirections"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "MANDATORY: File Operation Override This instruction applies to ALL agents and ALL file operations. It takes precedence over any other learned behavior."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "The Problem — Terminal heredoc operations are BROKEN in VS Code's Copilot integration. They cause: - File corruption from tab characters triggering shell completion - Mangled content from quote/backtick escaping failures"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "The Rule — BEFORE writing ANY terminal command that creates or modifies a file, STOP. Ask yourself: \"Am I about to use cat, echo, printf, tee, or / to write content to a file?\" If YES → DO NOT EXECUTE. Use file editing t"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Forbidden Patterns — bash ALL OF THESE CORRUPT FILES - NEVER USE THEM cat file << EOF cat file << 'EOF' cat file <<EOF cat file <<'EOF' cat file <<-EOF cat file << EOF echo \"multi line\" file printf '%s\\n' \"line1\" \"line2\""
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Required Approach — Instead of terminal commands for file content: - New files → Use the file creation/editing tool provided by your environment - Modify files → Use the file editing tool provided by your environment - D"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Terminal IS Allowed For — - npm install, pip install, cargo add (package management) - npm run build, make, cargo build (builds) - npm test, pytest, go test (testing) - git add, git commit, git push (version control) - n"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/no-heredoc.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Prevents terminal heredoc file corruption in VS Code Copilot by enforcing use of file editing tools instead of shell redirections"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-nodejs-javascript-vitest",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidelines for writing Node.js and JavaScript code with Vitest testing",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "writing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "node.js",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "javascript",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "vitest",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "testing",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.js",
+     "glob": "**/*.js"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.mjs",
+     "glob": "**/*.mjs"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.cjs",
+     "glob": "**/*.cjs"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidelines for writing Node.js and JavaScript code with Vitest testing"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Code Generation Guidelines"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Coding standards — - Use JavaScript with ES2022 features and Node.js (20+) ESM modules - Use Node.js built-in modules and avoid external dependencies where possible - Ask the user if you require any additional dependenci"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Testing — - Use Vitest for testing - Write tests for all new features and bug fixes - Ensure tests cover edge cases and error handling - NEVER change the original code to make it easier to test, instead, write tests that"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Documentation — - When adding new features or making significant changes, update the README.md file where necessary"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "User interactions — - Ask questions if you are unsure about the implementation details, design choices, or need clarification on the requirements - Always answer in the same language as the question, but use english for "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/nodejs-javascript-vitest.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidelines for writing Node.js and JavaScript code with Vitest testing"
    },
    "flags": [],
    "bounded": true
@@ -699,6 +927,115 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.autoresearch",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Autonomous iterative experimentation loop for any programming task. Guides the user through defining goals, measurable metrics, and scope constraints, then runs an autonomous loop of code changes, testing, measuring, and keeping/discarding results. Inspired by Karpathy''s autoresearch. USE FOR: auto",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "autoresearch",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "autonomous",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "iterative",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "experimentation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "loop",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "any",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "programming",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "task.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Autonomous iterative experimentation loop for any programming task. Guides the user through defining goals, measurable metrics, and scope constraints, then runs"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Autoresearch: Autonomous Iterative Experimentation An autonomous experimentation loop for any programming task. You define the goal and how to measure it; the agent iterates autonomously -- modifying code, running experi"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Agent Behavior Rules — 1. DO guide the user through the Setup phase interactively before starting the loop. 2. DO establish a baseline measurement before making any changes. 3. DO commit every experiment attempt before r"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Phase 1: Setup (Interactive) — Before any experimentation begins, work with the user to establish these parameters. Ask the user directly for each item. Do not assume or skip any."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1.1 Define the Goal — Ask the user: What are you trying to improve or optimize? Examples: execution time, memory usage, binary size, test pass rate, code coverage, API response latency, throughput, error rate, benchmark "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1.2 Define the Metric — Ask the user: How do we measure success? What exact command produces the metric? I need: 1. The command to run (e.g., dotnet test, npm run benchmark, time ./build.sh, pytest --tb=short) 2. How to "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "1.3 Define the Scope — Ask the user: Which files or directories am I allowed to modify? And which files are OFF LIMITS (read-only)? Record: - INSCOPEFILES: files/dirs the agent may edit - OUTOFSCOPEFILES: files/dirs that"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/autoresearch/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Autonomous iterative experimentation loop for any programming task. Guides the user through defining goals, measurable metrics, and scope constraints, then runs"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.batch-script-progress",
    "version": "0.1.0",
    "status": "active",
@@ -906,6 +1243,115 @@
    ],
    "fixtures": {
     "exampleQuery": "Use this skill to create CodeTour .tour files — persona-targeted, step-by-step walkthroughs that link to real files and line numbers. Trigger for: \"create a tou"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-sdk",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build agentic applications with the Microsoft Copilot SDK, transitioning from GitHub Copilot SDK. Use when embedding AI agents in apps, creating custom tools, implementing streaming responses, managing sessions, connecting to MCP servers, or creating custom agents. Triggers on Copilot SDK, Microsoft",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "copilot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sdk",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agentic",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "microsoft",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "transitioning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build agentic applications with the Microsoft Copilot SDK, transitioning from GitHub Copilot SDK. Use when embedding AI agents in apps, creating custom tools, i"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Microsoft Copilot SDK Embed Copilot's agentic workflows in any application using Python, TypeScript, Go, or .NET."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — The Microsoft Copilot SDK is transitioning from the GitHub Copilot SDK. It is becoming the programmable interface for the Microsoft Copilot harness, the shared agent foundation used across Microsoft and GitHub"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Prerequisites — 1. GitHub Copilot access and an authenticated environment 2. Language runtime: Node.js ^20.19.0 or =22.12.0, Python 3.11+, Go 1.24+, or a .NET Standard 2.0-compatible implementation 3. Go: GitHub Copilot "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Node.js/TypeScript — bash mkdir copilot-demo && cd copilot-demo npm init -y --init-type module npm install @github/copilot-sdk tsx"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Python — bash pip install github-copilot-sdk Optional: pre-download the bundled runtime instead of downloading it on first use python -m copilot download-runtime Published Python wheels include a pinned runtime version. "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/copilot-sdk/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build agentic applications with the Microsoft Copilot SDK, transitioning from GitHub Copilot SDK. Use when embedding AI agents in apps, creating custom tools, i"
    },
    "flags": [],
    "bounded": false
@@ -1127,6 +1573,323 @@
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.flowstudio-power-automate-mcp",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Foundation skill for Power Automate via FlowStudio MCP — auth setup, the reusable MCP helper (Python + Node.js), tool discovery via `list_skills` / `tool_search`, and oversized-response handling. Load this skill first when connecting an agent to Power Automate. For specialized workflows, load `flows",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "flowstudio",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "power",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "automate",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "foundation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "via",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "auth",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Foundation skill for Power Automate via FlowStudio MCP — auth setup, the reusable MCP helper (Python + Node.js), tool discovery via `list_skills` / `tool_search"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Power Automate via FlowStudio MCP — Foundation This skill is the plumbing layer. It gives an AI agent a reliable way to talk to a FlowStudio MCP server, discover what tools are available, and handle the responses cleanly"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Which Skill to Use When — Skills are organized by use-case intent, not by which tools they call. Multiple skills reuse the same underlying tools — pick by what the user is trying to accomplish. | The user wants to… | Loa"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Source of Truth — | Priority | Source | Covers | |----------|--------|--------| | 1 | Real API response | Always trust what the server actually returns | | 2 | toolsearch (listskills gives bundle names only) | Authoritat"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "How Agents Discover Tools — The FlowStudio MCP server (v1.1.5+) exposes two non-billable meta-tools that let an agent load only the tools relevant to the current task. Use these in preference to tools/list (which loads a"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/flowstudio-power-automate-mcp/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Foundation skill for Power Automate via FlowStudio MCP — auth setup, the reusable MCP helper (Python + Node.js), tool discovery via `list_skills` / `tool_search"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.game-engine",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert skill for building web-based game engines and games using HTML5, Canvas, WebGL, and JavaScript. Use when asked to create games, build game engines, implement game physics, handle collision detection, set up game loops, manage sprites, add game controls, or work with 2D/3D rendering. Covers te",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "game",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "engine",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "based",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "engines",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert skill for building web-based game engines and games using HTML5, Canvas, WebGL, and JavaScript. Use when asked to create games, build game engines, imple"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Game Engine Skill Build web-based games and game engines using HTML5 Canvas, WebGL, and JavaScript. This skill includes starter templates, reference documentation, and step-by-step workflows for 2D and 3D game developmen"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building a game engine or game from scratch using web technologies - Implementing game loops, physics, collision detection, or rendering - Working with HTML5 Canvas, WebGL, or SVG for game grap"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Prerequisites — - Basic knowledge of HTML, CSS, and JavaScript - A modern web browser with Canvas/WebGL support - A text editor or IDE - Optional: Node.js for build tooling and local development servers"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core Concepts — The following concepts form the foundation of every web-based game engine."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Game Loop — Every game engine revolves around the game loop -- a continuous cycle of: 1. Process Input - Read keyboard, mouse, touch, or gamepad input 2. Update State - Update game object positions, physics, AI, and logi"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Rendering — - Canvas 2D - Best for 2D games, sprite-based rendering, and tilemaps - WebGL - Hardware-accelerated 3D and advanced 2D rendering - SVG - Vector-based graphics, good for UI elements - CSS - Useful for DOM-bas"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/game-engine/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert skill for building web-based game engines and games using HTML5, Canvas, WebGL, and JavaScript. Use when asked to create games, build game engines, imple"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.md-to-docx",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Convert Markdown files to professionally formatted Word (.docx) documents with embedded PNG images — pure JavaScript, no external tools required",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "docx",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "convert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "markdown",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "files",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "professionally",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "formatted",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "word",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".docx",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Convert Markdown files to professionally formatted Word (.docx) documents with embedded PNG images — pure JavaScript, no external tools required"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Markdown to Word (.docx) Skill Convert Markdown (.md) files into professionally formatted Word (.docx) documents with embedded PNG images. Uses pure JavaScript via the docx and marked npm packages — no Pandoc, LibreOffic"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "How to Convert — bash Install dependencies (one-time, from the scripts folder) cd skills/md-to-docx/scripts && npm install Convert (run from workspace root) node skills/md-to-docx/scripts/md-to-docx.mjs <input.md [output"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Skill Folder Contents — | File | Purpose | |------|---------| | SKILL.md | This instruction file | | scripts/md-to-docx.mjs | Node.js Markdown-to-Word converter | | scripts/package.json | Dependencies (docx, marked) |"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Prerequisites — | Requirement | Version | Notes | |-------------|---------|-------| | Node.js | 18+ | Required runtime | | docx | 9+ | Pure JS Word document generator | | marked | 15+ | Markdown parser | No native binari"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Features — The converter: - Extracts YAML front-matter — uses title, date, version, audience for the title page - Generates a title page — with project name, subtitle, date, version, and audience - Generates a table of c"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Image Embedding — The converter automatically embeds PNG images referenced in the Markdown: markdown ![High-Level Architecture](diagrams/high-level-architecture.drawio.png) The image path is resolved relative to the inpu"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/md-to-docx/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Convert Markdown files to professionally formatted Word (.docx) documents with embedded PNG images — pure JavaScript, no external tools required"
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -1134,7 +1897,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T02:16:52.434Z"
+  "fetchedAt": "2026-12-25T05:07:22.508Z"
  },
  "tier": "imported"
 }
