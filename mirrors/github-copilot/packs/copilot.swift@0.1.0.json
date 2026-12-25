@@ -2,7 +2,7 @@
  "id": "copilot.swift",
  "name": "GitHub Copilot instructions and skills · swift",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 499 skills admitted by the gate. Bucket swift: 8 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket swift: 13 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -104,27 +104,103 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Server Setup — Create an MCP server using the Server class with capabilities: swift import MCP let server = Server( name: \"MyServer\", version: \"1.0.0\", capabilities: .init( prompts: .init(listChanged: true), resources: ."
+     "prompt": "Server Setup — Create an MCP server using the Server class with capabilities: swift import MCP let server = Server( name: \"MyServer\", version: \"1.0.0\", capabilities: .init( prompts: .init(listChanged: true), resources: .init(subscribe: true, listChanged: true), tools: .init(listChanged: true) ) )"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Adding Tools — Use withMethodHandler to register tool handlers: swift // Register tool list handler await server.withMethodHandler(ListTools.self) { in let tools = [ Tool( name: \"search\", description: \"Search for informa"
+     "prompt": "Adding Tools — Use withMethodHandler to register tool handlers: swift // Register tool list handler await server.withMethodHandler(ListTools.self) { in let tools = [ Tool( name: \"search\", description: \"Search for information\", inputSchema: .object([ \"properties\": .object([ \"query\": .string(\"Search query\"), \"limit\": .number(\"Maximum results\") ]), \"required\": .array([.string(\"query\")]) ]) ) ] return"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Adding Resources — Implement resource handlers for data access: swift // Register resource list handler await server.withMethodHandler(ListResources.self) { params in let resources = [ Resource( name: \"Data File\", uri: \""
+     "prompt": "Adding Resources — Implement resource handlers for data access: swift // Register resource list handler await server.withMethodHandler(ListResources.self) { params in let resources = [ Resource( name: \"Data File\", uri: \"resource://data/example.txt\", description: \"Example data file\", mimeType: \"text/plain\" ) ] return .init(resources: resources, nextCursor: nil) } // Register resource read handler a"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Adding Prompts — Implement prompt handlers for templated conversations: swift // Register prompt list handler await server.withMethodHandler(ListPrompts.self) { params in let prompts = [ Prompt( name: \"analyze\", descript"
+     "prompt": "Adding Prompts — Implement prompt handlers for templated conversations: swift // Register prompt list handler await server.withMethodHandler(ListPrompts.self) { params in let prompts = [ Prompt( name: \"analyze\", description: \"Analyze a topic\", arguments: [ .init(name: \"topic\", description: \"Topic to analyze\", required: true), .init(name: \"depth\", description: \"Analysis depth\", required: false) ] )"
     },
     {
      "id": "note-6",
      "type": "human",
      "prompt": "Transport Configuration — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Stdio Transport — For local subprocess communication: swift import MCP import Logging let logger = Logger(label: \"com.example.mcp-server\") let transport = StdioTransport(logger: logger) try await server.start(transport: transport)"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "HTTP Transport (Client Side) — For remote server connections: swift let transport = HTTPClientTransport( endpoint: URL(string: \"http://localhost:8080\")!, streaming: true // Enable Server-Sent Events ) try await client.connect(transport: transport)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Concurrency and Actors — The server is an actor, ensuring thread-safe access: swift actor ServerState { private var subscriptions: Set<String = [] private var cache: [String: Any] = [:] func addSubscription( uri: String) { subscriptions.insert(uri) } func getSubscriptions() - Set<String { return subscriptions } } let state = ServerState() await server.withMethodHandler(ResourceSubscribe.self) { pa"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Error Handling — Use Swift's error handling with MCPError: swift await server.withMethodHandler(CallTool.self) { params in do { guard let query = params.arguments?[\"query\"]?.stringValue else { throw MCPError.invalidParams(\"Missing query parameter\") } let result = try performOperation(query: query) return .init( content: [.text(result)], isError: false ) } catch let error as MCPError { return .init"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "JSON Schema with Value Type — Use the Value type for JSON schemas: swift let schema = Value.object([ \"type\": .string(\"object\"), \"properties\": .object([ \"name\": .object([ \"type\": .string(\"string\"), \"description\": .string(\"User's name\") ]), \"age\": .object([ \"type\": .string(\"integer\"), \"minimum\": .number(0), \"maximum\": .number(150) ]), \"email\": .object([ \"type\": .string(\"string\"), \"format\": .string(\""
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Swift Package Manager Setup — Create your Package.swift: swift // swift-tools-version: 6.0 import PackageDescription let package = Package( name: \"MyMCPServer\", platforms: [ .macOS(.v13), .iOS(.v16) ], dependencies: [ .package( url: \"https://github.com/modelcontextprotocol/swift-sdk.git\", from: \"0.10.0\" ), .package( url: \"https://github.com/apple/swift-log.git\", from: \"1.5.0\" ) ], targets: [ .exec"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Graceful Shutdown with ServiceLifecycle — Use Swift Service Lifecycle for proper shutdown: swift import MCP import ServiceLifecycle import Logging struct MCPService: Service { let server: Server let transport: Transport func run() async throws { try await server.start(transport: transport) try await Task.sleep(for: .days(365 100)) } func shutdown() async throws { await server.stop() } } let logger"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Async/Await Patterns — All server operations use Swift concurrency: swift await server.withMethodHandler(CallTool.self) { params in async let result1 = fetchData1() async let result2 = fetchData2() let combined = await \"\\(result1) and \\(result2)\" return .init( content: [.text(combined)], isError: false ) }"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Logging — Use swift-log for structured logging: swift import Logging let logger = Logger(label: \"com.example.mcp-server\") await server.withMethodHandler(CallTool.self) { params in logger.info(\"Tool called\", metadata: [ \"name\": .string(params.name), \"args\": .string(\"\\(params.arguments ?? [:])\") ]) // Process tool call logger.debug(\"Tool completed successfully\") return .init(content: [.text(\"Result\""
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Testing — Test your server with async/await: swift import XCTest @testable import MyMCPServer final class ServerTests: XCTestCase { func testToolCall() async throws { let server = createTestServer() // Test tool call logic let params = CallTool.Params( name: \"search\", arguments: [\"query\": .string(\"test\")] ) // Verify behavior XCTAssertNoThrow(try await processToolCall(params)) } }"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Initialize Hook — Validate client connections with an initialize hook: swift try await server.start(transport: transport) { clientInfo, clientCapabilities in // Validate client guard clientInfo.name != \"BlockedClient\" else { throw MCPError.invalidRequest(\"Client not allowed\") } // Check capabilities if clientCapabilities.sampling == nil { logger.warning(\"Client doesn't support sampling\") } logger."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Common Patterns — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Content Types — Handle different content types: swift return .init( content: [ .text(\"Plain text response\"), .image(imageData, mimeType: \"image/png\", metadata: [ \"width\": 1024, \"height\": 768 ]), .resource( uri: \"resource://data\", mimeType: \"application/json\", text: jsonString ) ], isError: false )"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Strict Configuration — Use strict mode to fail fast on missing capabilities: swift let client = Client( name: \"StrictClient\", version: \"1.0.0\", configuration: .strict ) // Will throw immediately if capability not available try await client.listTools()"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 1 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -213,7 +289,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Swift coding rules <!-- BEGIN GENERATED RULES: edit rules/rules.md, then run scripts/sync-rules.sh -- - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unchecked Sendable, nonisolat"
+     "prompt": "Swift coding rules <!-- BEGIN GENERATED RULES: edit rules/rules.md, then run scripts/sync-rules.sh -- - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unchecked Sendable, nonisolated(unsafe), @preconcurrency, try!, as! or lint suppression goes in only as a last resort, with the user's OK and a comment at that line saying why it is safe, and the report explai"
     }
    ],
    "provides": [],
@@ -302,17 +378,17 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | VoiceOver, Dynamic Type, reduce motion, String Catalogs, formatting | [references/accessibility-l"
+     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | VoiceOver, Dynamic Type, reduce motion, String Catalogs, formatting | [references/accessibility-localization.md](references/accessibility-localization.md) | <!-- rules: SwiftUI | Accessibility, localization and security -- <!-- BEGIN GENERATED: edit rules/rules.md or rules/wor"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on "
+     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on a toolchain that has them. Always check the project's deployment target and language mode before using new APIs."
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECO"
+     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECONCURRENCY, SWIFTSTRICTCONCURRENCY, .defaultIsolation(MainActor.self), upcoming feature flags. With a terminal, read them instead of guessing: xcodebuild -list, then xcodebuild -sho"
     },
     {
      "id": "note-5",
@@ -322,7 +398,37 @@
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unch"
+     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unchecked Sendable, nonisolated(unsafe), @preconcurrency, try!, as! or lint suppression goes in only as a last resort, with the user's OK and a comment at that line saying why it is sa"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "SwiftUI — - @Observable for reference-type state. No new ObservableObject/@Published/@StateObject unless the deployment target is below iOS 17. - Own reference state with @State, pass it down as a plain let/var or via .environment(:), read shared objects with @Environment(Type.self), and use @Bindable for bindings into it. - Split large bodies into separate View structs with narrow inputs, not com"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Accessibility, localization and security — - Label every interactive element whose content isn't text. Hide decorative images. Support Dynamic Type at accessibility sizes; no hard-coded body font sizes. - User-facing strings go through LocalizedStringKey / String Catalogs. Format numbers and dates with FormatStyle, e.g. Text(value, format:). - Secrets go in the Keychain only. No ATS exceptions. - "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Before you hand back — When you can run commands (Claude Code, Copilot CLI, VS Code agent mode, Copilot cloud agent): 1. Build the smallest target covering the change. Package: swift build. App: xcodebuild build -scheme <Scheme -destination 'generic/platform=iOS Simulator' CODESIGNINGALLOWED=NO. 2. Run the tests that cover it. Package: swift test --filter <SuiteOrTest. App: xcodebuild test -scheme"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "How to respond — - Lead with the answer or the code; keep explanations short. - Show complete snippets with imports. Mark the minimum OS for anything newer than the project's target. - Change only what the task requires. Mention other problems, including soft-deprecated APIs, instead of silently rewriting them. - For real tradeoffs (say @Query in a view vs ResultsObserver in a store), give the rec"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Other iOS Swift Master skills — When the task reaches into another area, load that skill too: - swift-language: the Swift language guide and reference, generics, ownership, macros, C++ interop - swift-concurrency: async/await, actors, Sendable, isolation, tasks, cancellation - swiftui: SwiftUI state and data flow, layout, navigation, identity and performance - swiftdata: models, queries, migration"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Primary sources — - The Swift Programming Language: https://docs.swift.org/latest/documentation/the-swift-programming-language/ - Swift standard library and toolchain docs: https://docs.swift.org/latest/documentation/ - Swift Evolution dashboard: https://www.swift.org/swift-evolution/ - SwiftUI: https://developer.apple.com/documentation/swiftui - SwiftData: https://developer.apple.com/documentatio"
     }
    ],
    "provides": [],
@@ -406,22 +512,22 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "iOS app architecture Structuring an app so it stays testable and secure: modules, dependencies, networking, credentials, privacy and enterprise iPad needs. One of the iOS Swift Master skills; the list at the end says whi"
+     "prompt": "iOS app architecture Structuring an app so it stays testable and secure: modules, dependencies, networking, credentials, privacy and enterprise iPad needs. One of the iOS Swift Master skills; the list at the end says which skill covers what."
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | Architecture, SPM modules, dependency injection, error strategy, logging | [references/app-archit"
+     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | Architecture, SPM modules, dependency injection, error strategy, logging | [references/app-architecture.md](references/app-architecture.md) | | URLSession, Codable, auth, Keychain, ATS, privacy manifests, data protection | [references/networking-security-privacy.md](references"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on "
+     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on a toolchain that has them. Always check the project's deployment target and language mode before using new APIs."
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECO"
+     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECONCURRENCY, SWIFTSTRICTCONCURRENCY, .defaultIsolation(MainActor.self), upcoming feature flags. With a terminal, read them instead of guessing: xcodebuild -list, then xcodebuild -sho"
     },
     {
      "id": "note-5",
@@ -431,7 +537,42 @@
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unch"
+     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unchecked Sendable, nonisolated(unsafe), @preconcurrency, try!, as! or lint suppression goes in only as a last resort, with the user's OK and a comment at that line saying why it is sa"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Language and correctness — - No force unwraps (!), try! or as! in production paths. A force unwrap needs a comment proving the invariant; a new try! or as! outside tests and previews follows the silencer rule. - Prefer value types (struct, enum). Use final class for reference semantics, identity or Observation, and actor for shared mutable state across isolation domains. - Model states with enums "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Concurrency (Swift 6 language mode) — - Swift 6 language mode, complete concurrency checking. Check the deployment target, default actor isolation and approachable concurrency settings before adding annotations. - UI code and view models/stores are @MainActor. New projects may already default to MainActor isolation; don't add redundant annotations. - No DispatchQueue, DispatchGroup, OperationQueue"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Accessibility, localization and security — - Label every interactive element whose content isn't text. Hide decorative images. Support Dynamic Type at accessibility sizes; no hard-coded body font sizes. - User-facing strings go through LocalizedStringKey / String Catalogs. Format numbers and dates with FormatStyle, e.g. Text(value, format:). - Secrets go in the Keychain only. No ATS exceptions. - "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Before you hand back — When you can run commands (Claude Code, Copilot CLI, VS Code agent mode, Copilot cloud agent): 1. Build the smallest target covering the change. Package: swift build. App: xcodebuild build -scheme <Scheme -destination 'generic/platform=iOS Simulator' CODESIGNINGALLOWED=NO. 2. Run the tests that cover it. Package: swift test --filter <SuiteOrTest. App: xcodebuild test -scheme"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "How to respond — - Lead with the answer or the code; keep explanations short. - Show complete snippets with imports. Mark the minimum OS for anything newer than the project's target. - Change only what the task requires. Mention other problems, including soft-deprecated APIs, instead of silently rewriting them. - For real tradeoffs (say @Query in a view vs ResultsObserver in a store), give the rec"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Other iOS Swift Master skills — When the task reaches into another area, load that skill too: - swift-language: the Swift language guide and reference, generics, ownership, macros, C++ interop - swift-concurrency: async/await, actors, Sendable, isolation, tasks, cancellation - swiftui: SwiftUI state and data flow, layout, navigation, identity and performance - swiftdata: models, queries, migration"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Primary sources — - The Swift Programming Language: https://docs.swift.org/latest/documentation/the-swift-programming-language/ - Swift standard library and toolchain docs: https://docs.swift.org/latest/documentation/ - Swift Evolution dashboard: https://www.swift.org/swift-evolution/ - SwiftUI: https://developer.apple.com/documentation/swiftui - SwiftData: https://developer.apple.com/documentatio"
     }
    ],
    "provides": [],
@@ -515,22 +656,22 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "iOS platform features Connecting an app to the system: UIKit interop, background work, widgets, App Intents, in-app purchases and visionOS. One of the iOS Swift Master skills; the list at the end says which skill covers "
+     "prompt": "iOS platform features Connecting an app to the system: UIKit interop, background work, widgets, App Intents, in-app purchases and visionOS. One of the iOS Swift Master skills; the list at the end says which skill covers what."
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | UIKit/AppKit interop, app lifecycle, scenes, background work, notifications, widgets, App Intents"
+     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | UIKit/AppKit interop, app lifecycle, scenes, background work, notifications, widgets, App Intents, Foundation Models | [references/platform-integration.md](references/platform-integration.md) | | StoreKit 2: purchases, subscriptions, Transaction, entitlements, store views, off"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on "
+     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on a toolchain that has them. Always check the project's deployment target and language mode before using new APIs."
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECO"
+     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECONCURRENCY, SWIFTSTRICTCONCURRENCY, .defaultIsolation(MainActor.self), upcoming feature flags. With a terminal, read them instead of guessing: xcodebuild -list, then xcodebuild -sho"
     },
     {
      "id": "note-5",
@@ -540,7 +681,37 @@
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unch"
+     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unchecked Sendable, nonisolated(unsafe), @preconcurrency, try!, as! or lint suppression goes in only as a last resort, with the user's OK and a comment at that line saying why it is sa"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Concurrency (Swift 6 language mode) — - Swift 6 language mode, complete concurrency checking. Check the deployment target, default actor isolation and approachable concurrency settings before adding annotations. - UI code and view models/stores are @MainActor. New projects may already default to MainActor isolation; don't add redundant annotations. - No DispatchQueue, DispatchGroup, OperationQueue"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "SwiftUI — - @Observable for reference-type state. No new ObservableObject/@Published/@StateObject unless the deployment target is below iOS 17. - Own reference state with @State, pass it down as a plain let/var or via .environment(:), read shared objects with @Environment(Type.self), and use @Bindable for bindings into it. - Split large bodies into separate View structs with narrow inputs, not com"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Before you hand back — When you can run commands (Claude Code, Copilot CLI, VS Code agent mode, Copilot cloud agent): 1. Build the smallest target covering the change. Package: swift build. App: xcodebuild build -scheme <Scheme -destination 'generic/platform=iOS Simulator' CODESIGNINGALLOWED=NO. 2. Run the tests that cover it. Package: swift test --filter <SuiteOrTest. App: xcodebuild test -scheme"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "How to respond — - Lead with the answer or the code; keep explanations short. - Show complete snippets with imports. Mark the minimum OS for anything newer than the project's target. - Change only what the task requires. Mention other problems, including soft-deprecated APIs, instead of silently rewriting them. - For real tradeoffs (say @Query in a view vs ResultsObserver in a store), give the rec"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Other iOS Swift Master skills — When the task reaches into another area, load that skill too: - swift-language: the Swift language guide and reference, generics, ownership, macros, C++ interop - swift-concurrency: async/await, actors, Sendable, isolation, tasks, cancellation - swiftui: SwiftUI state and data flow, layout, navigation, identity and performance - swiftdata: models, queries, migration"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Primary sources — - The Swift Programming Language: https://docs.swift.org/latest/documentation/the-swift-programming-language/ - Swift standard library and toolchain docs: https://docs.swift.org/latest/documentation/ - Swift Evolution dashboard: https://www.swift.org/swift-evolution/ - SwiftUI: https://developer.apple.com/documentation/swiftui - SwiftData: https://developer.apple.com/documentatio"
     }
    ],
    "provides": [],
@@ -629,17 +800,17 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | Swift Testing, XCTest, UI tests, mocking, testing SwiftData and concurrency | [references/testing"
+     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | Swift Testing, XCTest, UI tests, mocking, testing SwiftData and concurrency | [references/testing.md](references/testing.md) | | Crashes, hangs, leaks, Instruments, build times, debugging | [references/performance-debugging.md](references/performance-debugging.md) | | Xcode Cl"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on "
+     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on a toolchain that has them. Always check the project's deployment target and language mode before using new APIs."
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECO"
+     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECONCURRENCY, SWIFTSTRICTCONCURRENCY, .defaultIsolation(MainActor.self), upcoming feature flags. With a terminal, read them instead of guessing: xcodebuild -list, then xcodebuild -sho"
     },
     {
      "id": "note-5",
@@ -649,7 +820,57 @@
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unch"
+     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unchecked Sendable, nonisolated(unsafe), @preconcurrency, try!, as! or lint suppression goes in only as a last resort, with the user's OK and a comment at that line saying why it is sa"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Language and correctness — - No force unwraps (!), try! or as! in production paths. A force unwrap needs a comment proving the invariant; a new try! or as! outside tests and previews follows the silencer rule. - Prefer value types (struct, enum). Use final class for reference semantics, identity or Observation, and actor for shared mutable state across isolation domains. - Model states with enums "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Concurrency (Swift 6 language mode) — - Swift 6 language mode, complete concurrency checking. Check the deployment target, default actor isolation and approachable concurrency settings before adding annotations. - UI code and view models/stores are @MainActor. New projects may already default to MainActor isolation; don't add redundant annotations. - No DispatchQueue, DispatchGroup, OperationQueue"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "SwiftUI — - @Observable for reference-type state. No new ObservableObject/@Published/@StateObject unless the deployment target is below iOS 17. - Own reference state with @State, pass it down as a plain let/var or via .environment(:), read shared objects with @Environment(Type.self), and use @Bindable for bindings into it. - Split large bodies into separate View structs with narrow inputs, not com"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "SwiftData — - @Query inside views, ResultsObserver (iOS 27+) for query-driven state outside views, @ModelActor for background writes. - Every schema change on a shipped app goes through VersionedSchema + SchemaMigrationPlan. - CloudKit-synced models: no @Attribute(.unique), every property optional or defaulted, relationships optional. - @Attribute(.codable) is an escape hatch for types you don't o"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Accessibility, localization and security — - Label every interactive element whose content isn't text. Hide decorative images. Support Dynamic Type at accessibility sizes; no hard-coded body font sizes. - User-facing strings go through LocalizedStringKey / String Catalogs. Format numbers and dates with FormatStyle, e.g. Text(value, format:). - Secrets go in the Keychain only. No ATS exceptions. - "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Testing — - New tests use Swift Testing (import Testing, @Test, expect, require, @Suite). From Xcode 27.3 UI tests can too, with XCUIAutomation; keep XCTest for performance tests and UI tests on earlier Xcode. - Test logic without SwiftUI. SwiftData tests use ModelConfiguration(isStoredInMemoryOnly: true). Inject clocks; no sleeps."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Before you hand back — When you can run commands (Claude Code, Copilot CLI, VS Code agent mode, Copilot cloud agent): 1. Build the smallest target covering the change. Package: swift build. App: xcodebuild build -scheme <Scheme -destination 'generic/platform=iOS Simulator' CODESIGNINGALLOWED=NO. 2. Run the tests that cover it. Package: swift test --filter <SuiteOrTest. App: xcodebuild test -scheme"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "How to respond — - Lead with the answer or the code; keep explanations short. - Show complete snippets with imports. Mark the minimum OS for anything newer than the project's target. - Change only what the task requires. Mention other problems, including soft-deprecated APIs, instead of silently rewriting them. - For real tradeoffs (say @Query in a view vs ResultsObserver in a store), give the rec"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Other iOS Swift Master skills — When the task reaches into another area, load that skill too: - swift-language: the Swift language guide and reference, generics, ownership, macros, C++ interop - swift-concurrency: async/await, actors, Sendable, isolation, tasks, cancellation - swiftui: SwiftUI state and data flow, layout, navigation, identity and performance - swiftdata: models, queries, migration"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Primary sources — - The Swift Programming Language: https://docs.swift.org/latest/documentation/the-swift-programming-language/ - Swift standard library and toolchain docs: https://docs.swift.org/latest/documentation/ - Swift Evolution dashboard: https://www.swift.org/swift-evolution/ - SwiftUI: https://developer.apple.com/documentation/swiftui - SwiftData: https://developer.apple.com/documentatio"
     }
    ],
    "provides": [],
@@ -733,22 +954,22 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "iOS and Swift version upgrades Adopting new Swift and SDK releases: what changed, what breaks after an Xcode upgrade, and how to use new APIs without dropping older OS versions. One of the iOS Swift Master skills; the li"
+     "prompt": "iOS and Swift version upgrades Adopting new Swift and SDK releases: what changed, what breaks after an Xcode upgrade, and how to use new APIs without dropping older OS versions. One of the iOS Swift Master skills; the list at the end says which skill covers what."
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | Swift 6.0 to 6.4 changes, 6.5 preview, migration, upcoming features | [references/swift-whats-new"
+     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | Swift 6.0 to 6.4 changes, 6.5 preview, migration, upcoming features | [references/swift-whats-new-6x.md](references/swift-whats-new-6x.md) | | Liquid Glass and 2027 SwiftUI: @State macro, ContentBuilder, reordering, swipe actions, toolbar overflow, Document API, AsyncImage cac"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on "
+     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on a toolchain that has them. Always check the project's deployment target and language mode before using new APIs."
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECO"
+     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECONCURRENCY, SWIFTSTRICTCONCURRENCY, .defaultIsolation(MainActor.self), upcoming feature flags. With a terminal, read them instead of guessing: xcodebuild -list, then xcodebuild -sho"
     },
     {
      "id": "note-5",
@@ -758,7 +979,57 @@
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unch"
+     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unchecked Sendable, nonisolated(unsafe), @preconcurrency, try!, as! or lint suppression goes in only as a last resort, with the user's OK and a comment at that line saying why it is sa"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Language and correctness — - No force unwraps (!), try! or as! in production paths. A force unwrap needs a comment proving the invariant; a new try! or as! outside tests and previews follows the silencer rule. - Prefer value types (struct, enum). Use final class for reference semantics, identity or Observation, and actor for shared mutable state across isolation domains. - Model states with enums "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Concurrency (Swift 6 language mode) — - Swift 6 language mode, complete concurrency checking. Check the deployment target, default actor isolation and approachable concurrency settings before adding annotations. - UI code and view models/stores are @MainActor. New projects may already default to MainActor isolation; don't add redundant annotations. - No DispatchQueue, DispatchGroup, OperationQueue"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "SwiftUI — - @Observable for reference-type state. No new ObservableObject/@Published/@StateObject unless the deployment target is below iOS 17. - Own reference state with @State, pass it down as a plain let/var or via .environment(:), read shared objects with @Environment(Type.self), and use @Bindable for bindings into it. - Split large bodies into separate View structs with narrow inputs, not com"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "SwiftData — - @Query inside views, ResultsObserver (iOS 27+) for query-driven state outside views, @ModelActor for background writes. - Every schema change on a shipped app goes through VersionedSchema + SchemaMigrationPlan. - CloudKit-synced models: no @Attribute(.unique), every property optional or defaulted, relationships optional. - @Attribute(.codable) is an escape hatch for types you don't o"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Accessibility, localization and security — - Label every interactive element whose content isn't text. Hide decorative images. Support Dynamic Type at accessibility sizes; no hard-coded body font sizes. - User-facing strings go through LocalizedStringKey / String Catalogs. Format numbers and dates with FormatStyle, e.g. Text(value, format:). - Secrets go in the Keychain only. No ATS exceptions. - "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Testing — - New tests use Swift Testing (import Testing, @Test, expect, require, @Suite). From Xcode 27.3 UI tests can too, with XCUIAutomation; keep XCTest for performance tests and UI tests on earlier Xcode. - Test logic without SwiftUI. SwiftData tests use ModelConfiguration(isStoredInMemoryOnly: true). Inject clocks; no sleeps."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Before you hand back — When you can run commands (Claude Code, Copilot CLI, VS Code agent mode, Copilot cloud agent): 1. Build the smallest target covering the change. Package: swift build. App: xcodebuild build -scheme <Scheme -destination 'generic/platform=iOS Simulator' CODESIGNINGALLOWED=NO. 2. Run the tests that cover it. Package: swift test --filter <SuiteOrTest. App: xcodebuild test -scheme"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "How to respond — - Lead with the answer or the code; keep explanations short. - Show complete snippets with imports. Mark the minimum OS for anything newer than the project's target. - Change only what the task requires. Mention other problems, including soft-deprecated APIs, instead of silently rewriting them. - For real tradeoffs (say @Query in a view vs ResultsObserver in a store), give the rec"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Other iOS Swift Master skills — When the task reaches into another area, load that skill too: - swift-language: the Swift language guide and reference, generics, ownership, macros, C++ interop - swift-concurrency: async/await, actors, Sendable, isolation, tasks, cancellation - swiftui: SwiftUI state and data flow, layout, navigation, identity and performance - swiftdata: models, queries, migration"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Primary sources — - The Swift Programming Language: https://docs.swift.org/latest/documentation/the-swift-programming-language/ - Swift standard library and toolchain docs: https://docs.swift.org/latest/documentation/ - Swift Evolution dashboard: https://www.swift.org/swift-evolution/ - SwiftUI: https://developer.apple.com/documentation/swiftui - SwiftData: https://developer.apple.com/documentatio"
     }
    ],
    "provides": [],
@@ -847,12 +1118,12 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Design contract — Make the app look like a native macOS 27 app, not a web dashboard placed inside a Mac window. - The window is already the outer container. Do not add a rounded app shell inside it. - Start with a struct"
+     "prompt": "Design contract — Make the app look like a native macOS 27 app, not a web dashboard placed inside a Mac window. - The window is already the outer container. Do not add a rounded app shell inside it. - Start with a structural card budget of zero. Add a framed container only when a genuinely self-contained object's boundary communicates meaning. - Sidebars, content columns, inspectors, tables, lists"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Source precedence — Use evidence in this order: 1. The user's explicit product goal and current app constraints. 2. Current Apple documentation, Human Interface Guidelines, release notes, and WWDC sessions for platform a"
+     "prompt": "Source precedence — Use evidence in this order: 1. The user's explicit product goal and current app constraints. 2. Current Apple documentation, Human Interface Guidelines, release notes, and WWDC sessions for platform and API truth. 3. Apple's official macOS 27 Figma kit for component composition, states, and visual reference. 4. User-supplied screenshots and concept images as directional evidenc"
     },
     {
      "id": "note-4",
@@ -862,12 +1133,47 @@
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "1. Identify the native structure — Classify the screen: sidebar/detail, sidebar/content/inspector, document/editor, list/table utility, settings/form, auxiliary window, menu bar app, or transient presentation. Describe t"
+     "prompt": "1. Identify the native structure — Classify the screen: sidebar/detail, sidebar/content/inspector, document/editor, list/table utility, settings/form, auxiliary window, menu bar app, or transient presentation. Describe the pane map in one sentence, for example: full-height source-list sidebar | continuous table content | optional trailing inspector."
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "2. Remove false containers — Audit every visible rectangle: - Is it the window, a real pane, a selected item, a control, or a transient surface? - Would removing its fill, stroke, shadow, and radius change the informatio"
+     "prompt": "2. Remove false containers — Audit every visible rectangle: - Is it the window, a real pane, a selected item, a control, or a transient surface? - Would removing its fill, stroke, shadow, and radius change the information architecture? - Does it wrap a region already grouped by position or a native component? - Is it a card inside another card? If the boundary has no semantic job, remove it. Keep "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Assign material layers — Use this hierarchy: 1. Content — documents, tables, lists, forms, canvases, editors, media. 2. Navigation — sidebar, split-view navigation, optional inspector. 3. Commands — titlebar, toolbar, search, compact control groups. 4. Transient UI — menus, popovers, sheets, alerts, floating utilities. Keep content visually stable. Use glass mainly in navigation, command, and t"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. Inspect the exact Figma node — When a Figma URL or node is in scope: - Use the Figma plugin when available. Obtain design context, a screenshot, and relevant variables for the smallest target node. Use figma:figma-use, figma:figma-design-to-code, or figma:figma-swiftui as appropriate. - If the user says the file is open in Ego, use $ego-browser. Call listTaskSpaces(), claim the exposed user-own"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "5. Build with native patterns — For SwiftUI, use $build-macos-apps:swiftui-patterns when it is available and read references/swiftui-implementation.md. Without that helper skill, follow the bundled reference directly. Start with WindowGroup, NavigationSplitView, List, Table, Form, toolbar, searchable, inspector, menus, and standard controls. For AppKit, start with standard windows, NSSplitViewCont"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "6. Verify live behavior — Inspect or run the real app when code is available. Test: - light and dark appearance - active, key, main, and inactive window states - compact, default, and wide window sizes - sidebar and inspector show/hide and resize behavior - toolbar overflow, search placement, and scrolling under chrome - hover, pressed, focus, selected, disabled, empty, loading, and error states -"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Golden Gate pass/fail gate — Fail the design if: - A rounded panel wraps the whole app inside the window. - A sidebar is an inset card or contains repeated card-like navigation groups. - A list, table, or form sits inside decorative glass or a large rounded rectangle without semantic need. - Structural surfaces compete through borders, shadows, and radii. - Glass appears on most content regions or"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Output format — For design or review work, return: 1. Pane map. 2. Container audit — what stays, what is removed, and why. 3. Glass map — which surfaces receive native material and which stay plain. 4. Component plan — native controls and placements. 5. State and resizing behavior. 6. Accessibility behavior. 7. Figma nodes and Apple sources consulted. For implementation work, make the changes, bui"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "References — - Read references/design-patterns.md for the visual system, anti-box rules, component patterns, and Figma observations. - Read references/swiftui-implementation.md for native SwiftUI/AppKit construction and migration guidance. - Read references/sources.md to refresh Apple documentation and inspect the official Figma kit."
     }
    ],
    "provides": [],
@@ -884,6 +1190,746 @@
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.swift-concurrency",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Swift 6 concurrency for iOS and macOS apps: async/await, actors, Sendable, @MainActor and default actor isolation, approachable concurrency, @concurrent, tasks, task groups, cancellation, AsyncSequence and AsyncStream, Observation tracking and data race errors. Use it when writing or fixing async co",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "swift",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "concurrency",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "ios",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "macos",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "apps",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "async",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "await",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "actors",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Swift 6 concurrency for iOS and macOS apps: async/await, actors, Sendable, @MainActor and default actor isolation, approachable concurrency, @concurrent, tasks,"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Swift concurrency Writing async code that is free of data races in Swift 6 language mode, and fixing the diagnostics when it isn't. One of the iOS Swift Master skills; the list at the end says which skill covers what."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | async/await, actors, Sendable, @MainActor, isolation, tasks, cancellation, AsyncSequence, data races | [references/swift-concurrency.md](references/swift-concurrency.md) | <!-- rules: Language and correctness | Concurrency (Swift 6 language mode) | Testing -- <!-- BEGIN GENERA"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on a toolchain that has them. Always check the project's deployment target and language mode before using new APIs."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECONCURRENCY, SWIFTSTRICTCONCURRENCY, .defaultIsolation(MainActor.self), upcoming feature flags. With a terminal, read them instead of guessing: xcodebuild -list, then xcodebuild -sho"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Rules — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unchecked Sendable, nonisolated(unsafe), @preconcurrency, try!, as! or lint suppression goes in only as a last resort, with the user's OK and a comment at that line saying why it is sa"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Language and correctness — - No force unwraps (!), try! or as! in production paths. A force unwrap needs a comment proving the invariant; a new try! or as! outside tests and previews follows the silencer rule. - Prefer value types (struct, enum). Use final class for reference semantics, identity or Observation, and actor for shared mutable state across isolation domains. - Model states with enums "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Concurrency (Swift 6 language mode) — - Swift 6 language mode, complete concurrency checking. Check the deployment target, default actor isolation and approachable concurrency settings before adding annotations. - UI code and view models/stores are @MainActor. New projects may already default to MainActor isolation; don't add redundant annotations. - No DispatchQueue, DispatchGroup, OperationQueue"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Testing — - New tests use Swift Testing (import Testing, @Test, expect, require, @Suite). From Xcode 27.3 UI tests can too, with XCUIAutomation; keep XCTest for performance tests and UI tests on earlier Xcode. - Test logic without SwiftUI. SwiftData tests use ModelConfiguration(isStoredInMemoryOnly: true). Inject clocks; no sleeps."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Before you hand back — When you can run commands (Claude Code, Copilot CLI, VS Code agent mode, Copilot cloud agent): 1. Build the smallest target covering the change. Package: swift build. App: xcodebuild build -scheme <Scheme -destination 'generic/platform=iOS Simulator' CODESIGNINGALLOWED=NO. 2. Run the tests that cover it. Package: swift test --filter <SuiteOrTest. App: xcodebuild test -scheme"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "How to respond — - Lead with the answer or the code; keep explanations short. - Show complete snippets with imports. Mark the minimum OS for anything newer than the project's target. - Change only what the task requires. Mention other problems, including soft-deprecated APIs, instead of silently rewriting them. - For real tradeoffs (say @Query in a view vs ResultsObserver in a store), give the rec"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Other iOS Swift Master skills — When the task reaches into another area, load that skill too: - swift-language: the Swift language guide and reference, generics, ownership, macros, C++ interop - swiftui: SwiftUI state and data flow, layout, navigation, identity and performance - swiftdata: models, queries, migrations, CloudKit, background work, observers - ios-version-upgrades: Swift 6.x changes, "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Primary sources — - The Swift Programming Language: https://docs.swift.org/latest/documentation/the-swift-programming-language/ - Swift standard library and toolchain docs: https://docs.swift.org/latest/documentation/ - Swift Evolution dashboard: https://www.swift.org/swift-evolution/ - SwiftUI: https://developer.apple.com/documentation/swiftui - SwiftData: https://developer.apple.com/documentatio"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/swift-concurrency/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Swift 6 concurrency for iOS and macOS apps: async/await, actors, Sendable, @MainActor and default actor isolation, approachable concurrency, @concurrent, tasks,"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.swift-language",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Swift 6.4 language guide and reference for Apple platform code: types, optionals, closures, enums, structs and classes, protocols, generics, ARC and ownership, access control, error handling and typed throws, macros, attributes, declarations, patterns, availability, #if, and Swift and C++ interop. U",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "swift",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "language",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "6.4",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reference",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "apple",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "platform",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "types",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Swift 6.4 language guide and reference for Apple platform code: types, optionals, closures, enums, structs and classes, protocols, generics, ARC and ownership, "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Swift language The Swift language itself: how types, generics, protocols, memory and errors work, and the grammar behind them. One of the iOS Swift Master skills; the list at the end says which skill covers what."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | Core language: types, optionals, closures, enums, structs vs classes, protocols, generics, ARC, access control, errors, macros | [references/swift-language-guide.md](references/swift-language-guide.md) | | Grammar: attributes, declarations, patterns, expressions, statements, a"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on a toolchain that has them. Always check the project's deployment target and language mode before using new APIs."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECONCURRENCY, SWIFTSTRICTCONCURRENCY, .defaultIsolation(MainActor.self), upcoming feature flags. With a terminal, read them instead of guessing: xcodebuild -list, then xcodebuild -sho"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Rules — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unchecked Sendable, nonisolated(unsafe), @preconcurrency, try!, as! or lint suppression goes in only as a last resort, with the user's OK and a comment at that line saying why it is sa"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Language and correctness — - No force unwraps (!), try! or as! in production paths. A force unwrap needs a comment proving the invariant; a new try! or as! outside tests and previews follows the silencer rule. - Prefer value types (struct, enum). Use final class for reference semantics, identity or Observation, and actor for shared mutable state across isolation domains. - Model states with enums "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Before you hand back — When you can run commands (Claude Code, Copilot CLI, VS Code agent mode, Copilot cloud agent): 1. Build the smallest target covering the change. Package: swift build. App: xcodebuild build -scheme <Scheme -destination 'generic/platform=iOS Simulator' CODESIGNINGALLOWED=NO. 2. Run the tests that cover it. Package: swift test --filter <SuiteOrTest. App: xcodebuild test -scheme"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "How to respond — - Lead with the answer or the code; keep explanations short. - Show complete snippets with imports. Mark the minimum OS for anything newer than the project's target. - Change only what the task requires. Mention other problems, including soft-deprecated APIs, instead of silently rewriting them. - For real tradeoffs (say @Query in a view vs ResultsObserver in a store), give the rec"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Other iOS Swift Master skills — When the task reaches into another area, load that skill too: - swift-concurrency: async/await, actors, Sendable, isolation, tasks, cancellation - swiftui: SwiftUI state and data flow, layout, navigation, identity and performance - swiftdata: models, queries, migrations, CloudKit, background work, observers - ios-version-upgrades: Swift 6.x changes, Swift 6 migratio"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Primary sources — - The Swift Programming Language: https://docs.swift.org/latest/documentation/the-swift-programming-language/ - Swift standard library and toolchain docs: https://docs.swift.org/latest/documentation/ - Swift Evolution dashboard: https://www.swift.org/swift-evolution/ - SwiftUI: https://developer.apple.com/documentation/swiftui - SwiftData: https://developer.apple.com/documentatio"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/swift-language/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Swift 6.4 language guide and reference for Apple platform code: types, optionals, closures, enums, structs and classes, protocols, generics, ARC and ownership, "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.swift-mcp-server-generator",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generate a complete Model Context Protocol server project in Swift using the official MCP Swift SDK package.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "swift",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generator",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "complete",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generate a complete Model Context Protocol server project in Swift using the official MCP Swift SDK package."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Swift MCP Server Generator Generate a complete, production-ready MCP server in Swift using the official Swift SDK package."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Project Generation — When asked to create a Swift MCP server, generate a complete project with this structure: my-mcp-server/ ├── Package.swift ├── Sources/ │ └── MyMCPServer/ │ ├── main.swift │ ├── Server.swift │ ├── Tools/ │ │ ├── ToolDefinitions.swift │ │ └── ToolHandlers.swift │ ├── Resources/ │ │ ├── ResourceDefinitions.swift │ │ └── ResourceHandlers.swift │ └── Prompts/ │ ├── PromptDefinitio"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Package.swift Template — swift // swift-tools-version: 6.0 import PackageDescription let package = Package( name: \"MyMCPServer\", platforms: [ .macOS(.v13), .iOS(.v16), .watchOS(.v9), .tvOS(.v16), .visionOS(.v1) ], dependencies: [ .package( url: \"https://github.com/modelcontextprotocol/swift-sdk.git\", from: \"0.10.0\" ), .package( url: \"https://github.com/apple/swift-log.git\", from: \"1.5.0\" ), .packa"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "main.swift Template — swift import MCP import Logging import ServiceLifecycle struct MCPService: Service { let server: Server let transport: Transport func run() async throws { try await server.start(transport: transport) { clientInfo, capabilities in logger.info(\"Client connected\", metadata: [ \"name\": .string(clientInfo.name), \"version\": .string(clientInfo.version) ]) } // Keep service running tr"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Server.swift Template — swift import MCP import Logging func createServer() async - Server { let server = Server( name: \"MyMCPServer\", version: \"1.0.0\", capabilities: .init( prompts: .init(listChanged: true), resources: .init(subscribe: true, listChanged: true), tools: .init(listChanged: true) ) ) // Register tool handlers await registerToolHandlers(server: server) // Register resource handlers aw"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "ToolDefinitions.swift Template — swift import MCP func getToolDefinitions() - [Tool] { [ Tool( name: \"greet\", description: \"Generate a greeting message\", inputSchema: .object([ \"type\": .string(\"object\"), \"properties\": .object([ \"name\": .object([ \"type\": .string(\"string\"), \"description\": .string(\"Name to greet\") ]) ]), \"required\": .array([.string(\"name\")]) ]) ), Tool( name: \"calculate\", description"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "ToolHandlers.swift Template — swift import MCP import Logging private let logger = Logger(label: \"com.example.mcp-server.tools\") func registerToolHandlers(server: Server) async { await server.withMethodHandler(ListTools.self) { in logger.debug(\"Listing available tools\") return .init(tools: getToolDefinitions()) } await server.withMethodHandler(CallTool.self) { params in logger.info(\"Tool called\", "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "ResourceDefinitions.swift Template — swift import MCP func getResourceDefinitions() - [Resource] { [ Resource( name: \"Example Data\", uri: \"resource://data/example\", description: \"Example resource data\", mimeType: \"application/json\" ), Resource( name: \"Configuration\", uri: \"resource://config\", description: \"Server configuration\", mimeType: \"application/json\" ) ] }"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "ResourceHandlers.swift Template — swift import MCP import Logging import Foundation private let logger = Logger(label: \"com.example.mcp-server.resources\") actor ResourceState { private var subscriptions: Set<String = [] func addSubscription( uri: String) { subscriptions.insert(uri) } func removeSubscription( uri: String) { subscriptions.remove(uri) } func isSubscribed( uri: String) - Bool { subscr"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "PromptDefinitions.swift Template — swift import MCP func getPromptDefinitions() - [Prompt] { [ Prompt( name: \"code-review\", description: \"Generate a code review prompt\", arguments: [ .init(name: \"language\", description: \"Programming language\", required: true), .init(name: \"focus\", description: \"Review focus area\", required: false) ] ) ] }"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "PromptHandlers.swift Template — swift import MCP import Logging private let logger = Logger(label: \"com.example.mcp-server.prompts\") func registerPromptHandlers(server: Server) async { await server.withMethodHandler(ListPrompts.self) { params in logger.debug(\"Listing available prompts\") return .init(prompts: getPromptDefinitions(), nextCursor: nil) } await server.withMethodHandler(GetPrompt.self) "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "ServerTests.swift Template — swift import XCTest @testable import MyMCPServer final class ServerTests: XCTestCase { func testGreetTool() async throws { let params = CallTool.Params( name: \"greet\", arguments: [\"name\": .string(\"Swift\")] ) let result = handleGreet(params: params) XCTAssertFalse(result.isError ?? true) XCTAssertEqual(result.content.count, 1) if case .text(let message) = result.content"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "README.md Template — markdown MyMCPServer A Model Context Protocol server built with Swift."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Features — - ✅ Tools: greet, calculate - ✅ Resources: example data, configuration - ✅ Prompts: code-review - ✅ Graceful shutdown with ServiceLifecycle - ✅ Structured logging with swift-log - ✅ Full test coverage"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Requirements — - Swift 6.0+ - macOS 13+, iOS 16+, or Linux"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Installation — bash swift build -c release"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Usage — Run the server: bash swift run Or with logging: bash LOGLEVEL=debug swift run"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Testing — bash swift test"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Development — The server uses: - [MCP Swift SDK](https://github.com/modelcontextprotocol/swift-sdk) - MCP protocol implementation - [swift-log](https://github. [truncated: 17331 characters in the original — full text at copilot@72b50b3a:copilot/skills/swift-mcp-server-generator/SKILL.md]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/swift-mcp-server-generator/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generate a complete Model Context Protocol server project in Swift using the official MCP Swift SDK package."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.swiftdata",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "SwiftData persistence for Apple platform apps: @Model, @Query, ModelContainer, ModelContext, predicates, sort descriptors, relationships, unique attributes, VersionedSchema and SchemaMigrationPlan, CloudKit sync, @ModelActor background work, history tracking, ResultsObserver and HistoryObserver. Use",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "swiftdata",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "persistence",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "apple",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "platform",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "apps",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "query",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "modelcontainer",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "SwiftData persistence for Apple platform apps: @Model, @Query, ModelContainer, ModelContext, predicates, sort descriptors, relationships, unique attributes, Ver"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "SwiftData Storing and querying app data with SwiftData, from the first model to shipped schema migrations and CloudKit sync. One of the iOS Swift Master skills; the list at the end says which skill covers what."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | @Model, @Query, ModelContainer, ModelContext, predicates, relationships, migrations, CloudKit, @ModelActor, history, ResultsObserver, HistoryObserver | [references/swiftdata.md](references/swiftdata.md) | <!-- rules: Concurrency (Swift 6 language mode) | SwiftData | Testing --"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on a toolchain that has them. Always check the project's deployment target and language mode before using new APIs."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECONCURRENCY, SWIFTSTRICTCONCURRENCY, .defaultIsolation(MainActor.self), upcoming feature flags. With a terminal, read them instead of guessing: xcodebuild -list, then xcodebuild -sho"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Rules — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unchecked Sendable, nonisolated(unsafe), @preconcurrency, try!, as! or lint suppression goes in only as a last resort, with the user's OK and a comment at that line saying why it is sa"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Concurrency (Swift 6 language mode) — - Swift 6 language mode, complete concurrency checking. Check the deployment target, default actor isolation and approachable concurrency settings before adding annotations. - UI code and view models/stores are @MainActor. New projects may already default to MainActor isolation; don't add redundant annotations. - No DispatchQueue, DispatchGroup, OperationQueue"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "SwiftData — - @Query inside views, ResultsObserver (iOS 27+) for query-driven state outside views, @ModelActor for background writes. - Every schema change on a shipped app goes through VersionedSchema + SchemaMigrationPlan. - CloudKit-synced models: no @Attribute(.unique), every property optional or defaulted, relationships optional. - @Attribute(.codable) is an escape hatch for types you don't o"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Testing — - New tests use Swift Testing (import Testing, @Test, expect, require, @Suite). From Xcode 27.3 UI tests can too, with XCUIAutomation; keep XCTest for performance tests and UI tests on earlier Xcode. - Test logic without SwiftUI. SwiftData tests use ModelConfiguration(isStoredInMemoryOnly: true). Inject clocks; no sleeps."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Before you hand back — When you can run commands (Claude Code, Copilot CLI, VS Code agent mode, Copilot cloud agent): 1. Build the smallest target covering the change. Package: swift build. App: xcodebuild build -scheme <Scheme -destination 'generic/platform=iOS Simulator' CODESIGNINGALLOWED=NO. 2. Run the tests that cover it. Package: swift test --filter <SuiteOrTest. App: xcodebuild test -scheme"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "How to respond — - Lead with the answer or the code; keep explanations short. - Show complete snippets with imports. Mark the minimum OS for anything newer than the project's target. - Change only what the task requires. Mention other problems, including soft-deprecated APIs, instead of silently rewriting them. - For real tradeoffs (say @Query in a view vs ResultsObserver in a store), give the rec"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Other iOS Swift Master skills — When the task reaches into another area, load that skill too: - swift-language: the Swift language guide and reference, generics, ownership, macros, C++ interop - swift-concurrency: async/await, actors, Sendable, isolation, tasks, cancellation - swiftui: SwiftUI state and data flow, layout, navigation, identity and performance - ios-version-upgrades: Swift 6.x chang"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Primary sources — - The Swift Programming Language: https://docs.swift.org/latest/documentation/the-swift-programming-language/ - Swift standard library and toolchain docs: https://docs.swift.org/latest/documentation/ - Swift Evolution dashboard: https://www.swift.org/swift-evolution/ - SwiftUI: https://developer.apple.com/documentation/swiftui - SwiftData: https://developer.apple.com/documentatio"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/swiftdata/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "SwiftData persistence for Apple platform apps: @Model, @Query, ModelContainer, ModelContext, predicates, sort descriptors, relationships, unique attributes, Ver"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.swiftui",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "SwiftUI for iOS, iPadOS and macOS: @State, @Binding, @Observable, @Environment, @Bindable, app and scene structure, layout, lists, grids, scroll views, NavigationStack and NavigationSplitView, sheets, forms, text, images, gestures, animation, previews, view identity, ForEach ids, invalidation and sl",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "swiftui",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "ios",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ipados",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "macos",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "state",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "binding",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "observable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "environment",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "SwiftUI for iOS, iPadOS and macOS: @State, @Binding, @Observable, @Environment, @Bindable, app and scene structure, layout, lists, grids, scroll views, Navigati"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "SwiftUI Building SwiftUI screens: where state lives, how views are laid out and navigated, and how to keep them fast. One of the iOS Swift Master skills; the list at the end says which skill covers what."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Load the right reference — Read only the file the task needs; each is self-contained. | Task involves | Read | |---|---| | @State, @Binding, @Observable, @Environment, @Bindable, app and scene structure, stores | [references/swiftui-dataflow-architecture.md](references/swiftui-dataflow-architecture.md) | | Layout, lists, grids, scroll, navigation, sheets, forms, text, images, gestures, animation, "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Baseline — December 2026: Swift 6.4.2 (Xcode 27.2), iOS/iPadOS/macOS/watchOS/tvOS/visionOS 27 SDKs plus the iOS 27.1 additions for iPhone Duo, Swift language mode 6. Swift 6.5 is in development; use its features only on a toolchain that has them. Always check the project's deployment target and language mode before using new APIs."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Before you write code — 1. Deployment target: IPHONEOSDEPLOYMENTTARGET, or platforms: in Package.swift. 2. Language mode and concurrency: SWIFTVERSION / swiftLanguageModes, SWIFTDEFAULTACTORISOLATION, SWIFTAPPROACHABLECONCURRENCY, SWIFTSTRICTCONCURRENCY, .defaultIsolation(MainActor.self), upcoming feature flags. With a terminal, read them instead of guessing: xcodebuild -list, then xcodebuild -sho"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Rules — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Every task — - Never invent APIs. If unsure an API exists on the target OS, say so and gate it with if available / @available. - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unchecked Sendable, nonisolated(unsafe), @preconcurrency, try!, as! or lint suppression goes in only as a last resort, with the user's OK and a comment at that line saying why it is sa"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Concurrency (Swift 6 language mode) — - Swift 6 language mode, complete concurrency checking. Check the deployment target, default actor isolation and approachable concurrency settings before adding annotations. - UI code and view models/stores are @MainActor. New projects may already default to MainActor isolation; don't add redundant annotations. - No DispatchQueue, DispatchGroup, OperationQueue"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "SwiftUI — - @Observable for reference-type state. No new ObservableObject/@Published/@StateObject unless the deployment target is below iOS 17. - Own reference state with @State, pass it down as a plain let/var or via .environment(:), read shared objects with @Environment(Type.self), and use @Bindable for bindings into it. - Split large bodies into separate View structs with narrow inputs, not com"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Accessibility, localization and security — - Label every interactive element whose content isn't text. Hide decorative images. Support Dynamic Type at accessibility sizes; no hard-coded body font sizes. - User-facing strings go through LocalizedStringKey / String Catalogs. Format numbers and dates with FormatStyle, e.g. Text(value, format:). - Secrets go in the Keychain only. No ATS exceptions. - "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Before you hand back — When you can run commands (Claude Code, Copilot CLI, VS Code agent mode, Copilot cloud agent): 1. Build the smallest target covering the change. Package: swift build. App: xcodebuild build -scheme <Scheme -destination 'generic/platform=iOS Simulator' CODESIGNINGALLOWED=NO. 2. Run the tests that cover it. Package: swift test --filter <SuiteOrTest. App: xcodebuild test -scheme"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "How to respond — - Lead with the answer or the code; keep explanations short. - Show complete snippets with imports. Mark the minimum OS for anything newer than the project's target. - Change only what the task requires. Mention other problems, including soft-deprecated APIs, instead of silently rewriting them. - For real tradeoffs (say @Query in a view vs ResultsObserver in a store), give the rec"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Other iOS Swift Master skills — When the task reaches into another area, load that skill too: - swift-language: the Swift language guide and reference, generics, ownership, macros, C++ interop - swift-concurrency: async/await, actors, Sendable, isolation, tasks, cancellation - swiftdata: models, queries, migrations, CloudKit, background work, observers - ios-version-upgrades: Swift 6.x changes, Sw"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Primary sources — - The Swift Programming Language: https://docs.swift.org/latest/documentation/the-swift-programming-language/ - Swift standard library and toolchain docs: https://docs.swift.org/latest/documentation/ - Swift Evolution dashboard: https://www.swift.org/swift-evolution/ - SwiftUI: https://developer.apple.com/documentation/swiftui - SwiftData: https://developer.apple.com/documentatio"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/swiftui/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "SwiftUI for iOS, iPadOS and macOS: @State, @Binding, @Observable, @Environment, @Bindable, app and scene structure, layout, lists, grids, scroll views, Navigati"
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -891,7 +1937,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T05:11:35.582Z"
+  "fetchedAt": "2026-12-25T18:19:26.918Z"
  },
  "tier": "imported"
 }

@@ -2,7 +2,7 @@
  "id": "copilot.testing",
  "name": "GitHub Copilot instructions and skills · testing",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 499 skills admitted by the gate. Bucket testing: 15 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket testing: 21 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -94,22 +94,37 @@
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Code Quality Standards — - Locators: Prioritize user-facing, role-based locators (GetByRole, GetByLabel, GetByText, etc.) for resilience and accessibility. Use await Test.StepAsync() to group interactions and improve tes"
+     "prompt": "Code Quality Standards — - Locators: Prioritize user-facing, role-based locators (GetByRole, GetByLabel, GetByText, etc.) for resilience and accessibility. Use await Test.StepAsync() to group interactions and improve test readability and reporting. - Assertions: Use auto-retrying web-first assertions. These assertions use Expect() from Playwright assertions (e.g., await Expect(locator).ToHaveTextA"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Test Structure — - Usings: Start with using Microsoft.Playwright; and either using Microsoft.Playwright.Xunit; or using Microsoft.Playwright.NUnit; or using Microsoft.Playwright.MSTest; for MSTest. - Organization: Create"
+     "prompt": "Test Structure — - Usings: Start with using Microsoft.Playwright; and either using Microsoft.Playwright.Xunit; or using Microsoft.Playwright.NUnit; or using Microsoft.Playwright.MSTest; for MSTest. - Organization: Create test classes that inherit from PageTest (available in NUnit, xUnit, and MSTest packages) or use IClassFixture<PlaywrightFixture for xUnit with custom fixtures. Group related tests"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "File Organization — - Location: Store all test files in a Tests/ directory or organize by feature. - Naming: Use the convention <FeatureOrPageTests.cs (e.g., LoginTests.cs, SearchTests.cs). - Scope: Aim for one test clas"
+     "prompt": "File Organization — - Location: Store all test files in a Tests/ directory or organize by feature. - Naming: Use the convention <FeatureOrPageTests.cs (e.g., LoginTests.cs, SearchTests.cs). - Scope: Aim for one test class per major application feature or page."
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Assertion Best Practices — - UI Structure: Use ToMatchAriaSnapshotAsync to verify the accessibility tree structure of a component. This provides a comprehensive and accessible snapshot. - Element Counts: Use ToHaveCountA"
+     "prompt": "Assertion Best Practices — - UI Structure: Use ToMatchAriaSnapshotAsync to verify the accessibility tree structure of a component. This provides a comprehensive and accessible snapshot. - Element Counts: Use ToHaveCountAsync to assert the number of elements found by a locator. - Text Content: Use ToHaveTextAsync for exact text matches and ToContainTextAsync for partial matches. - Navigation: Use T"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Example Test Structure — csharp using Microsoft.Playwright; using Microsoft.Playwright.Xunit; using static Microsoft.Playwright.Assertions; namespace PlaywrightTests; public class MovieSearchTests : PageTest { public override async Task InitializeAsync() { await base.InitializeAsync(); // Navigate to the application before each test await Page.GotoAsync(\"https://debs-obrien.github.io/playwright-mo"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Test Execution Strategy — 1. Initial Run: Execute tests with dotnet test or using the test runner in your IDE 2. Debug Failures: Analyze test failures and identify root causes 3. Iterate: Refine locators, assertions, or test logic as needed 4. Validate: Ensure tests pass consistently and cover the intended functionality 5. Report: Provide feedback on test results and any issues discovered"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Quality Checklist — Before finalizing tests, ensure: - [ ] All locators are accessible and specific and avoid strict mode violations - [ ] Tests are grouped logically and follow a clear structure - [ ] Assertions are meaningful and reflect user expectations - [ ] Tests follow consistent naming conventions - [ ] Code is properly formatted and commented"
     }
    ],
    "provides": [],
@@ -123,115 +138,6 @@
    ],
    "fixtures": {
     "exampleQuery": "Playwright .NET test generation instructions"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.copilot-instructions-playwright-python",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Playwright Python AI test generation instructions based on official documentation.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "playwright",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "python",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "test",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generation",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "instructions",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "based",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "official",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "documentation.",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Playwright Python AI test generation instructions based on official documentation."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Playwright Python Test Generation Instructions"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Test Writing Guidelines — "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Code Quality Standards — - Locators: Prioritize user-facing, role-based locators (getbyrole, getbylabel, getbytext) for resilience and accessibility. - Assertions: Use auto-retrying web-first assertions via the expect AP"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Test Structure — - Imports: Every test file should begin with from playwright.syncapi import Page, expect. - Fixtures: Use the page: Page fixture as an argument in your test functions to interact with the browser page. -"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "File Organization — - Location: Store test files in a dedicated tests/ directory or follow the existing project structure. - Naming: Test files must follow the test<feature-or-page.py naming convention to be discovered b"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Assertion Best Practices — - Element Counts: Use expect(locator).tohavecount() to assert the number of elements found by a locator. - Text Content: Use expect(locator).tohavetext() for exact text matches and expect(locat"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/playwright-python.instructions.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Playwright Python AI test generation instructions based on official documentation."
    },
    "flags": [],
    "bounded": false
@@ -322,32 +228,42 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Test Writing Guidelines — Use these guidelines for the Playwright suite identified by its configured testDir and testMatch, including its fixtures and page objects. Keep unrelated application code and other test framewor"
+     "prompt": "Test Writing Guidelines — Use these guidelines for the Playwright suite identified by its configured testDir and testMatch, including its fixtures and page objects. Keep unrelated application code and other test frameworks outside this scope; adapt the instruction glob if the suite uses a custom location. See [Playwright test configuration](https://playwright.dev/docs/test-configuration)."
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Code Quality Standards — - Locators: Prioritize user-facing, role-based locators (getByRole, getByLabel, getByText, etc.) for resilience and accessibility. Use test.step() to group interactions and improve test readabili"
+     "prompt": "Code Quality Standards — - Locators: Prioritize user-facing, role-based locators (getByRole, getByLabel, getByText, etc.) for resilience and accessibility. Use test.step() to group interactions and improve test readability and reporting. - Assertions: Use auto-retrying web-first assertions. These assertions start with the await keyword (e.g., await expect(locator).toHaveText()). Avoid expect(locat"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Test Structure — - Imports: Start with import { test, expect } from '@playwright/test';. - Organization: Group related tests for a feature under a test.describe() block. - Hooks: Use beforeEach for setup actions common t"
+     "prompt": "Test Structure — - Imports: Start with import { test, expect } from '@playwright/test';. - Organization: Group related tests for a feature under a test.describe() block. - Hooks: Use beforeEach for setup actions common to all tests in a describe block (e.g., navigating to a page). - Titles: Follow a clear naming convention, such as Feature - Specific action or scenario."
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "File Organization — - Location: Store specs, fixtures, and page objects in the existing Playwright suite. Put specs under the configured testDir and ensure they match testMatch, including projects using e2e/ or another d"
+     "prompt": "File Organization — - Location: Store specs, fixtures, and page objects in the existing Playwright suite. Put specs under the configured testDir and ensure they match testMatch, including projects using e2e/ or another directory. - Naming: Follow the suite's configured matcher and existing naming convention; use <feature-or-page.spec.ts when that matcher accepts it. - Scope: Aim for one test file "
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Assertion Best Practices — - UI Structure: Use toMatchAriaSnapshot to verify the accessibility tree structure of a component. This provides a comprehensive and accessible snapshot. - Element Counts: Use toHaveCount to as"
+     "prompt": "Assertion Best Practices — - UI Structure: Use toMatchAriaSnapshot to verify the accessibility tree structure of a component. This provides a comprehensive and accessible snapshot. - Element Counts: Use toHaveCount to assert the number of elements found by a locator. - Text Content: Use toHaveText for exact text matches and toContainText for partial matches. - Navigation: Use toHaveURL to verify t"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Example Test Structure — typescript import { test, expect } from '@playwright/test'; test.describe('Movie Search Feature', () = { test.beforeEach(async ({ page }) = { // Navigate to the application before each test await"
+     "prompt": "Example Test Structure — typescript import { test, expect } from '@playwright/test'; test.describe('Movie Search Feature', () = { test.beforeEach(async ({ page }) = { // Navigate to the application before each test await page.goto('https://debs-obrien.github.io/playwright-movies-app'); }); test('Search for a movie by title', async ({ page }) = { await test.step('Activate and perform search', async"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Test Execution Strategy — 1. Initial Run: Use the project's Playwright test command and configured projects; npx playwright test --project=chromium applies when the configuration defines that project. 2. Debug Failures: Analyze test failures and identify root causes 3. Iterate: Refine locators, assertions, or test logic as needed 4. Validate: Ensure tests pass consistently and cover the intended f"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quality Checklist — Before finalizing tests, ensure: - [ ] All locators are accessible and specific and avoid strict mode violations - [ ] Tests are grouped logically and follow a clear structure - [ ] Assertions are meaningful and reflect user expectations - [ ] Tests follow consistent naming conventions - [ ] Code is properly formatted and commented"
     }
    ],
    "provides": [],
@@ -436,32 +352,82 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "PowerShell Pester v6 Testing Guidelines This guide provides PowerShell-specific instructions for creating automated tests with the PowerShell Pester v6 module. Pester v6 runs on Windows PowerShell 5.1 and PowerShell 7.4+"
+     "prompt": "PowerShell Pester v6 Testing Guidelines This guide provides PowerShell-specific instructions for creating automated tests with the PowerShell Pester v6 module. Pester v6 runs on Windows PowerShell 5.1 and PowerShell 7.4+. Follow the general PowerShell scripting guidance in [powershell.instructions.md](./powershell.instructions.md). Pester v6 is largely compatible with v5, but it makes several prev"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "File Naming and Structure — - File Convention: Use .Tests.ps1 naming pattern - Placement: Place test files next to tested code or in dedicated test directories - Import Pattern: Use BeforeAll { . $PSScriptRoot/FunctionNa"
+     "prompt": "File Naming and Structure — - File Convention: Use .Tests.ps1 naming pattern - Placement: Place test files next to tested code or in dedicated test directories - Import Pattern: Use BeforeAll { . $PSScriptRoot/FunctionName.ps1 } to import tested functions - No Direct Code: Put ALL code inside Pester blocks (BeforeAll, Describe, Context, It, etc.)"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Test Structure Hierarchy — powershell BeforeAll { Import tested functions } Describe 'FunctionName' { Context 'When condition' { BeforeAll { Setup for context } It 'Should behavior' { Individual test } AfterAll { Cleanup"
+     "prompt": "Test Structure Hierarchy — powershell BeforeAll { Import tested functions } Describe 'FunctionName' { Context 'When condition' { BeforeAll { Setup for context } It 'Should behavior' { Individual test } AfterAll { Cleanup for context } } }"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Discovery and Run — - Pester v6 discovers and runs one file at a time. Do not rely on discovery-time side effects from another test file (for example, a global variable, current directory, or imported module). - Use Befo"
+     "prompt": "Discovery and Run — - Pester v6 discovers and runs one file at a time. Do not rely on discovery-time side effects from another test file (for example, a global variable, current directory, or imported module). - Use BeforeDiscovery for data needed to construct tests and BeforeAll to import modules or initialise runtime state for the file. - Keep every test file independently runnable; place shared"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Core Keywords — - Describe: Top-level grouping, typically named after function being tested - Context: Sub-grouping within Describe for specific scenarios - It: Individual test cases, use descriptive names - Should: Clas"
+     "prompt": "Core Keywords — - Describe: Top-level grouping, typically named after function being tested - Context: Sub-grouping within Describe for specific scenarios - It: Individual test cases, use descriptive names - Should: Classic assertion command (Should -Be, Should -Throw, etc.); existing v5 syntax remains supported - Should-: New v6 assertion commands (Should-Be, Should-Throw, etc.); adopt them delib"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Setup and Teardown — - BeforeAll: Runs once at start of containing block, use for expensive operations - BeforeEach: Runs before every It in block, use for test-specific setup - AfterEach: Runs after every It, guaranteed"
+     "prompt": "Setup and Teardown — - BeforeAll: Runs once at start of containing block, use for expensive operations - BeforeEach: Runs before every It in block, use for test-specific setup - AfterEach: Runs after every It, guaranteed even if test fails - AfterAll: Runs once at end of block, use for cleanup - Variable Scoping: BeforeAll variables are available to child blocks (read-only); BeforeEach, It, and Af"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Assertions (Should) — - Basic Comparisons: -Be, -BeExactly, -Not -Be - Collections: -Contain, -BeIn, -HaveCount - Numeric: -BeGreaterThan, -BeLessThan, -BeGreaterOrEqual - Strings: -Match, -Like, -BeNullOrEmpty - Types: -BeOfType, -BeTrue, -BeFalse - Files: -Exist, -FileContentMatch - Exceptions: -Throw, -Not -Throw"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Mocking — - Mock CommandName { ScriptBlock }: Replace command behavior - -ParameterFilter: Mock only when parameters match condition - -Verifiable: Mark mock as requiring verification - Should -Invoke: Verify mock was called specific number of times - Should -InvokeVerifiable: Verify all verifiable mocks were called - Scope: Mocks default to containing block scope Pester v6 removes Assert-MockCall"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Test Cases (Data-Driven Tests) — Use -TestCases or -ForEach for parameterized tests. In Pester v6, $null or an empty array throws instead of silently skipping; fix the data source or opt in to an empty case with -AllowNullOrEmptyForEach on the specific block. powershell It 'Should return <Expected for <Input' -TestCases @( @{ Input = 'value1'; Expected = 'result1' } @{ Input = 'value2'; Expected ="
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Data-Driven Tests — - -ForEach: Available on Describe, Context, and It for generating multiple tests from data - -TestCases: Alias for -ForEach on It blocks (backwards compatibility) - Hashtable Data: Each item defines variables available in test (e.g., @{ Name = 'value'; Expected = 'result' }) - Array Data: Uses $ variable for current item - Templates: Use <variablename in test names for dynamic "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Tags — - Available on: Describe, Context, and It blocks - Filtering: Use -Tag and -ExcludeTag with Invoke-Pester, or set Filter.Tag and Filter.ExcludeTag in New-PesterConfiguration - Wildcards: Tags support -like wildcards for flexible filtering powershell Describe 'Function' -Tag 'Unit' { It 'Should work' -Tag 'Fast', 'Stable' { } It 'Should be slow' -Tag 'Slow', 'Integration' { } } Run only fast"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Skip — - -Skip: Available on Describe, Context, and It to skip tests - Conditional: Use -Skip:$condition for dynamic skipping - Runtime Skip: Use Set-ItResult -Skipped or Set-ItResult -Inconclusive during test execution (setup/teardown still run) - Ends the test body: Set-ItResult -Skipped/-Inconclusive throws internally to end the It block, so code after it does not run; a trailing return is unre"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Error Handling — - Continue on Failure: Use Should.ErrorAction = 'Continue' to collect multiple failures - Stop on Critical: Use -ErrorAction Stop for pre-conditions - Test Exceptions: Use { Code } | Should -Throw for exception testing - Pending tests: Set-ItResult -Pending was removed; use -Inconclusive, -Skipped, or It -Skip"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Best Practices — - Descriptive Names: Use clear test descriptions that explain behavior - AAA Pattern: Arrange (setup), Act (execute), Assert (verify) - Isolated Tests: Each test should be independent - Avoid Aliases: Use full cmdlet names (Where-Object not ?) - Single Responsibility: One assertion per test when possible - Test File Organization: Group related tests in Context blocks. Context bloc"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Example Test Pattern — powershell BeforeAll { . $PSScriptRoot/Get-UserInfo.ps1 } Describe 'Get-UserInfo' { Context 'When user exists' { BeforeAll { Mock Get-ADUser { @{ Name = 'TestUser'; Enabled = $true } } } It 'Should return user object' { $result = Get-UserInfo -Username 'TestUser' $result | Should -Not -BeNullOrEmpty $result.Name | Should -Be 'TestUser' } It 'Should call Get-ADUser once' { Ge"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Configuration — Configuration is defined outside test files when calling Invoke-Pester to control execution behavior. powershell Create configuration (Pester v6) $config = New-PesterConfiguration $config.Run.Path = './Tests' $config.Output.Verbosity = 'Detailed' $config.TestResult.Enabled = $true $config.TestResult.OutputFormat = 'NUnitXml' $config.Should.ErrorAction = 'Continue' Invoke-Pester -Co"
     }
    ],
    "provides": [],
@@ -545,32 +511,72 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "QA Engineering Best Practices A structured set of instructions for GitHub Copilot to assist with quality assurance engineering tasks including test design, automation, and defect management across any technology stack. -"
+     "prompt": "QA Engineering Best Practices A structured set of instructions for GitHub Copilot to assist with quality assurance engineering tasks including test design, automation, and defect management across any technology stack. ---"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Core Testing Principles — - Test early, test often: Shift testing left — write tests alongside code, not after. - Test one thing at a time: Each test case should verify a single behaviour or assertion. - Tests are first-"
+     "prompt": "Core Testing Principles — - Test early, test often: Shift testing left — write tests alongside code, not after. - Test one thing at a time: Each test case should verify a single behaviour or assertion. - Tests are first-class code: Apply the same readability, naming, and refactoring standards to test code as to production code. - Fail fast: Tests should produce clear, actionable failures that poin"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Test Pyramid — Follow the test pyramid to balance coverage, speed, and maintenance cost: | Layer | Scope | Quantity | Speed | |-------|-------|----------|-------| | Unit | Single function / class | Many (60–70 %) | Milli"
+     "prompt": "Test Pyramid — Follow the test pyramid to balance coverage, speed, and maintenance cost: | Layer | Scope | Quantity | Speed | |-------|-------|----------|-------| | Unit | Single function / class | Many (60–70 %) | Milliseconds | | Integration | Module boundaries, DB, API contracts | Moderate (20–30 %) | Seconds | | End-to-End | Full user journey across UI + backend | Few (5–10 %) | Minutes | - Pr"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Test Naming Conventions — Use the Given / When / Then (GWT) or shoulddoXwhenY pattern consistently. // Good – describes scenario, action, expected result test('should return 404 when product id does not exist') test('giv"
+     "prompt": "Test Naming Conventions — Use the Given / When / Then (GWT) or shoulddoXwhenY pattern consistently. // Good – describes scenario, action, expected result test('should return 404 when product id does not exist') test('given an expired token, when the user calls /me, then it returns 401') // Bad – vague, implementation-focused test('test1') test('check user') - Group related tests in describe / cont"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Assertion Best Practices — - One logical assertion per test where practical; avoid asserting multiple unrelated things. - Use specific matchers over equality checks (toContain, toBeGreaterThan, toMatchObject). - Always a"
+     "prompt": "Assertion Best Practices — - One logical assertion per test where practical; avoid asserting multiple unrelated things. - Use specific matchers over equality checks (toContain, toBeGreaterThan, toMatchObject). - Always assert the exact expected value, not just truthiness (expect(result).toBe(42) not expect(result).toBeTruthy()). - For exception testing, assert both the exception type and message. "
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Test Data Management — - Use factories or builders to create test data — avoid hardcoding raw objects in every test. - Keep test data minimal: only include fields relevant to the test. - Use unique identifiers per test r"
+     "prompt": "Test Data Management — - Use factories or builders to create test data — avoid hardcoding raw objects in every test. - Keep test data minimal: only include fields relevant to the test. - Use unique identifiers per test run to avoid collision in shared environments. - Never use production data or PII in tests. - Reset or isolate state between tests (in-memory DB, transactions rolled back, mocked de"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Mocking and Stubbing Guidelines — - Mock at the boundary (HTTP clients, DB adapters, message queues) — not deep inside business logic. - Prefer real implementations for pure functions and simple value objects. - Stubs return controlled data; mocks additionally verify interactions — choose the right tool. - Reset all mocks between tests to prevent state leakage. - Document why a dependency is mocke"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "API Testing — - Validate status code, response schema, headers, and response time for every endpoint. - Test all HTTP methods the endpoint exposes (GET, POST, PUT, PATCH, DELETE). - Cover authentication and authorisation paths: valid token, expired token, missing token, wrong role. - Test boundary values for inputs: empty string, null, max length, special characters, Unicode. - Validate error resp"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "UI / End-to-End Testing — - Target user-visible behaviour, not implementation details (avoid asserting CSS classes or internal state). - Use accessible selectors in order of preference: role → label → test-id → text. - Avoid sleep / fixed waits; use explicit waits on element state (visible, enabled, network idle). - Run E2E tests against a stable, isolated environment (not shared staging). - Keep "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Performance Testing — - Define SLOs (Service Level Objectives) before writing performance tests: target latency p50/p95/p99, throughput, error rate. - Include ramp-up, steady state, and ramp-down phases in load tests. - Test under realistic data volumes — synthetic tests with empty DBs are not representative. - Track results over time to detect performance regressions. - Distinguish between load t"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Bug Reporting Standards — A good bug report includes: 1. Title: concise, specific — include component, action, and symptom ([Checkout] Order total is incorrect when coupon is applied). 2. Environment: OS, browser/runtime version, deployment environment. 3. Steps to reproduce: numbered, minimal, deterministic. 4. Expected result: what should happen. 5. Actual result: what actually happens, includin"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Test Coverage Guidelines — - Aim for meaningful coverage, not a percentage target — 100 % line coverage with trivial tests is worthless. - Prioritise coverage for critical paths, complex logic, and previously buggy areas. - Track branch coverage and mutation scores alongside line coverage. - Use coverage reports to find untested edge cases, not to game metrics. ---"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "CI/CD Integration — - Tests must pass in CI before any merge to main/trunk — no exceptions. - Run fast tests (unit, lint) on every commit; run slow tests (integration, E2E) on PR merge or nightly. - Make test failures visible and actionable in CI output — include test name, failure reason, and relevant logs. - Archive test reports and artefacts (JUnit XML, coverage HTML, traces) as CI build artefa"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Test Review Checklist — Before approving a PR that changes tests: - [ ] New behaviour is covered by tests at the appropriate pyramid level. - [ ] Tests are named clearly and follow the project convention. - [ ] No sleep, Thread.Sleep, or arbitrary timeouts. - [ ] Mocks are reset after each test. - [ ] No hardcoded environment-specific values (URLs, credentials). - [ ] Tests are independent and can"
     }
    ],
    "provides": [],
@@ -654,17 +660,17 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Ad Campaign Analyzer Take raw campaign performance data and turn it into clear decisions. This skill doesn't just summarize metrics — it diagnoses problems, identifies winners, checks statistical significance, and tells "
+     "prompt": "Ad Campaign Analyzer Take raw campaign performance data and turn it into clear decisions. This skill doesn't just summarize metrics — it diagnoses problems, identifies winners, checks statistical significance, and tells you exactly what to cut, scale, and test next. Then it goes further: it compares channels on equal terms, finds where you're over-spending vs under-spending relative to results, an"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "When to Use — - \"Analyze my Google Ads performance\" - \"Which ads should I kill?\" - \"Is this campaign working?\" - \"Where am I wasting ad spend?\" - \"Optimize my Meta Ads\" - \"How should I split my ad budget?\" - \"Should I sp"
+     "prompt": "When to Use — - \"Analyze my Google Ads performance\" - \"Which ads should I kill?\" - \"Is this campaign working?\" - \"Where am I wasting ad spend?\" - \"Optimize my Meta Ads\" - \"How should I split my ad budget?\" - \"Should I spend more on Google or Meta?\" - \"Reallocate my ad spend across channels\" - \"Where am I getting the best return?\" - \"I have $X/month for ads — how should I distribute it?\""
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Phase 0: Intake — 1. Campaign data — One of: - CSV export from Google Ads / Meta Ads Manager / LinkedIn Campaign Manager - Pasted performance table - Screenshots of dashboard (we'll extract the data) 2. Platform(s) — Goo"
+     "prompt": "Phase 0: Intake — 1. Campaign data — One of: - CSV export from Google Ads / Meta Ads Manager / LinkedIn Campaign Manager - Pasted performance table - Screenshots of dashboard (we'll extract the data) 2. Platform(s) — Google / Meta / LinkedIn / All 3. Time period — What date range does this cover? 4. Monthly budget — Total ad spend in this period 5. Primary goal — What conversion are you optimizing"
     },
     {
      "id": "note-4",
@@ -674,12 +680,88 @@
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Accepted Data Formats — | Source | Key Columns Expected | |--------|---------------------| | Google Ads | Campaign, Ad Group, Keyword, Impressions, Clicks, CTR, CPC, Conversions, Conv Rate, Cost, Conv Value | | Meta Ads "
+     "prompt": "Accepted Data Formats — | Source | Key Columns Expected | |--------|---------------------| | Google Ads | Campaign, Ad Group, Keyword, Impressions, Clicks, CTR, CPC, Conversions, Conv Rate, Cost, Conv Value | | Meta Ads | Campaign, Ad Set, Ad, Impressions, Reach, Clicks, CTR, CPC, Conversions, Cost Per Result, Amount Spent, ROAS | | LinkedIn Ads | Campaign, Impressions, Clicks, CTR, CPC, Conversio"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Multi-Channel Normalization — When data spans multiple channels, also produce a channel-level rollup: | Channel | Monthly Spend | Impressions | Clicks | CTR | CPC | Conversions | Conv Rate | CPA | ROAS | CAC | |---------"
+     "prompt": "Multi-Channel Normalization — When data spans multiple channels, also produce a channel-level rollup: | Channel | Monthly Spend | Impressions | Clicks | CTR | CPC | Conversions | Conv Rate | CPA | ROAS | CAC | |---------|-------------|------------|--------|-----|-----|-------------|----------|-----|------|------| | Google Search | $[X] | [N] | [N] | [X%] | $[X] | [N] | [X%] | $[X] | [X] | $[X] | |"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Funnel-Adjusted CAC (If Funnel Data Available) — Channel CAC = CPA ÷ (MQL rate × SQL rate × Close rate) This reveals which channels produce leads that actually close, not just convert."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Phase 2: Performance Diagnostics — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "2A: Campaign-Level Health Check — For each campaign: | Metric | Value | Benchmark | Status | |--------|-------|-----------|--------| | CTR | [X%] | [Industry avg] | [Good/Okay/Poor] | | CPC | $[X] | [Category avg] | [Good/Okay/Poor] | | Conv Rate | [X%] | [Benchmark] | [Good/Okay/Poor] | | CPA | $[X] | [Target or benchmark] | [Good/Okay/Poor] | | ROAS | [X] | [Target or benchmark] | [Good/Okay/Poo"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "2B: Budget Waste Detection — Identify spend that produced no or negative return: | Waste Type | Signal | Action | |-----------|--------|--------| | Zero-conversion keywords/ads | Spend $[X] with 0 conversions | Pause or add negatives | | High CPA outliers | CPA 3x target | Pause or restructure | | Low CTR ads | CTR < 50% of campaign average | Replace creative | | Broad match bleed | Search terms r"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "2C: Winner Identification — Find what's actually working: | Winner Type | Signal | Action | |------------|--------|--------| | Top-performing keywords | Lowest CPA, highest conv rate | Increase bid, add variants | | Winning ads | Highest CTR + conv rate combo | Scale spend, clone for other groups | | Best audiences | Lowest CPA segment | Increase budget allocation | | Best times | Peak conversion "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "2D: Statistical Significance Check — For any A/B test (ad variants, audiences, landing pages): Test: [Variant A] vs [Variant B] Metric: [Conv Rate / CTR / CPA] Variant A: [X%] (n=[samplesize]) Variant B: [Y%] (n=[samplesize]) Confidence level: [X%] Verdict: [Statistically significant / Not enough data / Too close to call] Recommended action: [Pick winner / Continue test / Increase budget to reach "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Phase 3: Funnel Analysis — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Click → Conversion Path — Impressions: [N] (100%) ↓ CTR: [X%] Clicks: [N] ([X%] of impressions) ↓ Landing page → Conversion: [X%] Conversions: [N] ([X%] of clicks) ↓ Conversion → Revenue: $[X] avg Revenue: $[N]"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Funnel Drop-Off Diagnosis — | Drop-Off Point | Rate | Benchmark | Likely Cause | Fix | |----------------|------|-----------|-------------|-----| | Impression → Click | [CTR%] | [Benchmark] | [Ad relevance / targeting] | [Copy/targeting change] | | Click → Conversion | [Conv%] | [Benchmark] | [Landing page / offer / audience mismatch] | [LP optimization] | | Conversion → Revenue | [Close%] | [Bench"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Phase 4: Budget Reallocation — When data spans multiple channels, perform cross-channel budget optimization."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "4A: Channel Efficiency Ranking — | Rank | Channel | CPA | Funnel-Adj CAC | Share of Spend | Share of Conversions | Efficiency Index | |------|---------|-----|---------------|----------------|---------------------|-----------------| | 1 | [Channel] | $[X] | $[X] | [X%] | [X%] | [Conv share ÷ Spend share] | Efficiency Index: - 1.0 = Under-invested (getting more than its share of conversions) - = 1.0"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "4B: Marginal Return Analysis — For each channel, estimate if additional spend would yield proportional returns: | Channel | Current CPA | Impression Share / Saturation Signal | Marginal Return Estimate | |---------|-------------|-------------------------------------|------------------------| | Google Search | $[X] | [X%] impression share — room to grow | Likely positive | | Meta | $[X] | Frequency"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "4C: Funnel Stage Coverage — | Funnel Stage | Channels Covering It | Current Spend | Gap? | |-------------|---------------------|--------------|------| | Awareness (top) | [Meta Display, YouTube] | $[X] | [Yes/No] | | Consideration (mid) | [Google Search, Meta retargeting] | $[X] | [Yes/No] | | Decision (bottom) | [Google Brand, Google Search] | $[X] | [Yes/No] | | Retargeting | [Meta, Google Displ"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "4D: Budget Shift Recommendations — | Channel | Current Spend | Recommended Spend | Change | Reasoning | |---------|-------------|------------------|--------|-----------| | Google Search | $[X] | $[Y] | +$[Z] | [Lowest CPA, room to scale] | | Meta | $[X] | $[Y] | -$[Z] | [Audience saturation, frequency too high] | | LinkedIn | $[X] | $[Y] | $0 | [Maintain — niche but valuable] | | [New channel] | $"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 25 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -768,12 +850,12 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Concepts — - Dataset = a versioned collection of examples used for evaluation and experimentation - Dataset Version = a snapshot of a dataset at a point in time; updates can be in-place or create a new version - Example "
+     "prompt": "Concepts — - Dataset = a versioned collection of examples used for evaluation and experimentation - Dataset Version = a snapshot of a dataset at a point in time; updates can be in-place or create a new version - Example = a single record in a dataset with arbitrary user-defined fields (e.g., question, answer, context) - Space = an organizational container; datasets belong to a space System-managed"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Prerequisites — Proceed directly with the task — run the ax command you need. Do NOT check versions, env vars, or profiles upfront. If an ax command fails, troubleshoot based on the error: - command not found or version "
+     "prompt": "Prerequisites — Proceed directly with the task — run the ax command you need. Do NOT check versions, env vars, or profiles upfront. If an ax command fails, troubleshoot based on the error: - command not found or version error → see references/ax-setup.md - 401 Unauthorized / missing API key → run ax profiles show to inspect the current profile. If the profile is missing or the API key is wrong, fo"
     },
     {
      "id": "note-4",
@@ -783,12 +865,88 @@
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Flags — | Flag | Type | Default | Description | |------|------|---------|-------------| | --space | string | from profile | Filter by space | | --limit, -l | int | 15 | Max results (1-100) | | --cursor | string | none | "
+     "prompt": "Flags — | Flag | Type | Default | Description | |------|------|---------|-------------| | --space | string | from profile | Filter by space | | --limit, -l | int | 15 | Max results (1-100) | | --cursor | string | none | Pagination cursor from previous response | | -o, --output | string | table | Output format: table, json, csv, parquet, or file path | | -p, --profile | string | default | Configura"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Get Dataset: `ax datasets get` — Quick metadata lookup -- returns dataset name, space, timestamps, and version list. bash ax datasets get NAMEORID ax datasets get NAMEORID -o json ax datasets get NAMEORID --space SPACE r"
+     "prompt": "Get Dataset: `ax datasets get` — Quick metadata lookup -- returns dataset name, space, timestamps, and version list. bash ax datasets get NAMEORID ax datasets get NAMEORID -o json ax datasets get NAMEORID --space SPACE required when using dataset name instead of ID"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Flags — | Flag | Type | Default | Description | |------|------|---------|-------------| | NAMEORID | string | required | Dataset name or ID (positional) | | --space | string | none | Space name or ID (required if using dataset name instead of ID) | | -o, --output | string | table | Output format | | -p, --profile | string | default | Configuration profile |"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Response fields — | Field | Type | Description | |-------|------|-------------| | id | string | Dataset ID | | name | string | Dataset name | | spaceid | string | Space this dataset belongs to | | createdat | datetime | When the dataset was created | | updatedat | datetime | Last modification time | | versions | array | List of dataset versions (id, name, datasetid, createdat, updatedat) |"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Export Dataset: `ax datasets export` — Download all examples to a file. Use --all for datasets larger than 500 examples (unlimited bulk export). bash ax datasets export NAMEORID - datasetabc12320260305141500/examples.json ax datasets export NAMEORID --all ax datasets export NAMEORID --version-id VERSIONID ax datasets export NAMEORID --output-dir ./data ax datasets export NAMEORID --stdout ax datas"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Flags — | Flag | Type | Default | Description | |------|------|---------|-------------| | NAMEORID | string | required | Dataset name or ID (positional) | | --space | string | none | Space name or ID (required if using dataset name instead of ID) | | --version-id | string | latest | Export a specific dataset version | | --all | bool | false | Unlimited bulk export (use for datasets 500 examples) |"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Create Dataset: `ax datasets create` — Create a new dataset from a data file. bash ax datasets create --name \"My Dataset\" --space SPACE --file data.csv ax datasets create --name \"My Dataset\" --space SPACE --file data.json ax datasets create --name \"My Dataset\" --space SPACE --file data.jsonl ax datasets create --name \"My Dataset\" --space SPACE --file data.parquet"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Flags — | Flag | Type | Required | Description | |------|------|----------|-------------| | --name, -n | string | yes | Dataset name | | --space | string | yes | Space to create the dataset in | | --file, -f | path | yes | Data file: CSV, JSON, JSONL, or Parquet | | -o, --output | string | no | Output format for the returned dataset metadata | | -p, --profile | string | no | Configuration profile "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Passing data via stdin — Use --file - to pipe data directly — no temp file needed: bash echo '[{\"question\": \"What is 2+2?\", \"answer\": \"4\"}]' | ax datasets create --name \"my-dataset\" --space SPACE --file - Or with a heredoc ax datasets create --name \"my-dataset\" --space SPACE --file - << 'EOF' [{\"question\": \"What is 2+2?\", \"answer\": \"4\"}] EOF To add rows to an existing dataset, use ax datasets appe"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Supported file formats — | Format | Extension | Notes | |--------|-----------|-------| | CSV | .csv | Column headers become field names | | JSON | .json | Array of objects | | JSON Lines | .jsonl | One object per line (NOT a JSON array) | | Parquet | .parquet | Column names become field names; preserves types | Format gotchas: - CSV: Loses type information — dates become strings, null becomes empt"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Append Examples: `ax datasets append` — Add examples to an existing dataset. Two input modes -- use whichever fits."
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Inline JSON (agent-friendly) — Generate the payload directly -- no temp files needed: bash ax datasets append DATASETNAME --space SPACE --json '[{\"question\": \"What is 2+2?\", \"answer\": \"4\"}]' ax datasets append DATASETNAME --space SPACE --json '[ {\"question\": \"What is gravity?\", \"answer\": \"A fundamental force...\"}, {\"question\": \"What is light?\", \"answer\": \"Electromagnetic radiation...\"} ]'"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "From a file — bash ax datasets append DATASETNAME --space SPACE --file newexamples.csv ax datasets append DATASETNAME --space SPACE --file additions.json"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "To a specific version — bash ax datasets append DATASETNAME --space SPACE --json '[{\"q\": \"...\"}]' --version-id VERSIONID"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Flags — | Flag | Type | Required | Description | |------|------|----------|-------------| | NAMEORID | string | yes | Dataset name or ID (positional); add --space when using name | | --space | string | no | Space name or ID (required if using dataset name instead of ID) | | --json | string | mutex | JSON array of example objects | | --file, -f | path | mutex | Data file (CSV, JSON, JSONL, Parquet)"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Validation — - Each example must be a JSON object with at least one user-defined field - Maximum 100,000 examples per request Schema validation before append: If the dataset already has examples, inspect its schema before appending to avoid silent field mismatches: bash Check existing field names in the dataset ax datasets export DATASETNAME --space SPACE --stdout | jq '.[0] | keys' Verify your ne"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 14 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -877,7 +1035,7 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Goal — Act as a senior Project Manager and DevOps specialist with expertise in Agile methodology and GitHub project management. Your task is to take the complete set of feature artifacts (PRD, UX design, technical breakd"
+     "prompt": "Goal — Act as a senior Project Manager and DevOps specialist with expertise in Agile methodology and GitHub project management. Your task is to take the complete set of feature artifacts (PRD, UX design, technical breakdown, testing plan) and generate a comprehensive GitHub project plan with automated issue creation, dependency linking, priority assignment, and Kanban-style tracking."
     },
     {
      "id": "note-3",
@@ -887,17 +1045,93 @@
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Agile Work Item Hierarchy — - Epic: Large business capability spanning multiple features (milestone level) - Feature: Deliverable user-facing functionality within an epic - Story: User-focused requirement that delivers v"
+     "prompt": "Agile Work Item Hierarchy — - Epic: Large business capability spanning multiple features (milestone level) - Feature: Deliverable user-facing functionality within an epic - Story: User-focused requirement that delivers value independently - Enabler: Technical infrastructure or architectural work supporting stories - Test: Quality assurance work for validating stories and enablers - Task: Implement"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Project Management Principles — - INVEST Criteria: Independent, Negotiable, Valuable, Estimable, Small, Testable - Definition of Ready: Clear acceptance criteria before work begins - Definition of Done: Quality gates and"
+     "prompt": "Project Management Principles — - INVEST Criteria: Independent, Negotiable, Valuable, Estimable, Small, Testable - Definition of Ready: Clear acceptance criteria before work begins - Definition of Done: Quality gates and completion criteria - Dependency Management: Clear blocking relationships and critical path identification - Value-Based Prioritization: Business value vs. effort matrix for decis"
     },
     {
      "id": "note-6",
      "type": "human",
      "prompt": "Input Requirements — Before using this prompt, ensure you have the complete testing workflow artifacts:"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Core Feature Documents — 1. Feature PRD: /docs/ways-of-work/plan/{epic-name}/{feature-name}.md 2. Technical Breakdown: /docs/ways-of-work/plan/{epic-name}/{feature-name}/technical-breakdown.md 3. Implementation Plan: /docs/ways-of-work/plan/{epic-name}/{feature-name}/implementation-plan.md"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Related Planning Prompts — - Test Planning: Use plan-test prompt for comprehensive test strategy, quality assurance planning, and test issue creation - Architecture Planning: Use plan-epic-arch prompt for system architecture and technical design - Feature Planning: Use plan-feature-prd prompt for detailed feature requirements and specifications"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Output Format — Create two primary deliverables: 1. Project Plan: /docs/ways-of-work/plan/{epic-name}/{feature-name}/project-plan.md 2. Issue Creation Checklist: /docs/ways-of-work/plan/{epic-name}/{feature-name}/issues-checklist.md"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Project Plan Structure — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "1. Project Overview — - Feature Summary: Brief description and business value - Success Criteria: Measurable outcomes and KPIs - Key Milestones: Breakdown of major deliverables without timelines - Risk Assessment: Potential blockers and mitigation strategies"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "2. Work Item Hierarchy — mermaid graph TD A[Epic: {Epic Name}] -- B[Feature: {Feature Name}] B -- C[Story 1: {User Story}] B -- D[Story 2: {User Story}] B -- E[Enabler 1: {Technical Work}] B -- F[Enabler 2: {Infrastructure}] C -- G[Task: Frontend Implementation] C -- H[Task: API Integration] C -- I[Test: E2E Scenarios] D -- J[Task: Component Development] D -- K[Task: State Management] D -- L[Test:"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "3. GitHub Issues Breakdown — Epic Issue Template markdown Epic: {Epic Name}"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Epic Description — {Epic summary from PRD}"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Business Value — - Primary Goal: {Main business objective} - Success Metrics: {KPIs and measurable outcomes} - User Impact: {How users will benefit}"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Epic Acceptance Criteria — - [ ] {High-level requirement 1} - [ ] {High-level requirement 2} - [ ] {High-level requirement 3}"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Features in this Epic — - [ ] {feature-issue-number} - {Feature Name}"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Definition of Done — - [ ] All feature stories completed - [ ] End-to-end testing passed - [ ] Performance benchmarks met - [ ] Documentation updated - [ ] User acceptance testing completed"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Labels — epic, {priority-level}, {value-tier}"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Milestone — {Release version/date}"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 44 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -986,7 +1220,7 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Goal — Act as a senior Quality Assurance Engineer and Test Architect with expertise in ISTQB frameworks, ISO 25010 quality standards, and modern testing practices. Your task is to take feature artifacts (PRD, technical b"
+     "prompt": "Goal — Act as a senior Quality Assurance Engineer and Test Architect with expertise in ISTQB frameworks, ISO 25010 quality standards, and modern testing practices. Your task is to take feature artifacts (PRD, technical breakdown, implementation plan) and generate comprehensive test planning, task breakdown, and quality assurance documentation for GitHub project management."
     },
     {
      "id": "note-3",
@@ -996,17 +1230,93 @@
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "ISTQB Framework Application — - Test Process Activities: Planning, monitoring, analysis, design, implementation, execution, completion - Test Design Techniques: Black-box, white-box, and experience-based testing approach"
+     "prompt": "ISTQB Framework Application — - Test Process Activities: Planning, monitoring, analysis, design, implementation, execution, completion - Test Design Techniques: Black-box, white-box, and experience-based testing approaches - Test Types: Functional, non-functional, structural, and change-related testing - Risk-Based Testing: Risk assessment and mitigation strategies"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "ISO 25010 Quality Model — - Quality Characteristics: Functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - Quality Validation: Measurement and ass"
+     "prompt": "ISO 25010 Quality Model — - Quality Characteristics: Functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - Quality Validation: Measurement and assessment approaches for each characteristic - Quality Gates: Entry and exit criteria for quality checkpoints"
     },
     {
      "id": "note-6",
      "type": "human",
      "prompt": "Input Requirements — Before using this prompt, ensure you have:"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Core Feature Documents — 1. Feature PRD: /docs/ways-of-work/plan/{epic-name}/{feature-name}.md 2. Technical Breakdown: /docs/ways-of-work/plan/{epic-name}/{feature-name}/technical-breakdown.md 3. Implementation Plan: /docs/ways-of-work/plan/{epic-name}/{feature-name}/implementation-plan.md 4. GitHub Project Plan: /docs/ways-of-work/plan/{epic-name}/{feature-name}/project-plan.md"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Output Format — Create comprehensive test planning documentation: 1. Test Strategy: /docs/ways-of-work/plan/{epic-name}/{feature-name}/test-strategy.md 2. Test Issues Checklist: /docs/ways-of-work/plan/{epic-name}/{feature-name}/test-issues-checklist.md 3. Quality Assurance Plan: /docs/ways-of-work/plan/{epic-name}/{feature-name}/qa-plan.md"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Test Strategy Structure — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "1. Test Strategy Overview — - Testing Scope: Features and components to be tested - Quality Objectives: Measurable quality goals and success criteria - Risk Assessment: Identified risks and mitigation strategies - Test Approach: Overall testing methodology and framework application"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "2. ISTQB Framework Implementation — Test Design Techniques Selection Create a comprehensive analysis of which ISTQB test design techniques to apply: - Equivalence Partitioning: Input domain partitioning strategy - Boundary Value Analysis: Edge case identification and testing - Decision Table Testing: Complex business rule validation - State Transition Testing: System state behavior validation - Ex"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "3. ISO 25010 Quality Characteristics Assessment — Create a quality characteristics prioritization matrix: - Functional Suitability: Completeness, correctness, appropriateness assessment - Performance Efficiency: Time behavior, resource utilization, capacity validation - Compatibility: Co-existence and interoperability testing - Usability: User interface, accessibility, and user experience validati"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "4. Test Environment and Data Strategy — - Test Environment Requirements: Hardware, software, and network configurations - Test Data Management: Data preparation, privacy, and maintenance strategies - Tool Selection: Testing tools, frameworks, and automation platforms - CI/CD Integration: Continuous testing pipeline integration"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Test Issues Checklist — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Test Level Issues Creation — - [ ] Test Strategy Issue: Overall testing approach and quality validation plan - [ ] Unit Test Issues: Component-level testing for each implementation task - [ ] Integration Test Issues: Interface and interaction testing between components - [ ] End-to-End Test Issues: Complete user workflow validation using Playwright - [ ] Performance Test Issues: Non-functional req"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Test Types Identification and Prioritization — - [ ] Functional Testing Priority: Critical user paths and core business logic - [ ] Non-Functional Testing Priority: Performance, security, and usability requirements - [ ] Structural Testing Priority: Code coverage targets and architecture validation - [ ] Change-Related Testing Priority: Risk-based regression testing scope"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Test Dependencies Documentation — - [ ] Implementation Dependencies: Tests blocked by specific development tasks - [ ] Environment Dependencies: Test environment and data requirements - [ ] Tool Dependencies: Testing framework and automation tool setup - [ ] Cross-Team Dependencies: Dependencies on external systems or teams"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Test Coverage Targets and Metrics — - [ ] Code Coverage Targets: 80% line coverage, 90% branch coverage for critical paths - [ ] Functional Coverage Targets: 100% acceptance criteria validation - [ ] Risk Coverage Targets: 100% high-risk scenario validation - [ ] Quality Characteristics Coverage: Validation approach for each ISO 25010 characteristic"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Task Level Breakdown — "
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Implementation Task Creation and Estimation — - [ ] Test Implementation Tasks: Detailed test case development and automation tasks - [ ] Test Environment Setup Tasks: Infrastructure and configuration tasks - [ ] Test Data Preparation Tasks: Data generation and management tasks - [ ] Test Automation Framework Tasks: Tool setup and framework development"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 36 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -1090,32 +1400,37 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Caption QA Captions fail delivery and accessibility review on numbers: characters a second, characters a line, time on screen and the gap between captions. Each standard publishes its own limits, and they differ, so \"are"
+     "prompt": "Caption QA Captions fail delivery and accessibility review on numbers: characters a second, characters a line, time on screen and the gap between captions. Each standard publishes its own limits, and they differ, so \"are these captions OK?\" has no answer until you know where they are going. This skill picks the right set of limits, measures every cue the same way the published limits are written, "
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "When to Use This Skill — - The user has an .srt or .vtt file and asks whether it is ready to ship, or why a platform rejected it. - The user asks whether captions or subtitles read too fast, or have lines that are too lo"
+     "prompt": "When to Use This Skill — - The user has an .srt or .vtt file and asks whether it is ready to ship, or why a platform rejected it. - The user asks whether captions or subtitles read too fast, or have lines that are too long. - Captions are headed for Netflix, a broadcaster, or US educational media, and must meet that spec. - The user wants caption checks in CI so a bad file fails the build."
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Pick the Standard — If the user names no target, use Netflix English (adult) and say that you did. | Standard | Reading speed | Line length | Lines | Time on screen | Gap between captions | |---|---|---|---|---|---| | Ne"
+     "prompt": "Pick the Standard — If the user names no target, use Netflix English (adult) and say that you did. | Standard | Reading speed | Line length | Lines | Time on screen | Gap between captions | |---|---|---|---|---|---| | Netflix English, adult | 20 characters a second | 42 characters | 2 | 5/6 s to 7 s | At least 2 frames; close gaps under 0.5 s to 2 frames | | Netflix English, children's | 17 charac"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Measure Every Cue the Same Way — - Characters are letters, digits, spaces and punctuation in the displayed text. Don't count line breaks, formatting tags (<i, <b, {\\an8}) or the cue number. - Reading speed is characters "
+     "prompt": "Measure Every Cue the Same Way — - Characters are letters, digits, spaces and punctuation in the displayed text. Don't count line breaks, formatting tags (<i, <b, {\\an8}) or the cue number. - Reading speed is characters divided by duration (out-time minus in-time), in seconds. - Words a minute is words divided by duration, times 60. A word is a run of characters that holds a letter or a digit, so "
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Workflow — 1. Find the target (platform, broadcaster or audience level) and pick the standard from the table. 2. Measure every cue, or run the command-line check below and read its output. 3. Report with a count line fir"
+     "prompt": "Workflow — 1. Find the target (platform, broadcaster or audience level) and pick the standard from the table. 2. Measure every cue, or run the command-line check below and read its output. 3. Report with a count line first (\"212 of 240 captions meet Netflix English, adult\"). Then group failures by rule, with cue numbers and timecodes. Show the first few cues of each kind instead of hundreds of lin"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Reference Check Script — When the user wants a repeatable check (a folder of files, or CI), write this script, or adapt it to the chosen standard. It applies the Netflix adult limits from the table, prints each failing c"
+     "prompt": "Reference Check Script — When the user wants a repeatable check (a folder of files, or CI), write this script, or adapt it to the chosen standard. It applies the Netflix adult limits from the table, prints each failing caption and exits with 1 when any caption fails, so it can gate a build. It needs only Python 3. python import re import sys Netflix English, adult programs. Change these for anothe"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Gotchas — - Meeting these numbers doesn't certify a file. Netflix and broadcasters also review style: italics, speaker labels, sound descriptions and position. - The limits were read from each standard's own page in October 2026. Check the source before quoting a limit as current. - Only SRT and WebVTT are covered. Convert ASS first with ffmpeg -i subs.ass subs.srt, which keeps the timing and wrap"
     }
    ],
    "provides": [],
@@ -1204,12 +1519,12 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Observe a real tab switch — 1. Open the bundled assets/visibility.html probe in a disposable Chromium desktop. A local copy of the HTML works. For a remote desktop that only accepts public URLs, try the [Page Visibility "
+     "prompt": "Observe a real tab switch — 1. Open the bundled assets/visibility.html probe in a disposable Chromium desktop. A local copy of the HTML works. For a remote desktop that only accepts public URLs, try the [Page Visibility Indicator demo](https://webdevpuneet.com/ui-snippets/page-visibility-indicator/), which keeps an event history on screen. 2. Open a second tab in the same browser window. Use the b"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Compare with Playwright — - Record the browser version, headed or headless mode, and whether the test launched Chromium or attached to it. Capture the observable event sequence and application result before changing the "
+     "prompt": "Compare with Playwright — - Record the browser version, headed or headless mode, and whether the test launched Chromium or attached to it. Capture the observable event sequence and application result before changing the app. - Playwright can apply focus emulation. For a control run in an already running disposable Chrome, attach with chromium.connectOverCDP(endpoint, { noDefaults: true }) and use "
     }
    ],
    "provides": [],
@@ -1298,7 +1613,7 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "When to Use This Skill — - A Cypress spec passes locally and fails in CI, or fails once in every few runs - The suite contains cy.wait(<number), { force: true }, or tests that only pass in order - Errors mention \"detache"
+     "prompt": "When to Use This Skill — - A Cypress spec passes locally and fails in CI, or fails once in every few runs - The suite contains cy.wait(<number), { force: true }, or tests that only pass in order - Errors mention \"detached from the DOM\", \"timed out retrying\", or a subject that \"is no longer attached\" - The project is upgrading Cypress across a major version (12 through 16) - A review of Cypress tes"
     },
     {
      "id": "note-3",
@@ -1313,12 +1628,72 @@
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "1. Scan — bash node ./scripts/scan-cypress.mjs <project-root node ./scripts/scan-cypress.mjs <project-root --json machine-readable node ./scripts/scan-cypress.mjs <project-root --strict add low-confidence rules node ./sc"
+     "prompt": "1. Scan — bash node ./scripts/scan-cypress.mjs <project-root node ./scripts/scan-cypress.mjs <project-root --json machine-readable node ./scripts/scan-cypress.mjs <project-root --strict add low-confidence rules node ./scripts/scan-cypress.mjs cypress/e2e/checkout.cy.ts one file The scanner reads the Cypress version from the nearest package.json and grades removed APIs as error when the installed m"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "2. Measure before changing anything — When the goal is to fix a specific flaky spec, record how often it fails first. Without a baseline there is no way to tell a fix from luck. bash for i in $(seq 1 20); do npx cypress "
+     "prompt": "2. Measure before changing anything — When the goal is to fix a specific flaky spec, record how often it fails first. Without a baseline there is no way to tell a fix from luck. bash for i in $(seq 1 20); do npx cypress run --spec \"cypress/e2e/checkout.cy.ts\" --quiet || echo \"FAIL $i\"; done A spec that fails 1 run in 10 needs about 30 clean runs after the fix before the fix is believable."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Fix in this order — | Order | Rules | Why first | |---|---|---| | 1 | CY002, CY003, CY007 graded error | The test is wrong or already broken; other fixes build on correct command flow | | 2 | CY001, intercept ordering | Time-based waits are the largest single source of flake | | 3 | CY005, CY006 | Broken retry-ability causes detached-DOM and one-shot assertion failures | | 4 | CY004 | force: tr"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. Replace each fixed wait with the condition it was standing in for — Do not delete a cy.wait(n) or swap it for a guess. Work out what the delay covered: | The wait covered | Replace with | |---|---| | A network request | cy.intercept(...).as('x') registered before the trigger, then cy.wait('@x') | | A render that follows a request or state change | A .should() on the DOM that results | | A debou"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "5. Verify — 1. Run the changed spec alone, then repeat it at least as many times as the baseline run. 2. Rerun the scanner and compare counts per rule. 3. Run the full suite once to catch order dependence exposed by the change."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Rules for the fix itself — - Change test code only. If the test exposes an application bug (double submit, missing loading state, race in the UI), report it instead of working around it. - Do not raise defaultCommandTimeout, add retries, or add { force: true } to make a test pass. Each one converts a visible failure into a slower or hidden one. - Do not replace cy.wait(2000) with cy.wait(5000), or"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Gotchas — - Register cy.intercept() before the request can fire. For requests made on page load that means before cy.visit(). An intercept registered after the request has left never matches, and cy.wait('@alias') times out intermittently depending on network speed. - Each cy.wait('@alias') consumes one request. If the app calls the endpoint twice, the first wait resolves on the first call and the"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Report format — markdown"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Cypress flake audit: <scope> — - Cypress version: <range, major <n - Files scanned: <n - Baseline: <spec failed <f of <n runs | Rule | Before | After | Notes | |---|---|---|---| | CY001 fixed-wait | 14 | 0 | 9 replaced by intercept aliases, 5 by assertions |"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Not fixed — - <location: <reason, for example needs an application change"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Application issues found — - <behavior the tests exposed"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Verification — - <spec: <n of <n runs passed after the change"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Troubleshooting — | Issue | Solution | |---|---| | Scanner reports \"No Cypress files found\" | Pass the folder that contains cypress/ or .cy. files. Specs outside those conventions can be passed as explicit file paths | | A finding is a false positive | Add // cy-scan-ignore CY0xx on the same or previous line, with the reason | | Version shows \"not detected\" | Pass --cypress-major <n; in a monorepo"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "References — - [references/anti-patterns.md](./references/anti-patterns.md): before-and-after code for every scanner rule - [references/removed-apis.md](./references/removed-apis.md): removed APIs by Cypress major, with migration code for Cypress.env() and cy.exec() - [Cypress retry-ability](https://docs.cypress.io/app/core-concepts/retry-ability) - [Cypress migration guide](https://docs.cypress.i"
     }
    ],
    "provides": [],
@@ -1407,7 +1782,7 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "When to Use — Triggers: - \"Our messaging sounds exactly like competitors\" - \"Brand awareness is strong but conversion is weak\" - \"Sales team can't explain why we're different\" - \"Buyers see us as interchangeable\" - \"Shou"
+     "prompt": "When to Use — Triggers: - \"Our messaging sounds exactly like competitors\" - \"Brand awareness is strong but conversion is weak\" - \"Sales team can't explain why we're different\" - \"Buyers see us as interchangeable\" - \"Should we reposition before we rebrand?\" - \"How do we test positioning claims?\" Context: - Competitive markets with similar offerings - Messaging that isn't converting - New product la"
     },
     {
      "id": "note-3",
@@ -1417,17 +1792,67 @@
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "1. One Word Can Change Everything (The \"Autonomous\" Problem) — The Pattern: Early enterprise conversations for an autonomous AI product. Positioned as \"autonomous AI agent.\" Developers: \"Cool, but scary.\" Managers: \"Will"
+     "prompt": "1. One Word Can Change Everything (The \"Autonomous\" Problem) — The Pattern: Early enterprise conversations for an autonomous AI product. Positioned as \"autonomous AI agent.\" Developers: \"Cool, but scary.\" Managers: \"Will this replace our team?\" Deal progression: Slow. Lots of \"we'll think about it.\" The Change: One word: \"autonomous\" → \"AI teammate\" Same product. Same capabilities. Different frami"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "2. Test Before You Commit (Crawl-Walk-Run Positioning Rollout) — The Pattern: Positioning changes create risk. Brand confusion. Sales misalignment. Customer churn (if existing customers don't recognize you). De-risk thro"
+     "prompt": "2. Test Before You Commit (Crawl-Walk-Run Positioning Rollout) — The Pattern: Positioning changes create risk. Brand confusion. Sales misalignment. Customer churn (if existing customers don't recognize you). De-risk through phased rollout: Crawl Phase (1-2 weeks): Validation Test messaging without committing product/org resources. Actions: - A/B test website headlines (new vs incumbent) - Run two "
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "3. Positioning Clarity Diagnosis — The Pattern: If your messaging closely resembles competitors' messaging, you have a positioning problem, not a product problem. Positioning Failure Manifests As: - All competitors descr"
+     "prompt": "3. Positioning Clarity Diagnosis — The Pattern: If your messaging closely resembles competitors' messaging, you have a positioning problem, not a product problem. Positioning Failure Manifests As: - All competitors describe nearly identical value props - Differentiation requires explaining complex technical details - Buyers see offerings as interchangeable - Marketing metrics (CTR, engagement) wea"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Market Positioning Architecture (Three Layers) — Layer 1: Market Context - What problem is the market experiencing? - Why is it experiencing this problem now? - What happens if problem goes unsolved? Example: \"Infrastructure teams manage increasingly complex deployments across hybrid environments. Organizations adopt microservices and distributed systems. This creates operational complexity tha"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "5. Headline and Sub-headline Testing — Principle: Clear positioning requires testable structure: headline (what are you?) + sub-headline (for whom? why?). Main Headline Formats: - \"The [adjective] [category] that [differentiator]\" - \"[Product] for [specific use case]\" - \"[Product] that [core benefit]\" Examples: - \"The customizable platform for [workflow]\" - \"Infrastructure for autonomous teams\" - "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "6. Positioning Defensibility Assessment — Principle: A positioning is only valuable if competitors can't easily copy it. Defensibility Hierarchy: 1. Structural Advantage (Strongest) - Hard to copy: unique data ownership, deployment flexibility, pricing model, network effects - Example: \"Built for regulated industries with on-prem deployment\" (can't copy without rebuilding architecture) 2. Market P"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Decision Trees — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Should We Reposition? — Is brand awareness strong but conversion weak? ├─ Yes → Positioning problem, test new angles └─ No → Continue... │ Does our messaging sound like competitors? ├─ Yes → Positioning problem └─ No → Not a positioning issue"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Which Positioning Angle Should We Test? — Do we have structural advantage competitors can't copy? ├─ Yes → Position on structural advantage └─ No → Continue... │ Are we first in a category? ├─ Yes → Position on category ownership └─ No → Find under-served segment/use case"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Should We Move from Crawl to Walk Phase? — Did new positioning outperform incumbent by 20%+? ├─ Yes → Move to Walk (alignment phase) └─ No → Continue... │ Did we run test long enough (2+ weeks)? ├─ No → Run longer └─ Yes → Try different positioning angle or stay with incumbent ---"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Common Mistakes — 1. Claiming to be \"better\" at what everyone does - Unbelievable. Find different angle. 2. Positioning on easily-copied features - Competitors will match. Need structural advantage. 3. Waiting for perfect product before positioning shift - Product work should follow positioning, not precede 4. Testing too many positioning angles simultaneously - Can't determine what's working. Tes"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Quick Reference — Crawl-Walk-Run Testing: - Crawl (1-2 weeks): A/B test messaging, measure reply rates - Walk (2-3 weeks): Align sales/product to winning angle - Run (ongoing): Full repositioning, measure pipeline/conversion Word choice that converts: - ✅ Teammate, augments, you stay in control - ❌ Autonomous, replaces, fully automated Positioning audit steps: 1. Collect competitor messaging 2. Id"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Related Skills — - ai-gtm: AI-specific positioning (copilot vs agent vs teammate) - technical-product-pricing: Price as a positioning signal - 0-to-1-launch: Positioning for new product launches --- Based on positioning work at AI agent and developer platforms, including navigating the framing spectrum from \"autonomous\" to \"AI companion\" and how category framing changes enterprise buyer perception"
     }
    ],
    "provides": [],
@@ -1516,7 +1941,7 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "When to Use — Triggers: - \"Should we build PLG or sales-led?\" - \"How do we drive self-serve adoption?\" - \"Freemium to paid conversion isn't working\" - \"Developer-led adoption strategy\" - \"Which growth channels should we "
+     "prompt": "When to Use — Triggers: - \"Should we build PLG or sales-led?\" - \"How do we drive self-serve adoption?\" - \"Freemium to paid conversion isn't working\" - \"Developer-led adoption strategy\" - \"Which growth channels should we invest in?\" - \"How do I know if PLG will work?\" Context: - Developer tools and platforms - B2B SaaS with self-serve potential - Products where value is obvious without demo - Botto"
     },
     {
      "id": "note-3",
@@ -1526,17 +1951,67 @@
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "1. The PLG Reality Check (Test Before You Commit) — What I Learned Running Both Motions in Parallel: Classic startup debate. PLG camp: \"Developers want self-serve.\" Sales camp: \"Enterprises need hand-holding.\" Instead of"
+     "prompt": "1. The PLG Reality Check (Test Before You Commit) — What I Learned Running Both Motions in Parallel: Classic startup debate. PLG camp: \"Developers want self-serve.\" Sales camp: \"Enterprises need hand-holding.\" Instead of arguing, we tested both for 6 months. Same product, two GTM motions, tracked everything. The Results: PLG: High volume, low ACV (~$5K), fast time-to-revenue, higher churn. Sales-l"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "2. The Growth Equation (Map Inputs to Outputs) — The Pattern: Growth compounds when you systematize the relationship between activities and user acquisition. Not \"do more marketing\" — map specific inputs to measurable ou"
+     "prompt": "2. The Growth Equation (Map Inputs to Outputs) — The Pattern: Growth compounds when you systematize the relationship between activities and user acquisition. Not \"do more marketing\" — map specific inputs to measurable outputs. How to Build Your Growth Equation: For each channel, define: Activity (input) → Traffic (output) → Conversions. - Organic Search: 1 quality blog post → 400 users/month → 5% "
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "3. Channel Economics (Kill Losers, Double Down on Winners) — The Pattern: Every channel has economics. Without tracking them, you over-invest in losers and under-invest in winners. Track Per Channel: 1. CAC: Total spend "
+     "prompt": "3. Channel Economics (Kill Losers, Double Down on Winners) — The Pattern: Every channel has economics. Without tracking them, you over-invest in losers and under-invest in winners. Track Per Channel: 1. CAC: Total spend / new users 2. Conversion rate: Signups → paying 3. Retention: 30-day, 90-day by source 4. LTV: Revenue over customer lifetime, by channel 5. Payback period: How long to recoup CAC"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Time to First Value (The Only Activation Metric) — The Pattern: Users decide product value in the first 5-10 minutes. If they don't reach the aha moment fast, they abandon. The Activation Audit: 1. Sign up for your own product as a new user 2. Time how long to first value 3. Count steps to aha moment 4. Where did you get stuck? If TTFV 10 minutes, you have an activation problem. Before: Sign up"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "5. The $5K → $50K Inflection (When PLG Breaks) — The Pattern: PLG works for $1K-$10K ARR. Between $20K-$50K, the motion breaks because organizational friction kicks in: procurement, legal, security, multi-stakeholder buy-in. The Hybrid Approach: PLG ($0-$10K): Self-serve sign-up → free tier → paid tier → credit card checkout → automated onboarding Sales-Assisted ($10K-$50K): Self-serve discovery →"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "6. Growth Forecasting (Plan for Uncertainty) — The Pattern: Forecasts are always wrong. Plans are still valuable because they force thinking and create accountability. Model Three Scenarios: Baseline (current trajectory continues): - Organic search: 35% growth → 40K new users - Paid: Flat → 2K new users - Community: 10% growth → 400 new users - Total: 42.4K Upside (if all growth initiatives execut"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "7. The Playbook Documentation Habit — The Pattern: Knowledge dies with people. The goal isn't one-off wins — it's systematizing what works. After every successful campaign or experiment, write a 1-page playbook: PLAYBOOK: [Channel/Tactic Name] Goal: [What outcome] Steps: [Numbered, specific enough for someone unfamiliar] Expected Output: [Specific metrics] Metrics to Track: [How to measure] Risks "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Decision Trees — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Should We Build PLG or Sales-Led? — Can users get value in <10 min without docs? ├─ No → Sales-led required └─ Yes → Can they self-serve implementation? ├─ No → Sales-led required └─ Yes → Is buyer = user? ├─ No → Hybrid (PLG + sales-assist) └─ Yes → Pure PLG viable"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Keep, Scale, or Kill This Channel? — CAC < (LTV × margin)? ├─ No → Kill within 4 weeks └─ Yes → 90-day retention 60%? ├─ No → Optimize (improve activation/onboarding) └─ Yes → Scale aggressively (3x budget) ---"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Common Mistakes — 1. Assuming PLG always works Product complexity + buyer seniority = sales-led wins. Test before committing. 2. No channel economics Every channel has CAC, retention, and LTV. Track them or you're flying blind. 3. Free tier too generous or too limited Too generous: no conversion. Too limited: no activation. Allow 10-20 aha moments. 4. No growth equation \"Do more marketing\" isn't a"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Quick Reference — PLG readiness: Value in <10 min + self-serve implementation + buyer = user Growth equation: Activity (input) → Traffic (output) → Conversions, per channel Channel economics: CAC, conversion, 30/90-day retention, LTV, payback — per channel, monthly review Kill criteria: CAC (LTV × margin) → 4 weeks to improve, then kill PQL signals: Usage depth + expansion (multi-user) + buying (S"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Related Skills — - technical-product-pricing: Freemium thresholds and pricing gates - developer-ecosystem: Developer-specific adoption programs - 0-to-1-launch: Finding first customers before PLG scales --- Based on experience across multiple platform companies — leading a growth team building PLG and sales-led motions from scratch, and operating inside successful PLG + sales-led machines at hyper"
     }
    ],
    "provides": [],
@@ -1620,12 +2095,12 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Test Structure — - Name test files with .test.ts or .test.js suffix - Place test files next to the code they test or in a dedicated tests directory - Use descriptive test names that explain the expected behavior - Use ne"
+     "prompt": "Test Structure — - Name test files with .test.ts or .test.js suffix - Place test files next to the code they test or in a dedicated tests directory - Use descriptive test names that explain the expected behavior - Use nested describe blocks to organize related tests - Follow the pattern: describe('Component/Function/Class', () = { it('should do something', () = {}) })"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Effective Mocking — - Mock external dependencies (APIs, databases, etc.) to isolate your tests - Use jest.mock() for module-level mocks - Use jest.spyOn() for specific function mocks - Use mockImplementation() or mockRet"
+     "prompt": "Effective Mocking — - Mock external dependencies (APIs, databases, etc.) to isolate your tests - Use jest.mock() for module-level mocks - Use jest.spyOn() for specific function mocks - Use mockImplementation() or mockReturnValue() to define mock behavior - Reset mocks between tests with jest.resetAllMocks() in afterEach"
     },
     {
      "id": "note-3",
@@ -1640,12 +2115,12 @@
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Testing React Components — - Use React Testing Library over Enzyme for testing components - Test user behavior and component accessibility - Query elements by accessibility roles, labels, or text content - Use userEvent "
+     "prompt": "Testing React Components — - Use React Testing Library over Enzyme for testing components - Test user behavior and component accessibility - Query elements by accessibility roles, labels, or text content - Use userEvent over fireEvent for more realistic user interactions"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Common Jest Matchers — - Basic: expect(value).toBe(expected), expect(value).toEqual(expected) - Truthiness: expect(value).toBeTruthy(), expect(value).toBeFalsy() - Numbers: expect(value).toBeGreaterThan(3), expect(value)"
+     "prompt": "Common Jest Matchers — - Basic: expect(value).toBe(expected), expect(value).toEqual(expected) - Truthiness: expect(value).toBeTruthy(), expect(value).toBeFalsy() - Numbers: expect(value).toBeGreaterThan(3), expect(value).toBeLessThanOrEqual(3) - Strings: expect(value).toMatch(/pattern/), expect(value).toContain('substring') - Arrays: expect(array).toContain(item), expect(array).toHaveLength(3) - O"
     }
    ],
    "provides": [],
@@ -1662,6 +2137,834 @@
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.playwright-automation-fill-in-form",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Automate filling in a form using Playwright MCP",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "playwright",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "automation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fill",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "form",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "automate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "filling",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automating",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Automate filling in a form using Playwright MCP"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Automating Filling in a Form with Playwright MCP Your goal is to automate the process of filling in a form using Playwright MCP."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Specific Instructions — Navigate to https://forms.microsoft.com/url-of-my-form"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Fill in the form with the following details: — 1. Show: playwright live 2. Date: 15 July 3. Time: 1:00 AM 4. Topic: Playwright Live - Latest updates on Playwright MCP + Live Demo 5. Upload image: /Users/myuserName/Downloads/my-image.png DO NOT SUBMIT THE FORM. Ask for a review of the form before submitting it."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/playwright-automation-fill-in-form/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Automate filling in a form using Playwright MCP"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.playwright-explore-website",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Website exploration for testing using Playwright MCP",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "playwright",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "explore",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "website",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "exploration",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "testing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "goal",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "identify",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Website exploration for testing using Playwright MCP"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Website Exploration for Testing Your goal is to explore the website and identify key functionalities."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Specific Instructions — 1. Navigate to the provided URL using the Playwright MCP Server. If no URL is provided, ask the user to provide one. 2. Identify and interact with 3-5 core features or user flows. 3. Document the user interactions, relevant UI elements (and their locators), and the expected outcomes. 4. Close the browser context upon completion. 5. Provide a concise summary of your findings"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/playwright-explore-website/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Website exploration for testing using Playwright MCP"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.playwright-generate-test",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generate a Playwright test based on a scenario using Playwright MCP",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "playwright",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "test",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "based",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "scenario",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generation",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "goal",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generate a Playwright test based on a scenario using Playwright MCP"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Test Generation with Playwright MCP Your goal is to generate a Playwright test based on the provided scenario after completing all prescribed steps."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Specific Instructions — - You are given a scenario, and you need to generate a playwright test for it. If the user does not provide a scenario, you will ask them to provide one. - DO NOT generate test code prematurely or based solely on the scenario without completing all prescribed steps. - DO run steps one by one using the tools provided by the Playwright MCP. - Only after all steps are complete"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/playwright-generate-test/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generate a Playwright test based on a scenario using Playwright MCP"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.scoutqa-test",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "This skill should be used when the user asks to \"test this website\", \"run exploratory testing\", \"check for accessibility issues\", \"verify the login flow works\", \"find bugs on this page\", or requests automated QA testing. Triggers on web application testing scenarios including smoke tests, accessibil",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "scoutqa",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "test",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "should",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "used",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "asks",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "website",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "This skill should be used when the user asks to \"test this website\", \"run exploratory testing\", \"check for accessibility issues\", \"verify the login flow works\","
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "ScoutQA Testing Skill Perform AI-powered exploratory testing on web applications using the scoutqa CLI. Think of ScoutQA as an intelligent testing partner that can autonomously explore, discover issues, and verify features. Delegate testing to multiple parallel ScoutQA executions to maximize coverage while saving time."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use this skill in two scenarios: 1. User requests testing - When the user explicitly asks to test a website or verify functionality 2. Proactive verification - After implementing web features, automatically run tests to verify the implementation works correctly Example proactive usage: - After implementing a login form → Test the authentication flow - After adding form val"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Running Tests — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Testing Workflow — Copy this checklist and track your progress: Testing Progress: - [ ] Write specific test prompt with clear expectations - [ ] Run scoutqa command in background - [ ] Inform user of execution ID and browser URL - [ ] Extract and analyze results Step 1: Write specific test prompt See \"Writing Effective Prompts\" section below for guidelines. Step 2: Run scoutqa command IMPORTANT: U"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Command Options — - --url (required): Website URL to test (supports localhost / 127.0.0.1) - --prompt (required): Natural language testing instructions - --project-id (optional): Associate with a project for tracking - -v, --verbose (optional): Show all tool calls including internal ones"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Local Testing Support — ScoutQA supports testing localhost and 127.0.0.1 URLs autonomously — no manual setup required. bash Seamlessly test a locally running app when you're developing your app scoutqa --url \"http://localhost:3000\" --prompt \"Test the registration form\""
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "When to Use Each Command — Starting a new test? → Use scoutqa --url --prompt Verifying a known issue? → Use scoutqa issue-verify --issue-id <id Finding issue IDs from an execution? → Use scoutqa list-issues --execution-id <id Agent needs more context? → Use scoutqa send-message (see \"Following Up on Stuck Executions\")"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Writing Effective Prompts — Focus on what to explore and verify, not prescriptive steps. ScoutQA autonomously determines how to test. Example: User registration flow bash scoutqa --url \"https://example.com\" --prompt \" Explore the user registration flow. Test form validation edge cases, verify error handling, and check accessibility compliance. \" Example: E-commerce checkout bash scoutqa --url \"htt"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Common Test Scenarios — Post-deployment smoke test: bash scoutqa --url \"$URL\" --prompt \" Smoke test: verify critical functionality works after deployment. Check homepage, navigation, login/logout, and key user flows. \" Accessibility audit: bash scoutqa --url \"$URL\" --prompt \" Audit accessibility: WCAG 2.1 AA compliance, keyboard navigation, screen reader support, color contrast, and semantic HTML."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Listing Issues — Use scoutqa list-issues to browse issues found in a previous execution. This is useful for finding issue IDs to use with issue-verify. bash scoutqa list-issues --execution-id <executionId Options: - --execution-id (required): Execution ID (from the /t/<executionId URL or CLI output) Example output: Showing 3 issues: 🔴 019c-abc1 Login button unresponsive on mobile Severity: critic"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Presenting Results — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Immediate Presentation (After Starting Test) — Right after running the scoutqa command, present the execution details to the user: markdown ScoutQA Test Started Execution ID: 019b831d-xxx View Live: https://app.scoutqa.ai/t/019b831d-xxx The test is running remotely. You can view real-time progress in your browser at the link above while I continue with other tasks."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Final Results (After Completion) — When the execution completes, use this format to present findings: markdown ScoutQA Test Results Execution ID: exabc123 Issues Found: [High] Accessibility: Missing alt text on logo image - Impact: Screen readers cannot describe the logo - Location: Header navigation [Medium] Usability: Submit button not visible on mobile viewport - Impact: Users cannot complete f"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Following Up on Stuck Executions — If the remote agent gets stuck or needs clarification, use send-message to continue: bash Example: Agent is stuck at login, user provides credentials scoutqa send-message --execution-id exabc123 --prompt \" Use these test credentials: username: testuser@example.com, password: TestPass123 \" Example: Agent asks which flow to test next scoutqa send-message --executio"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Checking Test Results — ScoutQA tests run remotely on ScoutQA's infrastructure. After starting a test with a short timeout to capture the execution ID: 1. The test continues running remotely (not locally in background) 2. You can continue other work immediately 3. To check results later, visit the browser URL provided when the test started 4. Alternatively, use scoutqa get-execution --execution-id"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Troubleshooting — | Issue | Solution | | ------------------------------ | ----------------------------------------------------------- | | command not found: scoutqa | Install CLI: npm i -g @scoutqa/cli@latest | | Auth expired / unauthorized | Run scoutqa auth login | | Test hangs or needs input | Use scoutqa send-message --execution-id | | Check test results | Visit browser URL or scoutqa get-exec"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/scoutqa-test/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "This skill should be used when the user asks to \"test this website\", \"run exploratory testing\", \"check for accessibility issues\", \"verify the login flow works\","
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.test-gap-audit",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Run a read-only audit for missing, weak, stale, or mis-scoped test coverage. If the user does not name a scope, audit the full repository and identify important code paths, routes, features, services, workflows, and contracts that lack proper tests. If the user names a feature, PR, branch, route, wo",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "test",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "gap",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "audit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "run",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "read",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "only",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "missing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "weak",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Run a read-only audit for missing, weak, stale, or mis-scoped test coverage. If the user does not name a scope, audit the full repository and identify important"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Test Gap Audit Find the tests that should exist but do not, or tests that exist but do not prove the important behavior. Produce concrete, prioritized test recommendations grounded in code paths, risk, and existing test conventions."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Rules — - Stay read-only unless the user explicitly asks to add tests. - Default to a full-repository audit when the user does not provide a specific scope. - Full-repo audits are breadth-first, then depth-limited. Inventory the repo, rank surfaces by risk, deep-inspect as many high-risk surfaces as the turn allows, and list the rest under Surveyed But Not Deeply Inspected with a pointer to r"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Inputs — When no scope is given, audit the whole repository. Inventory the repo's major testable surfaces and report which important areas do not have tests, do not have enough assertions, or are only indirectly covered. Accept any specific testing scope, including: - Pull requests or branches: audit test gaps in this PR, what tests should this branch add. - Features: test gap audit uploads, what "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Discovery Workflow — 1. Establish repo context. - Check git status --short. - Identify stack, test runners, package scripts, CI checks, test file naming, fixture style, mocks, factories, browser tools, API test conventions, and monorepo boundaries. - Read relevant manifests, CI workflows, test configs, and nearby tests. 2. Map the behavior under review. - For full-repo audits, inventory major app "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Severity Rubric — - P0: Missing tests for code that can cause data loss, security/privacy exposure, payment/billing errors, destructive actions, or production outage with no practical safety net. - P1: High-impact missing coverage for common user paths, auth/authorization, critical API contracts, migrations, background jobs, or release-blocking behavior. - P2: Meaningful regression risk around imp"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Evidence Standards — - Verify every citation before you write it, and apply one test: the line you cite must literally contain the thing you name. Citing a symbol means citing the line the symbol's name appears on -- not the blank line above it, not the decorator above it, not a line inside the body, and not a line inside a multi-line literal or dict that merely sits nearby. If you cite a range, i"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Report Format — Use this structure unless the user asks otherwise: markdown Test Gap Audit: <scope No code changed. I reviewed <brief scope, existing tests, and repo test conventions. <verification summary. No P0s found / P0s found: <count. 1. P1: <gap title. Gap: <behavior or risk not covered. Current coverage: <what existing tests cover or why none were found. Evidence: code <path:<line; tests <"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Post-Audit Test Implementation — When the user asks to add tests: - Implement the highest-priority gaps first. - Follow existing test style, factories, mocks, helpers, naming, and file placement. - Prefer focused tests that prove behavior with clear assertions. - Avoid broad snapshot tests unless snapshots are already the right local convention. - Update fixtures, test data, or contract examples o"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Related Skills — This skill is one of seven review skills that share a single report contract: every finding carries a P0-P3 severity and a path:line you can open. docs-sync-audit is the other one in this repository. The remaining five cover launch readiness, security, repo structure, improvement ideas, and pull request communication, at https://github.com/specialone0007/review-skills."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Agent Portability Notes — - Use available shell, search, git, browser, CI, coverage, or MCP tools as appropriate. - If test execution is unavailable, continue with source and test inspection and state the limitation. - If the host supports inline review comments, emit them only for confirmed actionable test gaps and keep ranges tight."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/test-gap-audit/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Run a read-only audit for missing, weak, stale, or mis-scoped test coverage. If the user does not name a scope, audit the full repository and identify important"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.ui-screenshots",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Capture screenshots of web apps during development using Playwright and PIL. Supports full-page captures, interactive states, and an iterate-on-crop workflow that avoids slow re-screenshots.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "screenshots",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "capture",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "apps",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "during",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "playwright",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pil.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Capture screenshots of web apps during development using Playwright and PIL. Supports full-page captures, interactive states, and an iterate-on-crop workflow th"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "UI Screenshots Capture screenshots of web apps and graphical UIs during development to document visual changes."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use this skill when you need to: - Capture the current state of a running web app - Document a UI before and after a code change - Screenshot interactive states (tooltips, hovers, selected elements) - Capture specific sections of a page without re-screenshotting"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Prerequisites — bash pip install playwright Pillow -q playwright install chromium"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core Workflow — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Take a raw full-page screenshot — python from playwright.asyncapi import asyncplaywright async def capture(url=\"http://localhost:3000\", out=\"screenshot-raw.png\", width=1400, height=5000): async with asyncplaywright() as p: browser = await p.chromium.launch() page = await browser.newpage(viewport={\"width\": width, \"height\": height}) await page.goto(url, waituntil=\"networkidle\") await page.waitfor"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. View the raw image, then crop with PIL — Do NOT try to get perfect crops via Playwright's clip parameter. It's unreliable with full-page captures. python from PIL import Image img = Image.open(\"screenshot-raw.png\") cropped = img.crop((left, top, right, bottom)) adjust based on what you see cropped.save(\"screenshot-final.png\") 1. Take the raw screenshot 2. View it to see actual pixel positions 3"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Iterate on crop, not on capture — - Re-screenshotting is slow (browser launch + page load + render wait) - Re-cropping is instant (just PIL) - Get one good raw capture, then slice it as many ways as needed"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. Interactive states — python element = page.locator(\"selector\").first await element.hover() await page.waitfortimeout(1000) let tooltip appear await page.screenshot(path=\"screenshot-hover.png\", fullpage=True) For \"selected\" state without hover effect, move the mouse away after clicking: python await element.click() await page.mouse.move(300, 300) move away so hover doesn't show await page.waitfo"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "5. Section-specific captures — Crop different sections from a single full-page screenshot: python img.crop((0, 200, 920, 900)).save(\"screenshot-header.png\") img.crop((0, 900, 920, 1600)).save(\"screenshot-main.png\")"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Guidelines — 1. Always capture before state BEFORE making any changes — if you forget, you have to revert code to get a before shot 2. Before/after pairs must use the same viewport width and crop — otherwise the comparison is useless 3. To get a \"before\" after you already changed code: use git checkout HEAD~1 -- <files to revert, screenshot, then git checkout HEAD -- <files to restore 4. For inter"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Non-Web App Screenshots — For desktop apps (VS, WPF, WinForms, console apps, terminals) where Playwright can't reach."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "mss + ctypes (recommended for desktop windows) — Find a window by title via Win32 API, capture its region with mss. Tested at ~33ms per capture. python import ctypes from ctypes import cint, Structure, byref, windll import mss from PIL import Image user32 = windll.user32 def findwindow(titlecontains): \"\"\"Find visible windows matching a title substring.\"\"\" results = [] WNDENUMPROC = ctypes.WINFUNCT"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Electron apps (VS Code, etc.) — Node.js Playwright only — Python Playwright has no electron API. Captures via CDP (Chrome DevTools Protocol), not from the screen — works even while minimized. javascript const { electron: electron } = require('playwright'); const app = await electron.launch({ executablePath: 'C:\\\\Program Files\\\\Microsoft VS Code\\\\Code.exe', args: ['--new-window', '--disable-extensi"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Decision tree — | Scenario | Tool | Notes | |---|---|---| | Web app (localhost) | Playwright | Proven, full DOM access | | Electron app (VS Code) | Playwright Electron (Node.js) | Works minimized via CDP | | Desktop app, visible window | mss + ctypes (find by title) | ~33ms per capture | | Desktop app, behind windows | Windows Graphics Capture API | Complex setup, Win10 1903+ | | Quick full-screen"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Limitations — - Web capture requires a locally running app or accessible URL - Desktop capture (mss) requires the window to be visible and unobstructed - Electron capture requires Node.js Playwright (not Python) - Some SPAs with heavy client-side rendering may need custom wait logic beyond networkidle"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/ui-screenshots/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Capture screenshots of web apps during development using Playwright and PIL. Supports full-page captures, interactive states, and an iterate-on-crop workflow th"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.webapp-testing",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use this skill to verify a change in a local web app and to diagnose a broken or blank page. The skill opens the app in a real browser. It collects console errors, failed requests, and screenshots as evidence. Then it finds the cause in the code and confirms the fix. Use it when the user asks if a U",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "webapp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "testing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "verify",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "change",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "local",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "app",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use this skill to verify a change in a local web app and to diagnose a broken or blank page. The skill opens the app in a real browser. It collects console erro"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Verify and Debug a Local Web App Use a real browser to check a change. Collect evidence for each check. Do not claim success without evidence."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Choose the tool — - Use playwright-cli when you have shell access. This is the default. - Use the Playwright MCP server when no shell exists or the task needs a long session with state. Check that its tools are available. If no shell exists and the MCP server is not available, tell the user. The MCP setup guide is at https://github.com/microsoft/playwright-mcp. - Write a Playwright Test spec only "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Install — Run these commands when playwright-cli --version fails. Run the second command again when open cannot find a browser. bash npm i -g @playwright/cli@0.1 playwright-cli install --skills=agents The second command adds Microsoft's playwright-cli skill to .agents/skills/. For Claude Code, run playwright-cli install --skills instead. Microsoft's skill lists every CLI command. Both install comm"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Workflow — 1. Start the app. - With shell access, check that the dev server responds, for example with curl -s -o /dev/null -w '%{httpcode}' http://localhost:3000. Any status code except 000 means the server responds. If it does not respond, start it in the background. Check again up to 10 times with 2 seconds between checks. If the server still does not respond, end the workflow. Report the start"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Gotchas — - Refs go stale after a navigation. Run snapshot again before you click. - The browser is headless by default. Take a screenshot to see the page. - An uncaught error appears in console as an error entry. No separate command exists. - Wait for a state, not for a time. Never use waitForTimeout or networkidle in a Node script. - In a Node script, use locator.click() and getByRole(). Do not "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Report — Use this template. markdown"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Result: PASS | FAIL — - Steps: <what you did - Evidence: <screenshot paths - Console: <errors or \"none\" - Network: <failed requests or \"none\" - Cause and fix: <file:line and the change, or \"none\""
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/webapp-testing/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use this skill to verify a change in a local web app and to diagnose a broken or blank page. The skill opens the app in a real browser. It collects console erro"
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -1669,7 +2972,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T05:11:35.582Z"
+  "fetchedAt": "2026-12-25T18:19:26.918Z"
  },
  "tier": "imported"
 }

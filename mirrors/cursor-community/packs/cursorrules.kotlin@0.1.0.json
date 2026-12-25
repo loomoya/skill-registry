@@ -93,22 +93,87 @@
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Technology Stack — - Framework: Kotlin Ktor with Kotlin 2.1.20+ - JDK: 21 (LTS) - Build: Gradle with Kotlin DSL - Dependencies: Ktor Server Core/Netty, kotlinx.serialization, Exposed, HikariCP, kotlin-logging, Koin, Kote"
+     "prompt": "Technology Stack — - Framework: Kotlin Ktor with Kotlin 2.1.20+ - JDK: 21 (LTS) - Build: Gradle with Kotlin DSL - Dependencies: Ktor Server Core/Netty, kotlinx.serialization, Exposed, HikariCP, kotlin-logging, Koin, Kotest"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Application Structure (Feature-Based) — - Organize by business features, not technical layers - Each feature is self-contained with all related components - Promotes modularity, reusability, and better team collaboration"
+     "prompt": "Application Structure (Feature-Based) — - Organize by business features, not technical layers - Each feature is self-contained with all related components - Promotes modularity, reusability, and better team collaboration - Makes codebase easier to navigate and maintain - Enables parallel development on different features src/main/kotlin/com/company/app/ ├── common/ Shared utilities, extensions ├──"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Application Logic Design — 1. Route handlers: Handle requests/responses only 2. Services: Contain business logic, call repositories 3. Repositories: Handle database operations 4. Entity classes: Data classes for database"
+     "prompt": "Application Logic Design — 1. Route handlers: Handle requests/responses only 2. Services: Contain business logic, call repositories 3. Repositories: Handle database operations 4. Entity classes: Data classes for database models 5. DTOs: Data transfer between layers"
     },
     {
      "id": "note-6",
      "type": "human",
      "prompt": "Entities & Data Classes — - Use Kotlin data classes with proper validation - Define Table objects when using Exposed ORM - Use UUID or auto-incrementing integers for IDs"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Repository Pattern — kotlin interface UserRepository { suspend fun findById(id: UUID): UserDTO? suspend fun create(user: CreateUserRequest): UserDTO suspend fun update(id: UUID, user: UpdateUserRequest): UserDTO? suspend fun delete(id: UUID): Boolean } class UserRepositoryImpl : UserRepository { override suspend fun findById(id: UUID): UserDTO? = withContext(Dispatchers.IO) { transaction { Users.s"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Service Layer — kotlin interface UserService { suspend fun getUserById(id: UUID): UserDTO suspend fun createUser(request: CreateUserRequest): UserDTO suspend fun updateUser(id: UUID, request: UpdateUserRequest): UserDTO suspend fun deleteUser(id: UUID) } class UserServiceImpl( private val userRepository: UserRepository ) : UserService { override suspend fun getUserById(id: UUID): UserDTO { return "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Route Handlers — kotlin fun Application.configureUserRoutes(userService: UserService) { routing { route(\"/api/users\") { get(\"/{id}\") { val id = call.parameters[\"id\"]?.let { UUID.fromString(it) } ?: throw ValidationException(\"Invalid ID format\") val user = userService.getUserById(id) call.respond(ApiResponse(\"SUCCESS\", \"User retrieved\", user)) } // Other routes... } } }"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Error Handling — kotlin open class ApplicationException( message: String, val statusCode: HttpStatusCode = HttpStatusCode.InternalServerError ) : RuntimeException(message) class ResourceNotFoundException(resource: String, id: String) : ApplicationException(\"$resource with ID $id not found\", HttpStatusCode.NotFound) fun Application.configureExceptions() { install(StatusPages) { exception<ResourceNo"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Testing Strategies and Coverage Requirements — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Test Coverage Requirements — - Minimum coverage: 80% overall code coverage required - Critical components: 90%+ coverage for repositories, services, and validation - Test all edge cases: Empty collections, null values, boundary conditions - Test failure paths: Exception handling, validation errors, timeouts - All public APIs: Must have integration tests - Performance-critical paths: Must have benc"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Unit Testing with Kotest — kotlin class UserServiceTest : DescribeSpec({ describe(\"UserService\") { val mockRepository = mockk<UserRepository() val userService = UserServiceImpl(mockRepository) it(\"should return user when exists\") { val userId = UUID.randomUUID() val user = UserDTO(userId.toString(), \"Test User\", \"test@example.com\") coEvery { mockRepository.findById(userId) } returns user val resul"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Route Testing with Ktor 3.x — kotlin class UserRoutesTest : FunSpec({ test(\"GET /api/users/{id} returns 200 when user exists\") { val mockService = mockk<UserService() val userId = UUID.randomUUID() val user = UserDTO(userId.toString(), \"Test User\", \"test@example.com\") coEvery { mockService.getUserById(userId) } returns user testApplication { application { configureRouting() configureDI { single { "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Key Principles for Testable Code — 1. Single Responsibility: Each method should do one thing well 2. Pure Functions: Same input always produces same output 3. Dependency Injection: Constructor injection for testable components 4. Clear Boundaries: Well-defined inputs and outputs 5. Small Methods: Extract complex logic into testable helper functions"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Configuration Management — kotlin // Type-safe configuration interface AppConfig { val database: DatabaseConfig val security: SecurityConfig } data class DatabaseConfig( val driver: String, val url: String, val user: String, val password: String ) // Access in application fun Application.configureDI() { val appConfig = HoconAppConfig(environment.config) install(Koin) { modules(module { single<AppC"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Security Best Practices — kotlin fun Application.configureSecurity() { install(Authentication) { jwt(\"auth-jwt\") { // JWT configuration } } install(DefaultHeaders) { header(HttpHeaders.XContentTypeOptions, \"nosniff\") header(HttpHeaders.XFrameOptions, \"DENY\") header(HttpHeaders.ContentSecurityPolicy, \"default-src 'self'\") header(\"Strict-Transport-Security\", \"max-age=31536000; includeSubDomains\") } "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Health Checks & Monitoring — kotlin fun Application.configureMonitoring() { val startTime = System.currentTimeMillis() routing { get(\"/health\") { call.respond(mapOf(\"status\" to \"UP\", \"uptime\" to \"${(System.currentTimeMillis() - startTime) / 1000}s\")) } get(\"/metrics\") { call.respond(prometheusRegistry.scrape()) } } install(MicrometerMetrics) { registry = PrometheusMeterRegistry(PrometheusConfig.DE"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Performance Tuning — - JVM Settings: -XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:MaxRAMPercentage=75.0 - Connection Pooling: Configure HikariCP with proper sizing based on workload - Caching: Use Caffeine for in-memory caching of frequently accessed data - Coroutines: Use structured concurrency for asynchronous processing - Database Queries: Optimize with proper indexing, batch operations, paginatio"
     }
    ],
    "provides": [],
@@ -197,22 +262,22 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Project Structure and Organization — 1. Group your source code into clearly defined packages like controller, service, repository, and model to separate concerns and improve maintainability. 2. Organize your file system "
+     "prompt": "Project Structure and Organization — 1. Group your source code into clearly defined packages like controller, service, repository, and model to separate concerns and improve maintainability. 2. Organize your file system so that each directory mirrors the Kotlin package name (e.g. put com.myapp.users under src/main/kotlin/com/myapp/users). 3. Name each Kotlin file after the primary class or concept"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Coding Style and Conventions — 1. Use PascalCase for class and object names, camelCase for functions and variables, and UPPERSNAKECASE for constants to follow Kotlin naming conventions and improve readability. 2. Declare"
+     "prompt": "Coding Style and Conventions — 1. Use PascalCase for class and object names, camelCase for functions and variables, and UPPERSNAKECASE for constants to follow Kotlin naming conventions and improve readability. 2. Declare variables using val by default, and only use var when mutation is necessary to promote safer, more predictable code. kotlin val maxConnections = 10 // immutable reference var curr"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Idiomatic Kotlin Usage — 1. Use data class to define DTOs and entities so you get useful methods like equals() and copy() without writing boilerplate code. 2. Replace overloaded constructors with default and named parame"
+     "prompt": "Idiomatic Kotlin Usage — 1. Use data class to define DTOs and entities so you get useful methods like equals() and copy() without writing boilerplate code. 2. Replace overloaded constructors with default and named parameters to simplify function calls and make them more expressive. kotlin // Kotlin – use default parameters fun createConnection(host: String, secure: Boolean = true) { … } createConn"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Implementation Patterns and Design — 1. Inject dependencies via constructor parameters using val to keep them immutable and to align with Spring and Kotlin idioms. kotlin @Service class OrderService( private val orderRep"
+     "prompt": "Implementation Patterns and Design — 1. Inject dependencies via constructor parameters using val to keep them immutable and to align with Spring and Kotlin idioms. kotlin @Service class OrderService( private val orderRepo: OrderRepository, private val notifier: Notifier ) { // ... } 2. Keep classes final by default, and let Spring’s 'all-open' plugin handle proxy generation so you don’t need to ma"
     }
    ],
    "provides": [],
@@ -236,7 +301,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-25T05:11:33.029Z"
+  "fetchedAt": "2026-12-25T18:19:25.064Z"
  },
  "tier": "imported"
 }

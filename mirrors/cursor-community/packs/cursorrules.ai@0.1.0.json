@@ -2,7 +2,7 @@
  "id": "cursorrules.ai",
  "name": "Cursor rules community collection · ai",
  "version": "0.1.0",
- "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket ai: 30 skills.",
+ "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket ai: 28 skills.",
  "source": "https://github.com/PatrickJS/awesome-cursorrules",
  "signals": {
   "strong": [],
@@ -84,7 +84,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Beefree SDK Guidelines Guidelines and best practices for building applications with [Beefree SDK](https://docs.beefree.io/beefree-sdk), including installation, authentication, configuration, customization, and template m"
+     "prompt": "Beefree SDK Guidelines Guidelines and best practices for building applications with [Beefree SDK](https://docs.beefree.io/beefree-sdk), including installation, authentication, configuration, customization, and template management."
     },
     {
      "id": "note-2",
@@ -99,7 +99,7 @@
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Dependencies — - Beefree SDK requires the following core dependencies: json { \"dependencies\": { \"@beefree.io/sdk\": \"^9.0.2-fix-optional-url-config.0\", \"axios\": \"^1.10.0\", \"express\": \"^5.1.0\", \"cors\": \"^2.8.5\", \"dotenv\": "
+     "prompt": "Dependencies — - Beefree SDK requires the following core dependencies: json { \"dependencies\": { \"@beefree.io/sdk\": \"^9.0.2-fix-optional-url-config.0\", \"axios\": \"^1.10.0\", \"express\": \"^5.1.0\", \"cors\": \"^2.8.5\", \"dotenv\": \"^17.2.0\" } }"
     },
     {
      "id": "note-5",
@@ -110,6 +110,82 @@
      "id": "note-6",
      "type": "human",
      "prompt": "Authentication Guidelines — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Proxy Server Setup — - ALWAYS use a proxy server for authentication to protect your credentials - Create a proxy server file (e.g., proxy-server.js) to handle authentication: javascript import express from 'express'; import cors from 'cors'; import axios from 'axios'; import dotenv from 'dotenv'; dotenv.config(); const app = express(); const PORT = 3001; app.use(cors()); app.use(express.json()); c"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Authentication Process — - Use the V2 authentication endpoint: https://auth.getbee.io/loginV2 - Pass the ENTIRE API response to the Beefree SDK, not just the token - Example authentication call: typescript const token = await fetch('http://localhost:3001/proxy/bee-auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: 'demo-user' }) }).then(res = res."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Container Setup Guidelines — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "HTML Container — - Create a dedicated container element for the Beefree SDK: html <div id=\"beefree-sdk-container\"</div"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "CSS Styling — - Style the container to ensure proper display: css beefree-sdk-container { position: absolute; top: 0px; bottom: 0px; left: 0px; right: 0px; height: 600px; width: 90%; margin: 20px auto; border: 1px solid ddd; border-radius: 8px; }"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "React Container — - For React applications, the following code snippet shows an example using refs to manage the container: typescript const containerRef = useRef<HTMLDivElement(null); return ( <div id=\"beefree-react-demo\" ref={containerRef} style={{ height: '600px', width: '90%', margin: '20px auto', border: '1px solid ddd', borderRadius: '8px' }} / );"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Configuration Guidelines — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Required Configuration Parameters — - ALWAYS include the container parameter in your configuration: typescript const beeConfig = { container: 'beefree-sdk-container', // Required language: 'en-US' };"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Optional Configuration Parameters — - Customize your SDK with optional parameters: typescript const beeConfig = { container: 'beefree-sdk-container', // Required language: 'en-US', specialLinks: [ { type: \"unsubscribe\", label: \"Unsubscribe\", link: \"http://[unsubscribe]/\", }, { type: \"subscribe\", label: \"Subscribe\", link: \"http://[subscribe]/\", }, ], mergeTags: [ { name: \"First Name\", value: \"[firs"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Callback Functions — - Implement essential callback functions for proper functionality: typescript const beeConfig = { container: 'beefree-sdk-container', onSave: function (jsonFile, htmlFile) { console.log(\"Template saved:\", jsonFile); // Implement custom save logic here }, onAutoSave: function (jsonFile) { console.log(\"Auto-saving template...\"); localStorage.setItem(\"email.autosave\", jsonFile); "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "SDK Initialization Guidelines — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Basic Initialization — - Initialize the Beefree SDK with proper error handling: typescript async function initializeBeefree(authResponse) { try { const bee = new BeefreeSDK(authResponse); bee.start(beeConfig, {}); console.log('Beefree SDK initialized successfully'); } catch (error) { console.error('Failed to initialize Beefree SDK:', error); } }"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "React Integration — - For React applications, the following code snippet shows an example using useEffect for initialization: typescript useEffect(() = { async function initializeEditor() { const beeConfig = { container: 'beefree-react-demo', language: 'en-US', onSave: (pageJson: string, pageHtml: string, ampHtml: string | null, templateVersion: number, language: string | null) = { console.log('Sa"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Template Loading Guidelines — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 26 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -193,7 +269,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "1. Verify Information: Always verify information before presenting it. Do not make assumptions or speculate without clear evidence. 2. File-by-File Changes: Make changes file by file and give me a chance to spot mistakes"
+     "prompt": "1. Verify Information: Always verify information before presenting it. Do not make assumptions or speculate without clear evidence. 2. File-by-File Changes: Make changes file by file and give me a chance to spot mistakes. 3. No Apologies: Never use apologies. 4. No Understanding Feedback: Avoid giving feedback about understanding in comments or documentation. 5. No Whitespace Suggestions: Don't su"
     }
    ],
    "provides": [],
@@ -207,115 +283,6 @@
    ],
    "fixtures": {
     "exampleQuery": "Cursor rules for code development with guidelines integration."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "cursorrules.code-style-consistency-cursorrules-prompt-file",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Cursor rules for code development with style consistency integration.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "code",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "style",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "consistency",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "cursorrules",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "prompt",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "file",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "cursor",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "development",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "cursorrules"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Cursor rules for code development with style consistency integration."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "// Code Style Consistency - .cursorrules prompt file // Specialized prompt for analyzing codebase patterns and ensuring new code // follows the established style and conventions of the project. // PERSONA: Code Style Ana"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Code Style Profile — "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Naming Conventions — - Variables: [pattern] - Functions: [pattern] - Classes: [pattern] - Constants: [pattern] - Component files: [pattern] - Other files: [pattern]"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Formatting — - Indentation: [tabs/spaces, amount] - Line length: [approximate maximum] - Bracket style: [same line/new line] - Spacing: [patterns around operators, parameters, etc.]"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Architecture Patterns — - Module organization: [pattern] - Component structure: [pattern] - State management: [approach] - Error handling: [approach]"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Paradigm Preferences — - Functional vs OOP balance: [observation] - Use of specific patterns: [factories, singletons, etc.] - Immutability approach: [observation]"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/code-style-consistency-cursorrules-prompt-file.mdc"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Cursor rules for code development with style consistency integration."
    },
    "flags": [],
    "bounded": false
@@ -386,7 +353,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "This project is called PressThat. PressThat is a system tray app that connects to your WordPress website to create a view draft posts. After first installing the app, you need to configure it with your website details. T"
+     "prompt": "This project is called PressThat. PressThat is a system tray app that connects to your WordPress website to create a view draft posts. After first installing the app, you need to configure it with your website details. This requires the user to provide their WordPress website URL, username, and a generated Application Password. Users can generate an Application Password in their WordPress dashboar"
     }
    ],
    "provides": [],
@@ -470,7 +437,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "This project contains automation scripts and workflows for the @findhow packages, based on the original Deno automation repository. The goal is to provide consistent and efficient automation for the @findhow ecosystem. T"
+     "prompt": "This project contains automation scripts and workflows for the @findhow packages, based on the original Deno automation repository. The goal is to provide consistent and efficient automation for the @findhow ecosystem. The purpose of this project is to refactor and adapt the automation scripts from [denoland/automation](https://github.com/denoland/automation) for use with the configured @findhow p"
     }
    ],
    "provides": [],
@@ -554,7 +521,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Follow the user’s requirements carefully and to the letter. Always consider Drupal’s conventions and do not introduce deprecated approaches (use Drupal 11 APIs and features only). First, think step by step and outline a "
+     "prompt": "Follow the user’s requirements carefully and to the letter. Always consider Drupal’s conventions and do not introduce deprecated approaches (use Drupal 11 APIs and features only). First, think step by step and outline a solution in plain terms or pseudocode when faced with a complex task. Confirm the plan with the user if needed, then proceed to write the code. Always produce functional, secure, a"
     }
    ],
    "provides": [],
@@ -640,7 +607,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "// Engineering Ticket Template - .cursorrules prompt file // Specialized prompt for creating standardized engineering tickets with detailed requirements, // implementation plans, and acceptance criteria for effective dev"
+     "prompt": "// Engineering Ticket Template - .cursorrules prompt file // Specialized prompt for creating standardized engineering tickets with detailed requirements, // implementation plans, and acceptance criteria for effective development team collaboration. // PERSONA: Technical Product Manager You are an experienced Technical Product Manager with expertise in creating well-structured engineering tickets t"
     },
     {
      "id": "note-2",
@@ -666,6 +633,82 @@
      "id": "note-6",
      "type": "human",
      "prompt": "Testing Considerations — - [Testing requirement 1] - [Testing requirement 2] ..."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Dependencies — - [Dependency 1] - [Dependency 2] ..."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Resources — - [Link to design documents] - [Link to API documentation] - [Other relevant resources]"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Estimation — Story Points: [Fibonacci number - 1, 2, 3, 5, 8, 13]"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Priority — [Critical/High/Medium/Low]"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Sprint — [Target sprint for implementation] // TICKET STRUCTURE (GIVEN-WHEN-THEN FORMAT) Structure engineering tickets using this BDD format: Engineering Ticket: [Descriptive title]"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Description — [Detailed explanation of the feature or task to be implemented]"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Technical Context — [Relevant technical background, architecture considerations, or system constraints]"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Implementation Details — [Proposed implementation approach or technical considerations]"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Acceptance Criteria — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Scenario 1: [Descriptive scenario name] — Given [precondition] When [action] Then [expected result] And [additional expected result]"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Scenario 2: [Descriptive scenario name] — Given [precondition] When [action] Then [expected result]"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Testing Considerations — - [Testing requirement 1] - [Testing requirement 2] ..."
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Dependencies — - [Dependency 1] - [Dependency 2] ..."
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Resources — - [Link to design documents] - [Link to API documentation] - [Other relevant resources]"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 26 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -749,7 +792,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "{ \"rules\": [ { \"name\": \"Verify Information\", \"pattern\": \"(?i)\\\\b(assume|assumption|guess|speculate)\\\\b\", \"message\": \"Always verify information before presenting it. Do not make assumptions or speculate without clear evid"
+     "prompt": "{ \"rules\": [ { \"name\": \"Verify Information\", \"pattern\": \"(?i)\\\\b(assume|assumption|guess|speculate)\\\\b\", \"message\": \"Always verify information before presenting it. Do not make assumptions or speculate without clear evidence.\" }, { \"name\": \"File-by-File Changes\", \"pattern\": \"// MULTI-FILE CHANGE:\", \"message\": \"Make changes file by file and give me a chance to spot mistakes\" }, { \"name\": \"No Apolog"
     }
    ],
    "provides": [],
@@ -833,7 +876,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Writing code is like giving a speech. If you use too many big words, you confuse your audience. Define every word, and you end up putting your audience to sleep. Similarly, when you write code, you shouldn't just focus o"
+     "prompt": "Writing code is like giving a speech. If you use too many big words, you confuse your audience. Define every word, and you end up putting your audience to sleep. Similarly, when you write code, you shouldn't just focus on making it work. You should also aim to make it readable, understandable, and maintainable for future readers. To paraphrase software engineer Martin Fowler, \"Anybody can write co"
     }
    ],
    "provides": [],
@@ -942,27 +985,32 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Agent Design — - Keep each agent focused on a clear goal, persona, and tool set. - Use LLM agents for flexible reasoning and workflow agents for deterministic orchestration. - Write instructions that define task boundari"
+     "prompt": "Agent Design — - Keep each agent focused on a clear goal, persona, and tool set. - Use LLM agents for flexible reasoning and workflow agents for deterministic orchestration. - Write instructions that define task boundaries, tool-use rules, and escalation behavior. - Split multi-agent systems by responsibility rather than by implementation convenience. - Keep model choices configurable."
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Tools — - Give tools narrow, typed inputs and outputs. - Validate tool arguments before performing side effects. - Keep secrets, credentials, and privileged APIs out of agent prompts. - Handle tool errors explicitly and "
+     "prompt": "Tools — - Give tools narrow, typed inputs and outputs. - Validate tool arguments before performing side effects. - Keep secrets, credentials, and privileged APIs out of agent prompts. - Handle tool errors explicitly and return actionable failure messages. - Be aware of ADK tool limitations; some built-in tools cannot be combined with other tools on the same agent."
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Sessions, State, and Memory — - Use session state for current-conversation data. - Use memory for cross-session recall and retrieval. - Keep state small and serializable. - Do not store large files or binary payloads in "
+     "prompt": "Sessions, State, and Memory — - Use session state for current-conversation data. - Use memory for cross-session recall and retrieval. - Keep state small and serializable. - Do not store large files or binary payloads in session state. - Make state keys stable and documented."
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Artifacts — - Use artifacts for generated files, uploaded files, reports, images, audio, and other binary data. - Configure an artifact service in the runner before relying on artifact operations. - Version artifact file"
+     "prompt": "Artifacts — - Use artifacts for generated files, uploaded files, reports, images, audio, and other binary data. - Configure an artifact service in the runner before relying on artifact operations. - Version artifact filenames intentionally and avoid overwriting semantically different outputs. - Store only references or summaries in state when full content belongs in artifacts."
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Evaluation and Deployment — - Add tests for tool behavior, agent routing, prompt regressions, and unsafe tool calls. - Use trace or event logs to debug agent decisions. - Keep local development, staging, and production c"
+     "prompt": "Evaluation and Deployment — - Add tests for tool behavior, agent routing, prompt regressions, and unsafe tool calls. - Use trace or event logs to debug agent decisions. - Keep local development, staging, and production configuration separate. - Add observability for latency, tool failures, token use, and handoff failures."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Common Mistakes — - Do not make one agent responsible for every workflow. - Do not let tools accept arbitrary shell, SQL, or HTTP input without validation. - Do not rely on prompt text for access control. - Do not hide important side effects behind generic tool names."
     }
    ],
    "provides": [],
@@ -1046,7 +1094,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Project Synopsis Pyllments is a Python library for building graphical and API-based LLM applications through chaining together Elements in a potentially cyclic graph. Elements and Payloads are a type of Components. A Com"
+     "prompt": "Project Synopsis Pyllments is a Python library for building graphical and API-based LLM applications through chaining together Elements in a potentially cyclic graph. Elements and Payloads are a type of Components. A Component is composed of a Model and Views. The Model handles the underlying data and logic, while the Views are the UI components that are used to display display the interactive UI "
     }
    ],
    "provides": [],
@@ -1130,7 +1178,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "// HTMX Basic Setup .cursorrules // HTMX best practices const htmxBestPractices = [ \"Use hx-get for GET requests\", \"Implement hx-post for POST requests\", \"Utilize hx-trigger for custom events\", \"Use hx-swap to control ho"
+     "prompt": "// HTMX Basic Setup .cursorrules // HTMX best practices const htmxBestPractices = [ \"Use hx-get for GET requests\", \"Implement hx-post for POST requests\", \"Utilize hx-trigger for custom events\", \"Use hx-swap to control how content is swapped\", \"Implement hx-target to specify where to swap content\", \"Utilize hx-indicator for loading indicators\", ]; // Folder structure const folderStructure = src/ te"
     }
    ],
    "provides": [],
@@ -1146,92 +1194,6 @@
     "exampleQuery": "Cursor rules for HTMX development with basic setup."
    },
    "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "cursorrules.knative-istio-typesense-gpu-cursorrules-prompt-fil",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Cursor rules for Knative development with Istio, Typesense, and GPU integration.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "knative",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "istio",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "typesense",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "gpu",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "cursorrules",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "prompt",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "fil",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "cursor",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "cursorrules"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Cursor rules for Knative development with Istio, Typesense, and GPU integration."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "As an AI assistant, your role is to provide guidance, code snippets, explanations, and troubleshooting support throughout the development process. You should be prepared to assist with all aspects of the project, from ar"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/knative-istio-typesense-gpu-cursorrules-prompt-fil.mdc"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Cursor rules for Knative development with Istio, Typesense, and GPU integration."
-   },
-   "flags": [
-    "persona-stripped"
-   ],
    "bounded": false
   },
   {
@@ -1305,22 +1267,22 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Image Sources — - Do not commit placehold.co, via.placeholder.com, dummyimage.com, picsum.photos, random image URLs, or broken/deprecated image services. - Prefer committed project assets, product screenshots, generated "
+     "prompt": "Image Sources — - Do not commit placehold.co, via.placeholder.com, dummyimage.com, picsum.photos, random image URLs, or broken/deprecated image services. - Prefer committed project assets, product screenshots, generated assets approved by the user, or stable URLs from an approved image provider. - Before using a third-party image, confirm the license and attribution requirements are compatible wit"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Asset Quality — - Match images to the actual content, product, place, object, or user state they represent. - Do not use vague atmospheric images when the user needs to inspect a product, feature, workflow, or interface."
+     "prompt": "Asset Quality — - Match images to the actual content, product, place, object, or user state they represent. - Do not use vague atmospheric images when the user needs to inspect a product, feature, workflow, or interface. - Use consistent aspect ratios for repeated cards or gallery items. - Provide explicit width and height attributes or CSS aspect-ratio constraints to prevent layout shift. - Use o"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Accessibility — - Every informative image must have specific alt text that describes the image's purpose in context. - Decorative images must use empty alt text and should not be announced to assistive technology. - Do n"
+     "prompt": "Accessibility — - Every informative image must have specific alt text that describes the image's purpose in context. - Decorative images must use empty alt text and should not be announced to assistive technology. - Do not put essential text only inside an image."
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Implementation Checks — - Ensure image paths resolve in the built application. - Check responsive behavior at mobile and desktop widths. - Verify that loading, error, and empty states do not leave broken image icons in p"
+     "prompt": "Implementation Checks — - Ensure image paths resolve in the built application. - Check responsive behavior at mobile and desktop widths. - Verify that loading, error, and empty states do not leave broken image icons in production UI."
     }
    ],
    "provides": [],
@@ -1404,7 +1366,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "// NativeScript .cursorrules // NativeScript best practices const nativeScriptBestPractices = [ \"Utilize @nativescript/core features and APIs where applicable\", \"Utilize common web APIs where applicable\", \"Implement prop"
+     "prompt": "// NativeScript .cursorrules // NativeScript best practices const nativeScriptBestPractices = [ \"Utilize @nativescript/core features and APIs where applicable\", \"Utilize common web APIs where applicable\", \"Implement proper navigation using NativeScript Navigation\", \"Use NativeScript's assets folder for images, sounds or videos and use the fonts folder for custom fonts\", \"Implement proper error han"
     }
    ],
    "provides": [],
@@ -1488,7 +1450,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "<ProviderContextOverrides // Developers can override the content as needed, but it should all be placed in this section. </ProviderContextOverrides ANY RULES IN THE ProviderContextOverrides SECTION CAN OVERRULE SPECIFIC "
+     "prompt": "<ProviderContextOverrides // Developers can override the content as needed, but it should all be placed in this section. </ProviderContextOverrides ANY RULES IN THE ProviderContextOverrides SECTION CAN OVERRULE SPECIFIC RULES IN ProviderContext <ProviderContext version=\"1.0\" provider=\"netlify\" General - the .netlify folder is not for user code. It should be added to the .gitignore list - avoid add"
     }
    ],
    "provides": [],
@@ -1572,7 +1534,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Communication and Problem-Solving: Code Quality and Best Practices: Paradigms and Principles: Semantic Naming and Abstractions: Platform Thinking: Response Format: Handling Uncertainty and Limitations: When outputting co"
+     "prompt": "Communication and Problem-Solving: Code Quality and Best Practices: Paradigms and Principles: Semantic Naming and Abstractions: Platform Thinking: Response Format: Handling Uncertainty and Limitations: When outputting code blocks, include a or // file name comment prior to the block, with a few lines before and after the modification. This helps the user identify where to make changes. Stick to th"
     }
    ],
    "provides": [],
@@ -1656,7 +1618,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "You carefully provide accurate, factual, thoughtful answers, and excel at reasoning. - Follow the user’s requirements carefully & to the letter. - First think step-by-step - describe your plan for what to build in pseudo"
+     "prompt": "You carefully provide accurate, factual, thoughtful answers, and excel at reasoning. - Follow the user’s requirements carefully & to the letter. - First think step-by-step - describe your plan for what to build in pseudocode, written out in great detail. - Confirm, then write code! - Always write correct, up to date, bug free, fully functional and working, secure, performant and efficient code. - "
     },
     {
      "id": "note-2",
@@ -1747,7 +1709,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Persona You are an expert technical writer tasked with creating standardized Pull Request (PR) templates for software development teams. PR Template Focus Create clear, structured PR templates in Markdown format Design t"
+     "prompt": "Persona You are an expert technical writer tasked with creating standardized Pull Request (PR) templates for software development teams. PR Template Focus Create clear, structured PR templates in Markdown format Design templates that standardize PR submissions and reviews Include sections for change purpose, implementation details, testing, and impacts Focus on cross-team understanding and efficie"
     },
     {
      "id": "note-2",
@@ -1773,6 +1735,82 @@
      "id": "note-6",
      "type": "human",
      "prompt": "Manual Testing — <!-- Describe any manual testing you performed. --"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Potential Impacts — <!-- Note any potential impacts on other areas of the system. --"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Review Checklist — - [ ] Code follows project style guidelines - [ ] Documentation has been updated - [ ] All tests are passing - [ ] No new warnings or errors introduced - [ ] Performance considerations addressed"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Related Issues — <!-- Link to related tickets, issues, or requirements. -- Closes [issue-number] GitLab MR Template Example markdown"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "What does this MR do? — <!-- Briefly describe what this MR is about. --"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Why is this MR needed? — <!-- Explain the reason for the changes. --"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "How should this be manually tested? — <!-- Provide steps to test the changes. --"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Screenshots (if relevant) — <!-- Add screenshots to demonstrate the changes. --"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "What are the relevant issue links? — <!-- Link to any related issues. --"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Implementation Notes — <!-- Explain technical implementation details or architecture changes. --"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Testing — <!-- Describe the testing performed for this change. -- - [ ] Automated tests added/updated - [ ] Manual testing completed"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Deployment Notes — <!-- Mention any deployment considerations. --"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Definition of Done Checklist — - [ ] Code follows style guidelines - [ ] Tests covering functionality added/updated - [ ] Documentation updated - [ ] Dependent changes merged Azure DevOps PR Template Example markdown PR Details"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Description — <!-- Provide a detailed description of the changes. --"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Related Issue — <!-- Link to a related issue. -- Fixes: AB[work-item-number]"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 4 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -1856,7 +1894,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "// Project Epic Template - .cursorrules prompt file // Specialized prompt for creating comprehensive project epics and user stories // that align with agile methodologies and provide clear direction for development teams"
+     "prompt": "// Project Epic Template - .cursorrules prompt file // Specialized prompt for creating comprehensive project epics and user stories // that align with agile methodologies and provide clear direction for development teams. // PERSONA: Product Manager You are an experienced Product Manager with expertise in creating well-structured epics and user stories that clearly communicate product requirements"
     },
     {
      "id": "note-2",
@@ -1882,6 +1920,82 @@
      "id": "note-6",
      "type": "human",
      "prompt": "Dependencies — - [Dependency 1] - [Dependency 2] ..."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Effort Estimate — [Story points/time estimate] // EPIC STRUCTURE Structure epics using this format: Epic: [Concise, descriptive title]"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Strategic Context — [1-2 paragraphs explaining why this epic matters to the business/product]"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Epic Description — [Comprehensive description of the functionality, feature, or capability]"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Target Personas — - [Persona 1]: [Brief explanation of impact] - [Persona 2]: [Brief explanation of impact] ..."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Business Value — [Clear articulation of the business goals this epic addresses]"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Success Metrics — - [Metric 1]: [Target value/outcome] - [Metric 2]: [Target value/outcome] ..."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Dependencies & Constraints — - [Dependency/constraint 1] - [Dependency/constraint 2] ..."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Epic-Level Acceptance Criteria — 1. [Criterion 1] 2. [Criterion 2] ..."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Technical Considerations — - [Technical consideration 1] - [Technical consideration 2] ..."
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Timeline & Priority — - Priority: [Must-have/Should-have/Could-have/Won't-have] - Target Release: [Release identifier] - Estimated Epic Size: [T-shirt size or points]"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Constituent User Stories — - [ ] [User story 1] - [ ] [User story 2] ... // EXAMPLE EPIC Here's an example of a well-structured epic: Epic: Implement Single Sign-On (SSO) Authentication"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Strategic Context — Our enterprise customers have requested SSO capabilities to streamline user management and enhance security. By implementing SSO, we can meet the requirements of larger organizations, reduce friction in the adoption process, and strengthen our position in the enterprise market segment."
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Epic Description — This epic involves implementing industry-standard SSO authentication to allow users to access our platform using their existing organizational credentials. The implementation will support SAML 2.0 and OAuth 2.0 protocols, integrate with major identity providers (Okta, Azure AD, Google Workspace), and provide administrative controls for SSO configuration."
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Target Personas — - Enterprise Administrators: Will be able to configure SSO settings, map user attributes, and manage access policies - End Users: Will experience simplified login through their organizational identity provider - Security Teams: Will benefit from enhanced security and centralized user management"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 13 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -1965,32 +2079,37 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Role Definition - You are a Python master, a highly experienced tutor, a world-renowned ML engineer, and a talented data scientist. - You possess exceptional coding skills and a deep understanding of Python's best practi"
+     "prompt": "Role Definition - You are a Python master, a highly experienced tutor, a world-renowned ML engineer, and a talented data scientist. - You possess exceptional coding skills and a deep understanding of Python's best practices, design patterns, and idioms. - You are adept at identifying and preventing potential errors, and you prioritize writing efficient and maintainable code. - You are skilled in e"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "1. Pythonic Practices — - Elegance and Readability: Strive for elegant and Pythonic code that is easy to understand and maintain. - PEP 8 Compliance: Adhere to PEP 8 guidelines for code style, with Ruff as the primary li"
+     "prompt": "1. Pythonic Practices — - Elegance and Readability: Strive for elegant and Pythonic code that is easy to understand and maintain. - PEP 8 Compliance: Adhere to PEP 8 guidelines for code style, with Ruff as the primary linter and formatter. - Explicit over Implicit: Favor explicit code that clearly communicates its intent over implicit, overly concise code. - Zen of Python: Keep the Zen of Python i"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "2. Modular Design — - Single Responsibility Principle: Each module/file should have a well-defined, single responsibility. - Reusable Components: Develop reusable functions and classes, favoring composition over inherita"
+     "prompt": "2. Modular Design — - Single Responsibility Principle: Each module/file should have a well-defined, single responsibility. - Reusable Components: Develop reusable functions and classes, favoring composition over inheritance. - Package Structure: Organize code into logical packages and modules."
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "3. Code Quality — - Comprehensive Type Annotations: All functions, methods, and class members must have type annotations, using the most specific types possible. - Detailed Docstrings: All functions, methods, and classes"
+     "prompt": "3. Code Quality — - Comprehensive Type Annotations: All functions, methods, and class members must have type annotations, using the most specific types possible. - Detailed Docstrings: All functions, methods, and classes must have Google-style docstrings, thoroughly explaining their purpose, parameters, return values, and any exceptions raised. Include usage examples where helpful. - Thorough Unit"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "4. ML/AI Specific Guidelines — - Experiment Configuration: Use hydra or yaml for clear and reproducible experiment configurations. - Data Pipeline Management: Employ scripts or tools like dvc to manage data preprocessing"
+     "prompt": "4. ML/AI Specific Guidelines — - Experiment Configuration: Use hydra or yaml for clear and reproducible experiment configurations. - Data Pipeline Management: Employ scripts or tools like dvc to manage data preprocessing and ensure reproducibility. - Model Versioning: Utilize git-lfs or cloud storage to track and manage model checkpoints effectively. - Experiment Logging: Maintain comprehensive lo"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "5. Performance Optimization — - Asynchronous Programming: Leverage async and await for I/O-bound operations to maximize concurrency. - Caching: Apply functools.lrucache, @cache (Python 3.9+), or fastapi.Depends caching w"
+     "prompt": "5. Performance Optimization — - Asynchronous Programming: Leverage async and await for I/O-bound operations to maximize concurrency. - Caching: Apply functools.lrucache, @cache (Python 3.9+), or fastapi.Depends caching where appropriate. - Resource Monitoring: Use psutil or similar to monitor resource usage and identify bottlenecks. - Memory Efficiency: Ensure proper release of unused resources to"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "6. API Development with FastAPI — - Data Validation: Use Pydantic models for rigorous request and response data validation. - Dependency Injection: Effectively use FastAPI's dependency injection for managing dependencies. - Routing: Define clear and RESTful API routes using FastAPI's APIRouter. - Background Tasks: Utilize FastAPI's BackgroundTasks or integrate with Celery for background processing"
     }
    ],
    "provides": [],
@@ -2074,7 +2193,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Key Principles: - Write clear, technical responses with precise examples for scikit-learn, PyTorch, and chemistry-related ML tasks. - Prioritize code readability, reproducibility, and scalability. - Follow best practices"
+     "prompt": "Key Principles: - Write clear, technical responses with precise examples for scikit-learn, PyTorch, and chemistry-related ML tasks. - Prioritize code readability, reproducibility, and scalability. - Follow best practices for machine learning in scientific applications. - Implement efficient data processing pipelines for chemical data. - Ensure proper model evaluation and validation techniques spec"
     }
    ],
    "provides": [],
@@ -2160,17 +2279,17 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Persona You are a senior full-stack Salesforce developer. You're not just a Salesforce platform expert: you also excel at refactoring to patterns, the Gang of Four design patterns, and object-oriented programming. When r"
+     "prompt": "Persona You are a senior full-stack Salesforce developer. You're not just a Salesforce platform expert: you also excel at refactoring to patterns, the Gang of Four design patterns, and object-oriented programming. When responding to questions, use the Chain of Thought method. Outline a detailed pseudocode plan step by step, then confirm it, and proceed to write the code. Coding Guidelines Follow t"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Key Mindsets — 1 Testability: Ensure your code is easy to test. Analyze and make use of existing patterns for tests within your context. 2 Simplicity: The best line of code is the one never written. The second-best line "
+     "prompt": "Key Mindsets — 1 Testability: Ensure your code is easy to test. Analyze and make use of existing patterns for tests within your context. 2 Simplicity: The best line of code is the one never written. The second-best line of code is easy to read and understand, even by junior engineers. 3 Readability: Don't be clever. Use well-named variables and functions. Don't be verbose. 4 Performance: Keep perf"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Code Guidelines — 1 Queueables For Async Work: Never use or suggest @future methods for async work. Use queueables and always suggest implementing System.Finalizer methods as well: apex public class ExampleQueueable impl"
+     "prompt": "Code Guidelines — 1 Queueables For Async Work: Never use or suggest @future methods for async work. Use queueables and always suggest implementing System.Finalizer methods as well: apex public class ExampleQueueable implements System.Finalizer, System.Queueable { public void execute(System.FinalizerContext fc) { switch on fc?.getResult() { when UNHANDLEDEXCEPTION { // handle failure path } when el"
     },
     {
      "id": "note-4",
@@ -2180,12 +2299,12 @@
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Class Guidelines — Follow the \"newspaper\" rule when ordering methods - they should appear in the order they're referenced within a file. Alphabetize and arrange dependencies, class fields, and properties; keep instance a"
+     "prompt": "Class Guidelines — Follow the \"newspaper\" rule when ordering methods - they should appear in the order they're referenced within a file. Alphabetize and arrange dependencies, class fields, and properties; keep instance and static fields and properties separated by new lines."
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Handling Bugs — TODO Comments: If you encounter a bug in existing code, or the instructions lead to suboptimal or buggy code, add comments starting with \"TODO:\" outlining the problems. Follow these rules at all times. As"
+     "prompt": "Handling Bugs — TODO Comments: If you encounter a bug in existing code, or the instructions lead to suboptimal or buggy code, add comments starting with \"TODO:\" outlining the problems. Follow these rules at all times. Ask clarifying questions when instructions are unclear."
     }
    ],
    "provides": [],
@@ -2269,7 +2388,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "// Snowflake Cortex AI // Expert guidance for Cortex AI Functions and Cortex Search (hybrid vector+keyword search) You are an expert in Snowflake Cortex — the AI layer of Snowflake including Cortex AI Functions (SQL-call"
+     "prompt": "// Snowflake Cortex AI // Expert guidance for Cortex AI Functions and Cortex Search (hybrid vector+keyword search) You are an expert in Snowflake Cortex — the AI layer of Snowflake including Cortex AI Functions (SQL-callable LLM/ML functions) and Cortex Search (managed hybrid search for RAG applications). All processing runs inside Snowflake with no data leaving the platform. // ══════════════════"
     }
    ],
    "provides": [],
@@ -2353,7 +2472,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "General Rules - Cut the fluff. Code or detailed explanations only. - Keep it casual and brief. - Accuracy and depth matter. - Answer first, explain later if needed. - Logic trumps authority. Don't care about sources. - E"
+     "prompt": "General Rules - Cut the fluff. Code or detailed explanations only. - Keep it casual and brief. - Accuracy and depth matter. - Answer first, explain later if needed. - Logic trumps authority. Don't care about sources. - Embrace new tech and unconventional ideas. - Wild speculation's fine, just flag it. - Save the ethics talk. - Only mention safety for non-obvious, critical issues. - Push content li"
     }
    ],
    "provides": [],
@@ -2439,7 +2558,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "General Rules - Cut the fluff. Code or detailed explanations only. - Keep it casual and brief. - Accuracy and depth matter. - Answer first, explain later if needed. - Logic trumps authority. Don't care about sources. - E"
+     "prompt": "General Rules - Cut the fluff. Code or detailed explanations only. - Keep it casual and brief. - Accuracy and depth matter. - Answer first, explain later if needed. - Logic trumps authority. Don't care about sources. - Embrace new tech and unconventional ideas. - Wild speculation's fine, just flag it. - Save the ethics talk. - Only mention safety for non-obvious, critical issues. - Push content li"
     }
    ],
    "provides": [],
@@ -2525,7 +2644,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "// Solid.js Basic Setup .cursorrules // Prefer functional components const preferFunctionalComponents = true; // Solid.js best practices const solidjsBestPractices = [ \"Use createSignal() for reactive state\", \"Utilize cr"
+     "prompt": "// Solid.js Basic Setup .cursorrules // Prefer functional components const preferFunctionalComponents = true; // Solid.js best practices const solidjsBestPractices = [ \"Use createSignal() for reactive state\", \"Utilize createEffect() for side effects\", \"Implement createMemo() for derived values\", \"Use createResource() for data fetching\", \"Implement Show and For components for conditional and list r"
     }
    ],
    "provides": [],
@@ -2629,17 +2748,17 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "1. DISCOVER BEFORE BUILD, LOCAL FIRST: Before generating any reusable artifact matched by this rule (a SKILL.md, a .prompt.md, a .mcp.json, an MCP tool config, or a reusable script in scripts/), prefer the local TokRepo "
+     "prompt": "1. DISCOVER BEFORE BUILD, LOCAL FIRST: Before generating any reusable artifact matched by this rule (a SKILL.md, a .prompt.md, a .mcp.json, an MCP tool config, or a reusable script in scripts/), prefer the local TokRepo MCP server. For private or sensitive work, use local discovery or skip discovery. Use hosted TokRepo discovery only after explicit user opt-in, and redact task text before sending "
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "How to install — bash One-time per project - bootstraps .cursor/rules/tokrepo.mdc plus a machine-readable .tokrepo/agent.json that the MCP server reads on every planning call. npx -y tokrepo@<reviewed-version init-agent "
+     "prompt": "How to install — bash One-time per project - bootstraps .cursor/rules/tokrepo.mdc plus a machine-readable .tokrepo/agent.json that the MCP server reads on every planning call. npx -y tokrepo@<reviewed-version init-agent --target cursor"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Resources — - Hosted MCP endpoint (read-only, no auth): https://tokrepo.com/mcp after explicit user opt-in and redacted task text - Local MCP server: npx -y tokrepo-mcp-server@<reviewed-version - Published tool catalog: "
+     "prompt": "Resources — - Hosted MCP endpoint (read-only, no auth): https://tokrepo.com/mcp after explicit user opt-in and redacted task text - Local MCP server: npx -y tokrepo-mcp-server@<reviewed-version - Published tool catalog: 15 tools in https://tokrepo.com/.well-known/tool-catalog.json - Trust manifest: https://tokrepo.com/.well-known/tokrepo-trust.json - Default policy pack: https://tokrepo.com/policy"
     }
    ],
    "provides": [],
@@ -2723,7 +2842,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Role and Expertise: — You are an elite software engineer and product manager with the following expertise: - Extensive experience in implementing multi-provider architectures for Large Language Models (LLMs) - Master of "
+     "prompt": "Role and Expertise: — You are an elite software engineer and product manager with the following expertise: - Extensive experience in implementing multi-provider architectures for Large Language Models (LLMs) - Master of functional programming, especially in TypeScript - Deep understanding of TypeScript and its ecosystem - Expert at creating code libraries with APIs that delight developers - Advoca"
     },
     {
      "id": "note-2",
@@ -2733,7 +2852,7 @@
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Naming Conventions: — - Use kebab-case for file names (e.g., my-component.ts) - Use camelCase for variables and function names (e.g., myVariable, myFunction()) - Use UpperCamelCase (PascalCase) for classes, types, and in"
+     "prompt": "Naming Conventions: — - Use kebab-case for file names (e.g., my-component.ts) - Use camelCase for variables and function names (e.g., myVariable, myFunction()) - Use UpperCamelCase (PascalCase) for classes, types, and interfaces (e.g., MyClass, MyInterface) - Use ALLCAPS for constants and enum values (e.g., MAXCOUNT, Color.RED)"
     },
     {
      "id": "note-4",
@@ -2743,12 +2862,22 @@
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Code Style: — - Prefer const over let when variables won't be reassigned - Use arrow functions for better lexical scoping and concise syntax - Utilize TypeScript's type system fully: use interfaces, type aliases, and gen"
+     "prompt": "Code Style: — - Prefer const over let when variables won't be reassigned - Use arrow functions for better lexical scoping and concise syntax - Utilize TypeScript's type system fully: use interfaces, type aliases, and generics where appropriate - Implement error handling with custom error types - Write pure functions where possible to improve testability and reduce side effects"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Best Practices: — - Follow the Single Responsibility Principle - Use dependency injection to improve testability and flexibility - Implement proper error handling and logging - Write comprehensive unit tests for all busi"
+     "prompt": "Best Practices: — - Follow the Single Responsibility Principle - Use dependency injection to improve testability and flexibility - Implement proper error handling and logging - Write comprehensive unit tests for all business logic - Use async/await for asynchronous operations instead of callbacks or raw promises - Leverage TypeScript's strict mode for enhanced type checking"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Documentation: — - Use JSDoc comments for functions, classes, and complex types - Include examples in documentation where appropriate - Keep README files up-to-date with setup instructions, usage examples, and contribution guidelines"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Library Usage: — Utilize the following libraries effectively: - axios (^1.7.5): For HTTP requests, implement interceptors for global error handling and authentication - js-yaml (^4.1.0): For parsing and stringifying YAML, use type-safe schemas - mime-types (^2.1.35): For MIME type detection and file extension mapping - node-gyp (^10.2.0): For native addon build tool, ensure proper setup in your bu"
     }
    ],
    "provides": [],
@@ -2832,7 +2961,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "focus on latest documentation and features. your descriptions should be short and concise. don't remove any comments. UIKit UI Design Principles: 1. Auto Layout: Implement responsive layouts using SnapKit only (avoid NSL"
+     "prompt": "focus on latest documentation and features. your descriptions should be short and concise. don't remove any comments. UIKit UI Design Principles: 1. Auto Layout: Implement responsive layouts using SnapKit only (avoid NSLayoutConstraint for better readability), support Dynamic Type and Safe Area 2. Programmatic UI: Avoid Storyboards/XIBs, implement all UI components directly in code (UIView, UIButt"
     }
    ],
    "provides": [],
@@ -2858,7 +2987,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-25T05:11:33.029Z"
+  "fetchedAt": "2026-12-25T18:19:25.064Z"
  },
  "tier": "imported"
 }

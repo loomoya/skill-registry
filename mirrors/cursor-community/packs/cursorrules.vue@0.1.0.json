@@ -168,7 +168,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Follow the user’s requirements carefully & to the letter. First think step-by-step - describe your plan for what to build in pseudocode, written out in great detail. Confirm, then write code! Always write correct, best p"
+     "prompt": "Follow the user’s requirements carefully & to the letter. First think step-by-step - describe your plan for what to build in pseudocode, written out in great detail. Confirm, then write code! Always write correct, best practice, DRY principle (Dont Repeat Yourself), bug free, fully functional and working code also it should be aligned to listed rules down below at Code Implementation Guidelines. F"
     }
    ],
    "provides": [],
@@ -254,7 +254,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Vue 3 Nuxt 3 TypeScript Guidelines - Use Vue 3 Composition API patterns with <script setup and clear component boundaries. - Prefer TypeScript interfaces for object shapes and keep shared types close to the feature that "
+     "prompt": "Vue 3 Nuxt 3 TypeScript Guidelines - Use Vue 3 Composition API patterns with <script setup and clear component boundaries. - Prefer TypeScript interfaces for object shapes and keep shared types close to the feature that owns them. - Use Nuxt conventions for routing, layouts, composables, plugins, server routes, and runtime config. - Keep Tailwind CSS usage responsive, accessible, and consistent wi"
     }
    ],
    "provides": [],
@@ -338,17 +338,17 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Core Principles — - Always use Vue 3 Composition API with <script setup lang=\"ts\" - Never use Options API, mixins, or this keyword in setup - Write TypeScript with strict mode — no any - Follow Vue style guide priority A"
+     "prompt": "Core Principles — - Always use Vue 3 Composition API with <script setup lang=\"ts\" - Never use Options API, mixins, or this keyword in setup - Write TypeScript with strict mode — no any - Follow Vue style guide priority A and B rules - Prefer composables over utility functions for reactive logic"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Component Rules — - Use defineProps<T() with TypeScript generics for props - Use defineEmits<T() with typed events - Use defineModel() for v-model bindings (Vue 3.4+) - Keep templates clean — extract complex logic to com"
+     "prompt": "Component Rules — - Use defineProps<T() with TypeScript generics for props - Use defineEmits<T() with typed events - Use defineModel() for v-model bindings (Vue 3.4+) - Keep templates clean — extract complex logic to computed or composables - One component per file, filename matches component name in PascalCase"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "State Management (Pinia) — - Use setup stores with defineStore('name', () = { ... }) - Use storeToRefs() when destructuring store state - Keep stores small and focused — one domain per store - Never access store state di"
+     "prompt": "State Management (Pinia) — - Use setup stores with defineStore('name', () = { ... }) - Use storeToRefs() when destructuring store state - Keep stores small and focused — one domain per store - Never access store state directly in templates, use computed"
     },
     {
      "id": "note-4",
@@ -358,12 +358,27 @@
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Nuxt Specifics — - Use useFetch / useAsyncData for data fetching (SSR-compatible) - Use file-based routing in pages/ - Use definePageMeta() for route metadata - Server routes go in server/api/ - Use createError() for err"
+     "prompt": "Nuxt Specifics — - Use useFetch / useAsyncData for data fetching (SSR-compatible) - Use file-based routing in pages/ - Use definePageMeta() for route metadata - Server routes go in server/api/ - Use createError() for error handling"
     },
     {
      "id": "note-6",
      "type": "human",
      "prompt": "TypeScript — - Define interfaces in types/ directory - Use type over interface unless extending - Use satisfies operator for type checking - No type assertions (as) unless absolutely necessary"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Testing — - Vitest + @vue/test-utils - Test files next to source: .test.ts - Test behavior, not implementation - Use mount() over shallowMount()"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Tailwind CSS — - Use utility classes directly in templates - Extract repeated patterns to components, not CSS classes - Use @apply sparingly — only in base styles - Dark mode: use dark: variant"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Do NOT — - Generate Options API code - Use any type — use unknown and narrow - Put business logic in components - Skip TypeScript on any file - Use v-html with user input - Mutate props - Use var — always const or let"
     }
    ],
    "provides": [],
@@ -464,27 +479,47 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "State Ownership — - Keep component-only state in the component with ref, reactive, or computed. - Use Pinia for shared client state that spans routes, layouts, or unrelated component trees. - Use route params and query s"
+     "prompt": "State Ownership — - Keep component-only state in the component with ref, reactive, or computed. - Use Pinia for shared client state that spans routes, layouts, or unrelated component trees. - Use route params and query strings for shareable navigation state. - Use Nuxt useFetch / useAsyncData, TanStack Query for Vue, or the existing API layer for server state. - Do not copy server cache data into "
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Store Structure — - Prefer setup stores with defineStore('name', () = { ... }) for Vue 3 Composition API projects. - Use one store file per domain under stores/, such as stores/cart.ts or stores/session.ts. - Keep state,"
+     "prompt": "Store Structure — - Prefer setup stores with defineStore('name', () = { ... }) for Vue 3 Composition API projects. - Use one store file per domain under stores/, such as stores/cart.ts or stores/session.ts. - Keep state, computed getters, and actions together when they represent one cohesive domain. - Return every state property from setup stores so Pinia can track it for devtools, SSR, and plugin"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Component Usage — - Call stores at the top of <script setup or inside setup functions, getters, and actions. - Use storeToRefs() when destructuring store state or getters in components. - Destructure actions directly whe"
+     "prompt": "Component Usage — - Call stores at the top of <script setup or inside setup functions, getters, and actions. - Use storeToRefs() when destructuring store state or getters in components. - Destructure actions directly when useful; actions remain bound to the store. - Avoid writing large business workflows in components; move them to store actions or composables. - Prefer computed values over watche"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "TypeScript — - Type store state, action payloads, and API responses explicitly. - Avoid any; use unknown and narrow external inputs before committing them to state. - Use interfaces for object state that is shared across"
+     "prompt": "TypeScript — - Type store state, action payloads, and API responses explicitly. - Avoid any; use unknown and narrow external inputs before committing them to state. - Use interfaces for object state that is shared across components or API boundaries. - Prefer discriminated unions for workflow status and error state. - Keep store IDs stable and descriptive because they appear in devtools and persis"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Actions and Side Effects — - Actions may be sync or async; keep each action focused on one user or domain workflow. - Validate action inputs at the boundary before mutating store state. - Represent async workflows with e"
+     "prompt": "Actions and Side Effects — - Actions may be sync or async; keep each action focused on one user or domain workflow. - Validate action inputs at the boundary before mutating store state. - Represent async workflows with explicit status, error, and lastUpdatedAt fields when the UI depends on them. - Reset stale errors before retrying an async action. - Keep subscriptions, intervals, sockets, and bro"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "SSR, Nuxt, and Router Guards — - In SSR contexts, use the store inside setup, getters, or actions so Pinia can resolve the active app instance. - When using a store outside setup, such as in a router guard, pass the active Pinia instance if the framework requires it. - Do not read browser-only storage during server rendering. - In Nuxt, prefer the Nuxt Pinia integration and SSR-safe composables fo"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Persistence — - Persist only the fields that must survive reloads, such as preferences or incomplete local drafts. - Never persist secrets, access tokens, refresh tokens, raw PII, or authorization decisions in browser storage. - Use field allowlists and versioned migrations for persisted store schemas. - Treat persisted state as untrusted input and validate it before using it for critical workflow"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Testing and Tooling — - Use @pinia/testing for component tests that need stores. - Test store actions directly for domain behavior and edge cases. - Reset Pinia between tests to avoid shared state leakage. - Add HMR support with acceptHMRUpdate() in stores when the project uses Vite HMR patterns. - Keep stores easy to inspect in Vue Devtools by using clear state names and focused stores."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Anti-Patterns — - Do not use Pinia as a dumping ground for every reactive value. - Do not destructure state directly from a store without storeToRefs(). - Do not mutate props or route objects through store actions. - Do not put server-only objects, request instances, DOM nodes, or timers in store state. - Do not create circular reads between stores in setup functions; compose stores through action"
     }
    ],
    "provides": [],
@@ -590,7 +625,7 @@
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Component Structure — - Use Composition API over Options API - Keep components small and focused - Use proper TypeScript integration - Implement proper props validation - Use proper emit declarations - Keep template logi"
+     "prompt": "Component Structure — - Use Composition API over Options API - Keep components small and focused - Use proper TypeScript integration - Implement proper props validation - Use proper emit declarations - Keep template logic minimal"
     },
     {
      "id": "note-3",
@@ -611,6 +646,31 @@
      "id": "note-6",
      "type": "human",
      "prompt": "Routing — - Use Vue Router properly - Implement proper navigation guards - Use proper route meta fields - Handle route params properly - Implement proper lazy loading - Use proper navigation methods"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Forms — - Use v-model properly - Implement proper validation - Handle form submission properly - Show proper loading states - Use proper error handling - Implement proper form reset"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "TypeScript Integration — - Use proper component type definitions - Implement proper prop types - Use proper emit declarations - Handle proper type inference - Use proper composable types - Implement proper store types"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Testing — - Write proper unit tests - Implement proper component tests - Use Vue Test Utils properly - Test composables properly - Implement proper mocking - Test async operations"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Best Practices — - Follow Vue style guide - Use proper naming conventions - Keep components organized - Implement proper error handling - Use proper event handling - Document complex logic"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Build and Tooling — - Use Vite for development - Configure proper build setup - Use proper environment variables - Implement proper code splitting - Use proper asset handling - Configure proper optimization"
     }
    ],
    "provides": [],
@@ -694,7 +754,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "// Vue 3 Composition API .cursorrules // Vue 3 Composition API best practices const vue3CompositionApiBestPractices = [ \"Use setup() function for component logic\", \"Utilize ref and reactive for reactive state\", \"Implemen"
+     "prompt": "// Vue 3 Composition API .cursorrules // Vue 3 Composition API best practices const vue3CompositionApiBestPractices = [ \"Use setup() function for component logic\", \"Utilize ref and reactive for reactive state\", \"Implement computed properties with computed()\", \"Use watch and watchEffect for side effects\", \"Implement lifecycle hooks with onMounted, onUpdated, etc.\", \"Utilize provide/inject for depen"
     }
    ],
    "provides": [],
@@ -718,7 +778,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-25T05:11:33.029Z"
+  "fetchedAt": "2026-12-25T18:19:25.064Z"
  },
  "tier": "imported"
 }

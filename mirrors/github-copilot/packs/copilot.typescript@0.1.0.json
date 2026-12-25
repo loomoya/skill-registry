@@ -2,7 +2,7 @@
  "id": "copilot.typescript",
  "name": "GitHub Copilot instructions and skills · typescript",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 499 skills admitted by the gate. Bucket typescript: 7 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket typescript: 9 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -98,7 +98,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Guidance for Code Generation — - Generate modern TypeScript code for Node.js - Use async/await for asynchronous code - Whenever possible, use Node.js v22 LTS built-in modules instead of external packages - Always use Nod"
+     "prompt": "Guidance for Code Generation — - Generate modern TypeScript code for Node.js - Use async/await for asynchronous code - Whenever possible, use Node.js v22 LTS built-in modules instead of external packages - Always use Node.js async functions, like node:fs/promises instead of fs to avoid blocking the event loop - Ask before adding any extra dependencies to the project - The API is built using Azure "
     }
    ],
    "provides": [],
@@ -197,7 +197,7 @@
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Guidance for Code Generation — - you always generate TypeScript code using ESM models for Node.JS. - you prefer using APIs from GenAIScript 'genaiscript.d.ts' rather node.js. Avoid node.js imports. - you keep the code si"
+     "prompt": "Guidance for Code Generation — - you always generate TypeScript code using ESM models for Node.JS. - you prefer using APIs from GenAIScript 'genaiscript.d.ts' rather node.js. Avoid node.js imports. - you keep the code simple, but handle errors at I/O and external API boundaries; let unexpected exceptions surface to the caller rather than swallowing them. - you add TODOs where you are unsure so tha"
     }
    ],
    "provides": [],
@@ -211,135 +211,6 @@
    ],
    "fixtures": {
     "exampleQuery": "AI-powered script generation guidelines"
-   },
-   "flags": [],
-   "bounded": true
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.copilot-instructions-pcf-code-components",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Understanding code components structure and implementation",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "code",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "components",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "understanding",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "structure",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "implementation",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "are",
-     "weight": 1
-    },
-    {
-     "kind": "keyword",
-     "value": "type",
-     "weight": 1
-    },
-    {
-     "kind": "keyword",
-     "value": "solution",
-     "weight": 1
-    },
-    {
-     "kind": "path",
-     "value": "**/*.{ts",
-     "glob": "**/*.{ts"
-    },
-    {
-     "kind": "path",
-     "value": "tsx",
-     "glob": "tsx"
-    },
-    {
-     "kind": "path",
-     "value": "js",
-     "glob": "js"
-    },
-    {
-     "kind": "path",
-     "value": "json",
-     "glob": "json"
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Understanding code components structure and implementation"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Code Components Code components are a type of solution component that can be included in a solution file and imported into different environments. They can be added to both model-driven and canvas apps."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Three Core Elements — Code components consist of three elements: 1. Manifest 2. Component implementation 3. Resources Note: The definition and implementation of code components using Power Apps component framework is the"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Manifest — The manifest is the ControlManifest.Input.xml metadata file that defines a component. It is an XML document that describes: - The name of the component - The kind of data that can be configured, either a field"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Manifest Purpose — When a user configures a code component, the data in the manifest file filters the available components so that only valid components for the context are available for configuration. The properties def"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Component Implementation — Code components are implemented using TypeScript. Each code component must include an object that implements the methods described in the code component interface. The [Power Platform CLI](http"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Required Methods — The component object implements these lifecycle methods: - init (Required) - Called when the page loads - updateView (Required) - Called when app data changes - getOutputs (Optional) - Returns values w"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/pcf-code-components.instructions.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Understanding code components structure and implementation"
    },
    "flags": [],
    "bounded": true
@@ -435,12 +306,88 @@
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "code — Refers to the resource file that implements the component logic. Attributes: - path: Path to the TypeScript/JavaScript implementation file - order: Loading order (typically \"1\") Availability: Model-driven apps, ca"
+     "prompt": "code — Refers to the resource file that implements the component logic. Attributes: - path: Path to the TypeScript/JavaScript implementation file - order: Loading order (typically \"1\") Availability: Model-driven apps, canvas apps, portals"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "control — Defines the component itself, including namespace, version, and display information. Key Attributes: - namespace: Namespace for the component - constructor: Constructor name - version: Semantic version (e.g., \""
+     "prompt": "control — Defines the component itself, including namespace, version, and display information. Key Attributes: - namespace: Namespace for the component - constructor: Constructor name - version: Semantic version (e.g., \"1.0.0\") - display-name-key: Resource key for display name - description-key: Resource key for description - control-type: Type of control (\"standard\" or \"virtual\") Availability: Mo"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Property Elements — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "property — Defines an input or output property for the component. Key Attributes: - name: Property name - display-name-key: Resource key for display name - description-key: Resource key for description - of-type: Data type (e.g., \"SingleLine.Text\", \"Whole.None\", \"TwoOptions\", \"DateAndTime.DateOnly\") - usage: Property usage (\"bound\" or \"input\") - required: Whether property is required (true/false) "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "type-group — Defines a group of types that a property can accept. Usage: Allows a property to accept multiple data types Availability: Model-driven apps, canvas apps, portals"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Data Set Elements — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "data-set — Defines a dataset property for working with tabular data. Key Attributes: - name: Dataset name - display-name-key: Resource key for display name - description-key: Resource key for description Availability: Model-driven apps (canvas apps with limitations)"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Resource Elements — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "resources — Container for all resource definitions (code, CSS, images, localization). Availability: Model-driven apps, canvas apps, portals"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "css — References a CSS stylesheet file. Attributes: - path: Path to CSS file - order: Loading order Availability: Model-driven apps, canvas apps, portals"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "img — References an image resource. Attributes: - path: Path to image file Availability: Model-driven apps, canvas apps, portals"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "resx — References a resource file for localization. Attributes: - path: Path to .resx file - version: Version number Availability: Model-driven apps, canvas apps, portals"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Feature Usage Elements — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "uses-feature — Declares that the component uses a specific platform feature. Key Attributes: - name: Feature name (e.g., \"Device.captureImage\", \"Device.getCurrentPosition\", \"Utility.lookupObjects\", \"WebAPI\") - required: Whether feature is required (true/false) Common Features: - Device.captureAudio - Device.captureImage - Device.captureVideo - Device.getBarcodeValue - Device.getCurrentPosition - D"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "feature-usage — Container for feature declarations. Availability: Model-driven apps, canvas apps"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Dependency Elements — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 13 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -454,6 +401,329 @@
    ],
    "fixtures": {
     "exampleQuery": "Complete manifest schema reference for PCF components with all available XML elements"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-pcf-overview",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Power Apps Component Framework overview and fundamentals",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "power",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "apps",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "component",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "framework",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "overview",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fundamentals",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "empowers",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "professional",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.{ts",
+     "glob": "**/*.{ts"
+    },
+    {
+     "kind": "path",
+     "value": "tsx",
+     "glob": "tsx"
+    },
+    {
+     "kind": "path",
+     "value": "js",
+     "glob": "js"
+    },
+    {
+     "kind": "path",
+     "value": "json",
+     "glob": "json"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Power Apps Component Framework overview and fundamentals"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Power Apps Component Framework Overview Power Apps component framework empowers professional developers and app makers to create code components for model-driven and canvas apps. These code components can be used to enhance the user experience for users working with data on forms, views, dashboards, and canvas app screens."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Key Capabilities — You can use PCF to: - Replace a column on a form that displays a numeric text value with a dial or slider code component - Transform a list into an entirely different visual experience bound to the dataset, like a Calendar or Map"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Important Limitations — - Power Apps component framework works only on Unified Interface and not on the legacy web client - Power Apps component framework is currently not supported for on-premises environments"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "How PCF Differs from Web Resources — Unlike HTML web resources, code components are: - Rendered as part of the same context - Loaded at the same time as any other components - Provide a seamless experience for the user Code components can be: - Used across the full breadth of Power Apps capabilities - Reused many times across different tables and forms - Bundled with all HTML, CSS, and TypeScript "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Key Advantages — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Rich Framework APIs — - Component lifecycle management - Contextual data and metadata access - Seamless server access via Web API - Utility and data formatting methods - Device features: camera, location, microphone - User experience elements: dialogs, lookups, full-page rendering"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Development Benefits — - Support for modern web practices - Optimized for performance - High reusability - Bundle all files into a single solution file - Handle being destroyed and reloaded for performance reasons while preserving state"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Licensing Requirements — Power Apps component framework licensing is based on the type of data and connections used:"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Premium Code Components — Code components that connect to external services or data directly via the user's browser client (not through connectors): - Considered premium components - Apps using these become premium - End-users require Power Apps licenses Declare as premium by adding to manifest: xml <external-service-usage enabled=\"true\" <domainwww.microsoft.com</domain </external-service-usage"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Standard Code Components — Code components that don't connect to external services or data: - Apps using these with standard features remain standard - End-users require minimum Office 365 license Note: If using code components in model-driven apps connected to Microsoft Dataverse, end users will require Power Apps licenses."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Related Resources — - [What are code components?](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/custom-controls-overview) - [Code components for canvas apps](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/component-framework-for-canvas-apps) - [Create and build a code component](https://learn.microsoft.com/en-us/power-apps/developer/componen"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Training Resources — - [Create components with Power Apps Component Framework - Training](https://learn.microsoft.com/en-us/training/paths/create-components-power-apps-component-framework/) - [Microsoft Certified: Power Platform Developer Associate](https://learn.microsoft.com/en-us/credentials/certifications/power-platform-developer-associate/)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/pcf-overview.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Power Apps Component Framework overview and fundamentals"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-pcf-power-pages",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Using code components in Power Pages sites",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "components",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "power",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pages",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sites",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "now",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "support",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "controls",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.{ts",
+     "glob": "**/*.{ts"
+    },
+    {
+     "kind": "path",
+     "value": "tsx",
+     "glob": "tsx"
+    },
+    {
+     "kind": "path",
+     "value": "js",
+     "glob": "js"
+    },
+    {
+     "kind": "path",
+     "value": "json",
+     "glob": "json"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Using code components in Power Pages sites"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Use Code Components in Power Pages Power Pages now support controls built for model-driven apps created using Power Apps component framework. To use code components in Power Pages site webpages: ![Create code component using component framework, then add the code component to a model-driven app form, and configure the code component field inside the basic form for portals](https://learn.microsoft."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Prerequisites — - You need system administrator privileges to enable the code component feature in the environment - Your Power Pages site version needs to be [9.3.3.x](https://learn.microsoft.com/en-us/power-apps/maker/portals/versions/version-9.3.3.x) or higher - Your starter site package needs to be [9.2.2103.x](https://learn.microsoft.com/en-us/power-apps/maker/portals/versions/package-version"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Create and Package Code Component — To learn about creating and packaging code components in Power Apps component framework, go to [Create your first component](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/implementing-controls-using-typescript)."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Supported Field Types and Formats — Power Pages supports restricted field types and formats for using code components. The following table lists all supported field data types and formats: Supported Types: - Currency - DateAndTime.DateAndTime - DateAndTime.DateOnly - Decimal - Enum - Floating Point Number - Multiple - OptionSet - SingleLine.Email - SingleLine.Phone - SingleLine.Text - SingleLine.T"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Unsupported Code Components in Power Pages — The following code component APIs aren't supported: - [Device.captureAudio](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/reference/device/captureaudio) - [Device.captureImage](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/reference/device/captureimage) - [Device.captureVideo](https://learn.micro"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Add a Code Component to a Field in a Model-Driven App — To learn how to add a code component to a field in a model-driven app, go to [Add a code component to a field](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/add-custom-controls-to-a-field-or-entityadd-a-code-component-to-a-column). Important: Code components for Power Pages are available for web browsers using the"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Add Using Data Workspace — You can also add a code component to a form using [Data workspace](https://learn.microsoft.com/en-us/power-pages/configure/data-workspace-forms). 1. When editing a Dataverse form in the Data workspace form designer, select a field 2. Choose + Component and select an appropriate component for the field ![Add component to form](https://learn.microsoft.com/en-us/power-pages"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Configure Power Pages Site for Code Component — After the code component is added to a field in a model-driven app, you can configure Power Pages to use the code component on a form. There are two methods to enable the code component:"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Enable Code Component in Design Studio — To enable a code component on a form using the design studio: 1. After you [add the form to a page](https://learn.microsoft.com/en-us/power-pages/getting-started/add-form), select the field where you added the code component and select Edit field 2. Select the Enable custom component field ![Enable custom component in design studio](https://learn.microsoft."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Enable Code Component in Portals Management App — To add a code component to a basic form by using the Portals Management app: 1. Open the [Portals Management](https://learn.microsoft.com/en-us/power-pages/configure/portal-management-app) app 2. On the left pane, select Basic Forms 3. Select the form to which you want to add the code component 4. Select Related 5. Select Basic Form Metadata 6. Sel"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Code Components Using the Portal Web API — A code component can be built and added to a webpage that can use the [portal Web API](https://learn.microsoft.com/en-us/power-pages/configure/web-api-overview) to perform create, retrieve, update, and delete actions. This feature allows greater customization options when developing portal solutions. For more information, see [Implement a sample portal We"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Next Steps — [Tutorial: Use code components in portals](https://learn.microsoft.com/en-us/power-pages/configure/component-framework-tutorial)"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "See Also — - [Power Apps component framework overview](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/overview) - [Create your first component](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/implementing-controls-using-typescript) - [Add code components to a column or table in model-driven apps](https://learn.microsoft.com/en-us/power-apps/de"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/pcf-power-pages.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Using code components in Power Pages sites"
    },
    "flags": [],
    "bounded": true
@@ -544,12 +814,12 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Get Tooling for Power Apps Component Framework Use Microsoft Power Platform CLI (command-line interface) to create, debug, and deploy code components using Power Apps component framework. Microsoft Power Platform CLI ena"
+     "prompt": "Get Tooling for Power Apps Component Framework Use Microsoft Power Platform CLI (command-line interface) to create, debug, and deploy code components using Power Apps component framework. Microsoft Power Platform CLI enables developers to create code components quickly. In the future, it will be expanded to include support for additional development and application life cycle management (ALM) expe"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "See Also — - [Create your first code component](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/implementing-controls-using-typescript) - [Learn Power Apps component framework](https://learn.mi"
+     "prompt": "See Also — - [Create your first code component](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/implementing-controls-using-typescript) - [Learn Power Apps component framework](https://learn.microsoft.com/en-us/training/paths/use-power-apps-component-framework)"
     }
    ],
    "provides": [],
@@ -653,12 +923,12 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Power Apps Code Apps Development Instructions Instructions for generating high-quality Power Apps Code Apps using TypeScript, React, and Power Platform SDK, following Microsoft's official best practices and preview capab"
+     "prompt": "Power Apps Code Apps Development Instructions Instructions for generating high-quality Power Apps Code Apps using TypeScript, React, and Power Platform SDK, following Microsoft's official best practices and preview capabilities."
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Project Context — - Power Apps Code Apps: Code-first web app development with Power Platform integration - TypeScript + React: Recommended frontend stack with Vite bundler - Power Platform SDK: @microsoft/power-apps (cur"
+     "prompt": "Project Context — - Power Apps Code Apps: Code-first web app development with Power Platform integration - TypeScript + React: Recommended frontend stack with Vite bundler - Power Platform SDK: @microsoft/power-apps (current version ^1.0.3) for connector integration - PAC CLI: Power Platform CLI for project management and deployment - Port 3000: Required for local development with Power Platform S"
     },
     {
      "id": "note-3",
@@ -668,17 +938,93 @@
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Project Structure — - Use well-organized folder structure with clear separation of concerns: src/ ├── components/ Reusable UI components ├── hooks/ Custom React hooks for Power Platform ├── generated/ │ ├── services/ Gen"
+     "prompt": "Project Structure — - Use well-organized folder structure with clear separation of concerns: src/ ├── components/ Reusable UI components ├── hooks/ Custom React hooks for Power Platform ├── generated/ │ ├── services/ Generated connector services (PAC CLI) │ └── models/ Generated TypeScript models (PAC CLI) ├── utils/ Utility functions and helpers ├── types/ TypeScript type definitions ├── PowerPro"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "TypeScript Configuration — - Set verbatimModuleSyntax: false in tsconfig.json for Power Apps SDK compatibility - Enable strict mode for type safety with recommended tsconfig.json: json { \"compilerOptions\": { \"target\": \"E"
+     "prompt": "TypeScript Configuration — - Set verbatimModuleSyntax: false in tsconfig.json for Power Apps SDK compatibility - Enable strict mode for type safety with recommended tsconfig.json: json { \"compilerOptions\": { \"target\": \"ES2020\", \"useDefineForClassFields\": true, \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"], \"module\": \"ESNext\", \"skipLibCheck\": true, \"verbatimModuleSyntax\": false, \"moduleResolution\": \"bun"
     },
     {
      "id": "note-6",
      "type": "human",
      "prompt": "Advanced Power Platform Integration — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Custom Control Frameworks (PCF Controls) — - Integrate PCF controls: Embed Power Apps Component Framework controls in Code Apps typescript // Example: Using custom PCF control for data visualization import { PCFControlWrapper } from './components/PCFControlWrapper'; const MyComponent = () = { return ( <PCFControlWrapper controlName=\"CustomChartControl\" dataset={chartData} configuration={chartConfi"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Power BI Embedded Analytics — - Embed Power BI reports: Integrate interactive dashboards and reports typescript import { PowerBIEmbed } from 'powerbi-client-react'; const DashboardComponent = () = { return ( <PowerBIEmbed embedConfig={{ type: 'report', id: reportId, embedUrl: embedUrl, accessToken: accessToken, tokenType: models.TokenType.Aad, settings: { panes: { filters: { expanded: false, visib"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "AI Builder Integration — - Cognitive services integration: Use AI Builder models for form processing, object detection typescript // Example: Document processing with AI Builder const processDocument = async (file: File) = { const formData = new FormData(); formData.append('file', file); const result = await AIBuilderService.ProcessDocument({ modelId: 'document-processing-model-id', document: form"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Power Virtual Agents Integration — - Chatbot embedding: Integrate Power Virtual Agents bots within Code Apps typescript import { DirectLine } from 'botframework-directlinejs'; import { WebChat } from 'botframework-webchat'; const ChatbotComponent = () = { const directLine = new DirectLine({ token: chatbotToken }); return ( <div style={{ height: '400px', width: '100%' }} <WebChat directLine={direct"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "React Patterns — - Use functional components with hooks for all new development - Implement proper loading and error states for connector operations - Consider Fluent UI React components (as used in official samples) - Use React Query or SWR for data fetching and caching when appropriate - Follow React best practices for component composition - Implement responsive design with mobile-first approac"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Data Management — - Store sensitive data in data sources, never in application code - Use generated models for type-safe connector operations - Implement proper data validation and sanitization - Handle offline scenarios gracefully where possible - Cache frequently accessed data appropriately"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Advanced Dataverse Relationships — - Many-to-many relationships: Implement junction tables and relationship services typescript // Example: User-to-Role many-to-many relationship const userRoles = await UserRoleService.getall(); const filteredRoles = userRoles.filter(ur = ur.userId === currentUser.id); - Polymorphic lookups: Handle customer fields that can reference multiple entity types typescrip"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Performance Optimization — - Use React.memo and useMemo for expensive computations - Implement code splitting and lazy loading for large applications - Optimize bundle size with tree shaking - Use efficient connector query patterns to minimize API calls - Implement proper pagination for large data sets"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Offline-First Architecture with Sync Patterns — - Service Worker implementation: Enable offline functionality typescript // Example: Service worker registration if ('serviceWorker' in navigator) { window.addEventListener('load', () = { navigator.serviceWorker.register('/sw.js') .then(registration = console.log('SW registered:', registration)) .catch(error = console.log('SW registration failed:', e"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Security Best Practices — - Never store secrets or sensitive configuration in code - Use Power Platform's built-in authentication and authorization - Implement proper input validation and sanitization - Follow OWASP security guidelines for web applications - Respect Power Platform data loss prevention policies - Implement HTTPS-only communication"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Error Handling — - Implement comprehensive error boundaries in React - Handle connector-specific errors gracefully - Provide meaningful error messages to users - Log errors appropriately without exposing sensitive information - Implement retry logic for transient failures - Handle network connectivity issues"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Testing Strategies — - Write unit tests for business logic and utilities - Test React components with React Testing Library - Mock Power Platform connectors in tests - Implement integration tests for critical user flows - Use TypeScript for better test safety - Test error scenarios and edge cases"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Development Workflow — - Use PAC CLI for project initialization and connector management - Follow git branching strategies appropriate for team size - Implement proper code review processes - Use linting and formatting tools (ESLint, Prettier) - Configure development scripts using concurrently: - \"dev\": \"concurrently \\\"vite\\\" \\\"pac code run\\\"\" - \"build\": \"tsc -b && vite build\" - Implement automate"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Deployment and DevOps — - Use npm run build followed by pac code push for deployment - Implement proper environment management (dev, test, prod) - Use environment-specific configuration files - Implement blue-green or canary deployment strategies when possible - Monitor application performance and errors in production - Implement proper backup and disaster recovery procedures"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 7 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
     }
    ],
    "provides": [],
@@ -782,12 +1128,62 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "TypeScript MCP Server Development These instructions apply to the [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) 2.x. SDK 2.4.x implements the MCP specification revision [2026-07-28](https:/"
+     "prompt": "TypeScript MCP Server Development These instructions apply to the [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) 2.x. SDK 2.4.x implements the MCP specification revision [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28). A client enables it with versionNegotiation. By default, a client still uses the 2025 initialize handshake. Scope: Apply these i"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Instructions — - Use Node.js 22.12 or later on an LTS line (22, 24, or 26) with \"type\": \"module\". Use a tsconfig.json with module: nodenext and types: [\"node\"]. - Install the SDK with npm install @modelcontextprotocol/se"
+     "prompt": "Instructions — - Use Node.js 22.12 or later on an LTS line (22, 24, or 26) with \"type\": \"module\". Use a tsconfig.json with module: nodenext and types: [\"node\"]. - Install the SDK with npm install @modelcontextprotocol/server zod@^4.2. The SDK does not support Zod 3. - Do not use the v1 package @modelcontextprotocol/sdk. Run npx @modelcontextprotocol/codemod@latest v1-to-v2 . when you update a serv"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Best Practices — - Keep tool implementations focused on single responsibilities. - Provide clear, descriptive titles and descriptions that the LLM can understand. - Add a .describe(...) to each property in inputSchema. - Use proper TypeScript types for all parameters and return values. - Return isError: true in tool results for error conditions that the model must read. Do not throw for a tool fai"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Common Patterns — The snippets use import as z from 'zod/v4'. Most of them show only the imports that they need."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Basic Server Setup (stdio) — typescript import { McpServer } from '@modelcontextprotocol/server'; import { serveStdio } from '@modelcontextprotocol/server/stdio'; import as z from 'zod/v4'; function createServer(): McpServer { const server = new McpServer({ name: 'my-server', version: '0.1.0' }); server.registerTool( 'add', { title: 'Add', description: 'Add two numbers.', inputSchema: z.object({ a"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Tool with Structured Output — typescript server.registerTool( 'wordcount', { title: 'Word Count', description: 'Count the words in a text.', inputSchema: z.object({ text: z.string().describe('The text to count') }), outputSchema: z.object({ words: z.number().int() }), annotations: { readOnlyHint: true } }, async ({ text }) = { const words = text.trim() === '' ? 0 : text.trim().split(/\\s+/).length;"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Error Handling — typescript server.registerTool( 'divide', { title: 'Divide', description: 'Divide a by b.', inputSchema: z.object({ a: z.number(), b: z.number() }) }, async ({ a, b }) = { if (b === 0) { return { content: [{ type: 'text', text: 'b must not be zero.' }], isError: true }; } return { content: [{ type: 'text', text: String(a / b) }] }; } ); A tool handler produces only tool errors. Th"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Resources and Resource Templates — typescript import { ResourceNotFoundError, ResourceTemplate } from '@modelcontextprotocol/server'; server.registerResource( 'config', 'config://app', { title: 'App Config', description: 'Application configuration', mimeType: 'application/json' }, async uri = ({ contents: [{ uri: uri.href, text: '{\"debug\":false}' }] }) ); const users = new Map([['1', 'Ada']]); ser"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Prompt with Completion — typescript import { completable } from '@modelcontextprotocol/server'; const languages = ['typescript', 'javascript', 'python', 'rust', 'go']; server.registerPrompt( 'code-review', { title: 'Code Review', description: 'Review code in a language.', argsSchema: z.object({ language: completable(z.string().describe('Programming language'), value = languages.filter(language = l"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Async Tool with Progress — typescript server.registerTool( 'lookup', { title: 'Lookup', description: 'Look up a query in a slow backend.', inputSchema: z.object({ query: z.string() }) }, async ({ query }, ctx) = { const progressToken = ctx.mcpReq.meta?.progressToken; if (progressToken !== undefined) { await ctx.mcpReq.notify({ method: 'notifications/progress', params: { progressToken, progress: 1,"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Streamable HTTP Server — typescript import { createMcpExpressApp } from '@modelcontextprotocol/express'; import { toNodeHandler } from '@modelcontextprotocol/node'; import { createMcpHandler } from '@modelcontextprotocol/server'; const app = createMcpExpressApp(); const node = toNodeHandler(createMcpHandler(createServer)); app.all('/mcp', (req, res) = void node(req, res, req.body)); const port = N"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Integration Test — typescript import { Client } from '@modelcontextprotocol/client'; import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'; import { afterAll, beforeAll, expect, test } from 'vitest'; let client: Client; beforeAll(async () = { client = new Client({ name: 'test-client', version: '1.0.0' }, { versionNegotiation: { mode: { pin: '2026-07-28' } } }); await client.con"
     }
    ],
    "provides": [],
@@ -804,6 +1200,191 @@
    },
    "flags": [],
    "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.typespec-api-operations",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Add GET, POST, PATCH, and DELETE operations to a TypeSpec API plugin with proper routing, parameters, and adaptive cards",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "typespec",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "api",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "operations",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "add",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "get",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "post",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "patch",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "delete",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Add GET, POST, PATCH, and DELETE operations to a TypeSpec API plugin with proper routing, parameters, and adaptive cards"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Add TypeSpec API Operations Add RESTful operations to an existing TypeSpec API plugin for Microsoft 365 Copilot."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Adding GET Operations — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Simple GET - List All Items — typescript / List all items. / @route(\"/items\") @get op listItems(): Item[];"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "GET with Query Parameter - Filter Results — typescript / List items filtered by criteria. @param userId Optional user ID to filter items / @route(\"/items\") @get op listItems(@query userId?: integer): Item[];"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "GET with Path Parameter - Get Single Item — typescript / Get a specific item by ID. @param id The ID of the item to retrieve / @route(\"/items/{id}\") @get op getItem(@path id: integer): Item;"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "GET with Adaptive Card — typescript / List items with adaptive card visualization. / @route(\"/items\") @card({ dataPath: \"$\", title: \"$.title\", file: \"item-card.json\" }) @get op listItems(): Item[]; Create the Adaptive Card (appPackage/item-card.json): json { \"type\": \"AdaptiveCard\", \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\", \"version\": \"1.5\", \"body\": [ { \"type\": \"Container\", \""
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Adding POST Operations — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Simple POST - Create Item — typescript / Create a new item. @param item The item to create / @route(\"/items\") @post op createItem(@body item: CreateItemRequest): Item; model CreateItemRequest { title: string; description?: string; userId: integer; }"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "POST with Confirmation — typescript / Create a new item with confirmation. / @route(\"/items\") @post @capabilities({ confirmation: { type: \"AdaptiveCard\", title: \"Create Item\", body: \"\"\" Are you sure you want to create this item? Title: {{ function.parameters.item.title }} User ID: {{ function.parameters.item.userId }} \"\"\" } }) op createItem(@body item: CreateItemRequest): Item;"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Adding PATCH Operations — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Simple PATCH - Update Item — typescript / Update an existing item. @param id The ID of the item to update @param item The updated item data / @route(\"/items/{id}\") @patch op updateItem( @path id: integer, @body item: UpdateItemRequest ): Item; model UpdateItemRequest { title?: string; description?: string; status?: \"active\" | \"completed\" | \"archived\"; }"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "PATCH with Confirmation — typescript / Update an item with confirmation. / @route(\"/items/{id}\") @patch @capabilities({ confirmation: { type: \"AdaptiveCard\", title: \"Update Item\", body: \"\"\" Updating item {{ function.parameters.id }}: Title: {{ function.parameters.item.title }} Status: {{ function.parameters.item.status }} \"\"\" } }) op updateItem( @path id: integer, @body item: UpdateItemRequest ): "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Adding DELETE Operations — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Simple DELETE — typescript / Delete an item. @param id The ID of the item to delete / @route(\"/items/{id}\") @delete op deleteItem(@path id: integer): void;"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "DELETE with Confirmation — typescript / Delete an item with confirmation. / @route(\"/items/{id}\") @delete @capabilities({ confirmation: { type: \"AdaptiveCard\", title: \"Delete Item\", body: \"\"\" ⚠️ Are you sure you want to delete item {{ function.parameters.id }}? This action cannot be undone. \"\"\" } }) op deleteItem(@path id: integer): void;"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Complete CRUD Example — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Define the Service and Models — typescript @service @server(\"https://api.example.com\") @actions({ nameForHuman: \"Items API\", descriptionForHuman: \"Manage items\", descriptionForModel: \"Read, create, update, and delete items\" }) namespace ItemsAPI { // Models model Item { @visibility(Lifecycle.Read) id: integer; userId: integer; title: string; description?: string; status: \"active\" | \"completed\" | \""
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Advanced Features — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Multiple Query Parameters — typescript @route(\"/items\") @get op listItems( @query userId?: integer, @query status?: \"active\" | \"completed\" | \"archived\", @query limit?: integer, @query offset?: integer ): ItemList; model ItemList { items: Item[]; total: integer; hasMore: boolean; }"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Header Parameters — typescript @route(\"/items\") @get op listItems( @header(\"X-API-Version\") apiVersion?: string, @query userId?: integer ): Item[];"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 15 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/typespec-api-operations/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Add GET, POST, PATCH, and DELETE operations to a TypeSpec API plugin with proper routing, parameters, and adaptive cards"
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -811,7 +1392,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T05:11:35.582Z"
+  "fetchedAt": "2026-12-25T18:19:26.918Z"
  },
  "tier": "imported"
 }

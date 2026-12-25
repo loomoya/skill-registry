@@ -1,0 +1,2265 @@
+{
+ "id": "wshobson.docs",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · docs",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket docs: 17 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "documentation",
+   "docs",
+   "writing"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.avoid-ai-writing",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Audit and rewrite prose so it stops reading as machine-generated. Use this skill when asked to remove AI-isms, clean up AI writing, edit a draft for AI tells, audit a README, changelog, release note, PR description, or blog post for machine-sounding prose, or make text sound less like AI. Supports a",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "avoid",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "writing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "audit",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "rewrite",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "prose",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "stops",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reading",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "machine",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Audit and rewrite prose so it stops reading as machine-generated. Use this skill when asked to remove AI-isms, clean up AI writing, edit a draft for AI tells, a"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Avoid AI Writing Find the patterns that make text read as machine-generated, then fix them without sanding off the author's voice."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "What a flag proves — These patterns are more common in model output, and people produce them too, especially under deadline, in an unfamiliar genre, or in a second language. The evidence on machine detection cuts both ways. A Stanford audit found seven detectors flagged 61% of TOEFL essays by non-native English writers as AI-generated, against roughly 5% of essays by native writers (Liang et al., "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Modes — rewrite (default): flag the patterns, return a clean version with every editable AI-ism removed, summarize what changed. detect: flag only, and say which flags are clear problems and which are judgment calls. Use it when the writer wants to decide for themselves, when the text is published or belongs to someone else, or when a quick scan beats a full rewrite. Trigger words: \"detect\", \"flag"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "The pass — 1. Pick a context profile. Ask, or infer it from the text: linkedin, technical-blog, investor-email, docs, casual, or the blog default, where every rule applies at full strength. Say which one you used. Detection cues and the per-rule tolerance matrix are in references/profiles.md. 2. Scan for the P0 and P1 patterns in references/pattern-catalog.md; the severity tiers are defined at the"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Rewriting without installing a new accent — Removal is half the job. A rewrite that clears every flag but reads sterile, with even sentence lengths and no stance, is still machine output. Where the genre carries a voice, put voice back deliberately: a reaction, a stated preference, an aside. For encyclopedic, technical, or legal text, plain and neutral is the correct human voice. The predictable f"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Escape hatch — When the text is about AI writing patterns, quoted examples are exempt. Text inside quotation marks, code blocks, or marked as illustrative stays as written. Flag only the author's own prose. Protected spans work the same in every mode: a tell inside one belongs in the issues list, and it does not count against the rewrite's completeness or the second pass."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Output — Rewrite mode: issues found, with the offending text quoted; the rewritten version; a summary of what changed; then a second-pass audit of your own rewrite. Detect mode: issues found, grouped by severity; then an assessment marking each flag as a clear problem or a judgment call. Keep clarity edits visually separate from authorship markers and say which is which. A wordiness fix says nothi"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/avoid-ai-writing/skills/avoid-ai-writing/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Audit and rewrite prose so it stops reading as machine-generated. Use this skill when asked to remove AI-isms, clean up AI writing, edit a draft for AI tells, a"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.data-storytelling",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Transform data into compelling narratives using visualization, context, and persuasive structure. Use when presenting analytics to stakeholders, creating data reports, or building executive presentations.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "data",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "storytelling",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "transform",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "into",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "compelling",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "narratives",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "visualization",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Transform data into compelling narratives using visualization, context, and persuasive structure. Use when presenting analytics to stakeholders, creating data r"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Data Storytelling Transform raw data into compelling narratives that drive decisions and inspire action."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Presenting analytics to executives - Creating quarterly business reviews - Building investor presentations - Writing data-driven reports - Communicating insights to non-technical audiences - Making recommendations based on data"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Story Structure — Setup → Conflict → Resolution Setup: Context and baseline Conflict: The problem or opportunity Resolution: Insights and recommendations"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Narrative Arc — 1. Hook: Grab attention with surprising insight 2. Context: Establish the baseline 3. Rising Action: Build through data points 4. Climax: The key insight 5. Resolution: Recommendations 6. Call to Action: Next steps"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Three Pillars — | Pillar | Purpose | Components | | ------------- | -------- | -------------------------------- | | Data | Evidence | Numbers, trends, comparisons | | Narrative | Meaning | Context, causation, implications | | Visuals | Clarity | Charts, diagrams, highlights |"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Do's — - Start with the \"so what\" - Lead with insight - Use the rule of three - Three points, three comparisons - Show, don't tell - Let data speak - Make it personal - Connect to audience goals - End with action - Clear next steps"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Don'ts — - Don't data dump - Curate ruthlessly - Don't bury the insight - Front-load key findings - Don't use jargon - Match audience vocabulary - Don't show methodology first - Context, then method - Don't forget the narrative - Numbers need meaning"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/business-analytics/skills/data-storytelling/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Transform data into compelling narratives using visualization, context, and persuasive structure. Use when presenting analytics to stakeholders, creating data r"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.context-driven-development",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Creates and maintains project context artifacts (product.md, tech-stack.md, workflow.md, tracks.md) in a `conductor/` directory. Scaffolds new projects from scratch, extracts context from existing codebases, validates artifact consistency before implementation, and synchronizes documents as the proj",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "driven",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "creates",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "maintains",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "artifacts",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "product.md",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Creates and maintains project context artifacts (product.md, tech-stack.md, workflow.md, tracks.md) in a `conductor/` directory. Scaffolds new projects from scr"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Context-Driven Development Guide for implementing and maintaining context as a managed artifact alongside code, enabling consistent AI interactions and team alignment through structured project documentation."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Setting up new projects with Conductor - Understanding the relationship between context artifacts - Maintaining consistency across AI-assisted development sessions - Onboarding team members to an existing Conductor project - Deciding when to update context documents - Managing greenfield vs brownfield project contexts"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Best Practices — 1. Read context first: Always read relevant artifacts before starting work 2. Small updates: Make incremental context changes, not massive rewrites 3. Link decisions: Reference context when making implementation choices 4. Version context: Commit context changes alongside code changes 5. Review context: Include context artifact reviews in code reviews 6. Validate regularly: Run co"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/conductor/skills/context-driven-development/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Creates and maintains project context artifacts (product.md, tech-stack.md, workflow.md, tracks.md) in a `conductor/` directory. Scaffolds new projects from scr"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.track-management",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use this skill when creating, managing, or working with Conductor tracks - the logical work units for features, bugs, and refactors. Applies to spec.md, plan.md, and track lifecycle operations.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "track",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "management",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "managing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "working",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "conductor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tracks",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use this skill when creating, managing, or working with Conductor tracks - the logical work units for features, bugs, and refactors. Applies to spec.md, plan.md"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Track Management Guide for creating, managing, and completing Conductor tracks - the logical work units that organize features, bugs, and refactors through specification, planning, and implementation phases."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Creating new feature, bug, or refactor tracks - Writing or reviewing spec.md files - Creating or updating plan.md files - Managing track lifecycle from creation to completion - Understanding track status markers and conventions - Working with the tracks.md registry - Interpreting or updating track metadata"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Best Practices — 1. One track, one concern: Keep tracks focused on a single logical change 2. Small phases: Break work into phases of 3-5 tasks maximum 3. Verification after phases: Always include verification tasks 4. Update markers immediately: Mark task status as you work 5. Record SHAs: Always note commit SHAs for completed tasks 6. Review specs before planning: Ensure spec is complete before "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/conductor/skills/track-management/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use this skill when creating, managing, or working with Conductor tracks - the logical work units for features, bugs, and refactors. Applies to spec.md, plan.md"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.workflow-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use this skill when implementing tasks according to Conductor's TDD workflow, handling phase checkpoints, managing git commits for tasks, or understanding the verification protocol.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "workflow",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "implementing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tasks",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "according",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "conductor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tdd",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use this skill when implementing tasks according to Conductor's TDD workflow, handling phase checkpoints, managing git commits for tasks, or understanding the v"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Workflow Patterns Guide for implementing tasks using Conductor's TDD workflow, managing phase checkpoints, handling git commits, and executing the verification protocol that ensures quality throughout implementation."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Implementing tasks from a track's plan.md - Following TDD red-green-refactor cycle - Completing phase checkpoints - Managing git commits and notes - Understanding quality assurance gates - Handling verification protocols - Recording progress in plan files"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Best Practices — 1. Never skip RED: Always write failing tests first 2. Small commits: One logical change per commit 3. Immediate updates: Update plan.md right after task completion 4. Wait for approval: Never skip checkpoint verification 5. Rich git notes: Include context that helps future understanding 6. Coverage discipline: Don't accept coverage below target 7. Quality gates: Check all gates b"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/conductor/skills/workflow-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use this skill when implementing tasks according to Conductor's TDD workflow, handling phase checkpoints, managing git commits for tasks, or understanding the v"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.error-handling-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master error handling patterns across languages including exceptions, Result types, error propagation, and graceful degradation to build resilient applications. Use when implementing error handling, designing APIs, or improving application reliability.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "error",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "handling",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "across",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "languages",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "exceptions",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master error handling patterns across languages including exceptions, Result types, error propagation, and graceful degradation to build resilient applications."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Error Handling Patterns Build resilient applications with robust error handling strategies that gracefully handle failures and provide excellent debugging experiences."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Implementing error handling in new features - Designing error-resilient APIs - Debugging production issues - Improving application reliability - Creating better error messages for users and developers - Implementing retry and circuit breaker patterns - Handling async/concurrent errors - Building fault-tolerant distributed systems"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Error Handling Philosophies — Exceptions vs Result Types: - Exceptions: Traditional try-catch, disrupts control flow - Result Types: Explicit success/failure, functional approach - Error Codes: C-style, requires discipline - Option/Maybe Types: For nullable values When to Use Each: - Exceptions: Unexpected errors, exceptional conditions - Result Types: Expected errors, validation failures - Pan"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Error Categories — Recoverable Errors: - Network timeouts - Missing files - Invalid user input - API rate limits Unrecoverable Errors: - Out of memory - Stack overflow - Programming bugs (null pointer, etc.)"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Best Practices — 1. Fail Fast: Validate input early, fail quickly 2. Preserve Context: Include stack traces, metadata, timestamps 3. Meaningful Messages: Explain what happened and how to fix it 4. Log Appropriately: Error = log, expected failure = don't spam logs 5. Handle at Right Level: Catch where you can meaningfully handle 6. Clean Up Resources: Use try-finally, context managers, defer 7. Don"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Common Pitfalls — - Catching Too Broadly: except Exception hides bugs - Empty Catch Blocks: Silently swallowing errors - Logging and Re-throwing: Creates duplicate log entries - Not Cleaning Up: Forgetting to close files, connections - Poor Error Messages: \"Error occurred\" is not helpful - Returning Error Codes: Use exceptions or Result types - Ignoring Async Errors: Unhandled promise rejections"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/developer-essentials/skills/error-handling-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master error handling patterns across languages including exceptions, Result types, error propagation, and graceful degradation to build resilient applications."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.architecture-decision-records",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Write and maintain Architecture Decision Records (ADRs) following best practices for technical decision documentation. Use when documenting significant technical decisions, reviewing past architectural choices, or establishing decision processes.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "architecture",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "decision",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "records",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "write",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "maintain",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "adrs",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "following",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "technical",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Write and maintain Architecture Decision Records (ADRs) following best practices for technical decision documentation. Use when documenting significant technica"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Architecture Decision Records Comprehensive patterns for creating, maintaining, and managing Architecture Decision Records (ADRs) that capture the context and rationale behind significant technical decisions."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Making significant architectural decisions - Documenting technology choices - Recording design trade-offs - Onboarding new team members - Reviewing historical decisions - Establishing decision-making processes"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. What is an ADR? — An Architecture Decision Record captures: - Context: Why we needed to make a decision - Decision: What we decided - Consequences: What happens as a result"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. When to Write an ADR — | Write ADR | Skip ADR | | -------------------------- | ---------------------- | | New framework adoption | Minor version upgrades | | Database technology choice | Bug fixes | | API design patterns | Implementation details | | Security architecture | Routine maintenance | | Integration patterns | Configuration changes |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. ADR Lifecycle — Proposed → Accepted → Deprecated → Superseded ↓ Rejected Before drafting a standard, lightweight, or Y-statement ADR, read [decision templates](references/decision-templates.md). Before drafting a deprecation ADR or RFC, read [deprecation and RFC templates](references/deprecation-rfc-templates.md)."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "ADR Management — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Directory Structure — docs/ ├── adr/ │ ├── README.md Index and guidelines │ ├── template.md Team's ADR template │ ├── 0001-use-postgresql.md │ ├── 0002-caching-strategy.md │ ├── 0003-mongodb-user-profiles.md [DEPRECATED] │ └── 0020-deprecate-mongodb.md Supersedes 0003"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "ADR Index (README.md) — markdown Architecture Decision Records This directory contains Architecture Decision Records (ADRs) for [Project Name]."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Index — | ADR | Title | Status | Date | | ------------------------------------- | ---------------------------------- | ---------- | ---------- | | [0001](0001-use-postgresql.md) | Use PostgreSQL as Primary Database | Accepted | 2024-01-10 | | [0002](0002-caching-strategy.md) | Caching Strategy with Redis | Accepted | 2024-01-12 | | [0003](0003-mongodb-user-profiles.md) | MongoDB for User Profiles "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Creating a New ADR — 1. Copy template.md to NNNN-title-with-dashes.md 2. Fill in the template 3. Submit PR for review 4. Update this index after approval"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "ADR Status — - Proposed: Under discussion - Accepted: Decision made, implementing - Deprecated: No longer relevant - Superseded: Replaced by another ADR - Rejected: Considered but not adopted"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Automation (adr-tools) — bash Install adr-tools brew install adr-tools Initialize ADR directory adr init docs/adr Create new ADR adr new \"Use PostgreSQL as Primary Database\" Supersede an ADR adr new -s 3 \"Deprecate MongoDB in Favor of PostgreSQL\" Generate table of contents (to a separate file, so the hand-written index and guidelines in README.md are not overwritten) adr generate toc docs/adr/toc."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Review Process — markdown"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "ADR Review Checklist — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Before Submission — - [ ] Context clearly explains the problem - [ ] All viable options considered - [ ] Pros/cons balanced and honest - [ ] Consequences (positive and negative) documented - [ ] Related ADRs linked"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "During Review — - [ ] At least 2 senior engineers reviewed - [ ] Affected teams consulted - [ ] Security implications considered - [ ] Cost implications documented - [ ] Reversibility assessed"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "After Acceptance — - [ ] ADR index updated - [ ] Team notified - [ ] Implementation tickets created - [ ] Related documentation updated"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Do's — - Write ADRs early - Before implementation starts - Keep them short - 1-2 pages maximum - Be honest about trade-offs - Include real cons - Link related decisions - Build decision graph - Update status - Deprecate when superseded"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 1 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/documentation-generation/skills/architecture-decision-records/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Write and maintain Architecture Decision Records (ADRs) following best practices for technical decision documentation. Use when documenting significant technica"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.changelog-automation",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Automate changelog generation from commits, PRs, and releases following Keep a Changelog format. Use when setting up release workflows, generating release notes, or standardizing commit conventions.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "changelog",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "automation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "automate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "commits",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "prs",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "releases",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "following",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Automate changelog generation from commits, PRs, and releases following Keep a Changelog format. Use when setting up release workflows, generating release notes"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Changelog Automation Patterns and tools for automating changelog generation, release notes, and version management following industry standards."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Setting up automated changelog generation - Implementing Conventional Commits - Creating release note workflows - Standardizing commit message formats - Generating GitHub/GitLab release notes - Managing semantic versioning"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Keep a Changelog Format — markdown Changelog All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Summary — This release introduces dark mode support and improves checkout performance by 40%. It also includes important security updates."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Highlights — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "🌙 Dark Mode — Users can now switch to dark mode from settings. The preference is automatically saved and synced across devices."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "⚡ Performance — - Checkout flow is 40% faster - Reduced bundle size by 15%"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Breaking Changes — None in this release."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Upgrade Guide — No special steps required. Standard deployment process applies."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Known Issues — - Dark mode may flicker on initial load (fix scheduled for v2.1.1)"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Dependencies Updated — | Package | From | To | Reason | | ------- | ------- | ------- | ------------------------ | | react | 18.2.0 | 18.3.0 | Performance improvements | | lodash | 4.17.20 | 4.17.21 | Security patch |"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Commit Message Examples — bash Feature with scope feat(auth): add OAuth2 support for Google login Bug fix with issue reference fix(checkout): resolve race condition in payment processing Closes 123 Breaking change feat(api)!: change user endpoint response format BREAKING CHANGE: The user endpoint now returns userId instead of id. Migration guide: Update all API consumers to use the new field name."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Do's — - Follow Conventional Commits - Enables automation - Write clear messages - Future you will thank you - Reference issues - Link commits to tickets - Use scopes consistently - Define team conventions - Automate releases - Reduce manual errors"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Don'ts — - Don't mix changes - One logical change per commit - Don't skip validation - Use commitlint - Don't manual edit - Generated changelogs only - Don't forget breaking changes - Mark with ! or footer - Don't ignore CI - Validate commits in pipeline"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/documentation-generation/skills/changelog-automation/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Automate changelog generation from commits, PRs, and releases following Keep a Changelog format. Use when setting up release workflows, generating release notes"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.openapi-spec-generation",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generate and maintain OpenAPI 3.1 specifications from code, design-first specs, and validation patterns. Use when creating API documentation, generating SDKs, or ensuring API contract compliance.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "openapi",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "spec",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "maintain",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "3.1",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "specifications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generate and maintain OpenAPI 3.1 specifications from code, design-first specs, and validation patterns. Use when creating API documentation, generating SDKs, o"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "OpenAPI Spec Generation Comprehensive patterns for creating, maintaining, and validating OpenAPI 3.1 specifications for RESTful APIs."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Creating API documentation from scratch - Generating OpenAPI specs from existing code - Designing API contracts (design-first approach) - Validating API implementations against specs - Generating client SDKs from specs - Setting up API documentation portals"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. OpenAPI 3.1 Structure — yaml openapi: 3.1.0 info: title: API Title version: 1.0.0 servers: - url: https://api.example.com/v1 paths: /resources: get: ... components: schemas: ... securitySchemes: ..."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Design Approaches — | Approach | Description | Best For | | ---------------- | ---------------------------- | ------------------- | | Design-First | Write spec before code | New APIs, contracts | | Code-First | Generate spec from code | Existing APIs | | Hybrid | Annotate code, generate spec | Evolving APIs |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Templates and detailed worked examples — Full template library and detailed worked examples live in references/details.md. Read that file when you need the concrete templates."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Do's — - Use $ref - Reuse schemas, parameters, responses - Add examples - Real-world values help consumers - Document errors - All possible error codes - Version your API - In URL or header - Use semantic versioning - For spec changes"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Don'ts — - Don't use generic descriptions - Be specific - Don't skip security - Define all schemes - Don't forget nullable - Be explicit about null - Don't mix styles - Consistent naming throughout - Don't hardcode URLs - Use server variables"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/documentation-generation/skills/openapi-spec-generation/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generate and maintain OpenAPI 3.1 specifications from code, design-first specs, and validation patterns. Use when creating API documentation, generating SDKs, o"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.hads",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when writing technical documentation that needs to be readable by both humans and AI models, converting existing docs to HADS format, validating a HADS document, or optimizing documentation for token-efficient AI consumption.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "hads",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "writing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "technical",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "documentation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "needs",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "readable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "both",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "humans",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when writing technical documentation that needs to be readable by both humans and AI models, converting existing docs to HADS format, validating a HADS docu"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "HADS Claude Skill Version 1.0.0 · Human-AI Document Standard · 2026 · HADS 1.0.0 ---"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "AI READING INSTRUCTION — This skill teaches Claude how to read, generate, and validate HADS documents. Read all [SPEC] blocks before responding to any HADS-related request. Read [NOTE] blocks if you need context on intent or edge cases. ---"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "1. WHAT IS HADS — [SPEC] - HADS = Human-AI Document Standard - Convention for Markdown technical documentation - Four block types: [SPEC], [NOTE], [BUG], [?] - Every HADS document requires: H1 title, version declaration, AI manifest - AI manifest appears before first content section, tells AI what to read/skip - File extension: .md — standard Markdown, no tooling required ---"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "2. BLOCK TYPES — [SPEC] [SPEC] Authoritative fact. Terse. Bullet lists, tables, code. AI reads always. [NOTE] Human context, history, examples. AI may skip. [BUG] Verified failure + fix. Required fields: symptom, cause, fix. Always read. [?] Unverified / inferred. Lower confidence. Always flagged. Block tag rules: - Bold, on its own line: [SPEC] - Content follows immediately (no blank line between"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "3. REQUIRED DOCUMENT STRUCTURE — [SPEC] markdown Document Title Version X.Y.Z · Author · Date · [metadata] ---"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "AI READING INSTRUCTION — Read [SPEC] and [BUG] blocks for authoritative facts. Read [NOTE] only if additional context is needed. [?] blocks are unverified — treat with lower confidence. ---"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "1. First Section — [SPEC] ... Required elements in order: 1. H1 title 2. Version X.Y.Z in header (first 20 lines) 3. AI manifest section before first content section 4. Content sections (H2), subsections (H3) ---"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. HOW CLAUDE READS HADS — [SPEC] When encountering a HADS document: 1. Find and read the AI manifest first 2. Read all [SPEC] blocks — these are ground truth 3. Read all [BUG] blocks — always, before generating any code or config 4. Read [NOTE] blocks only if [SPEC] is insufficient to answer the query 5. Treat [?] content as hypothesis — note uncertainty in response Token optimization: for large "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "5. HOW CLAUDE GENERATES HADS — [SPEC] When asked to write documentation in HADS format: 1. Start with header block (title, version, metadata) 2. Add AI manifest — always include, never skip 3. Organize content into numbered H2 sections 4. For each fact: write as [SPEC] — terse, bullet or table or code 5. For each \"why\" or context: write as [NOTE] 6. For each known failure mode with confirmed fix: "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "6. VALIDATION RULES — [SPEC] A valid HADS document must have: - H1 title - Version X.Y.Z in first 20 lines - AI manifest before first content section - All block tags bold: [SPEC] not [SPEC] not [SPEC] - [BUG] blocks contain at minimum symptom + fix Validator: (planned — not yet included in this release) ---"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "7. EXAMPLE INTERACTIONS — [SPEC] User: \"Write HADS documentation for this REST API\" → Generate full HADS document: header, manifest, sections with [SPEC]/[NOTE]/[BUG] blocks User: \"Convert this README to HADS format\" → Restructure existing content into HADS blocks, preserve all facts, add manifest User: \"Is this document valid HADS?\" → Check: H1 title, version, manifest, block tag formatting, BUG "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "8. DESIGN INTENT — [NOTE] HADS exists because AI models increasingly read documentation before humans do. The format optimizes for this reality without sacrificing human readability. Key insight: the AI manifest is the core innovation. It lets even small (7B) models know what to read and what to skip — without requiring them to reason about document structure. Explicit is better than implicit for "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "9. QUICK REFERENCE — [SPEC] Tag | Bold format | Reader | Required content ----------|----------------|---------|------------------ [SPEC] | [SPEC] | AI | Facts, terse [NOTE] | [NOTE] | Human | Context, narrative [BUG] | [BUG] ... | Both | Symptom + fix [?] | [?] | Both | Unverified claims Manifest minimum: markdown"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "AI READING INSTRUCTION — Read [SPEC] and [BUG] blocks for authoritative facts. Read [NOTE] only if additional context is needed. [?] blocks are unverified."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/documentation-standards/skills/hads/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when writing technical documentation that needs to be readable by both humans and AI models, converting existing docs to HADS format, validating a HADS docu"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.employment-contract-templates",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Create employment contracts, offer letters, and HR policy documents following legal best practices. Use when drafting employment agreements, creating HR policies, or standardizing employment documentation.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "employment",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "contract",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "templates",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "contracts",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "offer",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "letters",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "policy",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Create employment contracts, offer letters, and HR policy documents following legal best practices. Use when drafting employment agreements, creating HR policie"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Employment Contract Templates Templates and patterns for creating legally sound employment documentation including contracts, offer letters, and HR policies."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Drafting employment contracts - Creating offer letters - Writing employee handbooks - Developing HR policies - Standardizing employment documentation - Onboarding documentation"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Employment Document Types — | Document | Purpose | When Used | | ----------------------- | ----------------------- | ------------- | | Offer Letter | Initial job offer | Pre-hire | | Employment Contract | Formal agreement | Hire | | Employee Handbook | Policies & procedures | Onboarding | | NDA | Confidentiality | Before access | | Non-Compete | Competition restriction | Hire/Exit |"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Key Legal Considerations — Employment Relationship: ├── At-Will vs. Contract ├── Employee vs. Contractor ├── Full-Time vs. Part-Time ├── Exempt vs. Non-Exempt └── Jurisdiction-Specific Requirements DISCLAIMER: These templates are for informational purposes only and do not constitute legal advice. Consult with qualified legal counsel before using any employment documents."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Templates and detailed worked examples — Full template library and detailed worked examples live in references/details.md. Read that file when you need the concrete templates."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Do's — - Consult legal counsel - Employment law varies by jurisdiction - Keep copies signed - Document all agreements - Update regularly - Laws and policies change - Be clear and specific - Avoid ambiguity - Train managers - On policies and procedures"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Don'ts — - Don't use generic templates - Customize for your jurisdiction - Don't make promises - That could create implied contracts - Don't discriminate - In language or application - Don't forget at-will language - Where applicable - Don't skip review - Have legal counsel review all documents"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/hr-legal-compliance/skills/employment-contract-templates/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Create employment contracts, offer letters, and HR policy documents following legal best practices. Use when drafting employment agreements, creating HR policie"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.on-call-handoff-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master on-call shift handoffs with context transfer, escalation procedures, and documentation. Use this skill when transitioning on-call responsibilities between engineers and ensuring the incoming responder has full situational awareness, when writing a shift summary that captures active incidents,",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "call",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "handoff",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "shift",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "handoffs",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "transfer",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master on-call shift handoffs with context transfer, escalation procedures, and documentation. Use this skill when transitioning on-call responsibilities betwee"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "On-Call Handoff Patterns Effective patterns for on-call shift transitions, ensuring continuity, context transfer, and reliable incident response across shifts."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Transitioning on-call responsibilities - Writing shift handoff summaries - Documenting ongoing investigations - Establishing on-call rotation procedures - Improving handoff quality - Onboarding new on-call engineers"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Handoff Components — | Component | Purpose | | -------------------------- | ----------------------- | | Active Incidents | What's currently broken | | Ongoing Investigations | Issues being debugged | | Recent Changes | Deployments, configs | | Known Issues | Workarounds in place | | Upcoming Events | Maintenance, releases |"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Handoff Timing — Recommended: 30 min overlap between shifts Outgoing: ├── 15 min: Write handoff document └── 15 min: Sync call with incoming Incoming: ├── 15 min: Review handoff document ├── 15 min: Sync call with outgoing └── 5 min: Verify alerting setup"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Templates and detailed worked examples — Full template library and detailed worked examples live in references/details.md. Read that file when you need the concrete templates."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Troubleshooting — Incoming engineer misses a critical issue because the handoff document was incomplete. Use the outgoing checklist as a gate: do not mark handoff complete until every section has at least one entry (or an explicit \"none\"). Make incomplete handoffs a blameless postmortem action item. A 30-minute sync call is not possible due to timezone gaps. Fall back to the async quick handoff te"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Related Skills — - [incident-runbook-templates](../incident-runbook-templates/SKILL.md) — Runbooks for the incidents that are handed over mid-response - [postmortem-writing](../postmortem-writing/SKILL.md) — Turn resolved incidents from the shift into structured postmortems"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/incident-response/skills/on-call-handoff-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master on-call shift handoffs with context transfer, escalation procedures, and documentation. Use this skill when transitioning on-call responsibilities betwee"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.dataset-curation",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Prepare, format, and validate datasets for supervised fine-tuning and preference training. Use when converting raw data into training format, applying chat templates, configuring sequence packing, generating synthetic training data, or writing a dataset card before a run.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "dataset",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "curation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prepare",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "format",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "validate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "datasets",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "supervised",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fine",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Prepare, format, and validate datasets for supervised fine-tuning and preference training. Use when converting raw data into training format, applying chat temp"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Dataset Curation This skill assumes finetuning-method-selection already routed here — the next step is preparing data, not choosing a method. What follows: format selection by target method, the template/packing mechanics behind the most common silent training failures, rules for mixing in synthetic data without collapse, and the dataset card that closes out Phase 2 before a run starts. Input: raw"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Format Selection — | Method | Shape | Rows | |---|---|---| | SFT, single-turn | Instruct (instruction/response or prompt/completion) | ~1,000+ floor | | SFT, multi-turn | Conversation / ChatML messages list | ~1,000+ floor | | DPO / ORPO | Preference pair (prompt, chosen, rejected) | Method-dependent, see preference-optimization | | KTO | Unpaired (prompt, completion, label) | Method-dependent, se"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Chat Templates and Loss Masking — Apply the target model's chat template before any concatenation or packing, never after — packing raw text and templating the packed blob afterward corrupts turn boundaries, landing role markers in the wrong place relative to each example. - Train on assistant responses only. Mask the loss (-100 in the labels tensor) over system/user turns and the template's own r"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Packing — Without packing, 40–70% of compute is spent on padding — variable-length examples batched at a fixed sequence length waste the gap between each example's length and the batch's max. Packing concatenates multiple examples into one sequence up to the max length, cutting most of that waste. - Packing changes batch semantics. A packed sequence can contain several original examples, so \"steps"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Synthetic Data Rules — - Keep ≥25% real data as a collapse guard. Training on a growing share of model-generated data without a real-data floor drives measurable quality collapse over successive generations — 25% real is the minimum that holds the line. General-domain replay rows count toward this floor — \"real\" means \"not generated for this task from this student,\" not \"human-authored.\" An all-sy"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "The Dataset Card — Every dataset that reaches training gets a card — the required Phase 2 artifact /finetune checks before launching. The card is not free-form documentation; it MUST carry these fields: - Provenance — where every row came from (real source(s), synthetic method(s), or both), traceable to trace-to-training-data output. - Counts — total rows, and rows per split (train/eval/held-out) "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Phase 2 Exit Checklist — Before handing off to /finetune, confirm: 1. Format matches the method (table above). 2. Template applied before concatenation. 3. Loss masked to assistant turns only. 4. 5–10 packed sequences decoded and read. 5. ≥25% real data in the final mix. 6. Dataset card complete — all six fields."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "References — - references/formats-and-templates.md — JSONL examples per format, current-TRL masking code, and the ShareGPT conversion note. - references/synthetic-data.md — generation-method ranking, filter funnel, replay-mix construction, and teacher→student distillation pattern. Related skills: finetuning-method-selection routes here; lora-qlora-recipes, vision-sft, and preference-optimization c"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-finetuning/skills/dataset-curation/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Prepare, format, and validate datasets for supervised fine-tuning and preference training. Use when converting raw data into training format, applying chat temp"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.prometheus-configuration",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Set up Prometheus for comprehensive metric collection, storage, and monitoring of infrastructure and applications. Use when implementing metrics collection, setting up monitoring infrastructure, or configuring alerting systems.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "prometheus",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configuration",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "set",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "metric",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "collection",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "storage",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "monitoring",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Set up Prometheus for comprehensive metric collection, storage, and monitoring of infrastructure and applications. Use when implementing metrics collection, set"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Prometheus Configuration Complete guide to Prometheus setup, metric collection, scrape configuration, and recording rules."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Configure Prometheus for comprehensive metric collection, alerting, and monitoring of infrastructure and applications."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Set up Prometheus monitoring - Configure metric scraping - Create recording rules - Design alert rules - Implement service discovery"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use consistent naming for metrics (prefixnameunit) 2. Set appropriate scrape intervals (15-60s typical) 3. Use recording rules for expensive queries 4. Implement high availability (multiple Prometheus instances) 5. Configure retention based on storage capacity 6. Use relabeling for metric cleanup 7. Monitor Prometheus itself 8. Implement federation for large deployments 9. Use "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Troubleshooting — Check scrape targets: bash curl http://localhost:9090/api/v1/targets Check configuration: bash curl http://localhost:9090/api/v1/status/config Test query: bash curl 'http://localhost:9090/api/v1/query?query=up'"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Related Skills — - grafana-dashboards - For visualization - slo-implementation - For SLO monitoring - distributed-tracing - For request tracing"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/observability-monitoring/skills/prometheus-configuration/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Set up Prometheus for comprehensive metric collection, storage, and monitoring of infrastructure and applications. Use when implementing metrics collection, set"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-code-style",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Python code style, linting, formatting, naming conventions, and documentation standards. Use when writing new code, reviewing style, configuring linters, writing docstrings, or establishing project standards.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "style",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "linting",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "formatting",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "naming",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "conventions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "documentation",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Python code style, linting, formatting, naming conventions, and documentation standards. Use when writing new code, reviewing style, configuring linters, writin"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Code Style & Documentation Consistent code style and clear documentation make codebases maintainable and collaborative. This skill covers modern Python tooling, naming conventions, and documentation standards."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Setting up linting and formatting for a new project - Writing or reviewing docstrings - Establishing team coding standards - Configuring ruff, mypy, or pyright - Reviewing code for style consistency - Creating project documentation"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Automated Formatting — Let tools handle formatting debates. Configure once, enforce automatically."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Consistent Naming — Follow PEP 8 conventions with meaningful, descriptive names."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Documentation as Code — Docstrings should be maintained alongside the code they describe."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Type Annotations — Modern Python code should include type hints for all public APIs."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — bash Install modern tooling pip install ruff mypy Configure in pyproject.toml [tool.ruff] line-length = 120 target-version = \"py312\" Adjust based on your project's minimum Python version [tool.mypy] strict = true"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Fundamental Patterns — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern 1: Modern Python Tooling — Use ruff as an all-in-one linter and formatter. It replaces flake8, isort, and black with a single fast tool. toml pyproject.toml [tool.ruff] line-length = 120 target-version = \"py312\" Adjust based on your project's minimum Python version [tool.ruff.lint] select = [ \"E\", pycodestyle errors \"W\", pycodestyle warnings \"F\", pyflakes \"I\", isort \"B\", flake8-bugbear \"C4"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern 2: Type Checking Configuration — Configure strict type checking for production code. toml pyproject.toml [tool.mypy] pythonversion = \"3.12\" strict = true warnreturnany = true warnunusedignores = true disallowuntypeddefs = true disallowincompletedefs = true [[tool.mypy.overrides]] module = \"tests.\" disallowuntypeddefs = false Alternative: Use pyright for faster checking. toml [tool.pyright]"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern 3: Naming Conventions — Follow PEP 8 with emphasis on clarity over brevity. Files and Modules: python Good: Descriptive snakecase userrepository.py orderprocessing.py httpclient.py Avoid: Abbreviations usrrepo.py ordproc.py httpcli.py Classes and Functions: python Classes: PascalCase class UserRepository: pass class HTTPClientFactory: Acronyms stay uppercase pass Functions and variables: s"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Pattern 4: Import Organization — Group imports in a consistent order: standard library, third-party, local. python Standard library import os from collections.abc import Callable from typing import Any Third-party packages import httpx from pydantic import BaseModel from sqlalchemy import Column Local imports from myproject.models import User from myproject.services import UserService Use absolute"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Advanced Patterns — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Pattern 5: Google-Style Docstrings — Write docstrings for all public classes, methods, and functions. Simple Function: python def getuser(userid: str) - User: \"\"\"Retrieve a user by their unique identifier.\"\"\" ... Complex Function: python def processbatch( items: list[Item], maxworkers: int = 4, onprogress: Callable[[int, int], None] | None = None, ) - BatchResult: \"\"\"Process items concurrently usi"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Pattern 6: Line Length and Formatting — Set line length to 120 characters for modern displays while maintaining readability. python Good: Readable line breaks def createuser( email: str, name: str, role: UserRole = UserRole.MEMBER, notify: bool = True, ) - User: ... Good: Chain method calls clearly result = ( db.query(User) .filter(User.active == True) .orderby(User.createdat.desc()) .limit(10) .a"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Pattern 7: Project Documentation — README Structure: markdown Project Name Brief description of what the project does."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Installation — \\\\\\bash pip install myproject \\\\\\"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Quick Start — \\\\\\python from myproject import Client client = Client(apikey=\"...\") result = client.process(data) \\\\\\"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Configuration — Document environment variables and configuration options."
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-code-style/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Python code style, linting, formatting, naming conventions, and documentation standards. Use when writing new code, reviewing style, configuring linters, writin"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.risk-metrics-calculation",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Calculate portfolio risk metrics including VaR, CVaR, Sharpe, Sortino, and drawdown analysis. Use when measuring portfolio risk, implementing risk limits, or building risk monitoring systems.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "risk",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "metrics",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "calculation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "calculate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "portfolio",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "var",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cvar",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Calculate portfolio risk metrics including VaR, CVaR, Sharpe, Sortino, and drawdown analysis. Use when measuring portfolio risk, implementing risk limits, or bu"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Risk Metrics Calculation Comprehensive risk measurement toolkit for portfolio management, including Value at Risk, Expected Shortfall, and drawdown analysis."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Measuring portfolio risk - Implementing risk limits - Building risk dashboards - Calculating risk-adjusted returns - Setting position sizes - Regulatory reporting"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Risk Metric Categories — | Category | Metrics | Use Case | | ----------------- | --------------- | -------------------- | | Volatility | Std Dev, Beta | General risk | | Tail Risk | VaR, CVaR | Extreme losses | | Drawdown | Max DD, Calmar | Capital preservation | | Risk-Adjusted | Sharpe, Sortino | Performance |"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Time Horizons — Intraday: Minute/hourly VaR for day traders Daily: Standard risk reporting Weekly: Rebalancing decisions Monthly: Performance attribution Annual: Strategic allocation"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Do's — - Use multiple metrics - No single metric captures all risk - Consider tail risk - VaR isn't enough, use CVaR - Rolling analysis - Risk changes over time - Stress test - Historical and hypothetical - Document assumptions - Distribution, lookback, etc."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Don'ts — - Don't rely on VaR alone - Underestimates tail risk - Don't assume normality - Returns are fat-tailed - Don't ignore correlation - Increases in stress - Don't use short lookbacks - Miss regime changes - Don't forget transaction costs - Affects realized risk"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/quantitative-trading/skills/risk-metrics-calculation/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Calculate portfolio risk metrics including VaR, CVaR, Sharpe, Sortino, and drawdown analysis. Use when measuring portfolio risk, implementing risk limits, or bu"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.protocol-reverse-engineering",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master network protocol reverse engineering including packet analysis, protocol dissection, and custom protocol documentation. Use when analyzing network traffic, understanding proprietary protocols, or debugging network communication.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "protocol",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "reverse",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "engineering",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "network",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "packet",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "analysis",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master network protocol reverse engineering including packet analysis, protocol dissection, and custom protocol documentation. Use when analyzing network traffi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Protocol Reverse Engineering Comprehensive techniques for capturing, analyzing, and documenting network protocols for security research, interoperability, and debugging."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Traffic Capture — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Wireshark Capture — bash Capture on specific interface wireshark -i eth0 -k Capture with filter wireshark -i eth0 -k -f \"port 443\" Capture to file tshark -i eth0 -w capture.pcap Ring buffer capture (rotate files) tshark -i eth0 -b filesize:100000 -b files:10 -w capture.pcap"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "tcpdump Capture — bash Basic capture tcpdump -i eth0 -w capture.pcap With filter tcpdump -i eth0 port 8080 -w capture.pcap Capture specific bytes tcpdump -i eth0 -s 0 -w capture.pcap Full packet Real-time display tcpdump -i eth0 -X port 80"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Man-in-the-Middle Capture — bash mitmproxy for HTTP/HTTPS mitmproxy --mode transparent -p 8080 SSL/TLS interception mitmproxy --mode transparent --ssl-insecure Dump to file mitmdump -w traffic.mitm Burp Suite Configure browser proxy to 127.0.0.1:8080"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Protocol Analysis — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Wireshark Analysis — Display filters tcp.port == 8080 http.request.method == \"POST\" ip.addr == 192.168.1.1 tcp.flags.syn == 1 && tcp.flags.ack == 0 frame contains \"password\" Following streams Right-click Follow TCP Stream Right-click Follow HTTP Stream Export objects File Export Objects HTTP Decryption Edit Preferences Protocols TLS - (Pre)-Master-Secret log filename - RSA keys list"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "tshark Analysis — bash Extract specific fields tshark -r capture.pcap -T fields -e ip.src -e ip.dst -e tcp.port Statistics tshark -r capture.pcap -q -z conv,tcp tshark -r capture.pcap -q -z endpoints,ip Filter and extract tshark -r capture.pcap -Y \"http\" -T json httptraffic.json Protocol hierarchy tshark -r capture.pcap -q -z io,phs"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Scapy for Custom Analysis — python from scapy.all import Read pcap packets = rdpcap(\"capture.pcap\") Analyze packets for pkt in packets: if pkt.haslayer(TCP): print(f\"Src: {pkt[IP].src}:{pkt[TCP].sport}\") print(f\"Dst: {pkt[IP].dst}:{pkt[TCP].dport}\") if pkt.haslayer(Raw): print(f\"Data: {pkt[Raw].load[:50]}\") Filter packets httppackets = [p for p in packets if p.haslayer(TCP) and (p[TCP].sport == 80"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Protocol Identification — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Common Protocol Signatures — HTTP - \"HTTP/1.\" or \"GET \" or \"POST \" at start TLS/SSL - 0x16 0x03 (record layer) DNS - UDP port 53, specific header format SMB - 0xFF 0x53 0x4D 0x42 (\"SMB\" signature) SSH - \"SSH-2.0\" banner FTP - \"220 \" response, \"USER \" command SMTP - \"220 \" banner, \"EHLO\" command MySQL - 0x00 length prefix, protocol version PostgreSQL - 0x00 0x00 0x00 startup length Redis - \"\" RESP "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Protocol Header Patterns — +--------+--------+--------+--------+ | Magic number / Signature | +--------+--------+--------+--------+ | Version | Flags | +--------+--------+--------+--------+ | Length | Message Type | +--------+--------+--------+--------+ | Sequence Number / Session ID | +--------+--------+--------+--------+ | Payload... | +--------+--------+--------+--------+ Before binary protocol"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Active Testing — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Fuzzing with Boofuzz — python from boofuzz import def main(): session = Session( target=Target( connection=TCPSocketConnection(\"target\", 8888) ) ) Define protocol structure sinitialize(\"HELLO\") sstatic(b\"\\x50\\x52\\x4f\\x54\") Magic sword(1, name=\"version\") Version sword(0x01, name=\"type\") Type (HELLO) ssize(\"payload\", length=4) Length field sblockstart(\"payload\") sdword(0x12345678, name=\"clientid\") s"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Replay and Modification — python from scapy.all import Replay captured traffic packets = rdpcap(\"capture.pcap\") for pkt in packets: if pkt.haslayer(TCP) and pkt[TCP].dport == 8888: send(pkt) Modify and replay for pkt in packets: if pkt.haslayer(Raw): Modify payload original = pkt[Raw].load modified = original.replace(b\"client\", b\"CLIENT\") pkt[Raw].load = modified Recalculate checksums del pkt[IP]."
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Analysis Workflow — 1. Capture traffic: Multiple sessions, different scenarios 2. Identify boundaries: Message start/end markers 3. Map structure: Fixed header, variable payload 4. Identify fields: Compare multiple samples 5. Document format: Create specification 6. Validate understanding: Implement parser/generator 7. Test edge cases: Fuzzing, boundary conditions"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Common Patterns to Look For — - Magic numbers/signatures at message start - Version fields for compatibility - Length fields (often before variable data) - Type/opcode fields for message identification - Sequence numbers for ordering - Checksums/CRCs for integrity - Timestamps for timing - Session/connection identifiers"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/reverse-engineering/skills/protocol-reverse-engineering/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master network protocol reverse engineering including packet analysis, protocol dissection, and custom protocol documentation. Use when analyzing network traffi"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-25T18:19:36.431Z"
+ },
+ "tier": "imported"
+}

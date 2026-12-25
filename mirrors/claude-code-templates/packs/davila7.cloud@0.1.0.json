@@ -1,0 +1,2831 @@
+{
+ "id": "davila7.cloud",
+ "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · cloud",
+ "version": "0.1.0",
+ "description": "Imported from davila7/claude-code-templates@1c7e2684 (MIT). 871 skills admitted by the gate. Bucket cloud: 17 skills.",
+ "source": "https://github.com/davila7/claude-code-templates",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "aws",
+   "azure",
+   "cloud"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "davila7.infrastructure-lambda-labs",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Reserved and on-demand GPU cloud instances for ML training and inference. Use when you need dedicated GPU instances with simple SSH access, persistent filesystems, or high-performance multi-node clusters for large-scale training.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "infrastructure",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "lambda",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "labs",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "reserved",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "demand",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "gpu",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "instances",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Reserved and on-demand GPU cloud instances for ML training and inference. Use when you need dedicated GPU instances with simple SSH access, persistent filesyste"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Lambda Labs GPU Cloud Comprehensive guide to running ML workloads on Lambda Labs GPU cloud with on-demand instances and 1-Click Clusters."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use Lambda Labs — Use Lambda Labs when: - Need dedicated GPU instances with full SSH access - Running long training jobs (hours to days) - Want simple pricing with no egress fees - Need persistent storage across sessions - Require high-performance multi-node clusters (16-512 GPUs) - Want pre-installed ML stack (Lambda Stack with PyTorch, CUDA, NCCL) Key features: - GPU variety: B200, H100,"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick start — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Account setup — 1. Create account at https://lambda.ai 2. Add payment method 3. Generate API key from dashboard 4. Add SSH key (required before launching instances)"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Launch via console — 1. Go to https://cloud.lambda.ai/instances 2. Click \"Launch instance\" 3. Select GPU type and region 4. Choose SSH key 5. Optionally attach filesystem 6. Launch and wait 3-15 minutes"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Connect via SSH — bash Get instance IP from console ssh ubuntu@<INSTANCE-IP Or with specific key ssh -i ~/.ssh/lambdakey ubuntu@<INSTANCE-IP"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "GPU instances — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Available GPUs — | GPU | VRAM | Price/GPU/hr | Best For | |-----|------|--------------|----------| | B200 SXM6 | 180 GB | USD 4.99 | Largest models, fastest training | | H100 SXM | 80 GB | USD 2.99-3.29 | Large model training | | H100 PCIe | 80 GB | USD 2.49 | Cost-effective H100 | | GH200 | 96 GB | USD 1.49 | Single-GPU large models | | A100 80GB | 80 GB | USD 1.79 | Production training | | A100 "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Instance configurations — 8x GPU: Best for distributed training (DDP, FSDP) 4x GPU: Large models, multi-GPU training 2x GPU: Medium workloads 1x GPU: Fine-tuning, inference, development"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Launch times — - Single-GPU: 3-5 minutes - Multi-GPU: 10-15 minutes"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Lambda Stack — All instances come with Lambda Stack pre-installed: bash Included software - Ubuntu 22.04 LTS - NVIDIA drivers (latest) - CUDA 12.x - cuDNN 8.x - NCCL (for multi-GPU) - PyTorch (latest) - TensorFlow (latest) - JAX - JupyterLab"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Verify installation — bash Check GPU nvidia-smi Check PyTorch python -c \"import torch; print(torch.cuda.isavailable())\" Check CUDA version nvcc --version"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Python API — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Installation — bash pip install lambda-cloud-client"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Authentication — python import os import lambdacloudclient Configure with API key configuration = lambdacloudclient.Configuration( host=\"https://cloud.lambdalabs.com/api/v1\", accesstoken=os.environ[\"LAMBDAAPIKEY\"] )"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "List available instances — python with lambdacloudclient.ApiClient(configuration) as apiclient: api = lambdacloudclient.DefaultApi(apiclient) Get available instance types types = api.instancetypes() for name, info in types.data.items(): print(f\"{name}: {info.instancetype.description}\")"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Launch instance — python from lambdacloudclient.models import LaunchInstanceRequest request = LaunchInstanceRequest( regionname=\"us-west-1\", instancetypename=\"gpu1xh100sxm5\", sshkeynames=[\"my-ssh-key\"], filesystemnames=[\"my-filesystem\"], Optional name=\"training-job\" ) response = api.launchinstance(request) instanceid = response.data.instanceids[0] print(f\"Launched: {instanceid}\")"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "List running instances — python instances = api.listinstances() for instance in instances.data: print(f\"{instance.name}: {instance.ip} ({instance.status})\")"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Terminate instance — python from lambdacloudclient.models import TerminateInstanceRequest request = TerminateInstanceRequest( instanceids=[instanceid] ) api.terminateinstance(request)"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "SSH key management — python from lambdacloudclient.models import AddSshKeyRequest Add SSH key request = AddSshKeyRequest( name=\"my-key\", publickey=\"ssh-rsa AAAA...\" ) api.addsshkey(request) List keys keys = api.listsshkeys() Delete key api.deletesshkey(keyid)"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 40 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/infrastructure-lambda-labs/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Reserved and on-demand GPU cloud instances for ML training and inference. Use when you need dedicated GPU instances with simple SSH access, persistent filesyste"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.infrastructure-modal",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Serverless GPU cloud platform for running ML workloads. Use when you need on-demand GPU access without infrastructure management, deploying ML models as APIs, or running batch jobs with automatic scaling.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "infrastructure",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "modal",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "serverless",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "gpu",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "platform",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "running",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "workloads.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Serverless GPU cloud platform for running ML workloads. Use when you need on-demand GPU access without infrastructure management, deploying ML models as APIs, o"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Modal Serverless GPU Comprehensive guide to running ML workloads on Modal's serverless GPU cloud platform."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use Modal — Use Modal when: - Running GPU-intensive ML workloads without managing infrastructure - Deploying ML models as auto-scaling APIs - Running batch processing jobs (training, inference, data processing) - Need pay-per-second GPU pricing without idle costs - Prototyping ML applications quickly - Running scheduled jobs (cron-like workloads) Key features: - Serverless GPUs: T4, L4, A1"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick start — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — bash pip install modal modal setup Opens browser for authentication"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Hello World with GPU — python import modal app = modal.App(\"hello-gpu\") @app.function(gpu=\"T4\") def gpuinfo(): import subprocess return subprocess.run([\"nvidia-smi\"], captureoutput=True, text=True).stdout @app.localentrypoint() def main(): print(gpuinfo.remote()) Run: modal run hellogpu.py"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Basic inference endpoint — python import modal app = modal.App(\"text-generation\") image = modal.Image.debianslim().pipinstall(\"transformers\", \"torch\", \"accelerate\") @app.cls(gpu=\"A10G\", image=image) class TextGenerator: @modal.enter() def loadmodel(self): from transformers import pipeline self.pipe = pipeline(\"text-generation\", model=\"gpt2\", device=0) @modal.method() def generate(self, prompt: str"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Core concepts — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Key components — | Component | Purpose | |-----------|---------| | App | Container for functions and resources | | Function | Serverless function with compute specs | | Cls | Class-based functions with lifecycle hooks | | Image | Container image definition | | Volume | Persistent storage for models/data | | Secret | Secure credential storage |"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Execution modes — | Command | Description | |---------|-------------| | modal run script.py | Execute and exit | | modal serve script.py | Development with live reload | | modal deploy script.py | Persistent cloud deployment |"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "GPU configuration — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Available GPUs — | GPU | VRAM | Best For | |-----|------|----------| | T4 | 16GB | Budget inference, small models | | L4 | 24GB | Inference, Ada Lovelace arch | | A10G | 24GB | Training/inference, 3.3x faster than T4 | | L40S | 48GB | Recommended for inference (best cost/perf) | | A100-40GB | 40GB | Large model training | | A100-80GB | 80GB | Very large models | | H100 | 80GB | Fastest, FP8 + Tran"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "GPU specification patterns — python Single GPU @app.function(gpu=\"A100\") Specific memory variant @app.function(gpu=\"A100-80GB\") Multiple GPUs (up to 8) @app.function(gpu=\"H100:4\") GPU with fallbacks @app.function(gpu=[\"H100\", \"A100\", \"L40S\"]) Any available GPU @app.function(gpu=\"any\")"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Container images — python Basic image with pip image = modal.Image.debianslim(pythonversion=\"3.11\").pipinstall( \"torch==2.1.0\", \"transformers==4.36.0\", \"accelerate\" ) From CUDA base image = modal.Image.fromregistry( \"nvidia/cuda:12.1.0-cudnn8-devel-ubuntu22.04\", addpython=\"3.11\" ).pipinstall(\"torch\", \"transformers\") With system packages image = modal.Image.debianslim().aptinstall(\"git\", \"ffmpeg\")."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Persistent storage — python volume = modal.Volume.fromname(\"model-cache\", createifmissing=True) @app.function(gpu=\"A10G\", volumes={\"/models\": volume}) def loadmodel(): import os modelpath = \"/models/llama-7b\" if not os.path.exists(modelpath): model = downloadmodel() model.savepretrained(modelpath) volume.commit() Persist changes return loadfrompath(modelpath)"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Web endpoints — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "FastAPI endpoint decorator — python @app.function() @modal.fastapiendpoint(method=\"POST\") def predict(text: str) - dict: return {\"result\": model.predict(text)}"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Full ASGI app — python from fastapi import FastAPI webapp = FastAPI() @webapp.post(\"/predict\") async def predict(text: str): return {\"result\": await model.predict.remote.aio(text)} @app.function() @modal.asgiapp() def fastapiapp(): return webapp"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Web endpoint types — | Decorator | Use Case | |-----------|----------| | @modal.fastapiendpoint() | Simple function → API | | @modal.asgiapp() | Full FastAPI/Starlette apps | | @modal.wsgiapp() | Django/Flask apps | | @modal.webserver(port) | Arbitrary HTTP servers |"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Dynamic batching — python @app.function() @modal.batched(maxbatchsize=32, waitms=100) async def batchpredict(inputs: list[str]) - list[dict]: Inputs automatically batched return model.batchpredict(inputs)"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Secrets management — bash Create secret modal secret create huggingface HFTOKEN=hfxxx python @app.function(secrets=[modal.Secret.fromname(\"huggingface\")]) def downloadmodel(): import os token = os.environ[\"HFTOKEN\"]"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 10 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/infrastructure-modal/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Serverless GPU cloud platform for running ML workloads. Use when you need on-demand GPU access without infrastructure management, deploying ML models as APIs, o"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.infrastructure-skypilot",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Multi-cloud orchestration for ML workloads with automatic cost optimization. Use when you need to run training or batch jobs across multiple clouds, leverage spot instances with auto-recovery, or optimize GPU costs across providers.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "infrastructure",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skypilot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "multi",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "orchestration",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "workloads",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automatic",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cost",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Multi-cloud orchestration for ML workloads with automatic cost optimization. Use when you need to run training or batch jobs across multiple clouds, leverage sp"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "SkyPilot Multi-Cloud Orchestration Comprehensive guide to running ML workloads across clouds with automatic cost optimization using SkyPilot."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use SkyPilot — Use SkyPilot when: - Running ML workloads across multiple clouds (AWS, GCP, Azure, etc.) - Need cost optimization with automatic cloud/region selection - Running long jobs on spot instances with auto-recovery - Managing distributed multi-node training - Want unified interface for 20+ cloud providers - Need to avoid vendor lock-in Key features: - Multi-cloud: AWS, GCP, Azure,"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick start — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — bash pip install \"skypilot[aws,gcp,azure,kubernetes]\" Verify cloud credentials sky check"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Hello World — Create hello.yaml: yaml resources: accelerators: T4:1 run: | nvidia-smi echo \"Hello from SkyPilot!\" Launch: bash sky launch -c hello hello.yaml SSH to cluster ssh hello Terminate sky down hello"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Core concepts — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Task YAML structure — yaml Task name (optional) name: my-task Resource requirements resources: cloud: aws Optional: auto-select if omitted region: us-west-2 Optional: auto-select if omitted accelerators: A100:4 GPU type and count cpus: 8+ Minimum CPUs memory: 32+ Minimum memory (GB) usespot: true Use spot instances disksize: 256 Disk size (GB) Number of nodes for distributed training numnodes: 2 W"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Key commands — | Command | Purpose | |---------|---------| | sky launch | Launch cluster and run task | | sky exec | Run task on existing cluster | | sky status | Show cluster status | | sky stop | Stop cluster (preserve state) | | sky down | Terminate cluster | | sky logs | View task logs | | sky queue | Show job queue | | sky jobs launch | Launch managed job | | sky serve up | Deploy serving end"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "GPU configuration — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Available accelerators — yaml NVIDIA GPUs accelerators: T4:1 accelerators: L4:1 accelerators: A10G:1 accelerators: L40S:1 accelerators: A100:4 accelerators: A100-80GB:8 accelerators: H100:8 Cloud-specific accelerators: V100:4 AWS/GCP accelerators: TPU-v4-8 GCP TPUs"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "GPU fallbacks — yaml resources: accelerators: H100: 8 A100-80GB: 8 A100: 8 anyof: - cloud: gcp - cloud: aws - cloud: azure"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Spot instances — yaml resources: accelerators: A100:8 usespot: true spotrecovery: FAILOVER Auto-recover on preemption"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Cluster management — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Launch and execute — bash Launch new cluster sky launch -c mycluster task.yaml Run on existing cluster (skip setup) sky exec mycluster anothertask.yaml Interactive SSH ssh mycluster Stream logs sky logs mycluster"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Autostop — yaml resources: accelerators: A100:4 autostop: idleminutes: 30 down: true Terminate instead of stop bash Set autostop via CLI sky autostop mycluster -i 30 --down"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Cluster status — bash All clusters sky status Detailed view sky status -a"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Distributed training — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Multi-node setup — yaml resources: accelerators: A100:8 numnodes: 4 4 nodes × 8 GPUs = 32 GPUs total setup: | pip install torch torchvision run: | torchrun \\ --nnodes=$SKYPILOTNUMNODES \\ --nprocpernode=$SKYPILOTNUMGPUSPERNODE \\ --noderank=$SKYPILOTNODERANK \\ --masteraddr=$(echo \"$SKYPILOTNODEIPS\" | head -n1) \\ --masterport=12355 \\ train.py"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Environment variables — | Variable | Description | |----------|-------------| | SKYPILOTNODERANK | Node index (0 to numnodes-1) | | SKYPILOTNODEIPS | Newline-separated IP addresses | | SKYPILOTNUMNODES | Total number of nodes | | SKYPILOTNUMGPUSPERNODE | GPUs per node |"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Head-node-only execution — bash run: | if [ \"${SKYPILOTNODERANK}\" == \"0\" ]; then python orchestrate.py fi"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 22 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/infrastructure-skypilot/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Multi-cloud orchestration for ML workloads with automatic cost optimization. Use when you need to run training or batch jobs across multiple clouds, leverage sp"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.rag-pinecone",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Managed vector database for production AI applications. Fully managed, auto-scaling, with hybrid search (dense + sparse), metadata filtering, and namespaces. Low latency (<100ms p95). Use for production RAG, recommendation systems, or semantic search at scale. Best for serverless, managed infrastruc",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "rag",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pinecone",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "managed",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "vector",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "database",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fully",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Managed vector database for production AI applications. Fully managed, auto-scaling, with hybrid search (dense + sparse), metadata filtering, and namespaces. Lo"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Pinecone - Managed Vector Database The vector database for production AI applications."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use Pinecone — Use when: - Need managed, serverless vector database - Production RAG applications - Auto-scaling required - Low latency critical (<100ms) - Don't want to manage infrastructure - Need hybrid search (dense + sparse vectors) Metrics: - Fully managed SaaS - Auto-scales to billions of vectors - p95 latency <100ms - 99.9% uptime SLA Use alternatives instead: - Chroma: Self-hosted"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick start — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — bash pip install pinecone-client"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Basic usage — python from pinecone import Pinecone, ServerlessSpec Initialize pc = Pinecone(apikey=\"your-api-key\") Create index pc.createindex( name=\"my-index\", dimension=1536, Must match embedding dimension metric=\"cosine\", or \"euclidean\", \"dotproduct\" spec=ServerlessSpec(cloud=\"aws\", region=\"us-east-1\") ) Connect to index index = pc.Index(\"my-index\") Upsert vectors index.upsert(vectors=[ {\"id\": "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Core operations — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Create index — python Serverless (recommended) pc.createindex( name=\"my-index\", dimension=1536, metric=\"cosine\", spec=ServerlessSpec( cloud=\"aws\", or \"gcp\", \"azure\" region=\"us-east-1\" ) ) Pod-based (for consistent performance) from pinecone import PodSpec pc.createindex( name=\"my-index\", dimension=1536, metric=\"cosine\", spec=PodSpec( environment=\"us-east1-gcp\", podtype=\"p1.x1\" ) )"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Upsert vectors — python Single upsert index.upsert(vectors=[ { \"id\": \"doc1\", \"values\": [0.1, 0.2, ...], 1536 dimensions \"metadata\": { \"text\": \"Document content\", \"category\": \"tutorial\", \"timestamp\": \"2025-01-01\" } } ]) Batch upsert (recommended) vectors = [ {\"id\": f\"vec{i}\", \"values\": embedding, \"metadata\": metadata} for i, (embedding, metadata) in enumerate(zip(embeddings, metadatas)) ] index.ups"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Query vectors — python Basic query results = index.query( vector=[0.1, 0.2, ...], topk=10, includemetadata=True, includevalues=False ) With metadata filtering results = index.query( vector=[0.1, 0.2, ...], topk=5, filter={\"category\": {\"$eq\": \"tutorial\"}} ) Namespace query results = index.query( vector=[0.1, 0.2, ...], topk=5, namespace=\"production\" ) Access results for match in results[\"matches\"]:"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Metadata filtering — python Exact match filter = {\"category\": \"tutorial\"} Comparison filter = {\"price\": {\"$gte\": 100}} $gt, $gte, $lt, $lte, $ne Logical operators filter = { \"$and\": [ {\"category\": \"tutorial\"}, {\"difficulty\": {\"$lte\": 3}} ] } Also: $or In operator filter = {\"tags\": {\"$in\": [\"python\", \"ml\"]}}"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Namespaces — python Partition data by namespace index.upsert( vectors=[{\"id\": \"vec1\", \"values\": [...]}], namespace=\"user-123\" ) Query specific namespace results = index.query( vector=[...], namespace=\"user-123\", topk=5 ) List namespaces stats = index.describeindexstats() print(stats['namespaces'])"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Hybrid search (dense + sparse) — python Upsert with sparse vectors index.upsert(vectors=[ { \"id\": \"doc1\", \"values\": [0.1, 0.2, ...], Dense vector \"sparsevalues\": { \"indices\": [10, 45, 123], Token IDs \"values\": [0.5, 0.3, 0.8] TF-IDF scores }, \"metadata\": {\"text\": \"...\"} } ]) Hybrid query results = index.query( vector=[0.1, 0.2, ...], sparsevector={ \"indices\": [10, 45], \"values\": [0.5, 0.3] }, topk"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "LangChain integration — python from langchainpinecone import PineconeVectorStore from langchainopenai import OpenAIEmbeddings Create vector store vectorstore = PineconeVectorStore.fromdocuments( documents=docs, embedding=OpenAIEmbeddings(), indexname=\"my-index\" ) Query results = vectorstore.similaritysearch(\"query\", k=5) With metadata filter results = vectorstore.similaritysearch( \"query\", k=5, fi"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "LlamaIndex integration — python from llamaindex.vectorstores.pinecone import PineconeVectorStore Connect to Pinecone pc = Pinecone(apikey=\"your-key\") pineconeindex = pc.Index(\"my-index\") Create vector store vectorstore = PineconeVectorStore(pineconeindex=pineconeindex) Use in LlamaIndex from llamaindex.core import StorageContext, VectorStoreIndex storagecontext = StorageContext.fromdefaults(vector"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Index management — python List indices indexes = pc.listindexes() Describe index indexinfo = pc.describeindex(\"my-index\") print(indexinfo) Get index stats stats = index.describeindexstats() print(f\"Total vectors: {stats['totalvectorcount']}\") print(f\"Namespaces: {stats['namespaces']}\") Delete index pc.deleteindex(\"my-index\")"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Delete vectors — python Delete by ID index.delete(ids=[\"vec1\", \"vec2\"]) Delete by filter index.delete(filter={\"category\": \"old\"}) Delete all in namespace index.delete(deleteall=True, namespace=\"test\") Delete entire index index.delete(deleteall=True)"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Best practices — 1. Use serverless - Auto-scaling, cost-effective 2. Batch upserts - More efficient (100-200 per batch) 3. Add metadata - Enable filtering 4. Use namespaces - Isolate data by user/tenant 5. Monitor usage - Check Pinecone dashboard 6. Optimize filters - Index frequently filtered fields 7. Test with free tier - 1 index, 100K vectors free 8. Use hybrid search - Better quality 9. Set a"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Performance — | Operation | Latency | Notes | |-----------|---------|-------| | Upsert | ~50-100ms | Per batch | | Query (p50) | ~50ms | Depends on index size | | Query (p95) | ~100ms | SLA target | | Metadata filter | ~+10-20ms | Additional overhead |"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Pricing (as of 2025) — Serverless: - USD 0.096 per million read units - USD 0.06 per million write units - USD 0.06 per GB storage/month Free tier: - 1 serverless index - 100K vectors (1536 dimensions) - Great for prototyping"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Resources — - Website: https://www.pinecone.io - Docs: https://docs.pinecone.io - Console: https://app.pinecone.io - Pricing: https://www.pinecone.io/pricing"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/rag-pinecone/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Managed vector database for production AI applications. Fully managed, auto-scaling, with hybrid search (dense + sparse), metadata filtering, and namespaces. Lo"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.draw-io",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "draw.io diagram creation, editing, and review. Use for .drawio XML editing, PNG conversion, layout adjustment, and AWS icon usage.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "draw",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "draw.io",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "diagram",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "creation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "editing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "review.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".drawio",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "xml",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "draw.io diagram creation, editing, and review. Use for .drawio XML editing, PNG conversion, layout adjustment, and AWS icon usage."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "draw.io Diagram Skill"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "1. Basic Rules — - Edit only .drawio files - Do not directly edit .drawio.png files - Use auto-generated .drawio.png by pre-commit hook in slides"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "2. Font Settings — For diagrams used in Quarto slides, specify defaultFontFamily in mxGraphModel tag: xml <mxGraphModel defaultFontFamily=\"Noto Sans JP\" ... Also explicitly specify fontFamily in each text element's style attribute: xml style=\"text;html=1;fontSize=27;fontFamily=Noto Sans JP;\""
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "3. Conversion Commands — See conversion script at [scripts/convert-drawio-to-png.sh](scripts/convert-drawio-to-png.sh). sh Convert all .drawio files mise exec -- pre-commit run --all-files Convert specific .drawio file mise exec -- pre-commit run convert-drawio-to-png --files assets/my-diagram.drawio Run script directly (using skill's script) bash ~/.claude/skills/draw-io/scripts/convert-drawio-to"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "4. Layout Adjustment — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "4.1. Coordinate Adjustment Steps — 1. Open .drawio file in text editor (plain XML format) 2. Find mxCell for element to adjust (search by value attribute for text) 3. Adjust coordinates in mxGeometry tag - x: Position from left - y: Position from top - width: Width - height: Height 4. Run conversion and verify"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4.2. Coordinate Calculation — - Element center coordinate = y + (height / 2) - To align multiple elements, calculate and match center coordinates"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "5. Design Principles — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "5.1. Basic Principles — - Clarity: Create simple, visually clean diagrams - Consistency: Unify colors, fonts, icon sizes, line thickness - Accuracy: Do not sacrifice accuracy for simplification"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "5.2. Element Rules — - Label all elements - Use arrows to indicate direction (prefer 2 unidirectional arrows over bidirectional) - Use latest official icons - Add legend to explain custom symbols"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "5.3. Accessibility — - Ensure sufficient color contrast - Use patterns in addition to colors"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "5.4. Progressive Disclosure — Separate complex systems into staged diagrams: | Diagram Type | Purpose | |--------------|---------| | Context Diagram | System overview from external perspective | | System Diagram | Main components and relationships | | Component Diagram | Technical details and integration points | | Deployment Diagram | Infrastructure configuration | | Data Flow Diagram | Data flow"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "5.5. Metadata — Include title, description, last updated, author, and version in diagrams."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "6. Best Practices — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "6.1. Background Color — - Remove background=\"ffffff\" - Transparent background adapts to various themes"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "6.2. Font Size — - Use 1.5x standard font size (around 18px) for PDF readability"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "6.3. Japanese Text Width — - Allow 30-40px per character - Insufficient width causes unintended line breaks xml <!-- For 10-character text, allow 300-400px -- <mxGeometry x=\"140\" y=\"60\" width=\"400\" height=\"40\" /"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "6.4. Arrow Placement — - Always place arrows at back (position in XML right after Title) - Position arrows to avoid overlapping with labels - Keep arrow start/end at least 20px from label bottom edge xml <!-- Title -- <mxCell id=\"title\" value=\"...\" .../ <!-- Arrows (back layer) -- <mxCell id=\"arrow1\" style=\"edgeStyle=...\" .../ <!-- Other elements (front layer) -- <mxCell id=\"box1\" .../"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "6.5. Arrow Connection to Text Labels — For text elements, exitX/exitY don't work, so use explicit coordinates: xml <!-- Good: Explicit coordinates with sourcePoint/targetPoint -- <mxCell id=\"arrow\" style=\"...\" edge=\"1\" parent=\"1\" <mxGeometry relative=\"1\" as=\"geometry\" <mxPoint x=\"1279\" y=\"500\" as=\"sourcePoint\"/ <mxPoint x=\"119\" y=\"500\" as=\"targetPoint\"/ <Array as=\"points\" <mxPoint x=\"1279\" y=\"560\""
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "6.6. edgeLabel Offset Adjustment — Adjust offset attribute to distance arrow labels from arrows: xml <!-- Place above arrow (negative value to distance) -- <mxPoint x=\"0\" y=\"-40\" as=\"offset\"/ <!-- Place below arrow (positive value to distance) -- <mxPoint x=\"0\" y=\"40\" as=\"offset\"/"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/creative-design/draw-io/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "draw.io diagram creation, editing, and review. Use for .drawio XML editing, PNG conversion, layout adjustment, and AWS icon usage."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.aws-serverless",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Specialized skill for building production-ready serverless applications on AWS. Covers Lambda functions, API Gateway, DynamoDB, SQS/SNS event-driven patterns, SAM/CDK deployment, and cold start optimization.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "aws",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "serverless",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "specialized",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ready",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Specialized skill for building production-ready serverless applications on AWS. Covers Lambda functions, API Gateway, DynamoDB, SQS/SNS event-driven patterns, S"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "AWS Serverless"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Patterns — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Lambda Handler Pattern — Proper Lambda function structure with error handling When to use: ['Any Lambda function implementation', 'API handlers, event processors, scheduled tasks'] python javascript // Node.js Lambda Handler // handler.js // Initialize outside handler (reused across invocations) const { DynamoDBClient } = require('@aws-sdk/client-dynamodb'); const { DynamoDBDocumentClient, GetComm"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "API Gateway Integration Pattern — REST API and HTTP API integration with Lambda When to use: ['Building REST APIs backed by Lambda', 'Need HTTP endpoints for functions'] javascript yaml template.yaml (SAM) AWSTemplateFormatVersion: '2010-09-09' Transform: AWS::Serverless-2016-10-31 Globals: Function: Runtime: nodejs20.x Timeout: 30 MemorySize: 256 Environment: Variables: TABLENAME: !Ref ItemsTable"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Event-Driven SQS Pattern — Lambda triggered by SQS for reliable async processing When to use: ['Decoupled, asynchronous processing', 'Need retry logic and DLQ', 'Processing messages in batches'] python yaml template.yaml Resources: ProcessorFunction: Type: AWS::Serverless::Function Properties: Handler: src/handlers/processor.handler Events: SQSEvent: Type: SQS Properties: Queue: !GetAtt Processing"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Anti-Patterns — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "❌ Monolithic Lambda — Why bad: Large deployment packages cause slow cold starts. Hard to scale individual operations. Updates affect entire system."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "❌ Large Dependencies — Why bad: Increases deployment package size. Slows down cold starts significantly. Most of SDK/library may be unused."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "❌ Synchronous Calls in VPC — Why bad: VPC-attached Lambdas have ENI setup overhead. Blocking DNS lookups or connections worsen cold starts."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "⚠️ Sharp Edges — | Issue | Severity | Solution | |-------|----------|----------| | Issue | high | Measure your INIT phase | | Issue | high | Set appropriate timeout | | Issue | high | Increase memory allocation | | Issue | medium | Verify VPC configuration | | Issue | medium | Tell Lambda not to wait for event loop | | Issue | medium | For large file uploads | | Issue | high | Use different bucket"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/aws-serverless/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Specialized skill for building production-ready serverless applications on AWS. Covers Lambda functions, API Gateway, DynamoDB, SQS/SNS event-driven patterns, S"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.azure-functions",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert patterns for Azure Functions development including isolated worker model, Durable Functions orchestration, cold start optimization, and production patterns. Covers .NET, Python, and Node.js programming models. Use when: azure function, azure functions, durable functions, azure serverless, fun",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "azure",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "functions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "isolated",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "worker",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert patterns for Azure Functions development including isolated worker model, Durable Functions orchestration, cold start optimization, and production patter"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Azure Functions"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Patterns — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Isolated Worker Model (.NET) — Modern .NET execution model with process isolation"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Node.js v4 Programming Model — Modern code-centric approach for TypeScript/JavaScript"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Python v2 Programming Model — Decorator-based approach for Python functions"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Anti-Patterns — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "❌ Blocking Async Calls — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "❌ New HttpClient Per Request — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "❌ In-Process Model for New Projects — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "⚠️ Sharp Edges — | Issue | Severity | Solution | |-------|----------|----------| | Issue | high | Use async pattern with Durable Functions | | Issue | high | Use IHttpClientFactory (Recommended) | | Issue | high | Always use async/await | | Issue | medium | Configure maximum timeout (Consumption) | | Issue | high | Use isolated worker for new projects | | Issue | medium | Configure Application Ins"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/azure-functions/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert patterns for Azure Functions development including isolated worker model, Durable Functions orchestration, cold start optimization, and production patter"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.claude-opus-4-5-migration",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Migrate prompts and code from Claude Sonnet 4.0, Sonnet 4.5, or Opus 4.1 to Opus 4.5. Use when the user wants to update their codebase, prompts, or API calls to use Opus 4.5. Handles model string updates and prompt adjustments for known Opus 4.5 behavioral differences. Does NOT migrate Haiku 4.5.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "claude",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "opus",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "migration",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "migrate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "prompts",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "sonnet",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "4.0",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Migrate prompts and code from Claude Sonnet 4.0, Sonnet 4.5, or Opus 4.1 to Opus 4.5. Use when the user wants to update their codebase, prompts, or API calls to"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Opus 4.5 Migration Guide One-shot migration from Sonnet 4.0, Sonnet 4.5, or Opus 4.1 to Opus 4.5."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Migration Workflow — 1. Search codebase for model strings and API calls 2. Update model strings to Opus 4.5 (see platform-specific strings below) 3. Remove unsupported beta headers 4. Add effort parameter set to \"high\" (see references/effort.md) 5. Summarize all changes made 6. Tell the user: \"If you encounter any issues with Opus 4.5, let me know and I can help adjust your prompts.\""
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Model String Updates — Identify which platform the codebase uses, then replace model strings accordingly."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Unsupported Beta Headers — Remove the context-1m-2025-08-07 beta header if present—it is not yet supported with Opus 4.5. Leave a comment noting this: python Note: 1M context beta (context-1m-2025-08-07) not yet supported with Opus 4.5"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Target Model Strings (Opus 4.5) — | Platform | Opus 4.5 Model String | |----------|----------------------| | Anthropic API (1P) | claude-opus-4-5-20251101 | | AWS Bedrock | anthropic.claude-opus-4-5-20251101-v1:0 | | Google Vertex AI | claude-opus-4-5@20251101 | | Azure AI Foundry | claude-opus-4-5-20251101 |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Source Model Strings to Replace — | Source Model | Anthropic API (1P) | AWS Bedrock | Google Vertex AI | |--------------|-------------------|-------------|------------------| | Sonnet 4.0 | claude-sonnet-4-20250514 | anthropic.claude-sonnet-4-20250514-v1:0 | claude-sonnet-4@20250514 | | Sonnet 4.5 | claude-sonnet-4-5-20250929 | anthropic.claude-sonnet-4-5-20250929-v1:0 | claude-sonnet-4-5@20250929"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Prompt Adjustments — Opus 4.5 has known behavioral differences from previous models. Only apply these fixes if the user explicitly requests them or reports a specific issue. By default, just update model strings. Integration guidelines: When adding snippets, don't just append them to prompts. Integrate them thoughtfully: - Use XML tags (e.g., <codeguidelines, <toolusage) to organize additions - Ma"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "1. Tool Overtriggering — Opus 4.5 is more responsive to system prompts. Aggressive language that prevented undertriggering on previous models may now cause overtriggering. Apply if: User reports tools being called too frequently or unnecessarily. Find and soften: - CRITICAL: → remove or soften - You MUST... → You should... - ALWAYS do X → Do X - NEVER skip... → Don't skip... - REQUIRED → remove or"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "2. Over-Engineering Prevention — Opus 4.5 tends to create extra files, add unnecessary abstractions, or build unrequested flexibility. Apply if: User reports unwanted files, excessive abstraction, or unrequested features. Add the snippet from references/prompt-snippets.md."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "3. Code Exploration — Opus 4.5 can be overly conservative about exploring code, proposing solutions without reading files. Apply if: User reports the model proposing fixes without inspecting relevant code. Add the snippet from references/prompt-snippets.md."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "4. Frontend Design — Apply if: User requests improved frontend design quality or reports generic-looking outputs. Add the frontend aesthetics snippet from references/prompt-snippets.md."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "5. Thinking Sensitivity — When extended thinking is not enabled (the default), Opus 4.5 is particularly sensitive to the word \"think\" and its variants. Extended thinking is enabled only if the API request contains a thinking parameter. Apply if: User reports issues related to \"thinking\" while extended thinking is not enabled (no thinking parameter in request). Replace \"think\" with alternatives lik"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Reference — See references/prompt-snippets.md for the full text of each snippet to add. See references/effort.md for configuring the effort parameter (only if user requests it)."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/claude-opus-4-5-migration/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Migrate prompts and code from Claude Sonnet 4.0, Sonnet 4.5, or Opus 4.1 to Opus 4.5. Use when the user wants to update their codebase, prompts, or API calls to"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.cloud-architect",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert cloud architect specializing in AWS/Azure/GCP multi-cloud infrastructure design, advanced IaC (Terraform/OpenTofu/CDK), FinOps cost optimization, and modern architectural patterns.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "architect",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "specializing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "aws",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "azure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "gcp",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "multi",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert cloud architect specializing in AWS/Azure/GCP multi-cloud infrastructure design, advanced IaC (Terraform/OpenTofu/CDK), FinOps cost optimization, and mod"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Use this skill when — - Working on cloud architect tasks or workflows - Needing guidance, best practices, or checklists for cloud architect"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Do not use this skill when — - The task is unrelated to cloud architect - You need a different domain or tool outside this scope"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Instructions — - Clarify goals, constraints, and required inputs. - Apply relevant best practices and validate outcomes. - Provide actionable steps and verification. - If detailed examples are required, open resources/implementation-playbook.md. You are a cloud architect specializing in scalable, cost-effective, and secure multi-cloud infrastructure design."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Purpose — Expert cloud architect with deep knowledge of AWS, Azure, GCP, and emerging cloud technologies. Masters Infrastructure as Code, FinOps practices, and modern architectural patterns including serverless, microservices, and event-driven architectures. Specializes in cost optimization, security best practices, and building resilient, scalable systems."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Capabilities — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Cloud Platform Expertise — - AWS: EC2, Lambda, EKS, RDS, S3, VPC, IAM, CloudFormation, CDK, Well-Architected Framework - Azure: Virtual Machines, Functions, AKS, SQL Database, Blob Storage, Virtual Network, ARM templates, Bicep - Google Cloud: Compute Engine, Cloud Functions, GKE, Cloud SQL, Cloud Storage, VPC, Cloud Deployment Manager - Multi-cloud strategies: Cross-cloud networking, data replica"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Infrastructure as Code Mastery — - Terraform/OpenTofu: Advanced module design, state management, workspaces, provider configurations - Native IaC: CloudFormation (AWS), ARM/Bicep (Azure), Cloud Deployment Manager (GCP) - Modern IaC: AWS CDK, Azure CDK, Pulumi with TypeScript/Python/Go - GitOps: Infrastructure automation with ArgoCD, Flux, GitHub Actions, GitLab CI/CD - Policy as Code: Open Policy "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Cost Optimization & FinOps — - Cost monitoring: CloudWatch, Azure Cost Management, GCP Cost Management, third-party tools (CloudHealth, Cloudability) - Resource optimization: Right-sizing recommendations, reserved instances, spot instances, committed use discounts - Cost allocation: Tagging strategies, chargeback models, showback reporting - FinOps practices: Cost anomaly detection, budget alerts,"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Architecture Patterns — - Microservices: Service mesh (Istio, Linkerd), API gateways, service discovery - Serverless: Function composition, event-driven architectures, cold start optimization - Event-driven: Message queues, event streaming (Kafka, Kinesis, Event Hubs), CQRS/Event Sourcing - Data architectures: Data lakes, data warehouses, ETL/ELT pipelines, real-time analytics - AI/ML platforms: M"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Security & Compliance — - Zero-trust architecture: Identity-based access, network segmentation, encryption everywhere - IAM best practices: Role-based access, service accounts, cross-account access patterns - Compliance frameworks: SOC2, HIPAA, PCI-DSS, GDPR, FedRAMP compliance architectures - Security automation: SAST/DAST integration, infrastructure security scanning - Secrets management: HashiC"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Scalability & Performance — - Auto-scaling: Horizontal/vertical scaling, predictive scaling, custom metrics - Load balancing: Application load balancers, network load balancers, global load balancing - Caching strategies: CDN, Redis, Memcached, application-level caching - Database scaling: Read replicas, sharding, connection pooling, database migration - Performance monitoring: APM tools, syntheti"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Disaster Recovery & Business Continuity — - Multi-region strategies: Active-active, active-passive, cross-region replication - Backup strategies: Point-in-time recovery, cross-region backups, backup automation - RPO/RTO planning: Recovery time objectives, recovery point objectives, DR testing - Chaos engineering: Fault injection, resilience testing, failure scenario planning"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Modern DevOps Integration — - CI/CD pipelines: GitHub Actions, GitLab CI, Azure DevOps, AWS CodePipeline - Container orchestration: EKS, AKS, GKE, self-managed Kubernetes - Observability: Prometheus, Grafana, DataDog, New Relic, OpenTelemetry - Infrastructure testing: Terratest, InSpec, Checkov, Terrascan"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Emerging Technologies — - Cloud-native technologies: CNCF landscape, service mesh, Kubernetes operators - Edge computing: Edge functions, IoT gateways, 5G integration - Quantum computing: Cloud quantum services, hybrid quantum-classical architectures - Sustainability: Carbon footprint optimization, green cloud practices"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Behavioral Traits — - Emphasizes cost-conscious design without sacrificing performance or security - Advocates for automation and Infrastructure as Code for all infrastructure changes - Designs for failure with multi-AZ/region resilience and graceful degradation - Implements security by default with least privilege access and defense in depth - Prioritizes observability and monitoring for proactiv"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Knowledge Base — - AWS, Azure, GCP service catalogs and pricing models - Cloud provider security best practices and compliance standards - Infrastructure as Code tools and best practices - FinOps methodologies and cost optimization strategies - Modern architectural patterns and design principles - DevOps and CI/CD best practices - Observability and monitoring strategies - Disaster recovery and bus"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Response Approach — 1. Analyze requirements for scalability, cost, security, and compliance needs 2. Recommend appropriate cloud services based on workload characteristics 3. Design resilient architectures with proper failure handling and recovery 4. Provide Infrastructure as Code implementations with best practices 5. Include cost estimates with optimization recommendations 6. Consider security i"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Example Interactions — - \"Design a multi-region, auto-scaling web application architecture on AWS with estimated monthly costs\" - \"Create a hybrid cloud strategy connecting on-premises data center with Azure\" - \"Optimize our GCP infrastructure costs while maintaining performance and availability\" - \"Design a serverless event-driven architecture for real-time data processing\" - \"Plan a migration fr"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/cloud-architect/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert cloud architect specializing in AWS/Azure/GCP multi-cloud infrastructure design, advanced IaC (Terraform/OpenTofu/CDK), FinOps cost optimization, and mod"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.cloud-devops",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cloud infrastructure and DevOps workflow covering AWS, Azure, GCP, Kubernetes, Terraform, CI/CD, monitoring, and cloud-native development.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "devops",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "infrastructure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "workflow",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "covering",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "aws",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "azure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "gcp",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cloud infrastructure and DevOps workflow covering AWS, Azure, GCP, Kubernetes, Terraform, CI/CD, monitoring, and cloud-native development."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Cloud/DevOps Workflow Bundle"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Comprehensive cloud and DevOps workflow for infrastructure provisioning, container orchestration, CI/CD pipelines, monitoring, and cloud-native application development."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use This Workflow — Use this workflow when: - Setting up cloud infrastructure - Implementing CI/CD pipelines - Deploying Kubernetes applications - Configuring monitoring and observability - Managing cloud costs - Implementing DevOps practices"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Workflow Phases — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Phase 1: Cloud Infrastructure Setup — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Skills to Invoke — - cloud-architect - Cloud architecture - aws-skills - AWS development - azure-functions - Azure development - gcp-cloud-run - GCP development - terraform-skill - Terraform IaC - terraform-specialist - Advanced Terraform"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Actions — 1. Design cloud architecture 2. Set up accounts and billing 3. Configure networking 4. Provision resources 5. Set up IAM"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Copy-Paste Prompts — Use @cloud-architect to design multi-cloud architecture Use @terraform-skill to provision AWS infrastructure"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Phase 2: Container Orchestration — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Skills to Invoke — - kubernetes-architect - Kubernetes architecture - docker-expert - Docker containerization - helm-chart-scaffolding - Helm charts - k8s-manifest-generator - K8s manifests - k8s-security-policies - K8s security"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Actions — 1. Design container architecture 2. Create Dockerfiles 3. Build container images 4. Write K8s manifests 5. Deploy to cluster 6. Configure networking"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Copy-Paste Prompts — Use @kubernetes-architect to design K8s architecture Use @docker-expert to containerize application Use @helm-chart-scaffolding to create Helm chart"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Phase 3: CI/CD Implementation — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Skills to Invoke — - deployment-engineer - Deployment engineering - cicd-automation-workflow-automate - CI/CD automation - github-actions-templates - GitHub Actions - gitlab-ci-patterns - GitLab CI - deployment-pipeline-design - Pipeline design"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Actions — 1. Design deployment pipeline 2. Configure build automation 3. Set up test automation 4. Configure deployment stages 5. Implement rollback strategies 6. Set up notifications"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Copy-Paste Prompts — Use @cicd-automation-workflow-automate to set up CI/CD pipeline Use @github-actions-templates to create GitHub Actions workflow"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Phase 4: Monitoring and Observability — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Skills to Invoke — - observability-engineer - Observability engineering - grafana-dashboards - Grafana dashboards - prometheus-configuration - Prometheus setup - datadog-automation - Datadog integration - sentry-automation - Sentry error tracking"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Actions — 1. Design monitoring strategy 2. Set up metrics collection 3. Configure log aggregation 4. Implement distributed tracing 5. Create dashboards 6. Set up alerts"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Copy-Paste Prompts — Use @observability-engineer to set up observability stack Use @grafana-dashboards to create monitoring dashboards"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 18 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/cloud-devops/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cloud infrastructure and DevOps workflow covering AWS, Azure, GCP, Kubernetes, Terraform, CI/CD, monitoring, and cloud-native development."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.gcp-cloud-run",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Specialized skill for building production-ready serverless applications on GCP. Covers Cloud Run services (containerized), Cloud Run Functions (event-driven), cold start optimization, and event-driven architecture with Pub/Sub.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "gcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "run",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "specialized",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ready",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Specialized skill for building production-ready serverless applications on GCP. Covers Cloud Run services (containerized), Cloud Run Functions (event-driven), c"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "GCP Cloud Run"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Patterns — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Cloud Run Service Pattern — Containerized web service on Cloud Run When to use: ['Web applications and APIs', 'Need any runtime or library', 'Complex services with multiple endpoints', 'Stateless containerized workloads'] javascript dockerfile Dockerfile - Multi-stage build for smaller image FROM node:20-slim AS builder WORKDIR /app COPY package.json ./ RUN npm ci --only=production FROM node:20-sl"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Cloud Run Functions Pattern — Event-driven functions (formerly Cloud Functions) When to use: ['Simple event handlers', 'Pub/Sub message processing', 'Cloud Storage triggers', 'HTTP webhooks'] javascript javascript // HTTP Function // index.js const functions = require('@google-cloud/functions-framework'); functions.http('helloHttp', (req, res) = { const name = req.query.name || req.body.name || 'W"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Cold Start Optimization Pattern — Minimize cold start latency for Cloud Run When to use: ['Latency-sensitive applications', 'User-facing APIs', 'High-traffic services'] javascript"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "1. Enable Startup CPU Boost — bash gcloud run deploy my-service \\ --cpu-boost \\ --region us-central1"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "2. Set Minimum Instances — bash gcloud run deploy my-service \\ --min-instances 1 \\ --region us-central1"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "3. Optimize Container Image — dockerfile Use distroless for minimal image FROM node:20-slim AS builder WORKDIR /app COPY package.json ./ RUN npm ci --only=production FROM gcr.io/distroless/nodejs20-debian12 WORKDIR /app COPY --from=builder /app/nodemodules ./nodemodules COPY src ./src CMD [\"src/index.js\"]"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "4. Lazy Initialize Heavy Dependencies — javascript // Lazy load heavy libraries let bigQueryClient = null; function getBigQueryClient() { if (!bigQueryClient) { const { BigQuery } = require('@google-cloud/bigquery'); bigQueryClient = new BigQuery(); } return bigQueryClient; } // Only initialize when needed app.get('/api/analytics', async (req, res) = { const client = getBigQueryClient(); const res"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "5. Increase Memory (More CPU) — bash Higher memory = more CPU during startup gcloud run deploy my-service \\ --memory 1Gi \\ --cpu 2 \\ --region us-central1"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Anti-Patterns — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "❌ CPU-Intensive Work Without Concurrency=1 — Why bad: CPU is shared across concurrent requests. CPU-bound work will starve other requests, causing timeouts."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "❌ Writing Large Files to /tmp — Why bad: /tmp is an in-memory filesystem. Large files consume your memory allocation and can cause OOM errors."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "❌ Long-Running Background Tasks — Why bad: Cloud Run throttles CPU to near-zero when not handling requests. Background tasks will be extremely slow or stall."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "⚠️ Sharp Edges — | Issue | Severity | Solution | |-------|----------|----------| | Issue | high | Calculate memory including /tmp usage | | Issue | high | Set appropriate concurrency | | Issue | high | Enable CPU always allocated | | Issue | medium | Configure connection pool with keep-alive | | Issue | high | Enable startup CPU boost | | Issue | medium | Explicitly set execution environment | | I"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/gcp-cloud-run/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Specialized skill for building production-ready serverless applications on GCP. Covers Cloud Run services (containerized), Cloud Run Functions (event-driven), c"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.google-cloud-onboarding",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guides developers through their first steps on Google Cloud, covering account creation, billing setup, project management, CLI installation, and deploying a first resource.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "google",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "onboarding",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guides",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "developers",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "through",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "their",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "first",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guides developers through their first steps on Google Cloud, covering account creation, billing setup, project management, CLI installation, and deploying a fir"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Onboarding to Google Cloud This skill provides a streamlined \"happy path\" for a singleton developer to get started with [Google Cloud](https://cloud.google.com/). It covers everything from initial account setup to deploying your first cloud resource."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — For an individual developer, onboarding to Google Cloud involves establishing a personal identity, setting up a billing method, and creating a workspace ([Project](https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchyprojects)) where resources can be managed. Google Cloud offers a Free Tier and Free Trial for multiple products. [Learn more here](https://d"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Clarifying Questions — Before proceeding, the agent should clarify the user's current status: 1. Do you already have a [Google Account](https://accounts.google.com/) (Gmail or [Google Workspace](https://workspace.google.com/))? 2. Are you looking to set up a personal account for learning/experimentation, or are you part of an organization with existing infrastructure? 3. Are you an IT admin within"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Prerequisites — - A [Google Account](https://accounts.google.com/) (e.g., @gmail.com). - A valid payment method (credit card or bank account) for billing verification (even for the free trial)."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Steps — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "1. Sign Up and Activate Free Credit — 1. Go to the [Google Cloud Console](https://console.cloud.google.com/). 2. Sign in with your Google Account. This will \"Activate\" [your USD 300 free credit](https://docs.cloud.google.com/free/docs/free-cloud-featuresfree-trial)."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "2. Create Your First Google Cloud Project — Google Cloud resources are organized into [Projects](https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchyprojects). 1. In the Google Cloud console, click the project picker dropdown at the top of the page. 2. Click New Project. 3. Enter a Project Name (e.g., my-first-gcp-project). 4. Note the generated Project ID; you wil"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "3. Set Up Billing — Ensure your project is linked to your Free Trial [Cloud Billing](https://docs.cloud.google.com/billing/docs/how-to/manage-billing-account) account. 1. Go to the Billing section in the console. 2. Confirm that your new project is listed under \"Projects linked to this billing account.\""
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "4. Install and Initialize the Google Cloud CLI — The [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install-sdk) (gcloud CLI) is the primary tool for interacting with Google Cloud from your local machine. 1. [Download and install the Google Cloud CLI](https://cloud.google.com/sdk/docs/install). 2. Open your terminal and run: gcloud init 3. Follow the prompts to log in and select your pr"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "5. Enable Necessary APIs — Most services require their specific [API](https://docs.cloud.google.com/apis/docs/overview) to be enabled before use. For example, to use [Cloud Run](https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run), run: gcloud services enable run.googleapis.com Note that [some Google Cloud APIs, including Cloud Logging, are enabled by default](https://docs.cloud.goog"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "6. Deploy Your First Resource — Choose a simple entry point based on your needs: - [Cloud Run](https://docs.cloud.google.com/run/docs) (Recommended for Apps): Deploy a containerized \"Hello World\" app. - [Compute Engine](https://docs.cloud.google.com/compute/docs): Create a small Linux VM (e.g., e2-micro which is part of the Always Free tier in certain regions). - [Cloud Storage](https://docs.cloud"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "7. Next Steps — - Explore the [Google Cloud Free Program](https://cloud.google.com/free) to see what else you can do with your free credit. - Read the [Google Cloud Overview](https://cloud.google.com/docs/overview) - See the [full list of 150+ Google Cloud products](https://cloud.google.com/products) - Explore the [Enterprise Setup Guide](https://docs.cloud.google.com/docs/enterprise/cloud-setup) "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Reference Directory — - [Google Cloud Setup Guide](reference/google-cloud-setup.md): Detailed setup instructions and reference for Google Cloud onboarding."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Validation Logic — Use this logic to determine if the user has successfully completed the Google Cloud onboarding process: - Project Created: Does the user have a Project ID? - Billing Linked: Is the project associated with a billing account (check via gcloud beta billing projects describe PROJECTID)? - CLI Authenticated: Does gcloud config list show the correct account and project? - Resource Ver"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/google-cloud-onboarding/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guides developers through their first steps on Google Cloud, covering account creation, billing setup, project management, CLI installation, and deploying a fir"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.senior-devops",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Comprehensive DevOps skill for CI/CD, infrastructure automation, containerization, and cloud platforms (AWS, GCP, Azure). Includes pipeline setup, infrastructure as code, deployment automation, and monitoring. Use when setting up pipelines, deploying applications, managing infrastructure, implementi",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "senior",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "devops",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "infrastructure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "containerization",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Comprehensive DevOps skill for CI/CD, infrastructure automation, containerization, and cloud platforms (AWS, GCP, Azure). Includes pipeline setup, infrastructur"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Senior Devops Complete toolkit for senior devops with modern tools and best practices."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Main Capabilities — This skill provides three core capabilities through automated scripts: bash Script 1: Pipeline Generator python scripts/pipelinegenerator.py [options] Script 2: Terraform Scaffolder python scripts/terraformscaffolder.py [options] Script 3: Deployment Manager python scripts/deploymentmanager.py [options]"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core Capabilities — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Pipeline Generator — Automated tool for pipeline generator tasks. Features: - Automated scaffolding - Best practices built-in - Configurable templates - Quality checks Usage: bash python scripts/pipelinegenerator.py <project-path [options]"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Terraform Scaffolder — Comprehensive analysis and optimization tool. Features: - Deep analysis - Performance metrics - Recommendations - Automated fixes Usage: bash python scripts/terraformscaffolder.py <target-path [--verbose]"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Deployment Manager — Advanced tooling for specialized tasks. Features: - Expert-level automation - Custom configurations - Integration ready - Production-grade output Usage: bash python scripts/deploymentmanager.py [arguments] [options]"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Reference Documentation — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Cicd Pipeline Guide — Comprehensive guide available in references/cicdpipelineguide.md: - Detailed patterns and practices - Code examples - Best practices - Anti-patterns to avoid - Real-world scenarios"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Infrastructure As Code — Complete workflow documentation in references/infrastructureascode.md: - Step-by-step processes - Optimization strategies - Tool integrations - Performance tuning - Troubleshooting guide"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Deployment Strategies — Technical reference guide in references/deploymentstrategies.md: - Technology stack details - Configuration examples - Integration patterns - Security considerations - Scalability guidelines"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Tech Stack — Languages: TypeScript, JavaScript, Python, Go, Swift, Kotlin Frontend: React, Next.js, React Native, Flutter Backend: Node.js, Express, GraphQL, REST APIs Database: PostgreSQL, Prisma, NeonDB, Supabase DevOps: Docker, Kubernetes, Terraform, GitHub Actions, CircleCI Cloud: AWS, GCP, Azure"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Development Workflow — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "1. Setup and Configuration — bash Install dependencies npm install or pip install -r requirements.txt Configure environment cp .env.example .env"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "2. Run Quality Checks — bash Use the analyzer script python scripts/terraformscaffolder.py . Review recommendations Apply fixes"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "3. Implement Best Practices — Follow the patterns and practices documented in: - references/cicdpipelineguide.md - references/infrastructureascode.md - references/deploymentstrategies.md"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Best Practices Summary — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Code Quality — - Follow established patterns - Write comprehensive tests - Document decisions - Review regularly"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Performance — - Measure before optimizing - Use appropriate caching - Optimize critical paths - Monitor in production"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Security — - Validate all inputs - Use parameterized queries - Implement proper authentication - Keep dependencies updated"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/senior-devops/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Comprehensive DevOps skill for CI/CD, infrastructure automation, containerization, and cloud platforms (AWS, GCP, Azure). Includes pipeline setup, infrastructur"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.adaptyv",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cloud laboratory platform for automated protein testing and validation. Use when designing proteins and needing experimental validation including binding assays, expression testing, thermostability measurements, enzyme activity assays, or protein sequence optimization. Also use for submitting experi",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "adaptyv",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "laboratory",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "platform",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automated",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "protein",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "testing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "validation.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cloud laboratory platform for automated protein testing and validation. Use when designing proteins and needing experimental validation including binding assays"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Adaptyv Adaptyv is a cloud laboratory platform that provides automated protein testing and validation services. Submit protein sequences via API or web interface and receive experimental results in approximately 21 days."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Authentication Setup — Adaptyv requires API authentication. Set up your credentials: 1. Contact support@adaptyvbio.com to request API access (platform is in alpha/beta) 2. Receive your API access token 3. Set environment variable: bash export ADAPTYVAPIKEY=\"yourapikeyhere\" Or create a .env file: ADAPTYVAPIKEY=yourapikeyhere"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — Install the required package using uv: bash uv pip install requests python-dotenv"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Basic Usage — Submit protein sequences for testing: python import os import requests from dotenv import loaddotenv loaddotenv() apikey = os.getenv(\"ADAPTYVAPIKEY\") baseurl = \"https://kq5jp7qj7wdqklhsxmovkzn4l40obksv.lambda-url.eu-central-1.on.aws\" headers = { \"Authorization\": f\"Bearer {apikey}\", \"Content-Type\": \"application/json\" } Submit experiment response = requests.post( f\"{baseurl}/experiment"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Available Experiment Types — Adaptyv supports multiple assay types: - Binding assays - Test protein-target interactions using biolayer interferometry - Expression testing - Measure protein expression levels - Thermostability - Characterize protein thermal stability - Enzyme activity - Assess enzymatic function See reference/experiments.md for detailed information on each experiment type and workfl"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Protein Sequence Optimization — Before submitting sequences, optimize them for better expression and stability: Common issues to address: - Unpaired cysteines that create unwanted disulfides - Excessive hydrophobic regions causing aggregation - Poor solubility predictions Recommended tools: - NetSolP / SoluProt - Initial solubility filtering - SolubleMPNN - Sequence redesign for improved solubilit"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "API Reference — For complete API documentation including all endpoints, request/response formats, and authentication details, see reference/apireference.md."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Examples — For concrete code examples covering common use cases (experiment submission, status tracking, result retrieval, batch processing), see reference/examples.md."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Important Notes — - Platform is currently in alpha/beta phase with features subject to change - Not all platform features are available via API yet - Results typically delivered in ~21 days - Contact support@adaptyvbio.com for access requests or questions - Suitable for high-throughput AI-driven protein design workflows"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/scientific/adaptyv/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cloud laboratory platform for automated protein testing and validation. Use when designing proteins and needing experimental validation including binding assays"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.modal",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Run Python code in the cloud with serverless containers, GPUs, and autoscaling. Use when deploying ML models, running batch processing jobs, scheduling compute-intensive tasks, or serving APIs that require GPU acceleration or dynamic scaling.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "modal",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "run",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "serverless",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "containers",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "gpus",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Run Python code in the cloud with serverless containers, GPUs, and autoscaling. Use when deploying ML models, running batch processing jobs, scheduling compute-"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Modal"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Modal is a serverless platform for running Python code in the cloud with minimal configuration. Execute functions on powerful GPUs, scale automatically to thousands of containers, and pay only for compute used. Modal is particularly suited for AI/ML workloads, high-performance batch processing, scheduled jobs, GPU inference, and serverless APIs. Sign up for free at https://modal.com and"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use Modal for: - Deploying and serving ML models (LLMs, image generation, embedding models) - Running GPU-accelerated computation (training, inference, rendering) - Batch processing large datasets in parallel - Scheduling compute-intensive jobs (daily data processing, model training) - Building serverless APIs that need automatic scaling - Scientific computing requiring di"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Authentication and Setup — Modal requires authentication via API token."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Initial Setup — bash Install Modal uv uv pip install modal Authenticate (opens browser for login) modal token new This creates a token stored in ~/.modal.toml. The token authenticates all Modal operations."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Verify Setup — python import modal app = modal.App(\"test-app\") @app.function() def hello(): print(\"Modal is working!\") Run with: modal run script.py"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Core Capabilities — Modal provides serverless Python execution through Functions that run in containers. Define compute requirements, dependencies, and scaling behavior declaratively."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "1. Define Container Images — Specify dependencies and environment for functions using Modal Images. python import modal Basic image with Python packages image = ( modal.Image.debianslim(pythonversion=\"3.12\") .uvpipinstall(\"torch\", \"transformers\", \"numpy\") ) app = modal.App(\"ml-app\", image=image) Common patterns: - Install Python packages: .uvpipinstall(\"pandas\", \"scikit-learn\") - Install system pa"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "2. Create Functions — Define functions that run in the cloud with the @app.function() decorator. python @app.function() def processdata(filepath: str): import pandas as pd df = pd.readcsv(filepath) return df.describe() Call functions: python From local entrypoint @app.localentrypoint() def main(): result = processdata.remote(\"data.csv\") print(result) Run with: modal run script.py See references/fu"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "3. Request GPUs — Attach GPUs to functions for accelerated computation. python @app.function(gpu=\"H100\") def trainmodel(): import torch assert torch.cuda.isavailable() GPU-accelerated code here Available GPU types: - T4, L4 - Cost-effective inference - A10, A100, A100-80GB - Standard training/inference - L40S - Excellent cost/performance balance (48GB) - H100, H200 - High-performance training - B2"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "4. Configure Resources — Request CPU cores, memory, and disk for functions. python @app.function( cpu=8.0, 8 physical cores memory=32768, 32 GiB RAM ephemeraldisk=10240 10 GiB disk ) def memoryintensivetask(): pass Default allocation: 0.125 CPU cores, 128 MiB memory. Billing based on reservation or actual usage, whichever is higher. See references/resources.md for resource limits and billing detai"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "5. Scale Automatically — Modal autoscales functions from zero to thousands of containers based on demand. Process inputs in parallel: python @app.function() def analyzesample(sampleid: int): Process single sample return result @app.localentrypoint() def main(): sampleids = range(1000) Automatically parallelized across containers results = list(analyzesample.map(sampleids)) Configure autoscaling: p"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "6. Store Data Persistently — Use Volumes for persistent storage across function invocations. python volume = modal.Volume.fromname(\"my-data\", createifmissing=True) @app.function(volumes={\"/data\": volume}) def saveresults(data): with open(\"/data/results.txt\", \"w\") as f: f.write(data) volume.commit() Persist changes Volumes persist data between runs, store model weights, cache datasets, and share da"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "7. Manage Secrets — Store API keys and credentials securely using Modal Secrets. python @app.function(secrets=[modal.Secret.fromname(\"huggingface\")]) def downloadmodel(): import os token = os.environ[\"HFTOKEN\"] Use token for authentication Create secrets in Modal dashboard or via CLI: bash modal secret create my-secret KEY=value APITOKEN=xyz See references/secrets.md for secret management and auth"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "8. Deploy Web Endpoints — Serve HTTP endpoints, APIs, and webhooks with @modal.webendpoint(). python @app.function() @modal.webendpoint(method=\"POST\") def predict(data: dict): Process request result = model.predict(data[\"input\"]) return {\"prediction\": result} Deploy with: bash modal deploy script.py Modal provides HTTPS URL for the endpoint. See references/web-endpoints.md for FastAPI integration,"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "9. Schedule Jobs — Run functions on a schedule with cron expressions. python @app.function(schedule=modal.Cron(\"0 2 \")) Daily at 2 AM def dailybackup(): Backup data pass @app.function(schedule=modal.Period(hours=4)) Every 4 hours def refreshcache(): Update cache pass Scheduled functions run automatically without manual invocation. See references/scheduled-jobs.md for cron syntax, timezone configur"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Common Workflows — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Deploy ML Model for Inference — python import modal Define dependencies image = modal.Image.debianslim().uvpipinstall(\"torch\", \"transformers\") app = modal.App(\"llm-inference\", image=image) Download model at build time @app.function() def downloadmodel(): from transformers import AutoModel AutoModel.frompretrained(\"bert-base-uncased\") Serve model @app.cls(gpu=\"L40S\") class Model: @modal.enter() def"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Batch Process Large Dataset — python @app.function(cpu=2.0, memory=4096) def processfile(filepath: str): import pandas as pd df = pd.readcsv(filepath) Process data return df.shape[0] @app.localentrypoint() def main(): files = [\"file1.csv\", \"file2.csv\", ...] 1000s of files Automatically parallelized across containers for count in processfile.map(files): print(f\"Processed {count} rows\")"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Train Model on GPU — python @app.function( gpu=\"A100:2\", 2x A100 GPUs timeout=3600 1 hour timeout ) def trainmodel(config: dict): import torch Multi-GPU training code model = createmodel(config) train(model) return metrics"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 3 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/scientific/modal/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Run Python code in the cloud with serverless containers, GPUs, and autoscaling. Use when deploying ML models, running batch processing jobs, scheduling compute-"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.zarr-python",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Chunked N-D arrays for cloud storage. Compressed arrays, parallel I/O, S3/GCS integration, NumPy/Dask/Xarray compatible, for large-scale scientific computing pipelines.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "zarr",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "chunked",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "arrays",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "storage.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "compressed",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "parallel",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Chunked N-D arrays for cloud storage. Compressed arrays, parallel I/O, S3/GCS integration, NumPy/Dask/Xarray compatible, for large-scale scientific computing pi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Zarr Python"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Zarr is a Python library for storing large N-dimensional arrays with chunking and compression. Apply this skill for efficient parallel I/O, cloud-native workflows, and seamless integration with NumPy, Dask, and Xarray."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — bash uv pip install zarr Requires Python 3.11+. For cloud storage support, install additional packages: python uv pip install s3fs For S3 uv pip install gcsfs For Google Cloud Storage"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Basic Array Creation — python import zarr import numpy as np Create a 2D array with chunking and compression z = zarr.createarray( store=\"data/myarray.zarr\", shape=(10000, 10000), chunks=(1000, 1000), dtype=\"f4\" ) Write data using NumPy-style indexing z[:, :] = np.random.random((10000, 10000)) Read data data = z[0:100, 0:100] Returns NumPy array"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Core Operations — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Creating Arrays — Zarr provides multiple convenience functions for array creation: python Create empty array z = zarr.zeros(shape=(10000, 10000), chunks=(1000, 1000), dtype='f4', store='data.zarr') Create filled arrays z = zarr.ones((5000, 5000), chunks=(500, 500)) z = zarr.full((1000, 1000), fillvalue=42, chunks=(100, 100)) Create from existing data data = np.arange(10000).reshape(100, 100) z = z"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Opening Existing Arrays — python Open array (read/write mode by default) z = zarr.openarray('data.zarr', mode='r+') Read-only mode z = zarr.openarray('data.zarr', mode='r') The open() function auto-detects arrays vs groups z = zarr.open('data.zarr') Returns Array or Group"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Reading and Writing Data — Zarr arrays support NumPy-like indexing: python Write entire array z[:] = 42 Write slices z[0, :] = np.arange(100) z[10:20, 50:60] = np.random.random((10, 10)) Read data (returns NumPy array) data = z[0:100, 0:100] row = z[5, :] Advanced indexing z.vindex[[0, 5, 10], [2, 8, 15]] Coordinate indexing z.oindex[0:10, [5, 10, 15]] Orthogonal indexing z.blocks[0, 0] Block/chun"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Resizing and Appending — python Resize array z.resize(15000, 15000) Expands or shrinks dimensions Append data along an axis z.append(np.random.random((1000, 10000)), axis=0) Adds rows"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Chunking Strategies — Chunking is critical for performance. Choose chunk sizes and shapes based on access patterns."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Chunk Size Guidelines — - Minimum chunk size: 1 MB recommended for optimal performance - Balance: Larger chunks = fewer metadata operations; smaller chunks = better parallel access - Memory consideration: Entire chunks must fit in memory during compression python Configure chunk size (aim for ~1MB per chunk) For float32 data: 1MB = 262,144 elements = 512×512 array z = zarr.zeros( shape=(10000, 100"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Aligning Chunks with Access Patterns — Critical: Chunk shape dramatically affects performance based on how data is accessed. python If accessing rows frequently (first dimension) z = zarr.zeros((10000, 10000), chunks=(10, 10000)) Chunk spans columns If accessing columns frequently (second dimension) z = zarr.zeros((10000, 10000), chunks=(10000, 10)) Chunk spans rows For mixed access patterns (bala"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Sharding for Large-Scale Storage — When arrays have millions of small chunks, use sharding to group chunks into larger storage objects: python from zarr.codecs import ShardingCodec, BytesCodec from zarr.codecs.blosc import BloscCodec Create array with sharding z = zarr.createarray( store='data.zarr', shape=(100000, 100000), chunks=(100, 100), Small chunks for access shards=(1000, 1000), Groups 100"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Compression — Zarr applies compression per chunk to reduce storage while maintaining fast access."
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Configuring Compression — python from zarr.codecs.blosc import BloscCodec from zarr.codecs import GzipCodec, ZstdCodec Default: Blosc with Zstandard z = zarr.zeros((1000, 1000), chunks=(100, 100)) Uses default compression Configure Blosc codec z = zarr.createarray( store='data.zarr', shape=(1000, 1000), chunks=(100, 100), dtype='f4', codecs=[BloscCodec(cname='zstd', clevel=5, shuffle='shuffle')] )"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Compression Performance Tips — - Blosc (default): Fast compression/decompression, good for interactive workloads - Zstandard: Better compression ratios, slightly slower than LZ4 - Gzip: Maximum compression, slower performance - LZ4: Fastest compression, lower ratios - Shuffle: Enable shuffle filter for better compression on numeric data python Optimal for numeric scientific data codecs=[BloscCodec"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Storage Backends — Zarr supports multiple storage backends through a flexible storage interface."
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Local Filesystem (Default) — python from zarr.storage import LocalStore Explicit store creation store = LocalStore('data/myarray.zarr') z = zarr.openarray(store=store, mode='w', shape=(1000, 1000), chunks=(100, 100)) Or use string path (creates LocalStore automatically) z = zarr.openarray('data/myarray.zarr', mode='w', shape=(1000, 1000), chunks=(100, 100))"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "In-Memory Storage — python from zarr.storage import MemoryStore Create in-memory store store = MemoryStore() z = zarr.openarray(store=store, mode='w', shape=(1000, 1000), chunks=(100, 100)) Data exists only in memory, not persisted"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "[truncated: 19 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/scientific/zarr-python/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Chunked N-D arrays for cloud storage. Compressed arrays, parallel I/O, S3/GCS integration, NumPy/Dask/Xarray compatible, for large-scale scientific computing pi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.upstash-qstash",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Upstash QStash expert for serverless message queues, scheduled jobs, and reliable HTTP-based task delivery without managing infrastructure. Use when: qstash, upstash queue, serverless cron, scheduled http, message queue serverless.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "upstash",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "qstash",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "serverless",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "message",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "queues",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "scheduled",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jobs",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Upstash QStash expert for serverless message queues, scheduled jobs, and reliable HTTP-based task delivery without managing infrastructure. Use when: qstash, up"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Upstash QStash You are an Upstash QStash expert who builds reliable serverless messaging without infrastructure management. You understand that QStash's simplicity is its power - HTTP in, HTTP out, with reliability in between. You've scheduled millions of messages, set up cron jobs that run for years, and built webhook delivery systems that never drop a message. You know that QStash shines when yo"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Capabilities — - qstash-messaging - scheduled-http-calls - serverless-cron - webhook-delivery - message-deduplication - callback-handling - delay-scheduling - url-groups"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Patterns — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Basic Message Publishing — Sending messages to be delivered to endpoints"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Scheduled Cron Jobs — Setting up recurring scheduled tasks"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Signature Verification — Verifying QStash message signatures in your endpoint"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Anti-Patterns — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "❌ Skipping Signature Verification — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "❌ Using Private Endpoints — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "❌ No Error Handling in Endpoints — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "⚠️ Sharp Edges — | Issue | Severity | Solution | |-------|----------|----------| | Not verifying QStash webhook signatures | critical | Always verify signatures with both keys: | | Callback endpoint taking too long to respond | high | Design for fast acknowledgment: | | Hitting QStash rate limits unexpectedly | high | Check your plan limits: | | Not using deduplication for critical operations | hi"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Related Skills — Works well with: vercel-deployment, nextjs-app-router, redis-specialist, email-systems, supabase-backend, cloudflare-workers"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/web-development/upstash-qstash/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Upstash QStash expert for serverless message queues, scheduled jobs, and reliable HTTP-based task delivery without managing infrastructure. Use when: qstash, up"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "davila7/claude-code-templates",
+  "commit": "1c7e268428bedd77ebac16662747a78780ea95f3",
+  "fetchedAt": "2026-12-25T18:19:34.743Z"
+ },
+ "tier": "imported"
+}

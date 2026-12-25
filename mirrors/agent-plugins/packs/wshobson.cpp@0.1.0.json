@@ -1,0 +1,144 @@
+{
+ "id": "wshobson.cpp",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · cpp",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket cpp: 1 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "c++",
+   "cpp",
+   "cmake"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.quantized-export",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Export a promoted fine-tuned model in the right deployment format — merged safetensors, LoRA-only, GGUF with imatrix, or FP8. Use after a checkpoint passes promotion, when choosing a quantization format for a target device, or when an exported model fails its smoke test.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "quantized",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "export",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "promoted",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fine",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tuned",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "right",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "deployment",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Export a promoted fine-tuned model in the right deployment format — merged safetensors, LoRA-only, GGUF with imatrix, or FP8. Use after a checkpoint passes prom"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Quantized Export The last stop after checkpoint-promotion hands off a PROMOTE verdict: a checkpoint that cleared the four-stage gate still isn't deployed until it's exported in the right format for its target runtime and proven to still work post-export. A REJECT verdict never reaches this skill — export starts only from a promoted checkpoint. Input: a promoted checkpoint (or LoRA adapter) plus th"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Format Map — Pick format by hardware and deployment shape, not by habit — the wrong pick either wastes throughput headroom or breaks silently on specific workloads (see Workload Overrides). - FP8 is the default on Hopper-class GPUs and newer. It preserves near-bf16 quality at roughly half the memory, and it's the safe first choice whenever the target GPU supports it and no edge-device constraint a"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Worked Picks — The core format-selection tradeoff, read as a lookup table for common scenarios: | Target | Workload | Format | |---|---|---| | Datacenter GPU | generic chat | FP8 | | Datacenter GPU | long-context/code/math | FP8 or W8A8 — never INT4 | | Older GPU generation | generic | AWQ INT4 | | Edge device / laptop | llama.cpp serving | GGUF Q4KM + imatrix | | GB10 | any workload | FP8 via vLL"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Workload Overrides — The Format Map above is a default, not a rule that survives every workload. Long-context, code, and math workloads break at INT4 — quantization error compounds across long sequences and precise token-level reasoning in ways that don't show up on short, generic prompts. For any of these three workload classes, stay on FP8 or W8A8 even if the target hardware would otherwise just"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "The Smoke Test — Export bugs are silent at the file level — a malformed export still produces a loadable artifact, so file-existence checks prove nothing. The smoke test is mandatory for every export, with no exception for a format that \"should just work\": 1. Load the exported artifact in its actual target runtime — vLLM for FP8/AWQ, llama.cpp for GGUF, not a quick sanity load in a different frame"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Failure Signatures — What export bugs actually look like, not a clean pass/fail flag: - Template mismatch presents as garbled or run-on output — the chat template baked into the export doesn't match the one the checkpoint was trained and evaluated against, so turn boundaries or special tokens land in the wrong place. - Wrong quantization applied to lmhead presents as off-template or semantically n"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Related Skills — - checkpoint-promotion — the only valid upstream source for this skill. A checkpoint without a PROMOTE verdict doesn't reach export. - eval-harness-first — owns the eval/goldens.jsonl this skill's smoke test draws its 3–5 prompts from, and the task evals the Workload Overrides section requires for long-context/code/math validation. - finetuning-method-selection — its references/mo"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-finetuning/skills/quantized-export/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Export a promoted fine-tuned model in the right deployment format — merged safetensors, LoRA-only, GGUF with imatrix, or FP8. Use after a checkpoint passes prom"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-25T18:19:36.431Z"
+ },
+ "tier": "imported"
+}

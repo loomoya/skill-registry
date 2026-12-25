@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "notes": "Upstream sources for catalog ingestion. `trust: auto` may publish without human review once every admission rule passes; `review` always lands in quarantine. Licence must be permissive at repo level or per skill; anything else is rejected by the gate.",
+  "notes": "Upstream sources for catalog ingestion. `trust: auto` may publish without human review once every admission rule passes; `review` always lands in quarantine. Licence must be permissive at repo level or per skill; anything else is rejected by the gate. intentSignals 必须手写 3-8 条：机械从前 N 个关键词生成会让包 score 恒为 0（真机踩到）。",
   "sources": [
     {
       "id": "cursorrules",
@@ -9,7 +9,17 @@
       "license": "CC0-1.0",
       "trust": "auto",
       "title": "Cursor rules community collection",
-      "adapters": ["cursor-mdc"]
+      "adapters": [
+        "cursor-mdc"
+      ],
+      "intentSignals": [
+        "cursor rules",
+        "cursorrules",
+        "编辑器规则",
+        "项目规则",
+        "coding rules",
+        "framework rules"
+      ]
     },
     {
       "id": "copilot",
@@ -18,7 +28,17 @@
       "license": "MIT",
       "trust": "auto",
       "title": "GitHub Copilot instructions and skills",
-      "adapters": ["skills-md", "instructions-md"]
+      "adapters": [
+        "skills-md",
+        "instructions-md"
+      ],
+      "intentSignals": [
+        "copilot instructions",
+        "github copilot",
+        "custom instructions",
+        "prompt files",
+        "instructions file"
+      ]
     },
     {
       "id": "anthropic",
@@ -27,7 +47,72 @@
       "license": null,
       "trust": "review",
       "title": "Anthropic skills (per-skill licence)",
-      "adapters": ["skills-md"]
+      "adapters": [
+        "skills-md"
+      ],
+      "intentSignals": [
+        "anthropic skills",
+        "claude skills",
+        "agent skills",
+        "skill for claude"
+      ]
+    },
+    {
+      "id": "davila7",
+      "repo": "davila7/claude-code-templates",
+      "branch": "main",
+      "license": "MIT",
+      "trust": "auto",
+      "title": "Claude Code templates - skills collection (931 SKILL.md, security excluded)",
+      "adapters": [
+        "skills-md"
+      ],
+      "intentSignals": [
+        "claude code templates",
+        "skill collection",
+        "agent skills",
+        "playwright e2e",
+        "code review skill"
+      ],
+      "excludePaths": [
+        "skills/security/"
+      ]
+    },
+    {
+      "id": "wshobson",
+      "repo": "wshobson/agents",
+      "branch": "main",
+      "license": "MIT",
+      "trust": "auto",
+      "title": "Agent plugins with bundled skills (186 SKILL.md)",
+      "adapters": [
+        "skills-md"
+      ],
+      "intentSignals": [
+        "agent plugins",
+        "ui design skill",
+        "python development",
+        "llm application",
+        "backend development"
+      ]
+    },
+    {
+      "id": "superpowers",
+      "repo": "obra/superpowers",
+      "branch": "main",
+      "license": "MIT",
+      "trust": "auto",
+      "title": "Superpowers methodology skills (15 SKILL.md)",
+      "adapters": [
+        "skills-md"
+      ],
+      "intentSignals": [
+        "brainstorming",
+        "test-driven development",
+        "systematic debugging",
+        "writing skills",
+        "subagent development"
+      ]
     }
   ]
 }
