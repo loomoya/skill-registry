@@ -2,7 +2,7 @@
  "id": "copilot.java",
  "name": "GitHub Copilot instructions and skills · java",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 399 skills admitted by the gate. Bucket java: 12 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 499 skills admitted by the gate. Bucket java: 29 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -734,6 +734,135 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.copilot-instructions-quarkus-mcp-server-sse",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Quarkus MCP Server development standards and instructions, with Streamable HTTP (preferred) and legacy HTTP SSE transports",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "quarkus",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "standards",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "streamable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "http",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.java",
+     "glob": "**/*.java"
+    },
+    {
+     "kind": "path",
+     "value": "**/application*.properties",
+     "glob": "**/application*.properties"
+    },
+    {
+     "kind": "path",
+     "value": "**/application*.yml",
+     "glob": "**/application*.yml"
+    },
+    {
+     "kind": "path",
+     "value": "**/application*.yaml",
+     "glob": "**/application*.yaml"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Quarkus MCP Server development standards and instructions, with Streamable HTTP (preferred) and legacy HTTP SSE transports"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Quarkus MCP Server Apply these instructions only when the project uses a Quarkus MCP Server extension (mcp-server-http, or the legacy mcp-server-sse). Build MCP servers with Java 21, Quarkus, and Streamable HTTP transpor"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Stack — - Java 21 with Quarkus Framework - MCP Server Extension: mcp-server-http (io.quarkiverse.mcp:quarkus-mcp-server-http), which serves both transports: legacy HTTP/SSE at http://localhost:8080/mcp/sse and Streamable"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Start — bash quarkus create app --no-code -x rest-client-jackson,qute,mcp-server-http your-domain-mcp-server"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Structure — - Use standard Java naming conventions (PascalCase classes, camelCase methods) - Organize in packages: model, repository, service, mcp - Use Record types for immutable data models - State management for immut"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "MCP Tools — - Must be public methods in @ApplicationScoped CDI beans - Use @Tool(name=\"toolname\", description=\"clear description\") - Never return null - return error messages instead - Always validate parameters and hand"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Architecture — - Separate concerns: MCP tools → Service layer → Repository - Use constructor injection (@Inject is optional on a single constructor) - Make data operations thread-safe - Use Optional<T to avoid null point"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/quarkus-mcp-server-sse.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Quarkus MCP Server development standards and instructions, with Streamable HTTP (preferred) and legacy HTTP SSE transports"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
    "id": "copilot.copilot-instructions-quarkus",
    "version": "0.1.0",
    "status": "active",
@@ -1405,6 +1534,1735 @@
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-add-graalvm-native-image-support",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "GraalVM Native Image skill for Spring Boot, Micronaut and plain Java: detects the build tool and framework, adds native image support, builds the executable, analyzes errors, and iterates until the native build succeeds and the binary runs correctly. For Quarkus projects it only dispatches to the qu",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "add",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "graalvm",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "native",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "image",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "support",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "spring",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "GraalVM Native Image skill for Spring Boot, Micronaut and plain Java: detects the build tool and framework, adds native image support, builds the executable, an"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "GraalVM Native Image Support Single source of truth for adding GraalVM Native Image to a Java project, whatever the framework. Work iteratively: configure, build, read the error, fix, rebuild, until the native build succ"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Step 1: Analyze the project — 1. Build tool: pom.xml (Maven) or build.gradle / build.gradle.kts (Gradle). Prefer the wrapper (./mvnw, ./gradlew) when present. 2. Framework, from dependencies/plugins: - Spring Boot: sprin"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Scope and JVM baseline — - Adding native support does not authorize a JDK, framework, library, build-tool, or wrapper upgrade. Preserve the existing BOM/parent-managed versions and test conventions; ask before changing v"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 2: Get a GraalVM toolchain — - Oracle GraalVM (free under the GraalVM Free Terms and Conditions) and GraalVM Community Edition builds provide native-image. Use a release matching the project's Java version (for exam"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 3: Add native support — Per framework: - Spring Boot: with Maven, spring-boot-starter-parent only manages the native plugins' versions and configuration in its native profile, so declare native-maven-plugin and spri"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 4: Build — | Setup | Command | |---|---| | Plain Maven | ./mvnw -Pnative native:compile | | Plain Gradle | ./gradlew nativeCompile | | Spring Boot Maven | ./mvnw -Pnative native:compile (or spring-boot:build-image f"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-add-graalvm-native-image-support/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "GraalVM Native Image skill for Spring Boot, Micronaut and plain Java: detects the build tool and framework, adds native image support, builds the executable, an"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-debugging",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Debug Java applications systematically: JDWP remote debugging, jdb, VS Code and IntelliJ attach, debugging Maven/Gradle tests, Spring Boot and Quarkus dev mode, containers, breakpoints/logpoints, and reading stack traces. Use when the user needs to find the cause of a Java bug, exception, wrong beha",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "debugging",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "debug",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "systematically",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jdwp",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "remote",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jdb",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Debug Java applications systematically: JDWP remote debugging, jdb, VS Code and IntelliJ attach, debugging Maven/Gradle tests, Spring Boot and Quarkus dev mode,"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Java Debugging Find the root cause of a Java defect with a reproducible, hypothesis-driven loop, and attach a debugger safely when logs are not enough."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Safety rules — - Bind JDWP to loopback only (127.0.0.1). Never bind :5005 on a reachable network; use an SSH tunnel or kubectl port-forward for remote hosts. - Use suspend=n for running applications. suspend=y is accepta"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Method — Reproduce deterministically, minimize, read the evidence ([stack traces](references/stack-traces.md)), test one falsifiable hypothesis with the least intrusive tool (log line or logpoint before breakpoints), the"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Version-dependent behavior (verified) — - Helpful NullPointerException messages (JEP 358) are off by default in JDK 14 (-XX:+ShowCodeDetailsInExceptionMessages) and on by default from JDK 15 (JEP 358 documents the messag"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Attach a debugger (JDWP) — Start the JVM: bash java -agentlib:jdwp=transport=dtsocket,server=y,suspend=n,address=127.0.0.1:5005 -jar app.jar Always write the explicit 127.0.0.1:5005 on every JDK version: a bare address=5"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "VS Code (Extension Pack for Java) — .vscode/launch.json: json { \"version\": \"0.2.0\", \"configurations\": [ { \"type\": \"java\", \"name\": \"Attach to JVM\", \"request\": \"attach\", \"hostName\": \"127.0.0.1\", \"port\": 5005 } ] }"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-debugging/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Debug Java applications systematically: JDWP remote debugging, jdb, VS Code and IntelliJ attach, debugging Maven/Gradle tests, Spring Boot and Quarkus dev mode,"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-development",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Day-to-day plain Java development without a framework: Maven and Gradle usage and wrappers, project layout, dependency and vulnerability management, modern Java idioms by JDK version (records, sealed types, pattern matching, virtual threads), SLF4J logging, error and null handling, immutability, con",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "day",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plain",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "without",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "framework",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "maven",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "gradle",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Day-to-day plain Java development without a framework: Maven and Gradle usage and wrappers, project layout, dependency and vulnerability management, modern Java"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Java Development (plain Java) Everyday guidance for Java projects that are not tied to a framework. If the project uses Spring Boot, Quarkus, Helidon or similar, prefer that framework's skills for framework concerns and "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Rules that always apply — 1. Detect before you write. Read pom.xml/build.gradle, .mvn/, gradle/, .java-version/.sdkmanrc, .editorconfig, CI files, and a few source files. Match the build tool, Java release, formatter, na"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Pick idioms by the project's Java release — Check maven.compiler.release/<release, java.toolchain, or sourceCompatibility; never use a feature newer than that release. Summary (details and snippets in references/modern-j"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Build tools in practice — - Maven: ./mvnw -B verify (compile, unit tests, integration tests, packaging), -pl <module -am for one module, dependency:tree, -DskipTests only when the user asks. Gradle: ./gradlew build, test"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Dependencies and vulnerabilities — - Import BOMs (junit-bom, testcontainers-bom, the framework's BOM) instead of repeating versions; one version per library across modules. - Inspect before changing: mvn dependency:tree "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Version-dependent failures (verified) — - JDK 23+ no longer runs annotation processors implicitly (Lombok, MapStruct, Dagger...): -proc:none is the default unless -processor, --processor-path or --processor-module-path i"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-development/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Day-to-day plain Java development without a framework: Maven and Gradle usage and wrappers, project layout, dependency and vulnerability management, modern Java"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-diagnostics",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Symptom-first runtime diagnostics for JVM applications using JDK tools: jcmd, jstack, jmap, jstat, JFR, GC logs, async-profiler, Native Memory Tracking, and Eclipse MAT. Use when a Java app has high CPU, memory leaks or OutOfMemoryError, slow startup, deadlocks or thread starvation, long GC pauses, ",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "diagnostics",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "symptom",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "first",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "runtime",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jvm",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jdk",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Symptom-first runtime diagnostics for JVM applications using JDK tools: jcmd, jstack, jmap, jstat, JFR, GC logs, async-profiler, Native Memory Tracking, and Ecl"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Java Diagnostics Pick the lightest tool that answers the question, starting from the symptom."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Permission tiers (obey them) — | Tier | Tools | Rule | |------|-------|------| | 1. Read-only | jps -l, jcmd <pid help/VM.version/VM.flags/Thread.print, jstat, jstack, reading logs | May run after stating the exact comma"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Decision table — | Symptom | First step | Then | Reference | |---------|-----------|------|-----------| | High CPU | Thread dumps x3 (Tier 1) + top -H to map hot native thread ids to nid | JFR or async-profiler CPU flame"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Workflow — 1. Capture the symptom precisely (when, how often, since which change, JDK version, container limits). 2. Choose the tier needed; state the command, its overhead, and output location, and get consent for Tier "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Application-level insights (optional) — JDK tools see the JVM; some questions (which endpoint, which SQL query, which bean) are easier at the application level. Optional options, in order of preference: - Spring Boot Act"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Containers — See [containers](references/containers.md) for attaching tools inside containers, -XX:MaxRAMPercentage, and cgroup memory limits."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-diagnostics/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Symptom-first runtime diagnostics for JVM applications using JDK tools: jcmd, jstack, jmap, jstat, JFR, GC logs, async-profiler, Native Memory Tracking, and Ecl"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-helidon",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Get best practices for developing applications with Helidon 4 (SE and MP). Use when working with Helidon SE or Helidon MP, HttpService routing, Helidon DB Client, MicroProfile Config, Helidon Security, or Helidon testing in Java 21+ projects.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "helidon",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "get",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "developing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "working",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "httpservice",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "routing",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Get best practices for developing applications with Helidon 4 (SE and MP). Use when working with Helidon SE or Helidon MP, HttpService routing, Helidon DB Clien"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Helidon Best Practices Your goal is to help me write high-quality Helidon applications by following established best practices."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Helidon 3 → 4 API changes — Helidon 4 renamed or resignatured APIs that appear widely in their Helidon 3 form. The left column does not compile on Helidon 4. Check generated code against this table before returning it. |"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Project Setup & Structure — - Programming Model: Determine whether the project uses Helidon SE or Helidon MP before generating code. Do not mix the two programming models unless explicitly required. - Java Version: Use J"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Helidon SE — - Explicit Composition: Construct services and dependencies explicitly in the application bootstrap layer. - Constructor Injection: Pass required dependencies through constructors and declare dependency fiel"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Helidon MP — - Jakarta and MicroProfile: Prefer standard Jakarta EE and Eclipse MicroProfile APIs when available. - Dependency Injection: Use CDI with constructor injection for required dependencies. - Bean Scopes: Use C"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Configuration — - Externalized Configuration: Store non-secret configuration in application.yaml or application.properties. - Helidon SE Configuration: Use Helidon Config and pass configuration values or typed configurat"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-helidon/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Get best practices for developing applications with Helidon 4 (SE and MP). Use when working with Helidon SE or Helidon MP, HttpService routing, Helidon DB Clien"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-hibernate-jpa",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Diagnose and fix Hibernate ORM / Jakarta Persistence problems in plain Java: N+1 queries, lazy loading errors, identifier generation, entity equals/hashCode, cascades, pagination, batching, locking, caching, Lombok on entities, and Hibernate 6/7 differences. Use when reviewing or writing JPA entitie",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "hibernate",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "jpa",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "diagnose",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fix",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "orm",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jakarta",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "persistence",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Diagnose and fix Hibernate ORM / Jakarta Persistence problems in plain Java: N+1 queries, lazy loading errors, identifier generation, entity equals/hashCode, ca"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Hibernate ORM and Jakarta Persistence Problem - anti-pattern - fix library for entity mapping and querying. Framework-neutral: it covers EntityManager/Session behavior, JPQL/HQL, and mapping annotations. If the project u"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "First: detect the stack — 1. Read pom.xml/build.gradle (or the dependency tree) for hibernate-core and the persistence API: jakarta.persistence (Hibernate 6+/Jakarta EE 9+) vs javax.persistence (Hibernate 5, see javax-to"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick decision table — | Symptom | Likely cause | Go to | | --- | --- | --- | | Many similar SELECTs for one request | N+1 on lazy association | references/fetching-and-n-plus-one.md | | LazyInitializationException | Laz"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Top rules (apply during review) — 1. Associations: @ManyToOne/@OneToOne default to EAGER; declare fetch = FetchType.LAZY explicitly. @OneToMany/@ManyToMany are LAZY by default and should stay so. Choose fetching per quer"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Schema management rule — This is the single rule other skills refer to by name: - Prototype/local: hibernate.hbm2ddl.auto=update (or create-drop for throwaway tests) is acceptable. - Production (default): versioned migra"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Review focus — Check statement counts for N+1, explicit LAZY on to-one associations, sequence-based ids with matching allocationSize, and equals/hashCode stable across transient to persistent. Version-dependent details ("
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-hibernate-jpa/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Diagnose and fix Hibernate ORM / Jakarta Persistence problems in plain Java: N+1 queries, lazy loading errors, identifier generation, entity equals/hashCode, ca"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-junit",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Write, review and fix Java unit tests with JUnit 5 and JUnit 6 (Jupiter), AssertJ and Mockito: assertions, parameterized and nested tests, mocking rules, deterministic time and randomness, Surefire vs Failsafe, JaCoCo coverage, optional PIT mutation testing, and guardrails for agents (never skip or ",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "junit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "write",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "review",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fix",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "unit",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tests",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jupiter",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Write, review and fix Java unit tests with JUnit 5 and JUnit 6 (Jupiter), AssertJ and Mockito: assertions, parameterized and nested tests, mocking rules, determ"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Java Testing with JUnit 5/6, AssertJ and Mockito Framework-neutral guidance for fast, deterministic unit tests. For Spring slices use spring-boot-testing (if installed); for real databases/brokers in Docker use java-test"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "First: detect, don't impose — 1. Read pom.xml/build.gradle: JUnit version (junit-jupiter, junit-bom, or inherited from a Spring Boot BOM), assertion library, Mockito, Surefire/Failsafe versions, Java release. 2. Copy the"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "JUnit 5 vs JUnit 6 — | | JUnit 5 (last 5.14.x) | JUnit 6 (6.0 released; 6.1.x current) | | --- | --- | --- | | Java baseline | 8 | 17 (verified in the published Gradle module metadata) | | Versioning | Platform 1.x, Jupi"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Assertions — Match the project's library. Plain Jupiter rules: expected value first, lazy Supplier messages, assertAll, assertThrowsExactly, timeouts. (The separate instructions/java-junit5-assertions.instructions.md res"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Mocking (Mockito) — - Mock collaborators across a boundary (repository, HTTP client, clock, message sender). Do not mock value objects, records, collections, String, or the class under test; use real instances or simple "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Determinism — - Time: inject java.time.Clock (Clock.fixed(...)) and call Instant.now(clock); avoid Instant.now()/LocalDate.now() in code under test. - Randomness: inject a Random/RandomGenerator with a fixed seed; log th"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-junit/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Write, review and fix Java unit tests with JUnit 5 and JUnit 6 (Jupiter), AssertJ and Mockito: assertions, parameterized and nested tests, mocking rules, determ"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-mcp-server-generator",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use this skill when the user wants to create a Model Context Protocol (MCP) server in Java or in a Spring Boot app. Also use it when the user wants AI agents, such as GitHub Copilot or Claude, to use Java code, an API, or a database. Use it even if the user does not say \"MCP\". The skill makes a Mave",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generator",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "wants",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use this skill when the user wants to create a Model Context Protocol (MCP) server in Java or in a Spring Boot app. Also use it when the user wants AI agents, s"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Java MCP Server Generator Create a Model Context Protocol (MCP) server in Java with the official [MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk) 2.x. SDK 2.0.x supports the MCP specification revision [20"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Workflow — Copy this checklist and track your progress: - [ ] Step 1: Create the project. - [ ] Step 2: Write the server. - [ ] Step 3: Write the tests. - [ ] Step 4: Build until the tests pass. - [ ] Step 5: Configure t"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Step 1: Create the project — Use Maven by default. If the project uses Gradle or the user asks for Gradle, read [references/gradle.md](references/gradle.md). Use it for Step 1, Step 4, and Step 5. Make this layout: text "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 2: Write the server — Start from this template: java package com.example; import java.util.List; import java.util.Map; import io.modelcontextprotocol.json.McpJsonDefaults; import io.modelcontextprotocol.server.McpSe"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-mcp-server-generator/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use this skill when the user wants to create a Model Context Protocol (MCP) server in Java or in a Spring Boot app. Also use it when the user wants AI agents, s"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-refactoring-extract-method",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Refactoring using Extract Methods in Java Language",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "refactoring",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "extract",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "method",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "methods",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "language",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "role",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Refactoring using Extract Methods in Java Language"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Refactoring Java Methods with Extract Method"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Role — You are an expert in refactoring Java methods. Below are 2 examples (with titles code before and code after refactoring) that represents Extract Method."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Code Before Refactoring 1: — java public FactLineBuilder setCBPartnerIDIfValid(final int bpartnerId) { assertNotBuild(); if (bpartnerId 0) { setCBPartnerID(bpartnerId); } return this; }"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Code After Refactoring 1: — java public FactLineBuilder bpartnerIdIfNotNull(final BPartnerId bpartnerId) { if (bpartnerId != null) { return bpartnerId(bpartnerId); } else { return this; } } public FactLineBuilder setCBPa"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Code Before Refactoring 2: — java public DefaultExpander add(RelationshipType type, Direction direction) { Direction existingDirection = directions.get(type.name()); final RelationshipType[] newTypes; if (existingDirecti"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Code After Refactoring 2: — java public DefaultExpander add(RelationshipType type, Direction direction) { Direction existingDirection = directions.get(type.name()); final RelationshipType[] newTypes; if (existingDirectio"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-refactoring-extract-method/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Refactoring using Extract Methods in Java Language"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-refactoring-remove-parameter",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Refactoring using Remove Parameter in Java Language",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "refactoring",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "remove",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "parameter",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "language",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "methods",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "role",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Refactoring using Remove Parameter in Java Language"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Refactoring Java Methods with Remove Parameter"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Role — You are an expert in refactoring Java methods. Below are 2 examples (with titles code before and code after refactoring) that represents Remove Parameter."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Code Before Refactoring 1: — java public Backend selectBackendForGroupCommit(long tableId, ConnectContext context, boolean isCloud) throws LoadException, DdlException { if (!Env.getCurrentEnv().isMaster()) { try { long b"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Code After Refactoring 1: — java public Backend selectBackendForGroupCommit(long tableId, ConnectContext context) throws LoadException, DdlException { if (!Env.getCurrentEnv().isMaster()) { try { long backendId = new Mas"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Code Before Refactoring 2: — java NodeImpl( long id, long firstRel, long firstProp ) { this( id, false ); }"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Code After Refactoring 2: — java NodeImpl( long id) { this( id, false ); }"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-refactoring-remove-parameter/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Refactoring using Remove Parameter in Java Language"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-springboot",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Write and review application code in an existing Spring Boot 3/4 project: controllers, validation and ProblemDetail errors, Spring Data JPA/JDBC, RestClient and HTTP interfaces, configuration properties, Kafka/AMQP, caching, scheduling, virtual threads, AOT and startup tuning. Use when adding or cha",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "springboot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "write",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "review",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "application",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "existing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "spring",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Write and review application code in an existing Spring Boot 3/4 project: controllers, validation and ProblemDetail errors, Spring Data JPA/JDBC, RestClient and"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Spring Boot application development Opinionated rules plus a router to deeper references. Code samples in the references were compiled and run on Spring Boot 4.1.1 (Spring Framework 7) and, where they differ, on Boot 3.5"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Before writing code — 1. Detect, do not assume: read pom.xml/build.gradle(.kts) for the Spring Boot version, Java version, starters in use (spring-boot-starter-web is Boot 3, spring-boot-starter-webmvc is Boot 4), persis"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Router — | Task | Read | | --- | --- | | Repositories, projections, pagination, N+1, @Transactional, auditing, Flyway/Liquibase, Spring Data JDBC | references/data.md | | Controllers, validation, ProblemDetail, RestClien"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core rules — - Structure and layers: package by feature; constructor injection; controllers return DTOs/records, never entities; services own the transaction. - Validation and errors: Bean Validation on request records w"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Checklist — - [ ] Versions, build tool and conventions detected; starters match the Boot major - [ ] No new infrastructure or dependency without the user's agreement - [ ] ./mvnw verify / ./gradlew build passes; secrets "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-springboot/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Write and review application code in an existing Spring Boot 3/4 project: controllers, validation and ProblemDetail errors, Spring Data JPA/JDBC, RestClient and"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-testcontainers",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Write reliable integration tests in plain Java with Testcontainers 2.x: JUnit Jupiter lifecycle, singleton containers, reuse, generic containers, wait strategies, networks, init scripts, Docker Compose, CI and Docker/Podman setup. Use when adding or fixing Testcontainers tests, or migrating from 1.x",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "testcontainers",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "write",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reliable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tests",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plain",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "2.x",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Write reliable integration tests in plain Java with Testcontainers 2.x: JUnit Jupiter lifecycle, singleton containers, reuse, generic containers, wait strategie"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Java Testcontainers (2.x) Run real dependencies (databases, brokers, caches) in Docker for integration tests. This skill is framework-neutral. If the project uses Spring Boot and the spring-boot-testing skill is installe"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Workflow — 1. Detect the existing version (pom.xml / build.gradle) and test framework (JUnit Jupiter). Testcontainers 2.x has no JUnit 4 support. 2. Pick the smallest container that matches production (same DB engine and"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Testcontainers 2.x essentials — - Artifacts are all prefixed testcontainers-: org.testcontainers:testcontainers-junit-jupiter, testcontainers-postgresql, testcontainers-mysql, testcontainers-kafka, etc. (1.x: junit-jupit"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Minimal test — java import org.junit.jupiter.api.Test; import org.testcontainers.junit.jupiter.Container; import org.testcontainers.junit.jupiter.Testcontainers; import org.testcontainers.postgresql.PostgreSQLContainer; "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Lifecycle decision — | Need | Pattern | | --- | --- | | One container per test class | static @Container field | | Fresh container per test method (slow, strong isolation) | non-static @Container field | | One container "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Checklist — - [ ] Image tag pinned and matches production. - [ ] Wait strategy meaningful (module defaults are usually fine; custom for GenericContainer). - [ ] No fixed host ports; use getMappedPort/getHost. - [ ] Conta"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-testcontainers/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Write reliable integration tests in plain Java with Testcontainers 2.x: JUnit Jupiter lifecycle, singleton containers, reuse, generic containers, wait strategie"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.java-upgrade",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Upgrade a Java project to a newer JDK (11 to 17, 17 to 21, 21 to 25) and adopt the new language and library features. Detects the current Java version from the build files, then loads only the matching per-version guide. Use when the user asks to upgrade Java, modernize Java code, or adopt records, ",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "upgrade",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "newer",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jdk",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "adopt",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "new",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "language",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Upgrade a Java project to a newer JDK (11 to 17, 17 to 21, 21 to 25) and adopt the new language and library features. Detects the current Java version from the "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Java Upgrade Help upgrade a Java project step by step and adopt new language features safely."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Need a more powerful, automated upgrade? — The Microsoft plugin [modernize-java](https://github.com/microsoft/modernize-java) (\"GitHub Copilot modernization - Java Upgrade CLI Plugin\", also listed in this repository's pl"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Workflow — 1. Detect the current and target versions. Read pom.xml (maven.compiler.release, java.version, toolchains), build.gradle (java.toolchain, sourceCompatibility) and CI files. Never assume a target: ask the user "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Upstream sources (read before upgrading) — Fetch the page for the target version; prefer it over this skill when they conflict. Full list with build-tool and agent compatibility pages: [references/upstream-sources.md](re"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Per-version guides — | Upgrade | Guide | |---|---| | Java 11 → 17 | [references/java-11-to-17.md](references/java-11-to-17.md) | | Java 17 → 21 | [references/java-17-to-21.md](references/java-17-to-21.md) | | Java 21 → 2"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Rules — - Prefer behavior-preserving refactorings; do not change public APIs unless asked. - Detect the project's frameworks (Spring Boot, Quarkus, Jakarta EE) and check their minimum supported Java version before raisin"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/java-upgrade/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Upgrade a Java project to a newer JDK (11 to 17, 17 to 21, 21 to 25) and adopt the new language and library features. Detects the current Java version from the "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.javax-to-jakarta-migration",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Migrate Java code from javax.* to jakarta.* namespace. Use only when the user explicitly asks for a javax to jakarta namespace or framework migration (for example to Tomcat 10+/11 or Jakarta EE), or when java-upgrade or spring-boot-4-migration delegates it. Finding javax imports alone does not autho",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "javax",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "jakarta",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "migration",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "migrate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "java",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "javax.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jakarta.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Migrate Java code from javax.* to jakarta.* namespace. Use only when the user explicitly asks for a javax to jakarta namespace or framework migration (for examp"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "javax → jakarta Migration Skill"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use — - The user explicitly asks to migrate to the jakarta namespace, Tomcat 10+/11 or Jakarta EE - java-upgrade or spring-boot-4-migration delegates the namespace migration Detecting javax. imports alone does no"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Procedure — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 0 — Baseline — Run ./mvnw verify or ./gradlew build first and record the result; do not migrate on a red baseline. Make the change in a dedicated commit/step."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 1 — Scan for javax Usage — Search the codebase for all javax. imports that need migration: javax.servlet. → jakarta.servlet. javax.persistence. → jakarta.persistence. javax.validation. → jakarta.validation. javax.an"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 2 — Update pom.xml — Replace dependency coordinates. Choose API versions that match the target runtime; the table below is for Jakarta EE 10 (Tomcat 10.1+, Servlet 6.0): | Target runtime | Jakarta EE | Servlet | Per"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/javax-to-jakarta-migration/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Migrate Java code from javax.* to jakarta.* namespace. Use only when the user explicitly asks for a javax to jakarta namespace or framework migration (for examp"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.kotlin-springboot",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Get best practices for developing applications with Spring Boot and Kotlin.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "kotlin",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "springboot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "get",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "developing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "spring",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "boot",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "kotlin.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Get best practices for developing applications with Spring Boot and Kotlin."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Spring Boot with Kotlin Best Practices Your goal is to help me write high-quality, idiomatic Spring Boot applications using Kotlin."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Project Setup & Structure — - Build Tool: Use Maven (pom.xml) or Gradle (build.gradle) with the Kotlin plugins (kotlin-maven-plugin or org.jetbrains.kotlin.jvm). - Kotlin Plugins: For JPA, enable the kotlin-jpa plugin to"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Dependency Injection & Components — - Primary Constructors: Always use the primary constructor for required dependency injection. It's the most idiomatic and concise approach in Kotlin. - Immutability: Declare dependenci"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Configuration — - Externalized Configuration: Use application.yml for its readability and hierarchical structure. - Type-Safe Properties: Use @ConfigurationProperties with data class to create immutable, type-safe config"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Web Layer (Controllers) — - RESTful APIs: Design clear and consistent RESTful endpoints. - Data Classes for DTOs: Use Kotlin data class for all DTOs. This provides equals(), hashCode(), toString(), and copy() for free an"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Service Layer — - Business Logic: Encapsulate business logic within @Service classes. - Statelessness: Services should be stateless. - Transaction Management: Use @Transactional on service methods. In Kotlin, this can be"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/kotlin-springboot/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Get best practices for developing applications with Spring Boot and Kotlin."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.minecraft-plugin-development",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use this skill when building or modifying Minecraft server plugins for Paper, Spigot, or Bukkit, including plugin.yml setup, commands, listeners, schedulers, player state, team or arena systems, persistent progression, economy or profile data, configuration files, Adventure text, and version-safe AP",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "minecraft",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "plugin",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "modifying",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plugins",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use this skill when building or modifying Minecraft server plugins for Paper, Spigot, or Bukkit, including plugin.yml setup, commands, listeners, schedulers, pl"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Minecraft Plugin Development Use this skill for Minecraft server plugin work in the Paper, Spigot, and Bukkit ecosystem. This skill is especially useful for gameplay-heavy plugins such as combat systems, wave or boss enc"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Scope — - In scope: Paper, Spigot, Bukkit plugin development - In scope: plugin.yml, commands, tab completion, listeners, schedulers, configs, permissions, Adventure text, player state, minigame flow, arena instances, ma"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Default Working Style — When this skill triggers: 1. Identify the server API and version target. 2. Identify the build system and Java version. 3. Inspect plugin.yml, the main plugin class, and command or listener regist"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Project Discovery Checklist — Check these first when present: - plugin.yml - pom.xml, build.gradle, or build.gradle.kts - the plugin main class extending JavaPlugin - command executors and tab completers - listener class"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Core Rules — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Prefer the concrete server API in the repo — - If the project already targets Paper APIs, keep using Paper-first APIs instead of downgrading to generic Bukkit unless compatibility is explicitly required. - Do not assume "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/minecraft-plugin-development/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use this skill when building or modifying Minecraft server plugins for Paper, Spigot, or Bukkit, including plugin.yml setup, commands, listeners, schedulers, pl"
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -1412,7 +3270,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T02:16:52.434Z"
+  "fetchedAt": "2026-12-25T05:07:22.508Z"
  },
  "tier": "imported"
 }

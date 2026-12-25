@@ -2,7 +2,7 @@
  "id": "cursorrules.security",
  "name": "Cursor rules community collection · security",
  "version": "0.1.0",
- "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket security: 7 skills.",
+ "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket security: 5 skills.",
  "source": "https://github.com/PatrickJS/awesome-cursorrules",
  "signals": {
   "strong": [],
@@ -11,8 +11,8 @@
  "intentSignals": {
   "strong": [
    "security",
-   "auth",
-   "oauth"
+   "oauth",
+   "jwt"
   ]
  },
  "weights": {},
@@ -129,19 +129,19 @@
   },
   {
    "kind": "skill",
-   "id": "cursorrules.nextjs15-supabase-cursorrules-prompt-file",
+   "id": "cursorrules.helium-mcp-cursorrules-prompt-file",
    "version": "0.1.0",
    "status": "active",
-   "description": "27 architecture rules preventing AI hallucinations: insecure auth (getSession vs getUser), synchronous params, deprecated imports, missing RLS, and Stripe key exposure. Built for Cursor Agent and Claude Code.",
+   "description": "Cursor rules for Helium Mcp.",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "nextjs15",
+     "value": "helium",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "supabase",
+     "value": "mcp",
      "weight": 3
     },
     {
@@ -161,18 +161,18 @@
     },
     {
      "kind": "keyword",
-     "value": "architecture",
+     "value": "cursor",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "preventing",
+     "value": "mcp.",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "hallucinations",
-     "weight": 2
+     "value": "user",
+     "weight": 1
     },
     {
      "kind": "domain",
@@ -184,7 +184,7 @@
     },
     {
      "kind": "example",
-     "value": "27 architecture rules preventing AI hallucinations: insecure auth (getSession vs getUser), synchronous params, deprecated imports, missing RLS, and Stripe key e"
+     "value": "Cursor rules for Helium Mcp."
     }
    ],
    "inputs": [],
@@ -193,32 +193,32 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Next.js 15 + Supabase Architecture Rules You are an expert Next.js 15 developer working with Supabase, TypeScript (strict), and shadcn/ui. Follow ALL rules below unconditionally. If you are tempted to deviate, re-read th"
+     "prompt": "Helium MCP in Cursor When the user’s project or question involves news, media bias, markets, options, or financial memes, prefer Helium MCP tools (if enabled) over guessing headlines, prices, or Greeks. Helium is a hoste"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Tech Stack — - Framework: Next.js 15 (App Router) with React 19 - Language: TypeScript (strict mode) - Styling: Tailwind CSS + shadcn/ui - Database: Supabase (PostgreSQL + RLS) - Auth: Supabase SSR (cookie-based, @supaba"
+     "prompt": "Enable the server in Cursor — Add a streamable HTTP MCP entry pointing at the hosted endpoint (no API key required for the free tier; paid tiers use keys from the MCP page): json { \"mcpServers\": { \"helium\": { \"url\": \"htt"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "RULE 1: NEVER use getSession() on the server — SECURITY CRITICAL. getSession() reads the JWT from cookies WITHOUT verifying it. A forged cookie passes silently. ALWAYS use getUser() for server-side auth. typescript // ✅ "
+     "prompt": "Ground rules for the agent — 1. Call tools instead of inventing data — Do not fabricate article headlines, bias scores, prices, forecasts, option fair values, or meme metadata. Fetch with the appropriate tool, then summa"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "RULE 2: NEVER access params synchronously in Next.js 15 — In Next.js 15, params and searchParams are Promises. Synchronous access compiles but crashes at runtime. typescript // ✅ CORRECT export default async function Pag"
+     "prompt": "Tool selection guide — Use searchnews when the user wants raw articles matching keywords, with optional filters (source, category, date window, minimum shares, sort). Good for “what are outlets saying about X?” and evide"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "RULE 3: NEVER import from @supabase/auth-helpers-nextjs — This package is deprecated. It does NOT work with Next.js 15 App Router cookies. ALWAYS use @supabase/ssr with manual cookie handling. typescript // ✅ CORRECT imp"
+     "prompt": "Response style after tool calls — - Lead with answer, then compact bullets of supporting metrics (bias dimensions, price, forecast range, strategy names, meme engagement). - Name limitations explicitly: model outputs are"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "RULE 4: All database tables MUST have RLS enabled — Every Supabase table must have Row Level Security enabled. Without RLS, any user with the anon key can read ALL data from the table. sql -- ✅ Always add after CREATE TA"
+     "prompt": "Security and privacy — Do not paste secrets into tool arguments. Article URLs may contain trackers; prefer canonical article links the user provides. Do not exfiltrate unrelated private repo content into search queries."
     }
    ],
    "provides": [],
@@ -227,11 +227,11 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/nextjs15-supabase-cursorrules-prompt-file.mdc"
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/helium-mcp-cursorrules-prompt-file.mdc"
     }
    ],
    "fixtures": {
-    "exampleQuery": "27 architecture rules preventing AI hallucinations: insecure auth (getSession vs getUser), synchronous params, deprecated imports, missing RLS, and Stripe key e"
+    "exampleQuery": "Cursor rules for Helium Mcp."
    },
    "flags": [],
    "bounded": false
@@ -597,248 +597,6 @@
    },
    "flags": [],
    "bounded": true
-  },
-  {
-   "kind": "skill",
-   "id": "cursorrules.vercel-deployment-cursorrules-prompt-file",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Cursor rules for Vercel deployment including serverless functions, Edge Runtime, middleware, caching, CI/CD, and production-ready configuration.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "vercel",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "deployment",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "cursorrules",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "prompt",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "file",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "cursor",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "including",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "serverless",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "cursorrules"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Cursor rules for Vercel deployment including serverless functions, Edge Runtime, middleware, caching, CI/CD, and production-ready configuration."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Vercel Deployment Guidelines"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Core Principles — - Always optimize for Vercel's edge network and serverless model - Prefer Edge Runtime for globally distributed, low-latency responses - Use Vercel's built-in environment variable management for secrets"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Project Structure — - Place API routes in /api directory for automatic serverless function detection (Pages Router) or /app/api for App Router - Use public/ for static assets that should be served via Vercel's CDN - Keep"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Environment Variables — - Never hard-code secrets; always use process.env.VARIABLENAME - Prefix client-side env vars with NEXTPUBLIC (Next.js) or expose explicitly per framework - Use Vercel's Environment Variable UI or "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "vercel.json Configuration — - Use rewrites for proxying API calls or SPA fallback routing - Use redirects for permanent (308) or temporary (307) URL changes - Use headers to set security headers (CSP, HSTS, X-Frame-Optio"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Serverless Functions — - Keep dependencies minimal — bundle size directly impacts cold starts - Use Edge Functions (export const runtime = 'edge') for auth checks, redirects, and A/B testing - Use Node.js runtime for dat"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/vercel-deployment-cursorrules-prompt-file.mdc"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Cursor rules for Vercel deployment including serverless functions, Edge Runtime, middleware, caching, CI/CD, and production-ready configuration."
-   },
-   "flags": [
-    "persona-stripped"
-   ],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "cursorrules.vercel-deployment",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Best practices for Vercel deployments including serverless functions, Edge Runtime, middleware, caching, environment variables, and CI/CD configuration",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "vercel",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "deployment",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "deployments",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "including",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "serverless",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "functions",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "edge",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "runtime",
-     "weight": 2
-    },
-    {
-     "kind": "path",
-     "value": "vercel.json",
-     "glob": "vercel.json"
-    },
-    {
-     "kind": "path",
-     "value": ".vercelignore",
-     "glob": ".vercelignore"
-    },
-    {
-     "kind": "path",
-     "value": "middleware.ts",
-     "glob": "middleware.ts"
-    },
-    {
-     "kind": "path",
-     "value": "middleware.js",
-     "glob": "middleware.js"
-    },
-    {
-     "kind": "domain",
-     "value": "cursorrules"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Best practices for Vercel deployments including serverless functions, Edge Runtime, middleware, caching, environment variables, and CI/CD configuration"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Core Principles — - Always optimize for Vercel's edge network and serverless model - Prefer Edge Runtime for globally distributed, low-latency responses - Use Vercel's built-in environment variable management for secrets"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "vercel.json Configuration — - Use rewrites for proxying API calls or SPA fallback routing - Use redirects for permanent (308) or temporary (307) URL changes - Use headers to set security headers (CSP, HSTS, X-Frame-Optio"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Serverless Functions — - Keep dependencies minimal — bundle size directly impacts cold starts - Use Edge Functions (export const runtime = 'edge') for auth checks, redirects, and A/B testing - Use Node.js runtime for dat"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Edge Middleware — - Place middleware.ts at the project root - Use middleware for: auth guards, geo-based redirects, bot protection, A/B flags - Keep middleware lightweight — runs on every request before the cache - Alway"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Environment Variables — - Never hard-code secrets; always use process.env.VARIABLENAME - Prefix client-side env vars with NEXTPUBLIC (Next.js) or expose explicitly per framework - Use Vercel CLI (vercel env add) or the V"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Performance & Caching — - Use Cache-Control headers to control CDN caching: s-maxage for CDN TTL, max-age for browser - Use stale-while-revalidate for ISR-like behavior in non-Next.js apps - Avoid over-fetching in server"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/vercel-deployment.mdc"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Best practices for Vercel deployments including serverless functions, Edge Runtime, middleware, caching, environment variables, and CI/CD configuration"
-   },
-   "flags": [
-    "persona-stripped"
-   ],
-   "bounded": false
   }
  ],
  "guards": [],
@@ -846,7 +604,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-25T02:16:50.807Z"
+  "fetchedAt": "2026-12-25T05:07:20.805Z"
  },
  "tier": "imported"
 }

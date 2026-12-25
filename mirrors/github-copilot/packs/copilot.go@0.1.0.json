@@ -2,7 +2,7 @@
  "id": "copilot.go",
  "name": "GitHub Copilot instructions and skills · go",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 399 skills admitted by the gate. Bucket go: 2 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 499 skills admitted by the gate. Bucket go: 14 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -139,6 +139,249 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.copilot-instructions-csharp-razorpages",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Razor Pages component and application patterns",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "razor",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pages",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "component",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "application",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "style",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "structure",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.cshtml",
+     "glob": "**/*.cshtml"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.cshtml.cs",
+     "glob": "**/*.cshtml.cs"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Razor Pages component and application patterns"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Razor Pages Code Style and Structure — - Write idiomatic, efficient Razor Pages and C. - Stick to the conventions the framework is built around: handler-based PageModels, not MVC controller patterns shoehorned into pages"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Naming Conventions — - PascalCase for PageModel classes, handler methods, and public members (CreateModel, OnPostAsync, OnPostDeleteAsync). - camelCase for private fields and locals, with the prefix on private fields per"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Model Binding and Overposting — - Don't put [BindProperty] on EF or domain entities directly. An attacker can post extra fields like IsAdmin or Secret and the binder will happily set them, even if the form doesn't render"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Handler Methods and Request Flow — - Always use Post-Redirect-Get on successful POSTs. Return RedirectToPage(\"./Index\"), never Page(). Returning Page() on success means a browser refresh resubmits the form. csharp public"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Project Structure and Conventions — - Shared layouts, partials, and templates go in Pages/Shared/, not Views/Shared/. Razor Pages resolves views hierarchically from the page's folder up through Pages/, and mixing in MVC "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Security — - Trust Razor's default @ expression HTML encoding. Don't reach for @Html.Raw() on user-supplied content; it disables encoding and opens the door to XSS. - Stick with <form method=\"post\" and the Form Tag Helpe"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/csharp-razorpages.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Razor Pages component and application patterns"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-go-mcp-server",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Best practices and patterns for building Model Context Protocol (MCP) servers in Go using the official github.com/modelcontextprotocol/go-sdk package.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.go",
+     "glob": "**/*.go"
+    },
+    {
+     "kind": "path",
+     "value": "**/go.mod",
+     "glob": "**/go.mod"
+    },
+    {
+     "kind": "path",
+     "value": "**/go.sum",
+     "glob": "**/go.sum"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Best practices and patterns for building Model Context Protocol (MCP) servers in Go using the official github.com/modelcontextprotocol/go-sdk package."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Go MCP Server Development Guidelines When building MCP servers in Go, follow these best practices and patterns using the official Go SDK."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Server Setup — Create an MCP server using mcp.NewServer: go import \"github.com/modelcontextprotocol/go-sdk/mcp\" server := mcp.NewServer( &mcp.Implementation{ Name: \"my-server\", Version: \"v1.0.0\", }, nil, // or provide mc"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Adding Tools — Use mcp.AddTool with struct-based input and output for type safety: go type ToolInput struct { Query string json:\"query\" jsonschema:\"the search query\" Limit int json:\"limit,omitempty\" jsonschema:\"maximum r"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Adding Resources — Use mcp.AddResource for providing accessible data: go func GetResource(ctx context.Context, req mcp.ReadResourceRequest) (mcp.ReadResourceResult, error) { content, err := loadResourceContent(ctx, req.U"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Adding Prompts — Use mcp.AddPrompt for reusable prompt templates: go type PromptInput struct { Topic string json:\"topic\" jsonschema:\"the topic to analyze\" } func AnalyzePrompt(ctx context.Context, req mcp.GetPromptReques"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Transport Configuration — "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/go-mcp-server.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Best practices and patterns for building Model Context Protocol (MCP) servers in Go using the official github.com/modelcontextprotocol/go-sdk package."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
    "id": "copilot.copilot-instructions-go",
    "version": "0.1.0",
    "status": "active",
@@ -260,6 +503,1121 @@
    },
    "flags": [],
    "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-java-junit5-assertions",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Standardizes JUnit 5 (Jupiter) assertions with best practices for performance, readability, and modern features (5.8+). Covers Supplier messages, assertAll, assertThrowsExactly, and performance-critical timeouts.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "junit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "assertions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "standardizes",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jupiter",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "performance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "readability",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "modern",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "features",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*Test.java",
+     "glob": "**/*Test.java"
+    },
+    {
+     "kind": "path",
+     "value": "**/*IT.java",
+     "glob": "**/*IT.java"
+    },
+    {
+     "kind": "path",
+     "value": "**/*Steps.java",
+     "glob": "**/*Steps.java"
+    },
+    {
+     "kind": "path",
+     "value": "**/*StepDefs.java",
+     "glob": "**/*StepDefs.java"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Standardizes JUnit 5 (Jupiter) assertions with best practices for performance, readability, and modern features (5.8+). Covers Supplier messages, assertAll, ass"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "JUnit 5 Assertions Best Practices Follow these best practices when writing, reviewing, or refactoring Java test code with JUnit Jupiter (JUnit 5 and JUnit 6; the org.junit.jupiter.api.Assertions API used here is the same"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "1. Imports — Prefer static imports for assertions to reduce boilerplate. Unless your team conventions dictate otherwise, prefer explicit imports over wildcard () imports. java // ❌ BAD — verbose and clutters the test met"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "2. assertEquals — Expected Value First — expected is always the first argument, actual is always second. java // ❌ BAD — swapped; failure message is misleading assertEquals(calculator.add(1, 1), 2); // ✅ GOOD assertEqual"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "3. Failure Messages — Supplier vs String — Pass failure messages as a Supplier<String when the message construction is expensive (e.g., string formatting or complex object inspection). java // ❌ BAD — expensive message c"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "4. assertAll — Group Related Assertions — Use assertAll when checking multiple properties of the same result. All assertions run even if earlier ones fail. java // ❌ BAD — stops at first failure; other properties go unch"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "5. Exception Testing — assertThrows vs assertThrowsExactly — assertThrows returns the exception for further verification. Use assertThrowsExactly for strict type matching. java // ✅ assertThrows — passes if thrown type I"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/java-junit5-assertions.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Standardizes JUnit 5 (Jupiter) assertions with best practices for performance, readability, and modern features (5.8+). Covers Supplier messages, assertAll, ass"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-pcf-power-pages",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Using code components in Power Pages sites",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "components",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "power",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pages",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sites",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "now",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "support",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "controls",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.{ts",
+     "glob": "**/*.{ts"
+    },
+    {
+     "kind": "path",
+     "value": "tsx",
+     "glob": "tsx"
+    },
+    {
+     "kind": "path",
+     "value": "js",
+     "glob": "js"
+    },
+    {
+     "kind": "path",
+     "value": "json",
+     "glob": "json"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Using code components in Power Pages sites"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Use Code Components in Power Pages Power Pages now support controls built for model-driven apps created using Power Apps component framework. To use code components in Power Pages site webpages: ![Create code component u"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Prerequisites — - You need system administrator privileges to enable the code component feature in the environment - Your Power Pages site version needs to be [9.3.3.x](https://learn.microsoft.com/en-us/power-apps/maker/"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Create and Package Code Component — To learn about creating and packaging code components in Power Apps component framework, go to [Create your first component](https://learn.microsoft.com/en-us/power-apps/developer/comp"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Supported Field Types and Formats — Power Pages supports restricted field types and formats for using code components. The following table lists all supported field data types and formats: Supported Types: - Currency - D"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Unsupported Code Components in Power Pages — The following code component APIs aren't supported: - [Device.captureAudio](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/reference/device/capture"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Add a Code Component to a Field in a Model-Driven App — To learn how to add a code component to a field in a model-driven app, go to [Add a code component to a field](https://learn.microsoft.com/en-us/power-apps/develope"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/pcf-power-pages.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Using code components in Power Pages sites"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.chrome-devtools",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analyzing network traffic, and profiling performance.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "chrome",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "devtools",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "level",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "browser",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "debugging",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "performance",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analy"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Chrome DevTools Agent"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — A specialized skill for controlling and inspecting a live Chrome browser. This skill leverages the chrome-devtools MCP server to perform a wide range of browser-related tasks, from simple navigation to complex"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — Use this skill when: - Browser Automation: Navigating pages, clicking elements, filling forms, and handling dialogs. - Visual Inspection: Taking screenshots or text snapshots of web pages. - Debugging: Insp"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Tool Categories — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Navigation & Page Management — - newpage: Open a new tab/page. - navigatepage: Go to a specific URL, reload, or navigate history. - selectpage: Switch context between open pages. - listpages: See all open pages and th"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Input & Interaction — - click: Click on an element (use uid from snapshot). - fill / fillform: Type text into inputs or fill multiple fields at once. - hover: Move the mouse over an element. - presskey: Send keyboard "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/chrome-devtools/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analy"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.daily-focus-board",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Spin up a personal, motivating daily focus board that renders in a browser canvas and that the user drives by talking to their AI partner. Tasks track status (to-do → in progress → done) with timestamped progress notes and roll up into a \"today''s momentum\" feed; numeric-goal tasks (pages, pomodoros",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "daily",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "focus",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "board",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "spin",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "personal",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "motivating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "renders",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "browser",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Spin up a personal, motivating daily focus board that renders in a browser canvas and that the user drives by talking to their AI partner. Tasks track status (t"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Daily Focus Board A warm, visual \"let's go\" board for a person's day — rendered from a self-contained HTML template, opened in a browser (ideally a side-panel canvas in the GitHub Copilot app), and kept current by conver"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use it — Trigger when the user wants to: plan today, \"get organized / stay focused,\" start a work session, or track progress on a set of tasks they list. If they just mention a pile of things to do, offer the boa"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "How to build it (3 steps) — 1. Gather the tasks. Ask for (or lift from what they already said) their handful of tasks for the day. For each, capture: a short title, an optional emoji, an optional one-line sub-note, and a"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "How to drive it (the partnership part) — Once it's up, keep it current through conversation — this is the whole point: - When the user says they finished / started something, either (a) tell them the one-tap move (\"tap t"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/daily-focus-board/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Spin up a personal, motivating daily focus board that renders in a browser canvas and that the user drives by talking to their AI partner. Tasks track status (t"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.go-mcp-server-generator",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generate a complete Go MCP server project with proper structure, dependencies, and implementation using the official github.com/modelcontextprotocol/go-sdk.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generator",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "complete",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "proper",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "structure",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generate a complete Go MCP server project with proper structure, dependencies, and implementation using the official github.com/modelcontextprotocol/go-sdk."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Go MCP Server Project Generator Generate a complete, production-ready Model Context Protocol (MCP) server project in Go."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Project Requirements — You will create a Go MCP server with: 1. Project Structure: Proper Go module layout 2. Dependencies: Official MCP SDK and necessary packages 3. Server Setup: Configured MCP server with transports 4"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Template Structure — myserver/ ├── go.mod ├── go.sum ├── main.go ├── tools/ │ ├── tool1.go │ └── tool2.go ├── resources/ │ └── resource1.go ├── config/ │ └── config.go ├── README.md └── maintest.go"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "go.mod Template — go module github.com/yourusername/{{PROJECTNAME}} go 1.23 require ( github.com/modelcontextprotocol/go-sdk v1.0.0 )"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "main.go Template — go package main import ( \"context\" \"log\" \"os\" \"os/signal\" \"syscall\" \"github.com/modelcontextprotocol/go-sdk/mcp\" \"github.com/yourusername/{{PROJECTNAME}}/config\" \"github.com/yourusername/{{PROJECTNAME}"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "tools/tool1.go Template — go package tools import ( \"context\" \"fmt\" \"github.com/modelcontextprotocol/go-sdk/mcp\" ) type Tool1Input struct { Param1 string json:\"param1\" jsonschema:\"required,description=First parameter\" Pa"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/go-mcp-server-generator/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generate a complete Go MCP server project with proper structure, dependencies, and implementation using the official github.com/modelcontextprotocol/go-sdk."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.gtm-ai-gtm",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Go-to-market strategy for AI products. Use when positioning AI products, handling \"who is responsible when it breaks\" objections, pricing variable-cost AI, choosing between copilot/agent/teammate framing, or selling autonomous tools into enterprises.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "gtm",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "market",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "strategy",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "products.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "positioning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "products",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "handling",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "who",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Go-to-market strategy for AI products. Use when positioning AI products, handling \"who is responsible when it breaks\" objections, pricing variable-cost AI, choo"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "AI Product GTM Go-to-market strategy for AI products. These aren't generic AI principles — they're patterns from selling autonomous AI agents into enterprises where \"autonomous\" scared buyers and \"teammate\" converted the"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use — Triggers: - \"How do we position this AI product?\" - \"Buyers say they're worried about AI breaking production\" - \"Should we call it autonomous or copilot?\" - \"How do we price AI when usage varies 10x by cust"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Frameworks — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. The Real Enterprise AI Objection (It's Not What You Think) — What I Learned Selling Autonomous AI Agents: Three months in, enterprise security reviews were passing fast. Good sign, right? Then the pattern emerged: sec"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Copilot vs Agent vs Teammate (Three Different GTM Motions) — The Positioning Trap: Early enterprise conversations, we positioned as \"autonomous AI agent.\" Buyers flinched. One word change — \"autonomous\" → \"AI teammate"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/gtm-ai-gtm/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Go-to-market strategy for AI products. Use when positioning AI products, handling \"who is responsible when it breaks\" objections, pricing variable-cost AI, choo"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.gtm-board-and-investor-communication",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Board meeting preparation, investor updates, and executive communication. Use when preparing board decks, writing investor updates, handling bad news with the board, structuring QBRs, or building board-level metric discipline. Includes the \"Three Things\" narrative model, the 4-tier metric hierarchy,",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "gtm",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "board",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "investor",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "communication",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "meeting",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "preparation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "updates",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "executive",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Board meeting preparation, investor updates, and executive communication. Use when preparing board decks, writing investor updates, handling bad news with the b"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Board and Investor Communication Structure board meetings, investor updates, and executive communication that builds trust and drives decisions — not slide decks that nobody reads."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use — Triggers: - \"How do I prepare for our board meeting?\" - \"What should go in our investor update?\" - \"We missed our numbers, how do we communicate this?\" - \"Board deck structure\" - \"How often should we update"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Frameworks — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Tell the Story, Then Show the Data — The Pattern: Most board meetings start with a data dump. Slide after slide of metrics, then 10 minutes of Q&A where board members try to figure out what it all means. Flip it. The "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. The \"Three Things\" Narrative Model — The Pattern: Businesses are too complex to summarize in one headline. Three distinct points — what's working, what's not, what's changing — let the board grasp status and trajector"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Progress Is Directional, Not Absolute — The Pattern: It doesn't matter if you hit 100K users if you were aiming for 50K — or if you missed 200K. Context is everything. Show progress toward your goal, not just the numb"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/gtm-board-and-investor-communication/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Board meeting preparation, investor updates, and executive communication. Use when preparing board decks, writing investor updates, handling bad news with the b"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.gtm-developer-ecosystem",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build and scale developer-led adoption through ecosystem programs. Use when deciding open vs curated ecosystems, building developer programs, scaling platform adoption, or designing student program pipelines.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "gtm",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "developer",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "ecosystem",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "scale",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "led",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "adoption",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "through",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build and scale developer-led adoption through ecosystem programs. Use when deciding open vs curated ecosystems, building developer programs, scaling platform a"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Developer Ecosystem Build and scale developer-led adoption through ecosystem programs, community, and partnerships. Focus on what actually drives adoption, not vanity metrics."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use — Triggers: - \"How do we build a developer ecosystem?\" - \"Should we curate quality or go open?\" - \"Developer community isn't growing\" - \"Nobody's building on our API\" - \"How do we compete with larger platform"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Frameworks — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Open vs Curated Ecosystem (The Marketplace Decision) — The Pattern: Running ecosystem at a developer platform. Leadership debate: Open the marketplace to anyone, or curate for quality? Quality control camp: \"We need g"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. The Three-Year Student Program Arc — The Pattern: Most developer programs optimize for quick wins. Better approach: Build long-term talent pipeline. Year 1: University Partnerships - Partner with CS departments - Curr"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Developer Journey (Awareness → Integration → Advocacy) — Stage 1: Awareness - How do they discover you? - Content, search, word-of-mouth, events Stage 2: Onboarding - First API call in <10 minutes - Quick-start guides"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/gtm-developer-ecosystem/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build and scale developer-led adoption through ecosystem programs. Use when deciding open vs curated ecosystems, building developer programs, scaling platform a"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.gtm-enterprise-onboarding",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Four-phase framework for onboarding enterprise customers from contract to value realization. Use when implementing new enterprise customers, preventing churn during onboarding, or solving the adoption cliff that kills deals post-go-live. Includes the Week 4 ghosting pattern.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "gtm",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "enterprise",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "onboarding",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "four",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "phase",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "framework",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "customers",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "contract",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Four-phase framework for onboarding enterprise customers from contract to value realization. Use when implementing new enterprise customers, preventing churn du"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Enterprise Onboarding Four-phase framework for onboarding enterprise customers from contract to value realization. The goal isn't just go-live — it's sustained adoption that doesn't cliff at Week 12."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use — Triggers: - \"How do we onboard this enterprise customer?\" - \"Customer went live but adoption is weak\" - \"We keep losing customers 3 months after go-live\" - \"POC to production transition\" - \"How do I prevent"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Frameworks — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. The Week 4 Ghosting Problem (And How to Prevent It) — The Pattern: Week 1: Kickoff call goes great. Everyone's excited. Week 2-3: Technical discovery, requirements gathering. Still good. Week 4: Customer stops respond"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. The Adoption Cliff (Week 12 Problem) — The Pattern: Go-live happens Week 6. Usage spikes. You celebrate. Week 8: Usage plateaus. Week 10: Usage declining. Week 12: Usage down 50% from peak. Why This Happens: You treat"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Pre-Onboarding: Success Is Built Before First Customer Call — The Pattern: Most onboarding failures trace back to pre-kickoff gaps. What Gets Missed: Sales didn't brief CS properly: - Deal drivers unknown - Stakeholde"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/gtm-enterprise-onboarding/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Four-phase framework for onboarding enterprise customers from contract to value realization. Use when implementing new enterprise customers, preventing churn du"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.lsp-setup",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Enable code intelligence (go-to-definition, find-references, hover, type info) for any programming language by installing and configuring an LSP server for Copilot CLI. Detects the OS, installs the right server, and generates the JSON configuration (user-level or repo-level). Use when you need deepe",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "lsp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "setup",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "enable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "intelligence",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "definition",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "find",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "references",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Enable code intelligence (go-to-definition, find-references, hover, type info) for any programming language by installing and configuring an LSP server for Copi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "LSP Setup for GitHub Copilot CLI UTILITY SKILL — installs and configures Language Server Protocol servers for Copilot CLI. USE FOR: \"setup LSP\", \"install language server\", \"configure LSP for Java\", \"add TypeScript LSP\", "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Workflow — 1. Ask the language — use askuser to ask which programming language(s) the user wants LSP support for 2. Detect the OS — run uname -s (or check for Windows via $env:OS / %OS%) to determine macOS, Linux, or Win"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Configuration Format — Copilot CLI reads LSP configuration from user-level or repo-level locations, and repo-level config takes precedence over user-level config: - User-level: ~/.copilot/lsp-config.json - Repo-level: .g"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Key rules — - command is the binary name (must be on $PATH) or an absolute path. - args almost always includes \"--stdio\" to use standard I/O transport. - fileExtensions maps each file extension (with leading dot) to a [L"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Behavior — - Always use askuser with choices when asking the user to pick a language or scope. - If the language is not listed in references/lsp-servers.md, search the web for \"<language LSP server\" and guide the user th"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Verification — After setup, tell the user: 1. Type /exit to quit Copilot CLI — this is required so the new LSP configuration is loaded on next launch 2. Re-launch copilot in a project with files of the configured languag"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/lsp-setup/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Enable code intelligence (go-to-definition, find-references, hover, type info) for any programming language by installing and configuring an LSP server for Copi"
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -267,7 +1625,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T02:16:52.434Z"
+  "fetchedAt": "2026-12-25T05:07:22.508Z"
  },
  "tier": "imported"
 }
