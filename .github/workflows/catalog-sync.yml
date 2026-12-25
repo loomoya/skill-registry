@@ -1,0 +1,85 @@
+name: catalog-sync
+
+# Daily pull of upstream practice material through the admission gate.
+# The gate runs per skill (licence / provenance / schema / triggers / secrets /
+# injection / no-exec / dedupe). Source-level trust decides the landing zone:
+#   trust: auto   -> admitted skills are published in the PR as `imported`
+#   trust: review -> everything lands in the report for human promote
+# This workflow never pushes to main: it opens a PR, so a human still sees the
+# diff of what third-party prose is about to enter the catalog.
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Comma separated source ids (empty = all)'
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: registry
+
+      - uses: actions/checkout@v4
+        with:
+          repository: wjzhb/loomoya-cli
+          path: tool
+          sparse-checkout: |
+            scripts
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run admission gate
+        run: |
+          node tool/scripts/catalog-sync.mjs \
+            --sources registry/catalog-sources.json \
+            --out registry/packs-imported \
+            --report registry/packs-imported/report.json \
+            --work "$RUNNER_TEMP/sync" \
+            ${ONLY:+--only "$ONLY"}
+        env:
+          ONLY: ${{ inputs.only }}
+
+      - name: Rebuild shards
+        run: node tool/scripts/build-shards.mjs registry
+
+      - name: Admission summary
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open('registry/packs-imported/report.json'))
+          t = r['totals']
+          print(f"| source | files | admitted | bounded | status |")
+          print("| --- | --- | --- | --- | --- |")
+          for s in r['sources']:
+              print(f"| {s['id']} | {s['filesMatched']} | {s['admitted']} | {s['bounded']} | {s['trust']} |")
+          print(f"\ntotal: {t['admitted']} admitted, {t['quarantined']} quarantined, {t['rejected']} rejected")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admission-report
+          path: registry/packs-imported/report.json
+
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          path: registry
+          branch: catalog-sync
+          title: 'catalog: daily upstream sync'
+          commit-message: 'catalog: daily upstream sync through the admission gate'
+          body: |
+            Automated upstream ingestion. Review the admission summary in the job
+            output and the added pack files before merging.
+          delete-branch: true
