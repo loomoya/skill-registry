@@ -52,8 +52,21 @@ jobs:
         env:
           ONLY: ${{ inputs.only }}
 
-      - name: Rebuild shards
-        run: node tool/scripts/build-shards.mjs registry
+      # 官方包（registry 根目录）的分片保持现有 .gz 结构：换格式会让每个包多一个
+      # 新 URL，这一步只该在包内容变了的时候产生 diff。
+      - name: Rebuild official shards
+        run: node tool/scripts/build-shards.mjs registry --format gz
+
+      # 导入的包按源发布进各自的 mirror 目录：一个源一个 mirror、一个 index、一组分片。
+      # 以前这里只跑了根目录的 build-shards，导入的包停在 packs-imported/ 里没人引用 ——
+      # 上游更新了，用户永远拿不到。
+      - name: Publish imported mirrors
+        run: |
+          node tool/scripts/publish-mirrors.mjs \
+            --out registry/packs-imported \
+            --registry registry \
+            --mirrors registry/catalog-mirrors.json \
+            --format jsonl
 
       - name: Admission summary
         run: |
@@ -61,10 +74,10 @@ jobs:
           import json
           r = json.load(open('registry/packs-imported/report.json'))
           t = r['totals']
-          print(f"| source | files | admitted | bounded | status |")
-          print("| --- | --- | --- | --- | --- |")
+          print(f"| source | files | admitted | bounded | packs | status |")
+          print(f"| --- | --- | --- | --- | --- | --- |")
           for s in r['sources']:
-              print(f"| {s['id']} | {s['filesMatched']} | {s['admitted']} | {s['bounded']} | {s['trust']} |")
+              print(f"| {s['id']} | {s['filesMatched']} | {s['admitted']} | {s['bounded']} | {len(s.get('packs') or [])} | {s['trust']} |")
           print(f"\ntotal: {t['admitted']} admitted, {t['quarantined']} quarantined, {t['rejected']} rejected")
           PY
 
