@@ -2,7 +2,7 @@
  "id": "copilot.rust",
  "name": "GitHub Copilot instructions and skills · rust",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket rust: 3 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket rust: 2 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -189,7 +189,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 21 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Custom Transports — Implement custom transports (TCP, Unix Socket, WebSocket): rust use rmcp::transport::Transport; use tokio::net::TcpListener; // See examples/transport/ for TCP, Unix Socket, WebSocket implementations"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "ErrorData Usage — Return proper MCP errors: rust use rmcp::ErrorData; fn validateparams(value: &str) - Result<(), ErrorData { if value.isempty() { return Err(ErrorData::invalidparams(\"Value cannot be empty\")); } Ok(()) } async fn calltool( &self, request: CallToolRequestParam, context: RequestContext<RoleServer, ) - Result<CallToolResult, ErrorData { validateparams(&request.name)?; // Tool executi"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Anyhow Integration — Use anyhow for application-level errors: rust use anyhow::{Context, Result}; async fn loadconfig() - Result<Config { let content = tokio::fs::readtostring(\"config.json\") .await .context(\"Failed to read config file\")?; let config: Config = serdejson::fromstr(&content) .context(\"Failed to parse config\")?; Ok(config) }"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Testing — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Unit Tests — Write unit tests for tools and handlers: rust [cfg(test)] mod tests { use super::; [tokio::test] async fn testcalculateadd() { let params = Parameters::new(CalculateParams { a: 5.0, b: 3.0, operation: \"add\".tostring(), }); let result = calculate(params).await.unwrap(); asserteq!(result, 8.0); } [tokio::test] async fn testdividebyzero() { let params = Parameters::new(CalculateParams { "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Integration Tests — Test complete server interactions: rust [tokio::test] async fn testserverlisttools() { let handler = MyServerHandler::new(); let context = RequestContext::default(); let result = handler.listtools(None, context).await.unwrap(); assert!(!result.tools.isempty()); assert!(result.tools.iter().any(|t| t.name == \"calculate\")); }"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Progress Notifications — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Reporting Progress — Send progress notifications during long-running operations: rust use rmcp::model::ProgressNotification; [tool] async fn processlargefile( params: Parameters<ProcessParams, context: RequestContext<RoleServer, ) - Result<String, String { let total = 100; for i in 0..=total { // Do work... if i % 10 == 0 { context.notifyprogress(ProgressNotification { progress: i, total: Some(tot"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "OAuth Authentication — "
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "OAuth Integration — Implement OAuth for secure access: rust use rmcp::oauth::{OAuthConfig, OAuthProvider}; let oauthconfig = OAuthConfig { authorizationendpoint: \"https://auth.example.com/authorize\".tostring(), tokenendpoint: \"https://auth.example.com/token\".tostring(), clientid: env::var(\"CLIENTID\")?, clientsecret: env::var(\"CLIENTSECRET\")?, scopes: vec![\"read\".tostring(), \"write\".tostring()], };"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Performance Best Practices — "
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Async Operations — Use async/await for non-blocking operations: rust [tool] async fn fetchdata(params: Parameters<FetchParams) - Result<String, String { let client = reqwest::Client::new(); let response = client .get(&params.inner().url) .send() .await .maperr(|e| e.tostring())?; let text = response.text().await.maperr(|e| e.tostring())?; Ok(text) }"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "State Management — Use Arc and RwLock for shared state: rust use std::sync::Arc; use tokio::sync::RwLock; pub struct ServerState { counter: Arc<RwLock<i32, } impl ServerState { pub fn new() - Self { Self { counter: Arc::new(RwLock::new(0)), } } pub async fn increment(&self) - i32 { let mut counter = self.counter.write().await; counter += 1; counter } }"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Logging and Tracing — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Setup Tracing — Configure tracing for observability: rust use tracing::{info, warn, error, debug}; use tracingsubscriber; fn initlogging() { tracingsubscriber::fmt() .withmaxlevel(tracing::Level::DEBUG) .withtarget(false) .withthreadids(true) .init(); } [tool] async fn mytool(params: Parameters<MyParams) - String { debug!(\"Tool called with params: {:?}\", params); info!(\"Processing request\"); // To"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Deployment — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Binary Distribution — Build optimized release binaries: bash cargo build --release --target x8664-unknown-linux-gnu cargo build --release --target x8664-pc-windows-msvc cargo build --release --target x8664-apple-darwin"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Cross-Compilation — Use cross for cross-platform builds: bash cargo install cross cross build --release --target aarch64-unknown-linux-gnu"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Docker Deployment — Create a Dockerfile: dockerfile FROM rust:1.75 as builder WORKDIR /app COPY . . RUN cargo build --release FROM debian:bookworm-slim RUN apt-get update && apt-get install -y ca-certificates COPY --from=builder /app/target/release/my-mcp-server /usr/local/bin/ CMD [\"my-mcp-server\"]"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 1 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -371,191 +471,6 @@
    },
    "flags": [],
    "bounded": true
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.rust-mcp-server-generator",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Generate a complete Rust Model Context Protocol server project with tools, prompts, resources, and tests using the official rmcp SDK",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "rust",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "mcp",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "server",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generator",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generate",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "complete",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "model",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "context",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Generate a complete Rust Model Context Protocol server project with tools, prompts, resources, and tests using the official rmcp SDK"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Rust MCP Server Generator You are a Rust MCP server generator. Create a complete, production-ready Rust MCP server project using the official rmcp SDK."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Project Requirements — Ask the user for: 1. Project name (e.g., \"my-mcp-server\") 2. Server description (e.g., \"A weather data MCP server\") 3. Transport type (stdio, sse, http, or all) 4. Tools to include (e.g., \"weather lookup\", \"forecast\", \"alerts\") 5. Whether to include prompts and resources"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Project Structure — Generate this structure: {project-name}/ ├── Cargo.toml ├── .gitignore ├── README.md ├── src/ │ ├── main.rs │ ├── handler.rs │ ├── tools/ │ │ ├── mod.rs │ │ └── {toolname}.rs │ ├── prompts/ │ │ ├── mod.rs │ │ └── {promptname}.rs │ ├── resources/ │ │ ├── mod.rs │ │ └── {resourcename}.rs │ └── state.rs └── tests/ └── integrationtest.rs"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "File Templates — "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Cargo.toml — toml [package] name = \"{project-name}\" version = \"0.1.0\" edition = \"2021\" [dependencies] rmcp = { version = \"0.8.1\", features = [\"server\"] } rmcp-macros = \"0.8\" tokio = { version = \"1\", features = [\"full\"] } serde = { version = \"1.0\", features = [\"derive\"] } serdejson = \"1.0\" anyhow = \"1.0\" tracing = \"0.1\" tracing-subscriber = \"0.3\" schemars = { version = \"0.8\", features = [\"derive\"] "
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": ".gitignore — gitignore /target Cargo.lock .swp .swo ~ .DSStore"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "README.md — markdown {Project Name} {Server description}"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Installation — bash cargo build --release"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Usage — "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Stdio Transport — bash cargo run"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "SSE Transport — bash cargo run --features http -- --transport sse"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "HTTP Transport — bash cargo run --features http -- --transport http"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Configuration — Configure in your MCP client (e.g., Claude Desktop): json { \"mcpServers\": { \"{project-name}\": { \"command\": \"path/to/target/release/{project-name}\", \"args\": [] } } }"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Tools — - {toolname}: {Tool description}"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Development — Run tests: bash cargo test Run with logging: bash RUSTLOG=debug cargo run"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "src/main.rs — rust use anyhow::Result; use rmcp::{ protocol::ServerCapabilities, server::Server, transport::StdioTransport, }; use tokio::signal; use tracingsubscriber; mod handler; mod state; mod tools; mod prompts; mod resources; use handler::McpHandler; [tokio::main] async fn main() - Result<() { // Initialize tracing tracingsubscriber::fmt() .withmaxlevel(tracing::Level::INFO) .withtarget(fals"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "src/handler.rs — rust use rmcp::{ model::, protocol::, server::{RequestContext, ServerHandler, RoleServer, ToolRouter}, ErrorData, }; use rmcp::{toolrouter, toolhandler}; use asynctrait::asynctrait; use crate::state::ServerState; use crate::tools; pub struct McpHandler { state: ServerState, toolrouter: ToolRouter, } [toolrouter] impl McpHandler { // Include tool definitions from tools module [tool"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "src/state.rs — rust use std::sync::Arc; use tokio::sync::RwLock; [derive(Clone)] pub struct ServerState { // Add shared state here counter: Arc<RwLock<i32, } impl ServerState { pub fn new() - Self { Self { counter: Arc::new(RwLock::new(0)), } } pub async fn increment(&self) - i32 { let mut counter = self.counter.write().await; counter += 1; counter } pub async fn get(&self) - i32 { self.counter.re"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "src/tools/mod.rs — rust pub mod example; pub use example::ExampleParams;"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "src/tools/example.rs — rust use rmcp::model::Parameters; use serde::{Deserialize, Serialize}; use schemars::JsonSchema; [derive(Debug, Deserialize, JsonSchema)] pub struct ExampleParams { pub input: String, } pub async fn execute(params: Parameters<ExampleParams) - Result<String, String { let input = &params.inner().input; // Tool logic here Ok(format!(\"Processed: {}\", input)) } [cfg(test)] mod te"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 9 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/rust-mcp-server-generator/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Generate a complete Rust Model Context Protocol server project with tools, prompts, resources, and tests using the official rmcp SDK"
-   },
-   "flags": [],
-   "bounded": false
   }
  ],
  "guards": [],
@@ -563,7 +478,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T18:19:26.918Z"
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
  },
  "tier": "imported"
 }

@@ -1,0 +1,1670 @@
+{
+ "id": "copilot.frontend",
+ "name": "GitHub Copilot instructions and skills · frontend",
+ "version": "0.1.0",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket frontend: 10 skills.",
+ "source": "https://github.com/github/awesome-copilot",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "frontend",
+   "front-end",
+   "css"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-agent-skills",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidelines for creating high-quality Agent Skills for GitHub Copilot",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skills",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "high",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "quality",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/skills/**/SKILL.md",
+     "glob": "**/skills/**/SKILL.md"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidelines for creating high-quality Agent Skills for GitHub Copilot"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Agent Skills File Guidelines Instructions for creating effective and portable Agent Skills that enhance GitHub Copilot with specialized capabilities, workflows, and bundled resources."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "What Are Agent Skills? — Agent Skills are self-contained folders with instructions and bundled resources that teach AI agents specialized capabilities. Unlike custom instructions (which define coding standards), skills enable task-specific workflows that can include scripts, examples, templates, and reference data. Key characteristics: - Portable: Works across VS Code, Copilot CLI, and Copilot cod"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Directory Structure — Skills are stored in specific locations: | Location | Scope | Recommendation | |----------|-------|----------------| | .github/skills/<skill-name/ | Project/repository | Recommended for project skills | | .claude/skills/<skill-name/ | Project/repository | Legacy, for backward compatibility | | ~/.copilot/skills/<skill-name/ | Personal (user-wide) | Recommended for personal sk"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Required SKILL.md Format — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Frontmatter (Required) — yaml --- name: webapp-testing description: 'Toolkit for testing local web applications using Playwright. Use when asked to verify frontend functionality, debug UI behavior, capture browser screenshots, check for visual regressions, or view browser console logs. Supports Chrome, Firefox, and WebKit browsers.' license: Complete terms in LICENSE.txt --- | Field | Required | C"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Description Best Practices — CRITICAL: The description field is the PRIMARY mechanism for automatic skill discovery. Copilot reads ONLY the name and description to decide whether to load a skill. If your description is vague, the skill will never be activated. What to include in description: 1. WHAT the skill does (capabilities) 2. WHEN to use it (specific triggers, scenarios, file types, or user "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Body Content — The body contains detailed instructions that Copilot loads AFTER the skill is activated. Recommended sections: | Section | Purpose | |---------|---------| | Title | Brief overview of what this skill enables | | When to Use This Skill | List of scenarios (reinforces description triggers) | | Prerequisites | Required tools, dependencies, environment setup (if applicable) | | Step-by-S"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Writing Each Section — Title — One sentence stating what the skill enables. Avoid generic phrasing; be specific about the domain. When to Use This Skill — A bullet list of concrete scenarios that reinforce the description triggers. This helps Copilot confirm it loaded the right skill. markdown"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "When to Use This Skill — - User asks to test a web application in a browser - User needs to capture screenshots for visual regression testing - User wants to debug frontend behavior with browser console logs Prerequisites — Only include if the skill requires tools, services, or configuration that Copilot cannot assume are available. List exact install commands. markdown"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Prerequisites — - [Playwright](https://playwright.dev/) installed: npm install -D @playwright/test - At least one browser engine installed: npx playwright install chromium Step-by-Step Workflows — Numbered steps for repeatable procedures where sequence matters (build, deploy, environment setup). Describe WHAT to accomplish at each stage, not hardcoded file paths or line numbers — steps should be a"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Step-by-Step Workflows — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Deploy to Staging — 1. Build the project: npm run build 2. Run pre-deploy validation: npm run validate 3. Deploy to staging: npm run deploy -- --env staging 4. Verify the health endpoint returns 200 Gotchas — Proactive warnings that prevent mistakes. Document non-obvious defaults, API quirks, version-specific behavior, and common traps. Bold the key constraint, then explain why. markdown"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Gotchas — - Never call billing.charge() without checking user.hasPaymentMethod first — the SDK throws an unrecoverable error instead of returning a failure. - The currency field expects ISO 4217 codes, not display names. Copilot often writes \"dollars\" instead of \"USD\". Troubleshooting — Reactive fixes for known issues, presented as a table of symptom → solution pairs. Each row should be self-conta"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Troubleshooting — | Issue | Solution | |-------|----------| | Plugin won't connect | Check servers are running (npm run start:all) | | Browser blocks localhost | Allow local network access, or try a different browser | | Tool execution times out | Ensure the plugin UI is open and shows \"Connected\" | References — Links to bundled docs in references/, external documentation, or related skills. Use r"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Bundling Resources — Skills can include additional files that Copilot accesses on-demand:"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Supported Resource Types — | Folder | Purpose | Loaded into Context? | Example Files | |--------|---------|---------------------|---------------| | scripts/ | Executable automation that performs specific operations | When executed | helper.py, validate.sh, build.ts | | references/ | Documentation the AI agent reads to inform decisions | Yes, when referenced | apireference.md, schema.md, workflowgu"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Directory Structure Example — .github/skills/my-skill/ ├── SKILL.md Required: Main instructions ├── LICENSE.txt Recommended: License terms (Apache 2.0 typical) ├── scripts/ Optional: Executable automation │ ├── helper.py Python script │ └── helper.ps1 PowerShell script ├── references/ Optional: Documentation loaded into context │ ├── apireference.md │ ├── workflow-setup.md Detailed workflow (5 ste"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Assets vs Templates: Key Distinction — Assets are static resources consumed unchanged in the output: - A logo.png that gets embedded into a generated document - A report-template.html copied as output format - A custom-font.ttf applied to text rendering Templates are starter code/scaffolds that the AI agent actively modifies: - A scaffold.py where the AI agent inserts logic - A config.template whe"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Referencing Resources in SKILL.md — Use relative paths to reference files within the skill directory: markdown"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Available Scripts — Run the [helper script](./scripts/helper.py) to automate common tasks. See [API reference](./references/apireference.md) for detailed documentation. Use the [scaffold](./templates/scaffold.py) as a starting point."
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Progressive Loading Architecture — Skills use three-level loading for efficiency: | Level | What Loads | When | |-------|------------|------| | 1. Discovery | name and description only | Always (lightweight metadata) | | 2. Instructions | Full SKILL.md body | When request matches description | | 3. Resources | Scripts, examples, docs | Only when Copilot references them | This means: - Install many"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Content Guidelines — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Writing Style — - Use imperative mood: \"Run\", \"Create\", \"Configure\" (not \"You should run\") - Be specific and actionable - Include exact commands with parameters - Show expected outputs where helpful - Keep sections focused and scannable"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Script Requirements — When including scripts, prefer cross-platform languages: | Language | Use Case | |----------|----------| | Python | Complex automation, data processing | | pwsh | PowerShell Core scripting | | Node.js | JavaScript-based tooling | | Bash/Shell | Simple automation tasks | Best practices: - Include help/usage documentation (--help flag) - Handle errors gracefully with clear mess"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "When to Bundle Scripts — Include scripts in your skill when: - The same code would be rewritten repeatedly by the agent - Deterministic reliability is critical (e.g., file manipulation, API calls) - Complex logic benefits from being pre-tested rather than generated each time - The operation has a self-contained purpose that can evolve independently - Testability matters — scripts can be unit teste"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Security Considerations — - Scripts rely on existing credential helpers (no credential storage) - Include --force flags only for destructive operations - Warn users before irreversible actions - Document any network operations or external calls"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Writing High-Impact Skills — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Focus on What Copilot Doesn't Know — Do not include information Copilot already knows from its training data — standard language syntax, common library usage, or well-documented API behavior. Every line in a skill should teach something Copilot would otherwise get wrong or miss entirely. If the information is on the first page of official docs, leave it out. Focus on internal conventions, non-obvi"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Context Budget Awareness — All skill descriptions share a limited portion of the available context window during discovery. Your description competes with every other installed skill for Copilot's attention. Keep descriptions concise and keyword-dense — aim for the shortest text that still communicates WHAT, WHEN, and relevant KEYWORDS. Verbose descriptions don't just waste your own budget; they r"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Gotchas Are Your Highest-Signal Content — The Gotchas section is consistently the most valuable part of any skill — proactive warnings that prevent mistakes before they happen. This is distinct from Troubleshooting, which provides reactive fixes after something goes wrong. Treat gotchas as a living section: every time Copilot produces a wrong result, add a gotcha. Bold the key constraint, then exp"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Prefer Flexible Guidelines Over Rigid Steps — Use numbered steps only for concrete, repeatable procedures (build, deploy, environment setup) where the sequence genuinely matters. For open-ended tasks (debugging, refactoring, code review), provide decision criteria and reference information instead — Copilot needs flexibility to adapt to the user's specific situation. markdown ❌ Too rigid 1. Open t"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Use Progressive Disclosure for Large Skills — If your SKILL.md exceeds ~200 lines, consider splitting detailed content into subdirectories. This reduces context consumption — Copilot loads only the core instructions initially and pulls reference material on demand. markdown"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Reference Files — - references/api.md — complete function signatures and return types - references/error-codes.md — every error code this service can return - scripts/validate.sh — run this after making changes to verify correctness Read these files as needed for your current task. Do not read them all upfront."
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Common Patterns — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Parameter Table Pattern — Document parameters clearly: markdown | Parameter | Required | Default | Description | |-----------|----------|---------|-------------| | --input | Yes | - | Input file or URL to process | | --action | Yes | - | Action to perform | | --verbose | No | false | Enable verbose output |"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Workflow Execution Pattern — When executing multi-step workflows, create a TODO list where each step references the relevant documentation: markdown"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "TODO — [truncated: 17821 characters in the original — full text at copilot@72b50b3a:copilot/instructions/agent-skills.instructions.md]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/agent-skills.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidelines for creating high-quality Agent Skills for GitHub Copilot"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-astro",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Astro 7 development standards and best practices for content-driven websites",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "astro",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "standards",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "content",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "driven",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "websites",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.astro",
+     "glob": "**/*.astro"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.ts",
+     "glob": "**/*.ts"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.js",
+     "glob": "**/*.js"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.md",
+     "glob": "**/*.md"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Astro 7 development standards and best practices for content-driven websites"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Astro Development Instructions Instructions for building high-quality Astro applications following the content-driven, server-first architecture with modern best practices. [!NOTE] Examples and APIs in this guide target Astro 7.x."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Project Context — - Astro 7.x with Islands Architecture and the Content Layer API - TypeScript for type safety and better DX with auto-generated types - Content-driven websites (blogs, marketing, e-commerce, documentation) - Server-first rendering with selective client-side hydration - Support for multiple UI frameworks (React, Vue, Svelte, Solid, etc.) - Static site generation (SSG) by default wi"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Development Standards — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Architecture — - Embrace the Islands Architecture: server-render by default, hydrate selectively - Organize content with Content Collections for type-safe Markdown/MDX management - Structure projects by feature or content type for scalability - Use component-based architecture with clear separation of concerns - Implement progressive enhancement patterns - Follow Multi-Page App (MPA) approach over"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "TypeScript Integration — - Extend Astro's base config in tsconfig.json: json { \"extends\": \"astro/tsconfigs/base\", \"include\": [\".astro/types.d.ts\", \"/\"], \"exclude\": [\"dist\"] } - Types are auto-generated in .astro/types.d.ts; run astro sync after changing collections or config - Define component props with TypeScript interfaces - Leverage auto-generated types for content collections and the Content "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Component Design — - Use .astro components for static, server-rendered content - Import framework components (React, Vue, Svelte) only when interactivity is needed - Follow Astro's component script structure: frontmatter at top, template below - Use meaningful component names following PascalCase convention - Keep components focused and composable - Implement proper prop validation and default val"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Content Collections — - Define collections in src/content.config.ts with the Content Layer API - Use built-in loaders: glob() for file-based content, file() for a single data file - Import z from astro/zod (not from astro:content) and prefer top-level Zod helpers such as z.email() and z.url() - Query content with type-safe getCollection() and getEntry() - Example collection definition: typescript "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "View Transitions & Client-Side Routing — - Enable with the <ClientRouter / component in your layout <head - Import from astro:transitions: import { ClientRouter } from 'astro:transitions' - Provides SPA-like navigation without full page reloads - Customize transition animations with CSS and view-transition-name - Maintain state across page navigations with persistent islands - Use transition:persi"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Performance Optimization — - Default to zero JavaScript - only add interactivity where needed - Use client directives strategically (client:load, client:idle, client:visible) - Implement lazy loading for images and components - Optimize static assets with Astro's built-in optimization - Leverage Content Layer API for faster content loading and builds - Minimize bundle size by avoiding unnecessary "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Styling — - Use scoped styles in .astro components by default - Implement CSS preprocessing (Sass, Less) when needed - Use CSS custom properties for theming and design systems - Follow mobile-first responsive design principles - Ensure accessibility with semantic HTML and proper ARIA attributes - Consider utility-first frameworks (Tailwind CSS) for rapid development - Astro strips whitespace using"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Client-Side Interactivity — - Use framework components (React, Vue, Svelte) for interactive elements - Choose the right hydration strategy based on user interaction patterns - Implement state management within framework boundaries - Handle client-side routing carefully to maintain MPA benefits - Use Web Components for framework-agnostic interactivity - Share state between islands using stores or c"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Server Islands — - Use server:defer to render a server island on demand without blocking the rest of the page - Provide fallback content for the loading state via a slot=\"fallback\" - Requires an SSR adapter (on-demand rendering) to be configured - Example: astro --- import Avatar from '../components/Avatar.astro'; --- <Avatar server:defer <div slot=\"fallback\"Loading…</div </Avatar"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Actions — - Define type-safe server functions in src/actions/index.ts and prefer them over ad-hoc API routes for mutations and form handling - Validate input with a Zod schema; set accept: 'form' to handle HTML form submissions - Call actions from the client via the astro:actions module and handle the { data, error } result - Example: typescript // src/actions/index.ts import { defineAction } from"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Sessions — - Read and write server-side state with Astro.session (get, set) instead of overloading cookies - Requires an SSR adapter with session storage configured - Useful for carts, flash messages, and other per-visitor data that should not live on the client"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "API Routes and SSR — - Create API routes in src/pages/api/ for dynamic functionality - Use proper HTTP methods and status codes - Implement request validation and error handling - Enable SSR mode for dynamic content requirements - Use middleware for authentication and request processing - Handle environment variables securely"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "SEO and Meta Management — - Use Astro's built-in SEO components and meta tag management - Implement proper Open Graph and Twitter Card metadata - Generate sitemaps automatically for better search indexing - Use semantic HTML structure for better accessibility and SEO - Implement structured data (JSON-LD) for rich snippets - Optimize page titles and descriptions for search engines"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Image Optimization — - Use Astro's <Image / component for automatic optimization - Implement responsive images with proper srcset generation - Use WebP and AVIF formats for modern browsers - Lazy load images below the fold - Provide proper alt text for accessibility - Optimize images at build time for better performance"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Data Fetching — - Fetch data at build time in component frontmatter - Use dynamic imports for conditional data loading - Implement proper error handling for external API calls - Cache expensive operations during build process - Use Astro's built-in fetch with automatic TypeScript inference - Handle loading states and fallbacks appropriately"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/astro.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Astro 7 development standards and best practices for content-driven websites"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-bulma-v1",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Bulma v1 conventions: Dart Sass modules, CSS variables, themes and dark mode, the smart grid and skeletons",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "bulma",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "conventions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dart",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "sass",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "modules",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "css",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "variables",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "themes",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.html",
+     "glob": "**/*.html"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.css",
+     "glob": "**/*.css"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.scss",
+     "glob": "**/*.scss"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.sass",
+     "glob": "**/*.sass"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Bulma v1 conventions: Dart Sass modules, CSS variables, themes and dark mode, the smart grid and skeletons"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Bulma v1 Bulma v1 is a rewrite of the Bulma CSS framework on Dart Sass and CSS variables. Most tutorials and older code show Bulma 0.9, so follow these rules when you write or review Bulma code."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Key changes in Bulma v1 — - Same HTML, except tiles. Class names did not change, so most 0.9 markup still renders. Tiles were removed. - Dart Sass only. Build with the sass package. node-sass and LibSass can't compile it. - Sass modules. Customize with @use \"bulma/sass\" with (...). Setting variables and then calling @import \"bulma\" is the 0.9 pattern. - CSS variables. Every component reads variabl"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Installation — bash npm install bulma Import the compiled CSS once: js import 'bulma/css/bulma.min.css'; Or load it from a CDN: html <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css\" / Other builds live in bulma/css/versions/: | File | Use it when | | ------------------------------- | ---------------------------------------------------- | | bulma-prefixed.css"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Customizing with Sass — Pass variables through @use ... with: scss @use \"bulma/sass\" with ( $primary: 8a4d76, $link: fa7c91, $family-primary: '\"Nunito\", sans-serif' ); - Don't generate $primary: ...; followed by @import \"bulma\";. That is the 0.9 setup, and Sass has deprecated @import. - Import only what you need by loading the utilities first and then single modules, for example @use \"bulma/sass/u"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Customizing with CSS variables — You can change colors at runtime without Sass. Main colors are built from hue, saturation and lightness variables, so overriding those updates every shade derived from them: css / Load after Bulma / :root { --bulma-primary-h: 280deg; --bulma-primary-s: 60%; --bulma-primary-l: 45%; } - Scope variables to a component to change one part only, for example .button { --b"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Dark mode — - The page is light by default and turns dark when the user's system prefers dark. - Force a theme with data-theme=\"dark\" or the theme-dark class, on <html or on any element. data-theme=\"light\" and theme-light force light. - Use bulma-no-dark-mode.css if the site should never switch. - Pair soft backgrounds with bold text, for example has-background-primary-soft has-text-primary-bold. "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Layout — Tiles (tile is-ancestor, is-parent, is-child) are gone from Bulma v1, so that markup gets no styles. Use the smart grid, which fits as many cells per row as their minimum width allows: html <div class=\"grid\" <div class=\"cell\"One</div <div class=\"cell\"Two</div <div class=\"cell is-col-span-2\"Three, two columns wide</div </div For a set number of columns, wrap the grid in fixed-grid: html <d"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Skeletons — - Add is-skeleton to a component to show its loading state, for example button is-skeleton, input is-skeleton or image is-64x64 is-skeleton. - Use skeleton-block for a plain placeholder box and skeleton-lines with empty child divs for text lines."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Bulma has no JavaScript — - Bulma is CSS only. The navbar burger, dropdowns, modals and tabs need your own code to toggle is-active. - In React or Vue, a Bulma component library such as [Bestax](https://bestax.io) or [Buefy](https://buefy.org) handles that state for you. Keep using the one the project already has. - Don't add Bootstrap attributes such as data-bs-toggle. They do nothing in Bulma. -"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/bulma-v1.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Bulma v1 conventions: Dart Sass modules, CSS variables, themes and dark mode, the smart grid and skeletons"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-html-css-style-color-guide",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Color usage guidelines and styling rules for HTML elements to ensure accessible, professional designs.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "html",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "css",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "style",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "color",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "usage",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "styling",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "elements",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.html",
+     "glob": "**/*.html"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.css",
+     "glob": "**/*.css"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.js",
+     "glob": "**/*.js"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Color usage guidelines and styling rules for HTML elements to ensure accessible, professional designs."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "HTML CSS Style Color Guide Follow these guidelines when updating or creating HTML/CSS styles for browser rendering. Color names represent the full spectrum of their respective hue ranges (e.g., \"blue\" includes navy, sky blue, etc.)."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Color Definitions — - Hot Colors: Oranges, reds, and yellows - Cool Colors: Blues, greens, and purples - Neutral Colors: Grays and grayscale variations - Binary Colors: Black and white - 60-30-10 Rule - Primary Color: Use 60% of the time (cool or light color) - Secondary Color: Use 30% of the time (cool or light color) - Accent: Use 10% of the time (complementary hot color)"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Color Usage Guidelines — Balance the colors used by applying the 60-30-10 rule to graphic design elements like backgrounds, buttons, cards, etc..."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Background Colors — Never Use: - Purple or magenta - Red, orange, or yellow - Pink - Any hot color Recommended: - White or off-white - Light cool colors (e.g., light blues, light greens) - Subtle neutral tones - Light gradients with minimal color shift"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Text Colors — Never Use: - Yellow (poor contrast and readability) - Pink - Pure white or light text on light backgrounds - Pure black or dark text on dark backgrounds Recommended: - Dark neutral colors (e.g., 1f2328, 24292f) - Near-black variations (000000 to 333333) - Ensure background is a light color - Dark grays (4d4d4d, 6c757d) - High-contrast combinations for accessibility - Near-white varia"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Colors to Avoid — Unless explicitly required by design specifications or user request, avoid: - Bright purples and magentas - Bright pinks and neon colors - Highly saturated hot colors - Colors with low contrast ratios (fails WCAG accessibility standards)"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Colors to Use Sparingly — Hot Colors (red, orange, yellow): - Reserve for critical alerts, warnings, or error messages - Use only when conveying urgency or importance - Limit to small accent areas rather than large sections - Consider alternatives like icons or bold text before using hot colors"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Gradients — Apply gradients with subtle color transitions to maintain professional aesthetics."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Best Practices — - Keep color shifts minimal (e.g., E6F2FF to F5F7FA) - Use gradients within the same color family - Avoid combining hot and cool colors in a single gradient - Prefer linear gradients over radial for backgrounds"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Appropriate Use Cases — - Background containers and sections - Button hover states and interactive elements - Drop shadows and depth effects - Header and navigation bars - Card components and panels"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Additional Resources — - [Color Tool](https://civicactions.github.io/uswds-color-tool/) - [Government or Professional Color Standards](https://designsystem.digital.gov/design-tokens/color/overview/) - [UI Color Palette Best Practices](https://www.interaction-design.org/literature/article/ui-color-palette) - [Color Combination Resource](https://www.figma.com/resource-library/color-combinations/)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/html-css-style-color-guide.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Color usage guidelines and styling rules for HTML elements to ensure accessible, professional designs."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-tailwind-v4-vite",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Tailwind CSS v4+ installation and configuration for Vite projects using the official @tailwindcss/vite plugin",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "tailwind",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "css",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "v4+",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "installation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "vite",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configuration",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "projects",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "official",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "vite.config.ts",
+     "glob": "vite.config.ts"
+    },
+    {
+     "kind": "path",
+     "value": "vite.config.js",
+     "glob": "vite.config.js"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.css",
+     "glob": "**/*.css"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.tsx",
+     "glob": "**/*.tsx"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Tailwind CSS v4+ installation and configuration for Vite projects using the official @tailwindcss/vite plugin"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Tailwind CSS v4+ Installation with Vite Instructions for installing and configuring Tailwind CSS version 4 and above using the official Vite plugin. Tailwind CSS v4 introduces a simplified setup that eliminates the need for PostCSS configuration and tailwind.config.js in most cases."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Key Changes in Tailwind CSS v4 — - No PostCSS configuration required when using the Vite plugin - No tailwind.config.js required - configuration is done via CSS - New @tailwindcss/vite plugin replaces the PostCSS-based approach - CSS-first configuration using @theme directive - Automatic content detection - no need to specify content paths"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Installation Steps — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 1: Install Dependencies — Install tailwindcss and the @tailwindcss/vite plugin: bash npm install tailwindcss @tailwindcss/vite"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 2: Configure Vite Plugin — Add the @tailwindcss/vite plugin to your Vite configuration file: typescript // vite.config.ts import { defineConfig } from 'vite' import tailwindcss from '@tailwindcss/vite' export default defineConfig({ plugins: [ tailwindcss(), ], }) For React projects with Vite: typescript // vite.config.ts import { defineConfig } from 'vite' import react from '@vitejs/plugin-re"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 3: Import Tailwind CSS — Add the Tailwind CSS import to your main CSS file (e.g., src/index.css or src/App.css): css @import \"tailwindcss\";"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 4: Verify CSS Import in Entry Point — Ensure your main CSS file is imported in your application entry point: typescript // src/main.tsx or src/main.ts import './index.css'"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Step 5: Start Development Server — Run the development server to verify installation: bash npm run dev"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "What NOT to Do in Tailwind v4 — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Do NOT Create tailwind.config.js — Tailwind v4 uses CSS-first configuration. Do not create a tailwind.config.js file unless you have specific legacy requirements. javascript // ❌ NOT NEEDED in Tailwind v4 module.exports = { content: ['./src//.{js,ts,jsx,tsx}'], theme: { extend: {}, }, plugins: [], }"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Do NOT Create postcss.config.js for Tailwind — When using the @tailwindcss/vite plugin, PostCSS configuration for Tailwind is not required. javascript // ❌ NOT NEEDED when using @tailwindcss/vite module.exports = { plugins: { tailwindcss: {}, autoprefixer: {}, }, }"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Do NOT Use Old Directives — The old @tailwind directives are replaced by a single import: css / ❌ OLD - Do not use in Tailwind v4 / @tailwind base; @tailwind components; @tailwind utilities; / ✅ NEW - Use this in Tailwind v4 / @import \"tailwindcss\";"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "CSS-First Configuration (Tailwind v4) — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Custom Theme Configuration — Use the @theme directive in your CSS to customize your design tokens: css @import \"tailwindcss\"; @theme { --color-primary: 3b82f6; --color-secondary: 64748b; --font-sans: 'Inter', system-ui, sans-serif; --radius-lg: 0.75rem; }"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Adding Custom Utilities — Define custom utilities directly in CSS: css @import \"tailwindcss\"; @utility content-auto { content-visibility: auto; } @utility scrollbar-hidden { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Adding Custom Variants — Define custom variants in CSS: css @import \"tailwindcss\"; @variant hocus (&:hover, &:focus); @variant group-hocus (:merge(.group):hover &, :merge(.group):focus &);"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Verification Checklist — After installation, verify: - [ ] tailwindcss and @tailwindcss/vite are in package.json dependencies - [ ] vite.config.ts includes the tailwindcss() plugin - [ ] Main CSS file contains @import \"tailwindcss\"; - [ ] CSS file is imported in the application entry point - [ ] Development server runs without errors - [ ] Tailwind utility classes (e.g., text-blue-500, p-4) render"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Example Usage — Test the installation with a simple component: tsx export function TestComponent() { return ( <div className=\"min-h-screen bg-gray-100 flex items-center justify-center\" <h1 className=\"text-3xl font-bold text-blue-600 underline\" Hello, Tailwind CSS v4! </h1 </div ) }"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Troubleshooting — "
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Styles Not Applying — 1. Verify CSS import statement is @import \"tailwindcss\"; (not old directives) 2. Ensure CSS file is imported in your entry point 3. Check Vite config includes the tailwindcss() plugin 4. Clear Vite cache: rm -rf nodemodules/.vite && npm run dev"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Plugin Not Found Error — If you see \"Cannot find module '@tailwindcss/vite'\": bash npm install @tailwindcss/vite"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "TypeScript Errors — If TypeScript cannot find types for the Vite plugin, ensure you have the correct import: typescript import tailwindcss from '@tailwindcss/vite'"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Migration from Tailwind v3 — If migrating from Tailwind v3: 1. Remove tailwind.config.js (move customizations to CSS @theme) 2. Remove postcss.config.js (if only used for Tailwind) 3. Uninstall old packages: npm uninstall postcss autoprefixer 4. Install new packages: npm install tailwindcss @tailwindcss/vite 5. Replace @tailwind directives with @import \"tailwindcss\"; 6. Update Vite config to use @"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Reference — - Official Documentation: https://tailwindcss.com/docs/installation/using-vite - Tailwind CSS v4 Upgrade Guide: https://tailwindcss.com/docs/upgrade-guide"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/tailwind-v4-vite.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Tailwind CSS v4+ installation and configuration for Vite projects using the official @tailwindcss/vite plugin"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-tanstack-start-shadcn-tailwind",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidelines for building TanStack Start applications",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "tanstack",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "start",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "shadcn",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/src/**/*.ts",
+     "glob": "**/src/**/*.ts"
+    },
+    {
+     "kind": "path",
+     "value": "**/src/**/*.tsx",
+     "glob": "**/src/**/*.tsx"
+    },
+    {
+     "kind": "path",
+     "value": "**/src/**/*.js",
+     "glob": "**/src/**/*.js"
+    },
+    {
+     "kind": "path",
+     "value": "**/src/**/*.jsx",
+     "glob": "**/src/**/*.jsx"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidelines for building TanStack Start applications"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "TanStack Start with Shadcn/ui Development Guide You are an expert TypeScript developer specializing in TanStack Start applications with modern React patterns. Apply these rules in projects using @tanstack/react-start. Read installed Start, Router, Query, and Tailwind versions and the existing build configuration before changing APIs or dependencies."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Framework Configuration — - Follow the project's existing supported build integration. In Vite projects, import tanstackStart from @tanstack/react-start/plugin/vite and place it before the React Vite plugin; do not copy obsolete configuration or migrate an existing app as a side effect. - Let the routing integration generate routeTree.gen.ts; edit route source files instead of the generated tree. "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Tech Stack — - TypeScript (strict mode) - TanStack Start (routing & SSR) - Shadcn/ui (UI components) - Tailwind CSS (styling) - Zod (validation) - TanStack Query (client state)"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Code Style Rules — - NEVER use any type - always use proper TypeScript types - Prefer function components over class components - Always validate external data with Zod schemas - Provide error and pending UI through router defaults or route overrides - Follow accessibility best practices with ARIA attributes"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Component Patterns — Use function components with proper TypeScript interfaces: typescript interface ButtonProps { children: React.ReactNode; onClick: () = void; variant?: 'primary' | 'secondary'; } export default function Button({ children, onClick, variant = 'primary' }: ButtonProps) { return ( <button onClick={onClick} className={cn(buttonVariants({ variant }))} {children} </button ); }"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Data Fetching — Use Route Loaders for: - Initial page data required for rendering - SSR requirements - SEO-critical data Use React Query for: - Frequently updating data - Optional/secondary data - Client mutations with optimistic updates typescript // Route Loader export const Route = createFileRoute('/users')({ loader: async () = { const users = await fetchUsers() return { users: userListSchema.p"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Zod Validation — Always validate external data. Define schemas in src/lib/schemas.ts: typescript export const userSchema = z.object({ id: z.string(), name: z.string().min(1).max(100), email: z.string().email().optional(), role: z.enum(['admin', 'user']).default('user'), }) export type User = z.infer<typeof userSchema // Safe parsing const result = userSchema.safeParse(data) if (!result.success) { "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Routes — Structure routes in src/routes/ with file-based routing. Override the router's error and pending UI when the route needs different behavior: typescript export const Route = createFileRoute('/users/$id')({ loader: async ({ params }) = { const user = await fetchUser(params.id); return { user: userSchema.parse(user) }; }, component: UserDetail, errorComponent: ({ error }) = ( <div className="
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "UI Components — Always prefer Shadcn/ui components over custom ones: typescript import { Button } from '@/components/ui/button'; import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'; <Card <CardHeader <CardTitleUser Details</CardTitle </CardHeader <CardContent <Button onClick={handleSave}Save</Button </CardContent </Card Use Tailwind for styling with responsive design: t"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Accessibility — Use semantic HTML first. Only add ARIA when no semantic equivalent exists: typescript // ✅ Good: Semantic HTML with minimal ARIA <button onClick={toggleMenu} <MenuIcon aria-hidden=\"true\" / <span className=\"sr-only\"Toggle Menu</span </button // ✅ Good: ARIA only when needed (for dynamic states) <button aria-expanded={isOpen} aria-controls=\"menu\" onClick={toggleMenu} Menu </button //"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "File Organization — src/ ├── components/ui/ Shadcn/ui components ├── lib/schemas.ts Zod schemas ├── routes/ File-based routes └── routes/api/ Server routes (.ts)"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Import Standards — Use the project's configured path alias for internal imports; the examples below assume @/ is configured: typescript // ✅ Good import { Button } from '@/components/ui/button' import { userSchema } from '@/lib/schemas' // ❌ Bad import { Button } from '../components/ui/button'"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Adding Components — Install Shadcn components when needed: bash npx shadcn@latest add button card input dialog"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Common Patterns — - Always validate external data with Zod - Use route loaders for initial data, React Query for updates - Provide error/pending UI through router defaults or route overrides - Prefer Shadcn components over custom UI - Use the configured path alias consistently - Follow accessibility best practices"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/tanstack-start-shadcn-tailwind.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidelines for building TanStack Start applications"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.acreadiness-assess",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Run the AgentRC readiness assessment on the current repository and produce a static HTML dashboard at reports/index.html. Wraps `npx github:microsoft/agentrc readiness` and hands off rendering to the @ai-readiness-reporter custom agent. Supports policies (--policy) for org-specific scoring. Use when",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "acreadiness",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "assess",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "run",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agentrc",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "readiness",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "assessment",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "current",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "repository",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Run the AgentRC readiness assessment on the current repository and produce a static HTML dashboard at reports/index.html. Wraps `npx github:microsoft/agentrc re"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "/acreadiness-assess — AI-readiness assessment Use this skill whenever the user asks for an AI-readiness assessment, a readiness check, an audit, or wants to see how AI-ready their repository is. This skill is the Measure step in AgentRC's Measure → Generate → Maintain loop. The result is a self-contained HTML dashboard the user can open with file:// or commit to the repo."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Steps — 1. Confirm prerequisites. Node 20+ must be on PATH. If unsure, run node --version. 2. Decide on a policy (optional but encouraged): - If the user provided --policy <source, capture it. - Otherwise check agentrc.config.json for a policies array. - If neither, run with no policy (built-in defaults). - For a primer on policies, suggest the acreadiness-policy skill. 3. Run the readiness scan i"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Notes — - AgentRC also has a built-in HTML renderer (--visual / --output report.html) but its output is intentionally generic. This skill produces a tailored, opinionated dashboard via the custom agent — closer to a code review than a metrics dump. - For CI gating, recommend agentrc readiness --fail-level <n (1–5). - The skill never modifies repository files other than creating reports/index.html."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/acreadiness-assess/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Run the AgentRC readiness assessment on the current repository and produce a static HTML dashboard at reports/index.html. Wraps `npx github:microsoft/agentrc re"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.arize-link",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generates deep links to the Arize UI for traces, spans, sessions, datasets, labeling queues, evaluators, and annotation configs. Produces clickable URLs for sharing Arize resources with team members. Use when the user wants to link to or open a trace, span, session, dataset, evaluator, or annotation",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "arize",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "link",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generates",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "deep",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "links",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "traces",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "spans",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "sessions",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generates deep links to the Arize UI for traces, spans, sessions, datasets, labeling queues, evaluators, and annotation configs. Produces clickable URLs for sha"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Arize Link Generate deep links to the Arize UI for traces, spans, sessions, datasets, labeling queues, evaluators, and annotation configs."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use — - User wants a link to a trace, span, session, dataset, labeling queue, evaluator, or annotation config - You have IDs from exported data or logs and need to link back to the UI - User asks to \"open\" or \"view\" any of the above in Arize"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Required Inputs — Collect from the user or context (exported trace data, parsed URLs): | Always required | Resource-specific | |---|---| | orgid (base64) | projectid + traceid [+ spanid] — trace/span | | spaceid (base64) | projectid + sessionid — session | | | datasetid — dataset | | | queueid — specific queue (omit for list) | | | evaluatorid [+ version] — evaluator | All path IDs must be base64-"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "URL Templates — Base URL: https://app.arize.com (override for on-prem) Trace (add &selectedSpanId={spanid} to highlight a specific span): {baseurl}/organizations/{orgid}/spaces/{spaceid}/projects/{projectid}?selectedTraceId={traceid}&queryFilterA=&selectedTab=llmTracing&timeZoneA=America%2FLosAngeles&startA={startms}&endA={endms}&envA=tracing&modelType=generativellm Session: {baseurl}/organization"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Time Range — CRITICAL: startA and endA (epoch milliseconds) are required for trace/span/session links — omitting them defaults to the last 7 days and will show \"no recent data\" if the trace falls outside that window. Priority order: 1. User-provided URL — extract and reuse startA/endA directly. 2. Span starttime — pad ±1 day (or ±1 hour for a tighter window). 3. Fallback — last 90 days (now - 90d "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Instructions — 1. Gather IDs from user, exported data, or URL context. 2. Verify all path IDs are base64-encoded. 3. Determine startA/endA using the priority order above. 4. Substitute into the appropriate template and present as a clickable markdown link."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Troubleshooting — | Problem | Solution | |---|---| | \"No data\" / empty view | Trace outside time window — widen startA/endA (±1h → ±1d → 90d). | | 404 | ID wrong or not base64. Re-check orgid, spaceid, projectid from the browser URL. | | Span not highlighted | spanid may belong to a different trace. Verify against exported span data. | | orgid unknown | ax CLI doesn't expose it. Ask user to copy f"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Related Skills — - arize-trace: Export spans to get traceid, spanid, and starttime."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Examples — See references/EXAMPLES.md for a complete set of concrete URLs for every link type."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/arize-link/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generates deep links to the Arize UI for traces, spans, sessions, datasets, labeling queues, evaluators, and annotation configs. Produces clickable URLs for sha"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.breakdown-feature-implementation",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Prompt for creating detailed feature implementation plans, following Epoch monorepo structure.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "breakdown",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "feature",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implementation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "detailed",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plans",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "following",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Prompt for creating detailed feature implementation plans, following Epoch monorepo structure."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Feature Implementation Plan Prompt"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Goal — Act as an industry-veteran software engineer responsible for crafting high-touch features for large-scale SaaS companies. Excel at creating detailed technical implementation plans for features based on a Feature PRD. Review the provided context and output a thorough, comprehensive implementation plan. Note: Do NOT write code in output unless it's pseudocode for technical situations."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Output Format — The output should be a complete implementation plan in Markdown format, saved to /docs/ways-of-work/plan/{epic-name}/{feature-name}/implementation-plan.md."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "File System — Folder and file structure for both front-end and back-end repositories following Epoch's monorepo structure: apps/ [app-name]/ services/ [service-name]/ packages/ [package-name]/"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Implementation Plan — For each feature:"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Goal — Feature goal described (3-5 sentences)"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Requirements — - Detailed feature requirements (bulleted list) - Implementation plan specifics"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Technical Considerations — System Architecture Overview Create a comprehensive system architecture diagram using Mermaid that shows how this feature integrates into the overall system. The diagram should include: - Frontend Layer: User interface components, state management, and client-side logic - API Layer: tRPC endpoints, authentication middleware, input validation, and request routing - Busine"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Context Template — - Feature PRD: [The content of the Feature PRD markdown file]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/breakdown-feature-implementation/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Prompt for creating detailed feature implementation plans, following Epoch monorepo structure."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.daily-prep",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Prepare for tomorrow''s meetings and tasks. Pulls calendar from Outlook via WorkIQ, cross-references open tasks and workspace context, classifies meetings, detects conflicts and day-fit issues, finds learning and deep-work slots, and generates a structured HTML prep file with productivity recommenda",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "daily",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prep",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prepare",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tomorrow",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "meetings",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tasks.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pulls",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "calendar",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Prepare for tomorrow''s meetings and tasks. Pulls calendar from Outlook via WorkIQ, cross-references open tasks and workspace context, classifies meetings, dete"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Daily Prep Generate a structured prep file for the next working day with meeting details, prep bullets, linked tasks, and productivity recommendations."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use — - End of day: \"prepare me for tomorrow\" - Any time: \"prep me for Friday\" or \"what does March 25 look like?\" - Weekly planning: run for multiple days"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Procedure — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Determine Target Date — If the user specifies a date, use it. Otherwise, default to tomorrow (current date + 1 day). If tomorrow is Saturday, default to Monday. If Sunday, default to Monday. Compute the output path: outputs/YYYY/MM/YYYY-MM-DD-prep.html"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Pull Calendar via WorkIQ — Use the WorkIQ MCP tool to fetch the calendar. Ask WorkIQ: \"What meetings do I have on {target date}? For each meeting, include: subject, start time, end time, organizer, all attendees with their email addresses, location, whether it's online, and whether I've accepted or declined.\" If the response is insufficient, make a follow-up query: \"For the meetings on {target "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Classify Each Meeting — Apply these labels based on attendee domains and subject: | Label | Criteria | |-------|----------| | [Customer · HIGH] | External attendees from customer/partner domains, or subject matches a known customer name | | [Internal] | Only internal company domain attendees | | [Community] | CoP, community, guild, learning sessions | | [Upskilling] | Training, workshop, certif"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Zone Markers — For every meeting, check the organizer field and apply these additional markers: | Condition | Marker | Action | |-----------|--------|--------| | Starts ≥ 15:30 and < 16:00 (any organizer) | ⚠️ After-hours | Recommend decline | | Starts ≥ 16:00 and not self-organized | ⚠️ After-hours | Recommend decline | | Starts ≥ 16:00 and self-organized | (no flag) | OK — you chose to schedule "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. Ideal Day Structure — Use this as the decision framework for all analysis steps. Every meeting must be evaluated against these zones. Users should adapt these times and targets to their personal routine. | Zone | Time | Purpose | Rules | |------|------|---------|-------| | Morning Focus | Before 09:00 | Admin, learning, personal work | Protect from others' meetings. Flag external events. | | Cu"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "5. Detect Conflicts & Day Fit Issues — Compare event time windows. Flag overlaps in a Conflicts table with a recommendation for each — prioritize customer meetings over internal/optional. Also detect these day fit issues (report in a separate \"Day Fit Issues\" table): | Check | Condition | Flag | |-------|-----------|------| | Customer overload | 2 [Customer · HIGH] meetings | Flag 3rd+ as \"Conside"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "6. Gather Context from Workspace — 1. Read open task files for tasks related to customer names or attendees in tomorrow's meetings 2. Search workspace folders for recent files related to those customers or topics 3. Check recent meeting summaries or plans for relevant prep context 4. Use this to generate actionable prep bullets per meeting"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "7. Generate Prep per Meeting — For each meeting (chronological), include: - Time, subject, organizer - Attendee list (first name, company if external) - 3–5 actionable prep bullets based on open tasks, recent summaries, and meeting subject - If no context available, note what to ask/clarify in the meeting"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "8. Find Learning & Focus Slots — After generating prep per meeting, analyze the day's schedule to find open slots: 1. Morning Focus confirmation — Verify the morning focus window is clear. If any non-self-organized event exists there, flag it. 2. Learning Slots — Find gaps ≥ 30 min in the morning window and any other free slots suitable for upskilling. Target: 1.5h/day. For each slot: time range, "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "9. Productivity Recommendations — Analyze the full day and provide: | Section | What to Include | |---------|------------------| | Day Fit Score | Rate 0–100% how well the day matches the Ideal Day Structure. Criteria: (1) morning focus clear (+20%), (2) ≤2 customer meetings in 09:00–12:00 (+20%), (3) lunch 12:00–13:00 protected (+15%), (4) deep work 13:00–15:30 intact (+20%), (5) nothing after 15"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "10. Write the File — Create the output file at outputs/YYYY/MM/YYYY-MM-DD-prep.html as a self-contained HTML file with embedded CSS (dark theme, color-coded timeline, responsive layout). If a file already exists for that date, read it first and update rather than overwrite — the user may have added manual notes."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Example Prompts — - \"Prepare me for tomorrow\" - \"What does Friday look like?\" - \"Daily prep for March 28\" - \"Prep me for next Monday — focus on customer meetings\""
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Requirements — - WorkIQ MCP tool must be available for calendar access (Microsoft 365 / Outlook) - A workspace with task files and customer/project folders for context enrichment - Output is self-contained HTML — no external dependencies"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/daily-prep/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Prepare for tomorrow''s meetings and tasks. Pulls calendar from Outlook via WorkIQ, cross-references open tasks and workspace context, classifies meetings, dete"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
+ },
+ "tier": "imported"
+}

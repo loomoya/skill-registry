@@ -1,0 +1,484 @@
+{
+ "id": "copilot.rust",
+ "name": "GitHub Copilot instructions and skills · rust",
+ "version": "0.1.0",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket rust: 2 skills.",
+ "source": "https://github.com/github/awesome-copilot",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "rust",
+   "cargo",
+   "tokio"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-rust-mcp-server",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Best practices for building Model Context Protocol servers in Rust using the official rmcp SDK with async/await patterns",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "rust",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "protocol",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.rs",
+     "glob": "**/*.rs"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Best practices for building Model Context Protocol servers in Rust using the official rmcp SDK with async/await patterns"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Rust MCP Server Development Best Practices This guide provides best practices for building Model Context Protocol (MCP) servers using the official Rust SDK (rmcp)."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Installation and Setup — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Add Dependencies — Add the rmcp crate to your Cargo.toml: toml [dependencies] rmcp = { version = \"0.8.1\", features = [\"server\"] } tokio = { version = \"1\", features = [\"full\"] } serde = { version = \"1.0\", features = [\"derive\"] } serdejson = \"1.0\" anyhow = \"1.0\" tracing = \"0.1\" tracing-subscriber = \"0.3\" For macros support: toml [dependencies] rmcp-macros = \"0.8\" schemars = { version = \"0.8\", featur"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Project Structure — Organize your Rust MCP server project: my-mcp-server/ ├── Cargo.toml ├── src/ │ ├── main.rs Server entry point │ ├── handler.rs ServerHandler implementation │ ├── tools/ │ │ ├── mod.rs │ │ ├── calculator.rs │ │ └── greeter.rs │ ├── prompts/ │ │ ├── mod.rs │ │ └── codereview.rs │ └── resources/ │ ├── mod.rs │ └── data.rs └── tests/ └── integrationtests.rs"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Server Implementation — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Basic Server Setup — Create a server with stdio transport: rust use rmcp::{ protocol::ServerCapabilities, server::{Server, ServerHandler}, transport::StdioTransport, }; use tokio::signal; [tokio::main] async fn main() - anyhow::Result<() { tracingsubscriber::fmt::init(); let handler = MyServerHandler::new(); let transport = StdioTransport::new(); let server = Server::builder() .withhandler(handler"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "ServerHandler Implementation — Implement the ServerHandler trait: rust use rmcp::{ model::, protocol::, server::{RequestContext, ServerHandler, RoleServer}, ErrorData, }; pub struct MyServerHandler { toolrouter: ToolRouter, } impl MyServerHandler { pub fn new() - Self { Self { toolrouter: Self::createtoolrouter(), } } fn createtoolrouter() - ToolRouter { // Initialize and return tool router ToolRo"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Tool Development — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Using Macros for Tools — Use the [tool] macro for declarative tool definitions: rust use rmcp::tool; use rmcp::model::Parameters; use serde::{Deserialize, Serialize}; use schemars::JsonSchema; [derive(Debug, Deserialize, JsonSchema)] pub struct CalculateParams { pub a: f64, pub b: f64, pub operation: String, } /// Performs mathematical calculations [tool( name = \"calculate\", description = \"Perform"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Tool Router with Macros — Use [toolrouter] and [toolhandler] macros: rust use rmcp::{toolrouter, toolhandler}; pub struct ToolsHandler { toolrouter: ToolRouter, } [toolrouter] impl ToolsHandler { [tool] async fn greet(params: Parameters<GreetParams) - String { format!(\"Hello, {}!\", params.inner().name) } [tool(annotations(destructivehint = true))] async fn resetcounter() - String { \"Counter reset\""
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Tool Annotations — Use annotations to provide hints about tool behavior: rust [tool( name = \"deletefile\", annotations( destructivehint = true, readonlyhint = false, idempotenthint = false ) )] pub async fn deletefile(params: Parameters<DeleteParams) - Result<(), String { // Delete file logic } [tool( name = \"searchdata\", annotations( readonlyhint = true, idempotenthint = true, openworldhint = true"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Returning Rich Content — Return structured content from tools: rust use rmcp::model::{ToolResponseContent, TextContent, ImageContent}; [tool] async fn analyzecode(params: Parameters<CodeParams) - ToolResponseContent { ToolResponseContent::from(vec![ TextContent::text(format!(\"Analysis of {}:\", params.inner().filename)), TextContent::text(\"No issues found.\"), ]) }"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Prompt Implementation — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Prompt Handler — Implement prompt handlers: rust use rmcp::model::{Prompt, PromptArgument, PromptMessage, GetPromptResult}; async fn listprompts( &self, request: Option<PaginatedRequestParam, context: RequestContext<RoleServer, ) - Result<ListPromptsResult, ErrorData { let prompts = vec![ Prompt { name: \"code-review\".tostring(), description: Some(\"Review code for best practices\".tostring()), argum"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Resource Implementation — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Resource Handlers — Implement resource handlers: rust use rmcp::model::{Resource, ResourceContents, ReadResourceResult}; async fn listresources( &self, request: Option<PaginatedRequestParam, context: RequestContext<RoleServer, ) - Result<ListResourcesResult, ErrorData { let resources = vec![ Resource { uri: \"file:///data/config.json\".tostring(), name: \"Configuration\".tostring(), description: Some("
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Transport Options — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Stdio Transport — Standard input/output transport for CLI integration: rust use rmcp::transport::StdioTransport; let transport = StdioTransport::new(); let server = Server::builder() .withhandler(handler) .build(transport)?;"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "SSE (Server-Sent Events) Transport — HTTP-based SSE transport: rust use rmcp::transport::SseServerTransport; use std::net::SocketAddr; let addr: SocketAddr = \"127.0.0.1:8000\".parse()?; let transport = SseServerTransport::new(addr); let server = Server::builder() .withhandler(handler) .build(transport)?; server.run(signal::ctrlc()).await?;"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Streamable HTTP Transport — HTTP streaming transport with Axum: rust use rmcp::transport::StreamableHttpTransport; use axum::{Router, routing::post}; let transport = StreamableHttpTransport::new(); let app = Router::new() .route(\"/mcp\", post(transport.handler())); let listener = tokio::net::TcpListener::bind(\"127.0.0.1:3000\").await?; axum::serve(listener, app).await?;"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Custom Transports — Implement custom transports (TCP, Unix Socket, WebSocket): rust use rmcp::transport::Transport; use tokio::net::TcpListener; // See examples/transport/ for TCP, Unix Socket, WebSocket implementations"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "ErrorData Usage — Return proper MCP errors: rust use rmcp::ErrorData; fn validateparams(value: &str) - Result<(), ErrorData { if value.isempty() { return Err(ErrorData::invalidparams(\"Value cannot be empty\")); } Ok(()) } async fn calltool( &self, request: CallToolRequestParam, context: RequestContext<RoleServer, ) - Result<CallToolResult, ErrorData { validateparams(&request.name)?; // Tool executi"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Anyhow Integration — Use anyhow for application-level errors: rust use anyhow::{Context, Result}; async fn loadconfig() - Result<Config { let content = tokio::fs::readtostring(\"config.json\") .await .context(\"Failed to read config file\")?; let config: Config = serdejson::fromstr(&content) .context(\"Failed to parse config\")?; Ok(config) }"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Testing — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Unit Tests — Write unit tests for tools and handlers: rust [cfg(test)] mod tests { use super::; [tokio::test] async fn testcalculateadd() { let params = Parameters::new(CalculateParams { a: 5.0, b: 3.0, operation: \"add\".tostring(), }); let result = calculate(params).await.unwrap(); asserteq!(result, 8.0); } [tokio::test] async fn testdividebyzero() { let params = Parameters::new(CalculateParams { "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Integration Tests — Test complete server interactions: rust [tokio::test] async fn testserverlisttools() { let handler = MyServerHandler::new(); let context = RequestContext::default(); let result = handler.listtools(None, context).await.unwrap(); assert!(!result.tools.isempty()); assert!(result.tools.iter().any(|t| t.name == \"calculate\")); }"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Progress Notifications — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Reporting Progress — Send progress notifications during long-running operations: rust use rmcp::model::ProgressNotification; [tool] async fn processlargefile( params: Parameters<ProcessParams, context: RequestContext<RoleServer, ) - Result<String, String { let total = 100; for i in 0..=total { // Do work... if i % 10 == 0 { context.notifyprogress(ProgressNotification { progress: i, total: Some(tot"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "OAuth Authentication — "
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "OAuth Integration — Implement OAuth for secure access: rust use rmcp::oauth::{OAuthConfig, OAuthProvider}; let oauthconfig = OAuthConfig { authorizationendpoint: \"https://auth.example.com/authorize\".tostring(), tokenendpoint: \"https://auth.example.com/token\".tostring(), clientid: env::var(\"CLIENTID\")?, clientsecret: env::var(\"CLIENTSECRET\")?, scopes: vec![\"read\".tostring(), \"write\".tostring()], };"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Performance Best Practices — "
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Async Operations — Use async/await for non-blocking operations: rust [tool] async fn fetchdata(params: Parameters<FetchParams) - Result<String, String { let client = reqwest::Client::new(); let response = client .get(&params.inner().url) .send() .await .maperr(|e| e.tostring())?; let text = response.text().await.maperr(|e| e.tostring())?; Ok(text) }"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "State Management — Use Arc and RwLock for shared state: rust use std::sync::Arc; use tokio::sync::RwLock; pub struct ServerState { counter: Arc<RwLock<i32, } impl ServerState { pub fn new() - Self { Self { counter: Arc::new(RwLock::new(0)), } } pub async fn increment(&self) - i32 { let mut counter = self.counter.write().await; counter += 1; counter } }"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Logging and Tracing — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Setup Tracing — Configure tracing for observability: rust use tracing::{info, warn, error, debug}; use tracingsubscriber; fn initlogging() { tracingsubscriber::fmt() .withmaxlevel(tracing::Level::DEBUG) .withtarget(false) .withthreadids(true) .init(); } [tool] async fn mytool(params: Parameters<MyParams) - String { debug!(\"Tool called with params: {:?}\", params); info!(\"Processing request\"); // To"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Deployment — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Binary Distribution — Build optimized release binaries: bash cargo build --release --target x8664-unknown-linux-gnu cargo build --release --target x8664-pc-windows-msvc cargo build --release --target x8664-apple-darwin"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Cross-Compilation — Use cross for cross-platform builds: bash cargo install cross cross build --release --target aarch64-unknown-linux-gnu"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Docker Deployment — Create a Dockerfile: dockerfile FROM rust:1.75 as builder WORKDIR /app COPY . . RUN cargo build --release FROM debian:bookworm-slim RUN apt-get update && apt-get install -y ca-certificates COPY --from=builder /app/target/release/my-mcp-server /usr/local/bin/ CMD [\"my-mcp-server\"]"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 1 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/rust-mcp-server.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Best practices for building Model Context Protocol servers in Rust using the official rmcp SDK with async/await patterns"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-rust",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Rust programming language coding conventions and best practices",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "rust",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "coding",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "conventions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "programming",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "language",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "follow",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "idiomatic",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "community",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.rs",
+     "glob": "**/*.rs"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Rust programming language coding conventions and best practices"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Rust Coding Conventions and Best Practices Follow idiomatic Rust practices and community standards when writing Rust code. These instructions are based on [The Rust Book](https://doc.rust-lang.org/book/), [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/), [RFC 430 naming conventions](https://github.com/rust-lang/rfcs/blob/master/text/0430-finalizing-naming-conventions.md), and the"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "General Instructions — - Always prioritize readability, safety, and maintainability. - Use strong typing and leverage Rust's ownership system for memory safety. - Break down complex functions into smaller, more manageable functions. - For algorithm-related code, include explanations of the approach used. - Write code with good maintainability practices, including comments on why certain design dec"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Patterns to Follow — - Use modules (mod) and public interfaces (pub) to encapsulate logic. - Handle errors properly using ?, match, or if let. - Use serde for serialization and thiserror or anyhow for custom errors. - Implement traits to abstract services or external dependencies. - Structure async code using async/await and tokio or async-std. - Prefer enums over flags and states for type safety."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Ownership, Borrowing, and Lifetimes — - Prefer borrowing (&T) over cloning unless ownership transfer is necessary. - Use &mut T when you need to modify borrowed data. - Explicitly annotate lifetimes when the compiler cannot infer them. - Use Rc<T for single-threaded reference counting and Arc<T for thread-safe reference counting. - Use RefCell<T for interior mutability in single-threaded contexts "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Patterns to Avoid — - Don't use unwrap() or expect() unless absolutely necessary—prefer proper error handling. - Avoid panics in library code—return Result instead. - Don't rely on global mutable state—use dependency injection or thread-safe containers. - Avoid deeply nested logic—refactor with functions or combinators. - Don't ignore warnings—treat them as errors during CI. - Avoid unsafe unless "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Code Style and Formatting — - Follow the Rust Style Guide and use rustfmt for automatic formatting. - Keep lines under 100 characters when possible. - Place function and struct documentation immediately before the item using ///. - Use cargo clippy to catch common mistakes and enforce best practices."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Error Handling — - Use Result<T, E for recoverable errors and panic! only for unrecoverable errors. - Prefer ? operator over unwrap() or expect() for error propagation. - Create custom error types using thiserror or implement std::error::Error. - Use Option<T for values that may or may not exist. - Provide meaningful error messages and context. - Error types should be meaningful and well-behaved ("
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "API Design Guidelines — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Common Traits Implementation — Eagerly implement common traits where appropriate: - Copy, Clone, Eq, PartialEq, Ord, PartialOrd, Hash, Debug, Display, Default - Use standard conversion traits: From, AsRef, AsMut - Collections should implement FromIterator and Extend - Note: Send and Sync are auto-implemented by the compiler when safe; avoid manual implementation unless using unsafe code"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Type Safety and Predictability — - Use newtypes to provide static distinctions - Arguments should convey meaning through types; prefer specific types over generic bool parameters - Use Option<T appropriately for truly optional values - Functions with a clear receiver should be methods - Only smart pointers should implement Deref and DerefMut"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Future Proofing — - Use sealed traits to protect against downstream implementations - Structs should have private fields - Functions should validate their arguments - All public types must implement Debug"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Testing and Documentation — - Write comprehensive unit tests using [cfg(test)] modules and [test] annotations. - Use test modules alongside the code they test (mod tests { ... }). - Write integration tests in tests/ directory with descriptive filenames. - Write clear and concise comments for each function, struct, enum, and complex logic. - Ensure functions have descriptive names and include compr"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Project Organization — - Use semantic versioning in Cargo.toml. - Include comprehensive metadata: description, license, repository, keywords, categories. - Use feature flags for optional functionality. - Organize code into modules using mod.rs or named files. - Keep main.rs or lib.rs minimal - move logic to modules."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Quality Checklist — Before publishing or reviewing Rust code, ensure:"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Core Requirements — - [ ] Naming: Follows RFC 430 naming conventions - [ ] Traits: Implements Debug, Clone, PartialEq where appropriate - [ ] Error Handling: Uses Result<T, E and provides meaningful error types - [ ] Documentation: All public items have rustdoc comments with examples - [ ] Testing: Comprehensive test coverage including edge cases"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Safety and Quality — - [ ] Safety: No unnecessary unsafe code, proper error handling - [ ] Performance: Efficient use of iterators, minimal allocations - [ ] API Design: Functions are predictable, flexible, and type-safe - [ ] Future Proofing: Private fields in structs, sealed traits where appropriate - [ ] Tooling: Code passes cargo fmt, cargo clippy, and cargo test"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/rust.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Rust programming language coding conventions and best practices"
+   },
+   "flags": [],
+   "bounded": true
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
+ },
+ "tier": "imported"
+}

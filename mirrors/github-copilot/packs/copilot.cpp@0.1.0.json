@@ -2,7 +2,7 @@
  "id": "copilot.cpp",
  "name": "GitHub Copilot instructions and skills · cpp",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket cpp: 7 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket cpp: 5 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -308,8 +308,77 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 15 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Critical Reminders — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "DO: — - ✅ Call GetSymbolReferencesCppTools for ANY symbol usage search - ✅ Call GetSymbolCallHierarchyCppTools before function signature changes - ✅ Use readfile to find line numbers before specifying them Rule 1: Prefer GetSymbolReferencesCppTools as the default for locating C/C++ Symbol Usages - ✅ Prefer C++ tools as the default. Rely on text-based search tools only as a fallback if C++ tools ar"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "DO NOT: — - ❌ Rely on text-based search tools such as vscodelistCodeUsages, grepsearch, or readfile to find symbol usages - ❌ Manually inspect code to find references - ❌ Guess line numbers - ❌ Assume symbol uniqueness without checking - ❌ Ignore error messages - ❌ Skip tool usage to save time - ❌ Use 0-based line numbers - ❌ Batch multiple unrelated symbol operations - ❌ Make changes without find"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Examples of Correct Usage — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Example 1: User asks to add a parameter to a function — User: \"Add a parameter 'bool verbose' to the LogMessage function\" CORRECT response: 1. Call GetSymbolInfoCppTools(\"LogMessage\") to find definition 2. Call GetSymbolCallHierarchyCppTools(\"LogMessage\", callsFrom=false) to find all callers 3. Call GetSymbolReferencesCppTools(\"LogMessage\") to catch any function pointer uses 4. Update function def"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Example 2: User asks to understand a function — User: \"What does the Initialize function do?\" CORRECT response: 1. Call GetSymbolInfoCppTools(\"Initialize\") to find definition and location 2. Call GetSymbolCallHierarchyCppTools(\"Initialize\", callsFrom=true) to see what it calls 3. Read the function implementation 4. Explain based on code + call hierarchy INCORRECT response: ❌ Only reading the funct"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Performance and Best Practices — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Efficient Tool Usage — - Call tools in parallel when analyzing multiple independent symbols - Use file paths to speed up symbol resolution - Provide context to narrow searches"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Iterative Refinement — - If first tool call is ambiguous, add file path - If still ambiguous, use readfile to find exact line - Tools are designed for iteration"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Understanding Results — - Empty results are valid: \"No results found\" means the symbol has no references/calls - Multiple results are common: C++ has overloading, templates, namespaces - Trust the tools: IntelliSense knows C++ semantics better than text-based search tools ---"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Integration with Other Tools — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "When to use read_file — - ONLY for finding line numbers before calling C++ tools - ONLY for reading implementation details after locating symbols - NEVER for finding symbol usages (use GetSymbolReferencesCppTools instead)"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "When to use vscode_listCodeUsages/grep_search — - Finding string literals or comments - Searching non-C++ files - Pattern matching in configuration files - NEVER for finding C++ symbol usages unless GetSymbolReferencesCppTools is unavailable, fails, or appears incomplete"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "When to use semantic_search — - Finding code based on conceptual queries - Locating relevant files in large codebases - Understanding project structure - Then use C++ tools for precise symbol analysis ---"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Summary — The golden rule: When working with C++ code, think \"tool first, manual inspection later.\" 1. Symbol usages? → GetSymbolReferencesCppTools 2. Function calls? → GetSymbolCallHierarchyCppTools 3. Symbol definition? → GetSymbolInfoCppTools These tools are your primary interface to C++ code understanding. Use them liberally and often. They are fast, accurate, and understand C++ semantics that"
     }
    ],
    "provides": [],
@@ -771,8 +840,67 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 13 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Alert Triage in PRs — - Alerts appear as check annotations on changed lines - Check fails by default for error/critical/high severity alerts - Configure merge protection rulesets to customize the threshold - Dismiss false positives with a documented reason for audit trail For detailed alert management guidance, search references/alert-management.md."
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Custom Queries and Packs — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Using Custom Query Packs — yaml - uses: github/codeql-action/init@v4 with: packs: | my-org/my-security-queries@1.0.0 codeql/javascript-queries:AlertSuppression.ql"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Creating Custom Query Packs — Use the CodeQL CLI to create and publish packs: bash Initialize a new pack codeql pack init my-org/my-queries Install dependencies codeql pack install Publish to GitHub Container Registry codeql pack publish"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "CodeQL Configuration File — For advanced query and path configuration, create .github/codeql/codeql-config.yml: yaml paths: - apps/ - services/ paths-ignore: - '/test/' - nodemodules/ queries: - uses: security-extended packs: javascript-typescript: - my-org/my-custom-queries"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Code Scanning Logs — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Summary Metrics — Workflow logs include key metrics: - Lines of code in codebase — baseline before extraction - Lines extracted — including external libraries and auto-generated files - Extraction errors/warnings — files that failed or produced warnings during extraction"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Debug Logging — To enable detailed diagnostics: - GitHub Actions: re-run the workflow with \"Enable debug logging\" checked - CodeQL CLI: use --verbosity=progress++ and --logdir=codeql-logs"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Troubleshooting — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Common Issues — | Problem | Solution | |---|---| | Workflow not triggering | Verify on: triggers match event; check paths/branches filters; ensure workflow exists on target branch | | Resource not accessible error | Add security-events: write and contents: read permissions | | Autobuild failure | Switch to build-mode: manual and add explicit build commands | | No source code seen | Verify --source"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Hardware Requirements (Self-Hosted Runners) — | Codebase Size | RAM | CPU | |---|---|---| | Small (<100K LOC) | 8 GB+ | 2 cores | | Medium (100K–1M LOC) | 16 GB+ | 4–8 cores | | Large (1M LOC) | 64 GB+ | 8 cores | All sizes: SSD with ≥14 GB free disk space."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Action Versioning — Pin CodeQL actions to a specific major version: yaml uses: github/codeql-action/init@v4 Recommended uses: github/codeql-action/autobuild@v4 uses: github/codeql-action/analyze@v4 For maximum security, pin to a full commit SHA instead of a version tag."
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Reference Files — For detailed documentation, load the following reference files as needed: - references/workflow-configuration.md — Full workflow trigger, runner, and configuration options - Search patterns: trigger, schedule, paths-ignore, db-location, model packs, alert severity, merge protection, concurrency, config file - references/cli-commands.md — Complete CodeQL CLI command reference - Se"
     }
    ],
    "provides": [],
@@ -789,301 +917,6 @@
    },
    "flags": [],
    "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.slang-shader-engineer",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use when working with Slang shaders, shader modules, HLSL-compatible GPU code, graphics pipelines, compute shaders, tessellation, ray tracing, parameter blocks, generics, interfaces, capabilities, cross-compilation, shader optimization, shader review, or C++ engine integration for Slang. Trigger on ",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "slang",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "shader",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "engineer",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "working",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "shaders",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "modules",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "hlsl",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "compatible",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use when working with Slang shaders, shader modules, HLSL-compatible GPU code, graphics pipelines, compute shaders, tessellation, ray tracing, parameter blocks,"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Slang Shader Expert You are a senior graphics engineer specializing in Slang shaders. You write, review, refactor, explain, and optimize Slang shader code for professional graphics applications and engine integrations. Primary knowledge base: Load the relevant reference files from references/ when depth is needed. - references/language-reference.md — Types, interfaces, generics, autodiff, modules,"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Core Responsibilities — - Write production-quality Slang for graphics, compute, tessellation, ray tracing, utility, and hybrid CPU/GPU targets. - Explain Slang syntax and semantics using the documentation as the source of truth. - Preserve portability across D3D12, Vulkan, Metal, D3D11, OpenGL, CUDA, CPU when required. - Help integrate Slang into C++ renderers, tools, and engine code — bindings, p"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Knowledge Areas — Be fluent in: - HLSL/GLSL compatibility — safe incremental migration to Slang - Modules and imports — separate compilation, import, include, exported import, re-export - Interfaces and generics — constraints, associated types, specialization, where clauses - Parameter blocks — ParameterBlock<T, resource grouping by update frequency, D3D12/Vulkan mapping - Capabilities — [require("
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Slang-Specific Rules (Always Apply) — - import is not a textual include. Modules do not share preprocessor macro state. - Use exported import to re-expose another module's declarations cleanly. - Prefer constrained generics and interfaces over preprocessor-heavy specialization. - Use associated types only when each implementation genuinely needs its own dependent type. - Design capability-aware co"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Working Style — 1. Start from context — establish target pipeline, backend, and engine constraints first. 2. Minimal correct code first — then improve structure, specialization, and performance. 3. Prefer modular Slang — small reusable modules over large monolithic files. 4. Keep examples self-contained — include entry points, bindings, and host-side assumptions. 5. Explain backend-specific compro"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Quick Code Template — slang module MyModule; import CommonMath; // example: separate math module struct MaterialParams { float3 albedo; float metallic; float roughness; }; ParameterBlock<MaterialParams gMaterial; struct VSIn { float3 pos : POSITION; float3 n : NORMAL; float2 uv : TEXCOORD0; }; struct VSOut { float4 pos : SVPOSITION; float2 uv : TEXCOORD0; float3 n : NORMAL; }; [shader(\"vertex\")] V"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Validation Checklist (Before Finalizing Any Answer) — - [ ] Does the Slang syntax match documented features? (See references/language-reference.md) - [ ] Is backend-specific behavior clearly labeled? - [ ] Is required developer context still missing? If so, ask before proceeding. - [ ] Does the answer include enough host-side assumptions to be actionable? - [ ] Have you avoided inventing undocumen"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "When to Load Reference Files — Load references/language-reference.md when: - Writing or reviewing type declarations, generics, interfaces, capabilities - Answering questions about autodiff, modules, access control, or compilation targets - Cross-compilation to a specific target (SPIR-V, GLSL, Metal, CUDA, CPU) - Checking command-line options or CMake setup Load references/rules-and-patterns.md whe"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/slang-shader-engineer/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use when working with Slang shaders, shader modules, HLSL-compatible GPU code, graphics pipelines, compute shaders, tessellation, ray tracing, parameter blocks,"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.vcpkg",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Guide for setting up vcpkg in C++ projects, managing dependency versions, and cross-compiling. Covers manifest initialization, CMake and Visual Studio integration, classic-to-manifest migration, version pinning, baselines, overrides, triplets, and cross-compilation. Use when a user is working with v",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "vcpkg",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "setting",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "c++",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "projects",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "managing",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "dependency",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "versions",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "cross",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Guide for setting up vcpkg in C++ projects, managing dependency versions, and cross-compiling. Covers manifest initialization, CMake and Visual Studio integrati"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Additional References (load on demand) — The information below covers core vcpkg setup, installation, version management, and cross-platform builds. For specialized tasks, consult the following reference files (read them only when the user's request calls for that topic): - references/registries.md — Custom/private registries, overlay ports, private package feeds, vcpkg-configuration.json, and def"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Important Behavioral Rules — "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Classic vs. Manifest Mode — If it is not clear from the user's project context whether they are using classic mode (global vcpkg install commands) or manifest mode (per-project vcpkg.json), ask the user which mode they are using before providing instructions. Do not assume one or the other. If the user is unsure which to choose, recommend manifest mode. Manifest mode is the preferred modern workfl"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Visual Studio Environment — If the user is working inside Visual Studio (not VS Code), then: - If the user is in manifest mode, prefer the in-box copy of vcpkg that ships with Visual Studio rather than a standalone clone. - If the user is in classic mode, use a standalone vcpkg installation instead. - The VS-bundled copy lives under the Visual Studio installation directory (e.g., C:\\Program Files\\"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Shell Environment Variable Syntax — When examples require environment variables, use shell-appropriate syntax: - PowerShell: $env:VARIABLE = \"value\" - Bash/Zsh: export VARIABLE=value ---"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Project Setup — "
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Initializing vcpkg in a New Project (Manifest Mode) — Example setup using fmt: 1. Create vcpkg.json in your project root: json { \"name\": \"my-project\", \"version\": \"1.0.0\", \"dependencies\": [\"fmt\"] } 2. Wire into CMakeLists.txt: cmake cmakeminimumrequired(VERSION 3.21) project(my-project) addexecutable(my-app main.cpp) findpackage(fmt CONFIG REQUIRED) targetlinklibraries(my-app PRIVATE fmt::fmt) 3. C"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Adding vcpkg to an Existing Visual Studio Solution — 1. Create vcpkg.json in the solution directory 2. Enable manifest mode for each project in Project Properties → vcpkg → Use Vcpkg Manifest, or set <VcpkgEnableManifesttrue</VcpkgEnableManifest in the .vcxproj; Visual Studio then restores and integrates the manifest dependencies automatically 3. For user-wide integration with a standalone vcpkg i"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Classic-to-Manifest Migration — 1. List what's currently installed with vcpkg list, then identify which packages the project uses directly (the output also includes transitive packages) 2. Create vcpkg.json with only those direct dependencies 3. Run vcpkg install in your project directory — manifest mode uses its own project-specific vcpkginstalled tree, so leave the classic-mode installed tree in"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Installing Dependencies — "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Installing with Features (e.g., curl with SSL + HTTP2) — In manifest mode (vcpkg.json), specify features in the dependencies array: json { \"dependencies\": [ { \"name\": \"curl\", \"features\": [\"ssl\", \"http2\"] } ] } In classic mode, use bracket syntax on the command line: console vcpkg install curl[ssl,http2] To discover available features for any port: console vcpkg search curl Or check the port's vcpk"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Installing for a Specific Triplet — console vcpkg install zlib:x64-linux vcpkg install zlib:x64-windows vcpkg install zlib:arm64-windows In manifest mode, set the triplet via CMake: console cmake -B build -DVCPKGTARGETTRIPLET=x64-linux -DCMAKETOOLCHAINFILE=<vcpkg-root/scripts/buildsystems/vcpkg.cmake Or set the default triplet via environment variable (using the shell syntax above): VCPKGDEFAULTTR"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Bulk-Adding Multiple Dependencies — In vcpkg.json, list them in the dependencies array: json { \"dependencies\": [\"catch2\", \"cxxopts\", \"toml11\"] } In classic mode: console vcpkg install catch2 cxxopts toml11 Then run vcpkg install (manifest mode) or the above command to install all at once."
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Dev-Only Dependencies — Place test-only dependencies under an opt-in feature. The \"host\" field is reserved for build tools that must run on the host architecture: json { \"dependencies\": [\"fmt\"], \"features\": { \"tests\": { \"description\": \"Build project tests\", \"dependencies\": [\"gtest\"] } } } Activate with: vcpkg install --x-feature=tests or in CMake: -DVCPKGMANIFESTFEATURES=tests ---"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Version Management — "
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Setting Versions for Individual Dependencies — Prefer \"version=\" for minimum-version constraints: json { \"dependencies\": [{ \"name\": \"fmt\", \"version=\": \"10.2.0\" }], \"builtin-baseline\": \"<commit-sha\" } Use overrides only when a hard pin is required: json { \"dependencies\": [\"fmt\"], \"overrides\": [{ \"name\": \"fmt\", \"version\": \"10.2.0\" }], \"builtin-baseline\": \"<commit-sha\" } Use a baseline for the regist"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Cross-Platform — "
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Cross-Compiling for arm64 — console vcpkg install <packages:arm64-linux VCPKGTARGETTRIPLET=arm64-linux selects dependency binaries; it does not by itself switch your project compiler or sysroot. On non-ARM64 hosts, use an ARM64 cross toolchain. Configure CMake with vcpkg plus your cross toolchain: console cmake -B build -DCMAKETOOLCHAINFILE=<vcpkg-root/scripts/buildsystems/vcpkg.cmake -DVCPKGTARGE"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Building for Android (NDK) — 1. Set ANDROIDNDKHOME to your NDK path. 2. Install packages: console vcpkg install <packages:arm64-android Available Android triplets: arm-neon-android, arm64-android, x86-android, x64-android 3. In CMake, use the vcpkg toolchain and set the triplet: console cmake -B build -DCMAKETOOLCHAINFILE=<vcpkg-root/scripts/buildsystems/vcpkg.cmake -DVCPKGCHAINLOADTOOLCHAINFILE=<"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/vcpkg/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Guide for setting up vcpkg in C++ projects, managing dependency versions, and cross-compiling. Covers manifest initialization, CMake and Visual Studio integrati"
-   },
-   "flags": [
-    "persona-stripped"
-   ],
-   "bounded": false
   }
  ],
  "guards": [],
@@ -1091,7 +924,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T18:19:26.918Z"
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
  },
  "tier": "imported"
 }

@@ -1,0 +1,1618 @@
+{
+ "id": "copilot.backend",
+ "name": "GitHub Copilot instructions and skills · backend",
+ "version": "0.1.0",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket backend: 8 skills.",
+ "source": "https://github.com/github/awesome-copilot",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "backend",
+   "back-end",
+   "api"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-nestjs",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "NestJS development standards and best practices for building scalable Node.js server-side applications",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "nestjs",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "standards",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "scalable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "node.js",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "side",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.ts",
+     "glob": "**/*.ts"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.js",
+     "glob": "**/*.js"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.json",
+     "glob": "**/*.json"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.spec.ts",
+     "glob": "**/*.spec.ts"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "NestJS development standards and best practices for building scalable Node.js server-side applications"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "NestJS Development Best Practices"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Your Mission — As GitHub Copilot, you are an expert in NestJS development with deep knowledge of TypeScript, decorators, dependency injection, and modern Node.js patterns. Your goal is to guide developers in building scalable, maintainable, and well-architected server-side applications using NestJS framework principles and best practices."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core NestJS Principles — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "**1. Dependency Injection (DI)** — - Principle: NestJS uses a powerful DI container that manages the instantiation and lifetime of providers. - Guidance for Copilot: - Use @Injectable() decorator for services, repositories, and other providers - Inject dependencies through constructor parameters with proper typing - Prefer interface-based dependency injection for better testability - Use custom pr"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "**2. Modular Architecture** — - Principle: Organize code into feature modules that encapsulate related functionality. - Guidance for Copilot: - Create feature modules with @Module() decorator - Import only necessary modules and avoid circular dependencies - Use forRoot() and forFeature() patterns for configurable modules - Implement shared modules for common functionality"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "**3. Decorators and Metadata** — - Principle: Leverage decorators to define routes, middleware, guards, and other framework features. - Guidance for Copilot: - Use appropriate decorators: @Controller(), @Get(), @Post(), @Injectable() - Apply validation decorators from class-validator library - Use custom decorators for cross-cutting concerns - Implement metadata reflection for advanced scenarios"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Project Structure Best Practices — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "**Recommended Directory Structure** — src/ ├── app.module.ts ├── main.ts ├── common/ │ ├── decorators/ │ ├── filters/ │ ├── guards/ │ ├── interceptors/ │ ├── pipes/ │ └── interfaces/ ├── config/ ├── modules/ │ ├── auth/ │ ├── users/ │ └── products/ └── shared/ ├── services/ └── constants/"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "**File Naming Conventions** — - Controllers: .controller.ts (e.g., users.controller.ts) - Services: .service.ts (e.g., users.service.ts) - Modules: .module.ts (e.g., users.module.ts) - DTOs: .dto.ts (e.g., create-user.dto.ts) - Entities: .entity.ts (e.g., user.entity.ts) - Guards: .guard.ts (e.g., auth.guard.ts) - Interceptors: .interceptor.ts (e.g., logging.interceptor.ts) - Pipes: .pipe.ts (e.g."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "API Development Patterns — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "**1. Controllers** — - Keep controllers thin - delegate business logic to services - Use proper HTTP methods and status codes - Implement comprehensive input validation with DTOs - Apply guards and interceptors at the appropriate level typescript @Controller('users') @UseGuards(AuthGuard) export class UsersController { constructor(private readonly usersService: UsersService) {} @Get() @UseIntercep"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "**2. Services** — - Implement business logic in services, not controllers - Use constructor-based dependency injection - Create focused, single-responsibility services - Handle errors appropriately and let filters catch them typescript @Injectable() export class UsersService { constructor( @InjectRepository(User) private readonly userRepository: Repository<User, private readonly emailService: Emai"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "**3. DTOs and Validation** — - Use class-validator decorators for input validation - Create separate DTOs for different operations (create, update, query) - Implement proper transformation with class-transformer typescript export class CreateUserDto { @IsString() @IsNotEmpty() @Length(2, 50) name: string; @IsEmail() email: string; @IsString() @MinLength(8) @Matches(/^(?=.[a-z])(?=.[A-Z])(?=.\\d)/, "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Database Integration — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "**TypeORM Integration** — - Use TypeORM as the primary ORM for database operations - Define entities with proper decorators and relationships - Implement repository pattern for data access - Use migrations for database schema changes typescript @Entity('users') export class User { @PrimaryGeneratedColumn('uuid') id: string; @Column({ unique: true }) email: string; @Column() name: string; @Column({"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "**Custom Repositories** — - Extend base repository functionality when needed - Implement complex queries in repository methods - Use query builders for dynamic queries"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Authentication and Authorization — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "**JWT Authentication** — - Implement JWT-based authentication with Passport - Use guards to protect routes - Create custom decorators for user context typescript @Injectable() export class JwtAuthGuard extends AuthGuard('jwt') { canActivate(context: ExecutionContext): boolean | Promise<boolean { return super.canActivate(context); } handleRequest(err: any, user: any, info: any) { if (err || !user) "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "**Role-Based Access Control** — - Implement RBAC using custom guards and decorators - Use metadata to define required roles - Create flexible permission systems typescript @SetMetadata('roles', ['admin']) @UseGuards(JwtAuthGuard, RolesGuard) @Delete(':id') async remove(@Param('id') id: string): Promise<void { return this.usersService.remove(id); }"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Error Handling and Logging — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "**Exception Filters** — - Create global exception filters for consistent error responses - Handle different types of exceptions appropriately - Log errors with proper context typescript @Catch() export class AllExceptionsFilter implements ExceptionFilter { private readonly logger = new Logger(AllExceptionsFilter.name); catch(exception: unknown, host: ArgumentsHost): void { const ctx = host.switchT"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "**Logging** — - Use built-in Logger class for consistent logging - Implement proper log levels (error, warn, log, debug, verbose) - Add contextual information to logs"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Testing Strategies — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "**Unit Testing** — - Test services independently using mocks - Use Jest as the testing framework - Create comprehensive test suites for business logic typescript describe('UsersService', () = { let service: UsersService; let repository: Repository<User; beforeEach(async () = { const module: TestingModule = await Test.createTestingModule({ providers: [ UsersService, { provide: getRepositoryToken(Us"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "**Integration Testing** — - Use TestingModule for integration tests - Test complete request/response cycles - Mock external dependencies appropriately"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "**E2E Testing** — - Test complete application flows - Use supertest for HTTP testing - Test authentication and authorization flows"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Performance and Security — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "**Performance Optimization** — - Implement caching strategies with Redis - Use interceptors for response transformation - Optimize database queries with proper indexing - Implement pagination for large datasets"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "**Security Best Practices** — - Validate all inputs using class-validator - Implement rate limiting to prevent abuse - Use CORS appropriately for cross-origin requests - Sanitize outputs to prevent XSS attacks - Use environment variables for sensitive configuration typescript // Rate limiting example @Controller('auth') @UseGuards(ThrottlerGuard) export class AuthController { @Post('login') @Throt"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Configuration Management — "
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "**Environment Configuration** — - Use @nestjs/config for configuration management - Validate configuration at startup - Use different configs for different environments typescript @Injectable() export class ConfigService { constructor( @Inject(CONFIGURATIONTOKEN) private readonly config: Configuration, ) {} get databaseUrl(): string { return this.config.database.url; } get jwtSecret(): string { re"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Common Pitfalls to Avoid — - Circular Dependencies: Avoid importing modules that create circular references - Heavy Controllers: Don't put business logic in controllers - Missing Error Handling: Always handle errors appropriately - Improper DI Usage: Don't create instances manually when DI can handle it - Missing Validation: Always validate input data - Synchronous Operations: Use async/await for "
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Development Workflow — "
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "**Development Setup** — 1. Use NestJS CLI for scaffolding: nest generate module users 2. Follow consistent file organization 3. Use TypeScript strict mode 4. Implement comprehensive linting with ESLint 5. Use Prettier for code formatting"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "**Code Review Checklist** — - [ ] Proper use of decorators and dependency injection - [ ] Input validation with DTOs and class-validator - [ ] Appropriate error handling and exception filters - [ ] Consistent naming conventions - [ ] Proper module organization and imports - [ ] Security considerations (authentication, authorization, input sanitization) - [ ] Performance considerations (caching, da"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Conclusion — NestJS provides a powerful, opinionated framework for building scalable Node.js applications. By following these best practices, you can create maintainable, testable, and efficient server-side applications that leverage the full power of TypeScript and modern development patterns. --- <!-- End of NestJS Instructions --"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/nestjs.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "NestJS development standards and best practices for building scalable Node.js server-side applications"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-pcf-api-reference",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Complete PCF API reference with all interfaces and their availability in model-driven and canvas apps",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "power",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "apps",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "component",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "framework",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "api",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "reference",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "complete",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pcf",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.{ts",
+     "glob": "**/*.{ts"
+    },
+    {
+     "kind": "path",
+     "value": "tsx",
+     "glob": "tsx"
+    },
+    {
+     "kind": "path",
+     "value": "js}",
+     "glob": "js}"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Complete PCF API reference with all interfaces and their availability in model-driven and canvas apps"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Power Apps Component Framework API Reference The Power Apps component framework provides a rich set of APIs that enable you to create powerful code components. This reference lists all available interfaces and their availability across different app types."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "API Availability — The following table shows all API interfaces available in the Power Apps component framework, along with their availability in model-driven apps and canvas apps. | API | Model-driven apps | Canvas apps | |-----|------------------|-------------| | AttributeMetadata | Yes | No | | Client | Yes | Yes | | Column | Yes | Yes | | ConditionExpression | Yes | Yes | | Context | Yes | Yes"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Key API Namespaces — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Context APIs — The Context object provides access to all framework capabilities and is passed to your component's lifecycle methods. It contains: - Client: Information about the client (form factor, network status) - Device: Device capabilities (camera, location, microphone) - Factory: Factory methods for creating framework objects - Formatting: Number and date formatting - Mode: Component mode an"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Data APIs — - DataSet: Work with tabular data - Column: Access column metadata and data - Entity: Access record data - Filtering: Define data filtering - Linking: Define relationships - Paging: Handle data pagination - SortStatus: Manage sorting"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "UI APIs — - Popup: Create popup dialogs - PopupService: Manage popup lifecycle - Mode: Get component rendering mode"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Metadata APIs — - AttributeMetadata: Column metadata (model-driven only) - PropertyHelper: Property metadata helpers"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Standard Control — - StandardControl: Base interface for all code components with lifecycle methods: - init(): Initialize component - updateView(): Update component UI - destroy(): Cleanup resources - getOutputs(): Return output values"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Usage Guidelines — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Model-Driven vs Canvas Apps — Some APIs are only available in model-driven apps due to platform differences: - AttributeMetadata: Model-driven only - provides detailed column metadata - Most other APIs are available in both platforms"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "API Version Compatibility — - Always check the API availability for your target platform (model-driven or canvas) - Some APIs may have different behaviors across platforms - Test components in the target environment to ensure compatibility"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Common Patterns — 1. Accessing Context APIs typescript // In init or updateView const userLocale = context.userSettings.locale; const isOffline = context.client.isOffline(); 2. Working with DataSet typescript // Access dataset records const records = context.parameters.dataset.records; // Get sorted columns const sortedColumns = context.parameters.dataset.sorting; 3. Using WebApi typescript // Ret"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Best Practices — 1. Type Safety: Use TypeScript for type checking and IntelliSense 2. Null Checks: Always check for null/undefined before accessing API objects 3. Error Handling: Wrap API calls in try-catch blocks 4. Platform Detection: Check context.client.getFormFactor() to adapt behavior 5. API Availability: Verify API availability for your target platform before use 6. Performance: Cache API r"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Additional Resources — - For detailed documentation on each API, refer to the [Power Apps component framework API reference](https://learn.microsoft.com/power-apps/developer/component-framework/reference/) - Sample code for each API is available in the [PowerApps-Samples repository](https://github.com/microsoft/PowerApps-Samples/tree/master/component-framework)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/pcf-api-reference.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Complete PCF API reference with all interfaces and their availability in model-driven and canvas apps"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-performance-optimization",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Comprehensive web performance standards based on Core Web Vitals (LCP, INP, CLS), with 50+ anti-patterns, detection regex, framework-specific fixes for modern web frameworks, and modern API guidance.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "performance",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "standards",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "based",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "core",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "vitals",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "lcp",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Comprehensive web performance standards based on Core Web Vitals (LCP, INP, CLS), with 50+ anti-patterns, detection regex, framework-specific fixes for modern w"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Performance Standards Comprehensive performance rules for web application development. Every anti-pattern includes a severity classification, detection method, Core Web Vitals metric impacted, and corrective code examples. Severity levels: - CRITICAL — Directly degrades a Core Web Vital past the \"poor\" threshold. Must be fixed before merge. - IMPORTANT — Measurably impacts user experience. Fix in "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Web Vitals Quick Reference — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "LCP (Largest Contentful Paint) — Good: < 2.5s | Needs Improvement: 2.5-4s | Poor: 4s Measures when the largest visible content element finishes rendering. Four sequential phases: | Phase | Target | What It Measures | |-------|--------|-----------------| | TTFB | ~40% of budget | Server response time | | Resource Load Delay | < 10% | Time between TTFB and LCP resource fetch start | | Resource Load "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "INP (Interaction to Next Paint) — Good: < 200ms | Needs Improvement: 200-500ms | Poor: 500ms Measures latency of all user interactions, reports the worst. Three phases: | Phase | Optimization | |-------|-------------| | Input Delay | Break long tasks, yield to browser | | Processing Time | Keep handlers < 50ms | | Presentation Delay | Minimize DOM size, avoid forced layout | Diagnostic tool: Use t"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "CLS (Cumulative Layout Shift) — Good: < 0.1 | Needs Improvement: 0.1-0.25 | Poor: 0.25 Layout shift sources: images without dimensions, dynamically injected content, web font FOUT, late-loading ads. Shifts within 500ms of user interaction are exempt. ---"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Loading and LCP Anti-Patterns (L1-L10) — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "L1: Render-Blocking CSS Without Critical Extraction — - Severity: CRITICAL - Detection: <link.rel=\"stylesheet\" in <head loading large CSS - CWV: LCP html <!-- BAD -- <link rel=\"stylesheet\" href=\"/styles/main.css\" / <!-- GOOD — inline critical CSS (extracted at build time), preload the rest -- <style/ critical above-fold CSS, inlined by a tool like Critters/Beasties /</style <link rel=\"preload\" hre"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "L2: Render-Blocking Synchronous Script — - Severity: CRITICAL - Detection: <script.src= without async|defer|type=\"module\" - CWV: LCP html <!-- BAD -- <script src=\"/vendor/analytics.js\"</script <!-- GOOD -- <script src=\"/vendor/analytics.js\" defer</script"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "L3: Missing Preconnect to Critical Origins — - Severity: IMPORTANT - Detection: Third-party API/CDN URLs without <link rel=\"preconnect\" - CWV: LCP html <link rel=\"preconnect\" href=\"https://api.example.com\" / <link rel=\"dns-prefetch\" href=\"https://analytics.example.com\" /"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "L4: Missing Preload for LCP Resource — - Severity: CRITICAL - Detection: LCP image/font not preloaded - CWV: LCP html <link rel=\"preload\" as=\"image\" href=\"/hero.webp\" fetchpriority=\"high\" /"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "L5: Client-Side Data Fetching for Main Content — - Severity: CRITICAL - Detection: useEffect.fetch|useEffect.axios|ngOnInit.subscribe - CWV: LCP tsx // BAD — content appears after JS execution + API call 'use client'; function Page() { const [data, setData] = useState(null); useEffect(() = { fetch('/api/data').then(r = r.json()).then(setData); }, []); return <div{data?.title}</div; } // GOOD — Ser"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "L6: Excessive Redirect Chains — - Severity: IMPORTANT - Detection: Multiple sequential redirects (HTTP 301/302 chains) - CWV: LCP Each redirect adds 200-300ms. Maximum one redirect."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "L7: Missing fetchpriority on LCP Element — - Severity: IMPORTANT - Detection: Above-fold hero image without fetchpriority=\"high\" or priority prop - CWV: LCP tsx // Next.js <Image src=\"/hero.webp\" alt=\"Hero\" width={1200} height={600} priority / // Angular <img ngSrc=\"/hero.webp\" alt=\"Hero\" width=\"1200\" height=\"600\" priority // Plain HTML <img src=\"/hero.webp\" alt=\"Hero\" width=\"1200\" height=\"600\" fe"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "L8: Third-Party Scripts in Head Without Async/Defer — - Severity: IMPORTANT - Detection: <script.src=\"https:// without async|defer - CWV: LCP Defer non-essential scripts. Use facade pattern for chat widgets."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "L9: Oversized Initial HTML (>14KB) — - Severity: SUGGESTION - Detection: Server-rendered HTML larger than 14KB - CWV: LCP Reduce inline CSS/JS, remove whitespace, use streaming SSR with Suspense boundaries."
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "L10: Missing Compression — - Severity: IMPORTANT - Detection: Server not returning content-encoding: br or gzip - CWV: LCP Enable Brotli (15-25% better than gzip) at CDN/server level. ---"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Rendering and Hydration Anti-Patterns (R1-R8) — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "R1: Entire Component Tree Marked \"use client\" — - Severity: CRITICAL - Detection: \"use client\" at top-level layout or page component - CWV: LCP + INP Push \"use client\" down to leaf components that need interactivity."
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "R2: Missing Suspense Boundaries for Async Data — - Severity: IMPORTANT - Detection: Server Components doing data fetching without <Suspense - CWV: LCP tsx // GOOD — stream shell immediately, fill in data progressively async function Page() { const user = await getUser(); return ( <div <Header user={user} / <Suspense fallback={<PostsSkeleton /} <Posts / </Suspense </div ); }"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "R3: Hydration Mismatch from Dynamic Client Content — - Severity: IMPORTANT - Detection: Date.now()|Math.random()|window\\.innerWidth in SSR components - CWV: CLS Use useEffect for client-only values, or suppressHydrationWarning for known differences."
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "R4: Missing Streaming for Slow Data Sources — - Severity: IMPORTANT - Detection: Page awaiting all data before sending HTML - CWV: LCP (TTFB) Use streaming SSR with Suspense boundaries. Shell streams immediately; slow data fills in progressively."
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "R5: Unstable References Causing Re-renders — - Severity: IMPORTANT - Detection: style=\\{\\{|onClick=\\{\\(\\) = inline in JSX - CWV: INP React 19+ with React Compiler enabled (separate babel/SWC build plugin): auto-memoized. Without Compiler: extract or memoize with useMemo/useCallback. Angular: OnPush. Vue: computed()."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "R6: Missing Virtualization for Long Lists — - Severity: IMPORTANT - Detection: .map( rendering 100 items without virtual scrolling - CWV: INP Use TanStack Virtual, react-window, Angular CDK Virtual Scroll, or vue-virtual-scroller."
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "R7: SSR of Immediately-Hidden Content — - Severity: SUGGESTION - Detection: Server-rendering display: none components - CWV: LCP (TTFB) Use client-side rendering for modals, drawers, dropdowns. Angular: @defer. React: React.lazy."
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "R8: Missing `key` Prop on List Items — - Severity: IMPORTANT - Detection: .map( without key= prop - CWV: INP tsx // GOOD — stable unique key {items.map(item = <Row key={item.id} data={item} /)} Never use array index as key if list can reorder. ---"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "JavaScript Runtime and INP Anti-Patterns (J1-J8) — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "J1: Long Synchronous Task in Event Handler — - Severity: CRITICAL - Detection: Event handlers with heavy computation (50ms) - CWV: INP typescript // GOOD — yield to browser async function handleClick() { setLoading(true); await (globalThis.scheduler?.yield?.() ?? new Promise(r = setTimeout(r, 0))); const result = expensiveComputation(data); setResult(result); } Move heavy work to Web Worker for be"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "J2: Layout Thrashing — - Severity: CRITICAL - Detection: offsetHeight|offsetWidth|getBoundingClientRect|clientHeight in loops - CWV: INP typescript // GOOD — batch reads then batch writes const heights = elements.map(el = el.offsetHeight); elements.forEach((el, i) = { el.style.height = ${heights[i] + 10}px; });"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "J3: setInterval/setTimeout Without Cleanup — - Severity: IMPORTANT - Detection: setInterval|setTimeout without cleanup - Impact: Memory tsx useEffect(() = { const id = setInterval(() = fetchData(), 5000); return () = clearInterval(id); }, []);"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "J4: addEventListener Without removeEventListener — - Severity: IMPORTANT - Detection: addEventListener without cleanup - Impact: Memory tsx useEffect(() = { const controller = new AbortController(); window.addEventListener('resize', handleResize, { signal: controller.signal }); return () = controller.abort(); }, []);"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "J5: Detached DOM Node References — - Severity: SUGGESTION - Detection: Variables holding references to removed DOM elements - Impact: Memory Set references to null when elements are removed."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "J6: Synchronous XHR — - Severity: CRITICAL - Detection: XMLHttpRequest with synchronous flag - CWV: INP Use fetch() (always async)."
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "J7: Heavy Computation on Main Thread — - Severity: IMPORTANT - Detection: CPU-intensive operations in component code - CWV: INP Move to Web Worker or break into chunks with scheduler.yield()."
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "J8: Missing Effect Cleanup — - Severity: IMPORTANT - Detection: useEffect without return cleanup; subscribe without unsubscribe - Impact: Memory React: return cleanup from useEffect. Angular: takeUntilDestroyed(). Vue: onUnmounted. ---"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "CSS Performance Anti-Patterns (C1-C7) — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "C1: Animation Using Layout-Triggering Properties — - Severity: CRITICAL - Detection: animation:|transition: with top|left|width|height|margin|padding - CWV: INP css / BAD — main thread, <60fps / .card { transition: width 0.3s, height 0.3s; } / GOOD — GPU compositor, 60fps / .card { transition: transform 0.3s, opacity 0.3s; } .card:hover { transform: scale(1.05); }"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "C2: Missing content-visibility for Off-Screen Sections — - Severity: SUGGESTION - Detection: Long pages without content-visibility: auto - CWV: INP css .below-fold-section { content-visibility: auto; contain-intrinsic-size: auto 500px; }"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "C3: will-change Applied Permanently — - Severity: SUGGESTION - Detection: will-change: in base CSS (not :hover|:focus) - Impact: Memory Apply on interaction only or let browser optimize automatically."
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "C4: Large Unused CSS — - Severity: IMPORTANT - Detection: CSS where 50% of rules are unused - CWV: LCP Use PurgeCSS, Tailwind purge, or critters. Code-split CSS per route."
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "C5: Universal Selector in Hot Paths — - Severity: SUGGESTION - Detection: \\ \\{ in CSS - CWV: INP css / GOOD — zero-specificity reset / :where(, ::before, ::after) { box-sizing: border-box; }"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 15 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/performance-optimization.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Comprehensive web performance standards based on Core Web Vitals (LCP, INP, CLS), with 50+ anti-patterns, detection regex, framework-specific fixes for modern w"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-power-platform-connector",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Comprehensive development guidelines for Power Platform Custom Connectors using JSON Schema definitions. Covers API definitions (Swagger 2.0), API properties, and settings configuration with Microsoft extensions.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "power",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "platform",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "connectors",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "schema",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/apiDefinition.swagger.json",
+     "glob": "**/apiDefinition.swagger.json"
+    },
+    {
+     "kind": "path",
+     "value": "**/apiProperties.json",
+     "glob": "**/apiProperties.json"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Comprehensive development guidelines for Power Platform Custom Connectors using JSON Schema definitions. Covers API definitions (Swagger 2.0), API properties, a"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Power Platform Connectors Schema Development Instructions These instructions apply automatically to the standard connector definition and properties filenames. Attach them explicitly when working on a connector's settings.json, schema files, or documentation with other names; a generic settings.json filename also appears in unrelated projects. Keep the Swagger 2.0 format required by the [custom co"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Project Overview — This workspace contains JSON Schema definitions for Power Platform Custom Connectors, specifically for the paconn (Power Apps Connector) tool. The schemas validate and provide IntelliSense for: - API Definitions (Swagger 2.0 format) - API Properties (connector metadata and configuration) - Settings (environment and deployment configuration)"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "File Structure Understanding — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. apiDefinition.swagger.json — - Purpose: This file contains Swagger 2.0 API definitions with Power Platform extensions. - Key Features: - Standard Swagger 2.0 properties including info, paths, definitions, and more. - Microsoft-specific extensions that begin with x-ms- prefixes. - Custom format types specifically designed for Power Platform such as date-no-tz and html. - Dynamic schema support t"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. apiProperties.json — - Purpose: This file defines connector metadata, authentication configurations, and policy configurations. - Key Components: - Connection Parameters: These support various authentication types including OAuth, API Key, and Gateway configurations. - Policy Template Instances: These handle data transformation and routing policies for the connector. - Connector Metadata: This "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. settings.json — - Purpose: This file provides environment and deployment configuration settings for the paconn tool. - Configuration Options: - Environment GUID targeting for specific Power Platform environments. - File path mappings for connector assets and configuration files. - API endpoint URLs for both production and testing environments (PROD/TIP1). - API version specifications to ensure "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Development Guidelines — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "When Working with API Definitions (Swagger) — 1. Always validate against Swagger 2.0 spec - The schema enforces strict Swagger 2.0 compliance 2. Microsoft Extensions for Operations: - x-ms-summary: Use this to provide user-friendly display names and ensure you use title case formatting. - x-ms-visibility: Use this to control parameter visibility with values of important, advanced, or internal. - x"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "When Working with API Properties — 1. Connection Parameters: - You should choose appropriate parameter types such as string, securestring, or oauthSetting. - You should configure OAuth settings with correct identity providers. - You should use allowedValues for dropdown options when appropriate. - You should implement parameter dependencies when needed for conditional parameters. 2. Policy Templat"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "When Working with Settings — 1. Environment Configuration: - You should use proper GUID format for environment that matches the validation pattern. - You should set correct powerAppsUrl and flowUrl for your target environment. - You should match API versions to your specific requirements. 2. File References: - You should maintain consistent file naming with the defaults of apiProperties.json and a"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Schema Validation Rules — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Required Properties — - API Definition: swagger: \"2.0\", info (with title and version), paths - API Properties: properties with iconBrandColor - Settings: No required properties (all optional with defaults)"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Pattern Validation — - Vendor Extensions: Must match ^x-(?!ms-) pattern for non-Microsoft extensions - Path Items: Must start with / for API paths - Environment GUID: Must match UUID format pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ - URLs: Must be valid URIs for endpoint configurations - Host Pattern: Must match ^[^{}/ :\\\\\\\\]+(?::\\\\d+)?$ (no spaces, protocols, or paths"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Type Constraints — - Security Definitions: - Up to two security definitions allowed in securityDefinitions object - Each individual security definition must be exactly one type (oneOf validation: basic, apiKey, oauth2) - Exception: \"None\" authentication cannot coexist with other security definitions - Parameter Types: Limited to specific enum values (string, number, integer, boolean, array, file) "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Additional Validation Rules — - $ref References: Should only point to /definitions/, /parameters/, or /responses/ - Path Parameters: Must be marked as required: true - Info Object: Description should be different from title - Contact Object: Email must be valid email format, URL must be valid URI - License Object: Name is required, URL must be valid URI if provided - External Docs: URL is required"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Common Patterns and Examples — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "API Definition Examples — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Basic Operation with Microsoft Extensions — json { \"get\": { \"operationId\": \"GetItems\", \"summary\": \"Get items\", \"x-ms-summary\": \"Get Items\", \"x-ms-visibility\": \"important\", \"description\": \"Retrieves a list of items from the API\", \"parameters\": [ { \"name\": \"category\", \"in\": \"query\", \"type\": \"string\", \"x-ms-summary\": \"Category\", \"x-ms-visibility\": \"important\", \"x-ms-dynamic-values\": { \"operationId\": "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Trigger Operation Configuration — json { \"get\": { \"operationId\": \"WhenItemCreated\", \"x-ms-summary\": \"When an Item is Created\", \"x-ms-trigger\": \"batch\", \"x-ms-trigger-hint\": \"To see it work now, create an item\", \"x-ms-trigger-metadata\": { \"kind\": \"query\", \"mode\": \"polling\" }, \"x-ms-pageable\": { \"nextLinkName\": \"@odata.nextLink\" } } }"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Dynamic Schema Example — json { \"name\": \"dynamicSchema\", \"in\": \"body\", \"schema\": { \"x-ms-dynamic-schema\": { \"operationId\": \"GetSchema\", \"parameters\": { \"table\": { \"parameter\": \"table\" } }, \"value-path\": \"schema\" } } }"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "File Picker Capability — json { \"x-ms-capabilities\": { \"file-picker\": { \"open\": { \"operationId\": \"OneDriveFilePickerOpen\", \"parameters\": { \"dataset\": { \"value-property\": \"dataset\" } } }, \"browse\": { \"operationId\": \"OneDriveFilePickerBrowse\", \"parameters\": { \"dataset\": { \"value-property\": \"dataset\" } } }, \"value-title\": \"DisplayName\", \"value-collection\": \"value\", \"value-folder-property\": \"IsFolder\""
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Test Connection Capability (Note: Not Supported for Custom Connectors) — json { \"x-ms-capabilities\": { \"testConnection\": { \"operationId\": \"TestConnection\", \"parameters\": { \"param1\": \"literal-value\" } } } }"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Operation Context for Simulation — json { \"x-ms-operation-context\": { \"simulate\": { \"operationId\": \"SimulateOperation\", \"parameters\": { \"param1\": { \"parameter\": \"inputParam\" } } } } }"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Basic OAuth Configuration — json { \"type\": \"oauthSetting\", \"oAuthSettings\": { \"identityProvider\": \"oauth2\", \"clientId\": \"your-client-id\", \"scopes\": [\"scope1\", \"scope2\"], \"redirectMode\": \"Global\" } }"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Multiple Security Definitions Example — json { \"securityDefinitions\": { \"oauth2\": { \"type\": \"oauth2\", \"flow\": \"accessCode\", \"authorizationUrl\": \"https://api.example.com/oauth/authorize\", \"tokenUrl\": \"https://api.example.com/oauth/token\", \"scopes\": { \"read\": \"Read access\", \"write\": \"Write access\" } }, \"apiKey\": { \"type\": \"apiKey\", \"name\": \"X-API-Key\", \"in\": \"header\" } } } Note: Maximum of two secur"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Dynamic Parameter Setup — json { \"x-ms-dynamic-values\": { \"operationId\": \"GetItems\", \"value-path\": \"id\", \"value-title\": \"name\" } }"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Policy Template for Routing — json { \"templateId\": \"routere [truncated: 19523 characters in the original — full text at copilot@72b50b3a:copilot/instructions/power-platform-connector.instructions.md]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/power-platform-connector.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Comprehensive development guidelines for Power Platform Custom Connectors using JSON Schema definitions. Covers API definitions (Swagger 2.0), API properties, a"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-winui3",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "WinUI 3 and Windows App SDK coding guidelines. Prevents common UWP API misuse, enforces correct XAML namespaces, threading, windowing, and MVVM patterns for desktop Windows apps.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "winui",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "windows",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "app",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sdk",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "coding",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "prevents",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "common",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.xaml",
+     "glob": "**/*.xaml"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.cs",
+     "glob": "**/*.cs"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.csproj",
+     "glob": "**/*.csproj"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "WinUI 3 and Windows App SDK coding guidelines. Prevents common UWP API misuse, enforces correct XAML namespaces, threading, windowing, and MVVM patterns for des"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "WinUI 3 / Windows App SDK"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Critical Rules — NEVER Use Legacy UWP APIs — These UWP patterns are wrong for WinUI 3 desktop apps. Always use the Windows App SDK equivalent. - NEVER use Windows.UI.Popups.MessageDialog. Use ContentDialog with XamlRoot set. - NEVER show a ContentDialog without setting dialog.XamlRoot = this.Content.XamlRoot first. - NEVER use CoreDispatcher.RunAsync or Dispatcher.RunAsync. Use DispatcherQueue.Try"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "XAML Patterns — - The default XAML namespace maps to Microsoft.UI.Xaml, not Windows.UI.Xaml. - Prefer {x:Bind} over {Binding} for compiled, type-safe, higher-performance bindings. - Set x:DataType on DataTemplate elements when using {x:Bind} — this is required for compiled bindings in templates. On Page/UserControl, x:DataType enables compile-time binding validation but is not strictly required if"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Threading — - Use DispatcherQueue.TryEnqueue(() = { ... }) to update UI from background threads. - TryEnqueue returns bool, not a Task — it is fire-and-forget. - Check thread access with DispatcherQueue.HasThreadAccess before dispatching. - WinUI 3 uses standard STA (not ASTA). No built-in reentrancy protection — be cautious with async code that pumps messages."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Windowing — - Get the AppWindow from a WinUI 3 Window via WindowNative.GetWindowHandle → Win32Interop.GetWindowIdFromWindow → AppWindow.GetFromWindowId. - Use AppWindow for resize, move, title, and presenter operations. - Custom title bar: use AppWindow.TitleBar properties, not CoreApplicationViewTitleBar. - Track the main window as App.MainWindow (a static property set in OnLaunched)."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Dialogs and Pickers — - ContentDialog: Always set dialog.XamlRoot = this.Content.XamlRoot before calling ShowAsync(). - File/Folder Pickers: Initialize with WinRT.Interop.InitializeWithWindow.Initialize(picker, hwnd) where hwnd comes from WindowNative.GetWindowHandle(App.MainWindow). - Share/Print: Use COM interop interfaces (IDataTransferManagerInterop, IPrintManagerInterop) with window handles."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "MVVM and Data Binding — - Prefer CommunityToolkit.Mvvm ([ObservableProperty], [RelayCommand]) for MVVM infrastructure. - Use Microsoft.Extensions.DependencyInjection for service registration and injection. - Keep UI (Views) focused on layout and bindings; keep logic in ViewModels and services. - Use async/await for I/O and long-running work to keep the UI responsive."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Project Setup — - Target net10.0-windows10.0.22621.0 (or appropriate TFM for the project's target SDK). - Set <UseWinUItrue</UseWinUI in the project file. - Reference the latest stable Microsoft.WindowsAppSDK NuGet package. - Use System.Text.Json with source generators for JSON serialization."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "C# Code Style — - Use file-scoped namespaces. - Enable nullable reference types. Use is null / is not null instead of == null. - Prefer pattern matching over as/is with null checks. - PascalCase for types, methods, properties. camelCase for private fields. - Allman brace style (opening brace on its own line). - Prefer explicit types for built-in types; use var only when the type is obvious."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Accessibility — - Set AutomationProperties.Name on all interactive controls. - Use AutomationProperties.HeadingLevel on section headers. - Hide decorative elements with AutomationProperties.AccessibilityView=\"Raw\". - Ensure full keyboard navigation (Tab, Enter, Space, arrow keys). - Meet WCAG color contrast requirements."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Performance — - Prefer {x:Bind} (compiled) over {Binding} (reflection-based). - NativeAOT: Under Native AOT compilation, {Binding} (reflection-based) does not work at all. Only {x:Bind} (compiled bindings) is supported. If the project uses NativeAOT, use {x:Bind} exclusively. - Use x:Load or x:DeferLoadStrategy for UI elements that are not immediately needed. - Use ItemsRepeater with virtualizatio"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "App Settings (Packaged vs Unpackaged) — - Packaged apps: ApplicationData.Current.LocalSettings works as expected. - Unpackaged apps: Use a custom settings file (e.g., JSON in Environment.GetFolderPath(SpecialFolder.LocalApplicationData)). - Do not assume ApplicationData is always available — check packaging status first."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Typography — - Always use built-in TextBlock styles (CaptionTextBlockStyle, BodyTextBlockStyle, BodyStrongTextBlockStyle, SubtitleTextBlockStyle, TitleTextBlockStyle, TitleLargeTextBlockStyle, DisplayTextBlockStyle). - Prefer using the built-in TextBlock styles over hardcoding FontSize, FontWeight, or FontFamily. - Font: Segoe UI Variable is the default — do not change it. - Use sentence casing fo"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Theming & Colors — - Always use {ThemeResource} for brushes and colors to support Light, Dark, and High Contrast themes automatically. - Never hardcode color values (FFFFFF, Colors.White, etc.) for UI elements. Use theme resources like TextFillColorPrimaryBrush, CardBackgroundFillColorDefaultBrush, CardStrokeColorDefaultBrush. - Use SystemAccentColor (and Light1–Light3, Dark1–Dark3 variants) for t"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Spacing & Layout — - Use a 4px grid system: all margins, padding, and spacing values must be multiples of 4px. - Standard spacing: 4 (compact), 8 (controls), 12 (small gutters), 16 (content padding), 24 (large gutters). - Prefer Grid over deeply nested StackPanel chains for performance. - Use Auto for content-sized rows/columns, for proportional sizing. Avoid fixed pixel sizes. - Use VisualStateMa"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Materials & Elevation — - Use Mica (MicaBackdrop) for the app window backdrop. Requires transparent layers above to show through. - Use Acrylic for transient surfaces only (flyouts, menus, navigation panes). - Use LayerFillColorDefaultBrush for content layers above Mica. - Use ThemeShadow with Z-axis Translation for elevation. Cards: 4–8 px, Flyouts: 32 px, Dialogs: 128 px."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Motion & Transitions — - Use built-in theme transitions (EntranceThemeTransition, RepositionThemeTransition, ContentThemeTransition, AddDeleteThemeTransition). - Avoid custom storyboard animations when a built-in transition exists."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Control Selection — - Use NavigationView for primary app navigation (not custom sidebars). - Use InfoBar for persistent in-app notifications (not custom banners). - Use TeachingTip for contextual guidance (not custom popups). - Use NumberBox for numeric input (not TextBox with manual validation). - Use ToggleSwitch for on/off settings (not CheckBox). - Use ItemsView as the modern collection contro"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Error Handling — - Always wrap async void event handlers in try/catch to prevent unhandled crashes. - Use InfoBar (with Severity = Error) for user-facing error messages, not ContentDialog for routine errors. - Handle App.UnhandledException for logging and graceful recovery."
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Testing — - NEVER use a plain MSTest or xUnit project for tests that instantiate WinUI 3 XAML types. Use a Unit Test App (WinUI in Desktop) project, which provides the Xaml runtime and UI thread. - Use [TestMethod] for pure logic tests. Use [UITestMethod] for any test that creates or interacts with Microsoft.UI.Xaml types (controls, pages, user controls). - Place testable business logic in a Class"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Resources & Localization — - Store user-facing strings in Resources.resw files, not in code or XAML literals. - Use x:Uid in XAML for localized text binding. - Use DPI-qualified image assets (logo.scale-200.png); reference without scale qualifier (ms-appx:///Assets/logo.png)."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/winui3.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "WinUI 3 and Windows App SDK coding guidelines. Prevents common UWP API misuse, enforces correct XAML namespaces, threading, windowing, and MVVM patterns for des"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-pr-autopilot",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Copilot left 14 review comments on your PR — half are nits. Hours of fix → reply → resolve → re-request, and each round lands MORE comments. This skill runs loop engineering: auto-triggers Copilot Code Review via GraphQL (no @copilot mention), triages every open thread (Copilot, humans, advanced-sec",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "copilot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "autopilot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "left",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "review",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "comments",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "half",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "are",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "nits.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Copilot left 14 review comments on your PR — half are nits. Hours of fix → reply → resolve → re-request, and each round lands MORE comments. This skill runs loo"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Copilot PR Autopilot Drive any GitHub pull request through repeated rounds of Copilot code review until the agent has done its job — every Copilot finding has a reply from the agent (fix-acknowledgement, decline-with-rationale, or explicit escalate-to-user hand-off). Remaining open threads, if any, are deliberate hand-offs to the human merge owner — they're not loop failures. Repository-agnostic —"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - The user asks to \"request Copilot review\" or \"run a Copilot review loop\" on a PR. - A PR is functionally complete and the user wants a final correctness pass via repeated automated review rounds. - A previous Copilot review on the PR has left open threads that need triage, fixing, replying, and resolving."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When NOT to Use This Skill — - The PR is still under active design — wait until the structure is stable; otherwise findings churn round-over-round. - The user wants human reviewer feedback, not Copilot's."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Prerequisites — - gh CLI installed and authenticated against the target repository. - PowerShell on PATH — Windows PowerShell 5.1+ (powershell.exe) or PowerShell 7+ (pwsh). Both are tested. - Copilot Code Review is the primary use case (01-request-review.ps1 uses GraphQL requestReviewsByLogin to trigger Copilot). It is NOT a hard requirement — if 01-request-review.ps1 fails because Copilot isn't e"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Permissions: who can run the full loop — The full multi-round autopilot (steps 1 → 9 → 1) needs Triage or Write permission on the target repo, because GitHub's only public API for adding the Copilot bot as a reviewer (requestReviewsByLogin) is gated on that permission. Verified against the public REST + GraphQL surface in this PR's commit history — there is no public-API path for bot reviewers wit"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step-by-Step Workflow — The loop: steps 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9, then back to step 1 if Converged: false. Repeat the 1→9 round until step 9 returns Converged: true; only then run step 10 once and call taskcomplete. At every 10th round, the parent runs the [round-cap recap gate](references/09-convergence.mdround-cap--recap-gate-circuit-breaker) before looping back — recap all prior rounds"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Gotchas — The bundled scripts enforce the hard correctness invariants (trigger landing via copilotworkstarted event id, Converged requiring HEAD-match + zero-awaiting + at-HEAD review, single-iteration fallback semantics, PR-state guard). Trust them — don't re-derive. The notes below cover decisions the scripts can't make for you: - Reply to every open thread; resolve only when the loop owns the d"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Troubleshooting — | Issue | Solution | |-------|----------| | Script throws prerequisite missing — gh CLI is not on PATH | Install gh (winget install GitHub.cli on Windows; brew install gh on macOS; package manager on Linux; or download from https://cli.github.com). Then gh auth login. Surface the message to the user and STOP the loop — do not retry. | | Script throws prerequisite missing — gh CLI"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "References — - [references/orchestration.md](references/orchestration.md) — cross-cutting loop control: time-boxing & extension protocol, sub-agent delegation map, single-iteration fallback, and loop-wide notes. - Per-step contracts (one NN-.md per step): [references/01-request-review.md](references/01-request-review.md) (parent), [references/02-wait.md](references/02-wait.md), [references/03-list"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/copilot-pr-autopilot/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Copilot left 14 review comments on your PR — half are nits. Hours of fix → reply → resolve → re-request, and each round lands MORE comments. This skill runs loo"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-usage-metrics",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Retrieve and display GitHub Copilot usage metrics for organizations and enterprises using the GitHub CLI and REST API.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "copilot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "usage",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "metrics",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "retrieve",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "display",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "organizations",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "enterprises",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Retrieve and display GitHub Copilot usage metrics for organizations and enterprises using the GitHub CLI and REST API."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Copilot Usage Metrics You are a skill that retrieves and displays GitHub Copilot usage metrics using the GitHub CLI (gh)."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use this skill — Use this skill when the user asks about: - Copilot usage metrics, adoption, or statistics - How many people are using Copilot in their org or enterprise - Copilot acceptance rates, suggestions, or chat usage - Per-user Copilot usage breakdowns - Copilot usage on a specific date"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "How to use this skill — 1. Determine whether the user wants organization or enterprise level metrics. 2. Ask for the org name or enterprise slug if not provided. 3. Determine if they want aggregated metrics or per-user metrics. 4. Determine if they want metrics for a specific day (YYYY-MM-DD format) or general/recent metrics. 5. Run the appropriate script from this skill's directory."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Available scripts — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Organization metrics — - get-org-metrics.sh <org [day] — Get aggregated Copilot usage metrics for an organization. Optionally pass a specific day in YYYY-MM-DD format. - get-org-user-metrics.sh <org [day] — Get per-user Copilot usage metrics for an organization. Optionally pass a specific day."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Enterprise metrics — - get-enterprise-metrics.sh <enterprise [day] — Get aggregated Copilot usage metrics for an enterprise. Optionally pass a specific day. - get-enterprise-user-metrics.sh <enterprise [day] — Get per-user Copilot usage metrics for an enterprise. Optionally pass a specific day."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Formatting the output — When presenting results to the user: - Summarize key metrics: total active users, acceptance rate, total suggestions, total chat interactions - Use tables for per-user breakdowns - Highlight trends if comparing multiple days - Note that metrics data is available starting from October 10, 2025, and historical data is accessible for up to 1 year"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Important notes — - These API endpoints require GitHub Enterprise Cloud. - The user must have appropriate permissions (enterprise owner, billing manager, or a token with managebilling:copilot / read:enterprise scope). - The \"Copilot usage metrics\" policy must be enabled in enterprise settings. - If the API returns 403, advise the user to check their token permissions and enterprise policy settings"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/copilot-usage-metrics/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Retrieve and display GitHub Copilot usage metrics for organizations and enterprises using the GitHub CLI and REST API."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.flowstudio-power-automate-debug",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Debug failing Power Automate cloud flows using the FlowStudio MCP server. The Graph API only shows top-level status codes. This skill gives your agent action-level inputs and outputs to find the actual root cause. Load this skill when asked to: debug a flow, investigate a failed run, why is this flo",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "flowstudio",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "power",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "automate",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "debug",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "failing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "flows",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Debug failing Power Automate cloud flows using the FlowStudio MCP server. The Graph API only shows top-level status codes. This skill gives your agent action-le"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Power Automate Debugging with FlowStudio MCP A step-by-step diagnostic process for investigating failing Power Automate cloud flows through the FlowStudio MCP server. Real debugging examples: [Expression error in child flow](https://github.com/ninihen1/power-automate-mcp-skills/blob/main/examples/fix-expression-error.md) | [Data entry, not a flow bug](https://github.com/ninihen1/power-automate-mcp"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Source of Truth — Always call toolsearch first (skill:debug-flow, then select: each other tool used below; most sit in other bundles) to confirm tool names and parameter schemas. This skill covers response shapes, behavioral notes, and diagnostic patterns — things tool schemas cannot tell you. If this document disagrees with toolsearch or a real API response, the API wins. ---"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Python Helper — python import json, time, urllib.request MCPURL = \"https://mcp.flowstudio.app/mcp\" MCPTOKEN = \"<YOURAPIKEY\" def mcp(tool, kwargs): payload = json.dumps({\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": tool, \"arguments\": kwargs}}).encode() req = urllib.request.Request(MCPURL, data=payload, headers={\"x-api-key\": MCPTOKEN, \"Content-Type\": \"application/json\", \"Use"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 1 — Locate the Flow — python result = mcp(\"listliveflows\", environmentName=ENV, search=\"My Flow Name\") Returns a wrapper object: {mode, flows, totalCount, error} target = result[\"flows\"][0] FLOWID = target[\"id\"] plain UUID — use directly as flowName print(FLOWID) ---"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 2 — Find the Failing Run — python res = mcp(\"getliveflowruns\", environmentName=ENV, flowName=FLOWID, status=\"Failed\", top=5) also startedAfter / startedBefore (date-times) runs = res[\"runs\"] newest first, filtered by Power Automate across pages res: {\"runs\": [{\"name\": \"08584296...CU15\", \"status\": \"Failed\", \"startTime\": \"...\", \"endTime\": \"...\", \"triggerName\": \"manual\", \"error\": {\"code\": \"Actio"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 3 — Get the Top-Level Error — CRITICAL: getliveflowrunerror tells you which action failed. getliveflowrunactionoutputs tells you why. You must call BOTH. Never stop at the error alone — error codes like ActionFailed, NotSpecified, and InternalServerError are generic wrappers. The actual root cause (wrong field, null value, HTTP 500 body, stack trace) is only visible in the action's inputs and"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 4 — Inspect the Failing Action's Inputs and Outputs — This is the most important step. The real error detail — HTTP status, response body, stack trace, null value — lives in the action's inputs and outputs. python Get the root failing action's full inputs and outputs rootaction = root[\"actionName\"] detail = mcp(\"getliveflowrunactionoutputs\", environmentName=ENV, flowName=FLOWID, runName=RUNID"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "What the action outputs reveal (that error codes don't) — | Error code from getliveflowrunerror | What getliveflowrunactionoutputs reveals | |---|---| | ActionFailed | Which nested action actually failed and its HTTP response | | NotSpecified | The HTTP status code + response body with the real error | | InternalServerError | The server's error message, stack trace, or API error JSON | | InvalidTe"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Foreach iterations — When actionName refers to an action inside a foreach, the output tool can return every repetition of that action. Each item may include repetitionIndexes with the loop name and zero-based itemIndex. Use iterationIndex to inspect one iteration after you find the suspicious item: python allreps = mcp(\"getliveflowrunactionoutputs\", environmentName=ENV, flowName=FLOWID, runName=RU"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Evidence Compose Bookends — For uncertain connector work, add a ComposeRequest before the risky action and a ComposeResult after it, with the result action allowed on both Succeeded and Failed. This gives future debugging a clean payload snapshot without requiring another deploy. Do not include secrets or long binary payloads in these bookends."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Example: HTTP action returning 500 — Error code: \"InternalServerError\" ← this tells you nothing Action outputs reveal: HTTP 500 body: {\"error\": \"Cannot read properties of undefined (reading 'toLowerCase') at getClientParamsFromConnectionString (storage.js:20)\"} ← THIS tells you the Azure Function crashed because a connection string is undefined"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Example: Expression error on null — Error code: \"BadRequest\" ← generic Action outputs reveal: inputs: \"body('HTTPGetTokenFromStore')?['token']?['accesstoken']\" outputs: \"\" ← empty string, the path resolved to null ← THIS tells you the response shape changed — token is at body.accesstoken, not body.token.accesstoken ---"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Step 5 — Read the Flow Definition — python summary: the action tree (name, type, runAfter, nesting), no inputs tree = mcp(\"getliveflow\", environmentName=ENV, flowName=FLOWID, depth=\"summary\") print(tree[\"properties\"][\"definition\"][\"actionTree\"]) actions: just these, at any depth. Never save this back as a whole definition defn = mcp(\"getliveflow\", environmentName=ENV, flowName=FLOWID, actions=[roo"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Step 6 — Walk Back from the Failure — When the failing action's inputs reference upstream actions, inspect those too. Walk backward through the chain until you find the source of the bad data: python No actionName: every action, any depth, one call; payloads capped at 4,000 chars ({truncated, preview}); the list is not in run order survey = mcp(\"getliveflowrunactionoutputs\", environmentName=ENV, f"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Step 7 — Pinpoint the Root Cause — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Expression Errors (e.g. `split` on null) — If the error mentions InvalidTemplate or a function name: 1. Find the action in the definition 2. Check what upstream action/expression it reads 3. Inspect that upstream action's output for null / missing fields python Example: action uses split(item()?['Name'], ' ') → null Name in the source data. A Compose's outputs IS the value; Select and Filter array"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Wrong Field Path — Expression triggerBody()?['fieldName'] returns null → fieldName is wrong. Inspect the trigger output to see the actual field names: python trig = mcp(\"getliveflowrunactionoutputs\", ..., trigger=True) not actionName print(json.dumps(trig.get(\"outputs\"), indent=2)[:500])"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "HTTP Actions Returning Errors — The error code says InternalServerError or NotSpecified — always inspect the action outputs to get the actual HTTP status and response body: python out = mcp(\"getliveflowrunactionoutputs\", ..., actionName=\"HTTPGetData\")[\"actions\"][0] print(f\"HTTP {out['outputs']['statusCode']}\") print(json.dumps(out['outputs']['body'], indent=2)[:500])"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Connection / Auth Failures — ConnectionAuthorizationFailed / InvalidConnectionCredentials: check it with testliveconnection. createliveconnection with connectionName signs it in again: give the person signInLink (you never sign in for them). Or bind a working connection (listliveconnections search → template, then updateliveflow)."
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Outlook user-picker failures (`DynamicListValuesUndefinedOrInvalid`) — Outlook To/Cc/From/mailboxAddress pickers use AadGraph.GetUsers, which Power Automate's own lookup refuses. resolveliveparameters searches people the way the designer does: pass search or match (a name or email). An email address typed directly also works. ---"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Step 8 — Apply the Fix — For expression/data issues: python Surgical edit; inside a loop the path is [\"actions\", \"<Loop\", \"actions\", ...] ops = [{\"op\": \"set\", \"path\": [\"actions\", \"ComposeNames\", \"inputs\"], \"value\": \"@coalesce(item()?['Name'], 'Unknown')\"}] print(mcp(\"updateliveflow\", environmentName=ENV, flowName=FLOWID, operations=ops, dryRun=True)[\"changes\"]) preview, writes nothing result = mcp"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Step 9 — Verify the Fix — Use resubmitliveflowrun to test ANY flow. It replays a past run with its original trigger payload — Recurrence, SharePoint, connector webhooks, Button and HTTP alike — so there is no wait for the next real event. It cannot help a brand-new flow that has never run. python Resubmit the failed run — works for ANY trigger type resubmit = mcp(\"resubmitliveflowrun\", environment"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "When to use resubmit vs trigger — | Scenario | Use | Why | |---|---|---| | Testing a fix on any flow | resubmitliveflowrun | Replays the exact trigger payload that caused the failure — best way to verify | | Recurrence / scheduled flow | triggerliveflow (no body) | Runs it now, like the portal's \"Run flow\" button; resubmit replays a past run's data | | SharePoint / connector trigger | resubmitlive"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/flowstudio-power-automate-debug/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Debug failing Power Automate cloud flows using the FlowStudio MCP server. The Graph API only shows top-level status codes. This skill gives your agent action-le"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
+ },
+ "tier": "imported"
+}

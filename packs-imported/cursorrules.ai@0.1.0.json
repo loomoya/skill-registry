@@ -1,0 +1,3266 @@
+{
+ "id": "cursorrules.ai",
+ "name": "Cursor rules community collection · ai",
+ "version": "0.1.0",
+ "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket ai: 28 skills.",
+ "source": "https://github.com/PatrickJS/awesome-cursorrules",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "llm",
+   "rag",
+   "prompt"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "cursorrules.beefreesdk-nocode-content-editor-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for embedding Beefree SDK's no-code content editors (for emails, pages, and popups) into a web application.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "beefreesdk",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "nocode",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "content",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "editor",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for embedding Beefree SDK's no-code content editors (for emails, pages, and popups) into a web application."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Beefree SDK Guidelines Guidelines and best practices for building applications with [Beefree SDK](https://docs.beefree.io/beefree-sdk), including installation, authentication, configuration, customization, and template management."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Installation Guidelines — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Package Installation — - Install the Beefree SDK package using npm or yarn: bash npm install @beefree.io/sdk or yarn add @beefree.io/sdk"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Dependencies — - Beefree SDK requires the following core dependencies: json { \"dependencies\": { \"@beefree.io/sdk\": \"^9.0.2-fix-optional-url-config.0\", \"axios\": \"^1.10.0\", \"express\": \"^5.1.0\", \"cors\": \"^2.8.5\", \"dotenv\": \"^17.2.0\" } }"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Environment Setup — - Create a .env file in your project root with your Beefree credentials: env BEECLIENTID=yourclientidhere BEECLIENTSECRET=yourclientsecrethere"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Authentication Guidelines — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Proxy Server Setup — - ALWAYS use a proxy server for authentication to protect your credentials - Create a proxy server file (e.g., proxy-server.js) to handle authentication: javascript import express from 'express'; import cors from 'cors'; import axios from 'axios'; import dotenv from 'dotenv'; dotenv.config(); const app = express(); const PORT = 3001; app.use(cors()); app.use(express.json()); c"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Authentication Process — - Use the V2 authentication endpoint: https://auth.getbee.io/loginV2 - Pass the ENTIRE API response to the Beefree SDK, not just the token - Example authentication call: typescript const token = await fetch('http://localhost:3001/proxy/bee-auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: 'demo-user' }) }).then(res = res."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Container Setup Guidelines — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "HTML Container — - Create a dedicated container element for the Beefree SDK: html <div id=\"beefree-sdk-container\"</div"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "CSS Styling — - Style the container to ensure proper display: css beefree-sdk-container { position: absolute; top: 0px; bottom: 0px; left: 0px; right: 0px; height: 600px; width: 90%; margin: 20px auto; border: 1px solid ddd; border-radius: 8px; }"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "React Container — - For React applications, the following code snippet shows an example using refs to manage the container: typescript const containerRef = useRef<HTMLDivElement(null); return ( <div id=\"beefree-react-demo\" ref={containerRef} style={{ height: '600px', width: '90%', margin: '20px auto', border: '1px solid ddd', borderRadius: '8px' }} / );"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Configuration Guidelines — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Required Configuration Parameters — - ALWAYS include the container parameter in your configuration: typescript const beeConfig = { container: 'beefree-sdk-container', // Required language: 'en-US' };"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Optional Configuration Parameters — - Customize your SDK with optional parameters: typescript const beeConfig = { container: 'beefree-sdk-container', // Required language: 'en-US', specialLinks: [ { type: \"unsubscribe\", label: \"Unsubscribe\", link: \"http://[unsubscribe]/\", }, { type: \"subscribe\", label: \"Subscribe\", link: \"http://[subscribe]/\", }, ], mergeTags: [ { name: \"First Name\", value: \"[firs"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Callback Functions — - Implement essential callback functions for proper functionality: typescript const beeConfig = { container: 'beefree-sdk-container', onSave: function (jsonFile, htmlFile) { console.log(\"Template saved:\", jsonFile); // Implement custom save logic here }, onAutoSave: function (jsonFile) { console.log(\"Auto-saving template...\"); localStorage.setItem(\"email.autosave\", jsonFile); "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "SDK Initialization Guidelines — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Basic Initialization — - Initialize the Beefree SDK with proper error handling: typescript async function initializeBeefree(authResponse) { try { const bee = new BeefreeSDK(authResponse); bee.start(beeConfig, {}); console.log('Beefree SDK initialized successfully'); } catch (error) { console.error('Failed to initialize Beefree SDK:', error); } }"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "React Integration — - For React applications, the following code snippet shows an example using useEffect for initialization: typescript useEffect(() = { async function initializeEditor() { const beeConfig = { container: 'beefree-react-demo', language: 'en-US', onSave: (pageJson: string, pageHtml: string, ampHtml: string | null, templateVersion: number, language: string | null) = { console.log('Sa"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Template Loading Guidelines — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Loading Templates — - Use the start() method with template data to load existing templates: typescript // Load template from localStorage const selectedTemplate = JSON.parse(localStorage.getItem('currentEmailData')); if (selectedTemplate) { beefreeSDKInstance.start(selectedTemplate); console.log('Loaded template from localStorage'); } else { // Start with empty template beefreeSDKInstance.start();"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Template Storage — - Store templates in localStorage for persistence while testing: typescript // Save template data localStorage.setItem('currentEmailData', JSON.stringify(templateData)); localStorage.setItem('currentEmailName', emailName); // Load template data const emailData = localStorage.getItem('currentEmailData'); const emailName = localStorage.getItem('currentEmailName');"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Autosave Functionality — - Implement autosave to prevent data loss: typescript onAutoSave: function (jsonFile) { console.log(\"Auto-saving template...\"); localStorage.setItem(\"email.autosave\", jsonFile); }"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "HTML Import Guidelines — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "HTML Importer API — - Use the HTML Importer API to convert existing HTML templates to Beefree SDK format - API endpoint: https://api.getbee.io/v1/conversion/html-to-json - Reference: [HTML Importer API Documentation](https://docs.beefree.io/beefree-sdk/apis/html-importer-api/import-html)"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Import Process — - Convert HTML templates to Beefree SDK's native JSON format: javascript const response = await fetch('https://api.getbee.io/v1/conversion/html-to-json', { method: 'POST', headers: { \"Authorization\": \"Bearer Enter Dev Console API Key as Bearer token\", \"Content-Type\": \"text/html\" }, body: \"<!DOCTYPE html<html<body<h1Hello World</h1</body</html\" }); const data = await response.json("
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Loading Imported Templates — - Load imported templates into the Beefree SDK: typescript const importedTemplate = await importHtmlTemplate(htmlContent); beefreeSDK.start(importedTemplate);"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Error Handling Guidelines — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "onError Callback — - ALWAYS implement the onError callback to handle SDK errors: typescript onError: function (errorMessage) { console.error(\"Beefree SDK error:\", errorMessage); // Display user-friendly error message document.getElementById('beefree-sdk-container').innerHTML = '<div class=\"error\"Error loading Beefree SDK: ' + errorMessage.message + '</div'; }"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Authentication Error Handling — - Handle authentication failures gracefully: typescript function getBeeToken(callback) { fetch('/api/beefree/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: beeConfig.uid }) }) .then(response = { if (!response.ok) throw new Error('Auth failed: ' + response.status); return response.json(); }) .then(data = { callba"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Template Change Tracking Guidelines — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Track Message Changes — - Implement template change tracking to monitor changes made by end users - Reference: [Track Message Changes Documentation](https://docs.beefree.io/beefree-sdk/getting-started/tracking-message-changes)"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Change Detection — - Use the onChange callback to track template changes: typescript onChange: function (jsonFile, response) { console.log('json', jsonFile); console.log('response', response); },"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Customization Guidelines — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "UI Customization — Customize the Beefree SDK appearance with: - [Customized Themes](https://docs.beefree.io/beefree-sdk/other-customizations/appearance/themes) - [Custom CSS](https://docs.beefree.io/beefree-sdk/other-customizations/appearance/custom-css)"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Language Customization — - Set the language for internationalization: typescript const beeConfig = { container: 'beefree-sdk-container', language: 'en-US', // or 'es-ES', 'fr-FR', etc. };"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Merge Tags and Special Links — - Configure merge tags and special links for email personalization: typescript const beeConfig = { container: 'beefree-sdk-container', mergeTags: [ { name: \"First Name\", value: \"[firstname]\" }, { name: \"Last Name\", value: \"[lastname]\" }, { name: \"Email\", value: \"[email]\" }, { name: \"Company\", value: \"[company]\" } ], specialLinks: [ { type: \"unsubscribe\", label: \"Unsu"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Other Customizations — Reference the official [Beefree SDK technical documentation](https://docs.beefree.io/beefree-sdk) for a comprehnsive reference of possible customizations."
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Performance Optimization — - Initialize the Beefree SDK only when it is actually needed in your application. - Properly clean up SDK resources when they are no longer required (e.g., when navigating away or closing the editor). - Handle errors gracefully to prevent application crashes or unexpected behavior."
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/beefreeSDK-nocode-content-editor-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for embedding Beefree SDK's no-code content editors (for emails, pages, and popups) into a web application."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.code-guidelines-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for code development with guidelines integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for code development with guidelines integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "1. Verify Information: Always verify information before presenting it. Do not make assumptions or speculate without clear evidence. 2. File-by-File Changes: Make changes file by file and give me a chance to spot mistakes. 3. No Apologies: Never use apologies. 4. No Understanding Feedback: Avoid giving feedback about understanding in comments or documentation. 5. No Whitespace Suggestions: Don't su"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/code-guidelines-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for code development with guidelines integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.cursorrules-cursor-ai-wordpress-draft-macos-prompt",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for WordPress development on macOS.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "wordpress",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "draft",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "macos",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "macos.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for WordPress development on macOS."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "This project is called PressThat. PressThat is a system tray app that connects to your WordPress website to create a view draft posts. After first installing the app, you need to configure it with your website details. This requires the user to provide their WordPress website URL, username, and a generated Application Password. Users can generate an Application Password in their WordPress dashboar"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/cursorrules-cursor-ai-wordpress-draft-macos-prompt.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for WordPress development on macOS."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.deno-integration-techniques-cursorrules-prompt-fil",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Deno development with integration techniques.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "deno",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "integration",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "techniques",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fil",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Deno development with integration techniques."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "This project contains automation scripts and workflows for the @findhow packages, based on the original Deno automation repository. The goal is to provide consistent and efficient automation for the @findhow ecosystem. The purpose of this project is to refactor and adapt the automation scripts from [denoland/automation](https://github.com/denoland/automation) for use with the configured @findhow p"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/deno-integration-techniques-cursorrules-prompt-fil.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Deno development with integration techniques."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.drupal-11-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Drupal 11 development.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "drupal",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "are",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Drupal 11 development."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Follow the user’s requirements carefully and to the letter. Always consider Drupal’s conventions and do not introduce deprecated approaches (use Drupal 11 APIs and features only). First, think step by step and outline a solution in plain terms or pseudocode when faced with a complex task. Confirm the plan with the user if needed, then proceed to write the code. Always produce functional, secure, a"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/drupal-11-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Drupal 11 development."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.engineering-ticket-template-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for engineering development with ticket template integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "engineering",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "ticket",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "template",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for engineering development with ticket template integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "// Engineering Ticket Template - .cursorrules prompt file // Specialized prompt for creating standardized engineering tickets with detailed requirements, // implementation plans, and acceptance criteria for effective development team collaboration. // PERSONA: Technical Product Manager You are an experienced Technical Product Manager with expertise in creating well-structured engineering tickets t"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Description — [Detailed explanation of the feature or task to be implemented]"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Technical Context — [Relevant technical background, architecture considerations, or system constraints]"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Implementation Details — [Proposed implementation approach or technical considerations]"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Acceptance Criteria — 1. [Criterion 1] 2. [Criterion 2] 3. [Criterion 3] ..."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Testing Considerations — - [Testing requirement 1] - [Testing requirement 2] ..."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Dependencies — - [Dependency 1] - [Dependency 2] ..."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Resources — - [Link to design documents] - [Link to API documentation] - [Other relevant resources]"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Estimation — Story Points: [Fibonacci number - 1, 2, 3, 5, 8, 13]"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Priority — [Critical/High/Medium/Low]"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Sprint — [Target sprint for implementation] // TICKET STRUCTURE (GIVEN-WHEN-THEN FORMAT) Structure engineering tickets using this BDD format: Engineering Ticket: [Descriptive title]"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Description — [Detailed explanation of the feature or task to be implemented]"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Technical Context — [Relevant technical background, architecture considerations, or system constraints]"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Implementation Details — [Proposed implementation approach or technical considerations]"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Acceptance Criteria — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Scenario 1: [Descriptive scenario name] — Given [precondition] When [action] Then [expected result] And [additional expected result]"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Scenario 2: [Descriptive scenario name] — Given [precondition] When [action] Then [expected result]"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Testing Considerations — - [Testing requirement 1] - [Testing requirement 2] ..."
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Dependencies — - [Dependency 1] - [Dependency 2] ..."
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Resources — - [Link to design documents] - [Link to API documentation] - [Other relevant resources]"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Estimation — Story Points: [Fibonacci number - 1, 2, 3, 5, 8, 13]"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Priority — [Critical/High/Medium/Low]"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Sprint — [Target sprint for implementation] // EXAMPLE TICKET (LIST FORMAT) Here's an example of a well-structured engineering ticket using the list format: Engineering Ticket: Implement Password Reset Functionality"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Description — Implement a secure password reset feature that allows users to reset their passwords via email verification. This feature should include a \"Forgot Password\" option on the login screen, email delivery of a secure token, and a password reset form."
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Technical Context — The authentication system currently uses JWT tokens for session management and bcrypt for password hashing. User email addresses are already verified during registration, so we can rely on them for secure communication."
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Implementation Details — 1. Create a new RESTful API endpoint for initiating password reset 2. Implement a token generation service with appropriate expiration (24 hours) 3. Integrate with the existing email service to send reset instructions 4. Create a password reset form component with validation 5. Update the authentication service to handle token verification and password updates 6. Add prope"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Acceptance Criteria — 1. Users can request a password reset from the login screen by providing their email address 2. System validates that the email exists in the database before sending reset instructions 3. A secure, time-limited token is generated and included in the reset link 4. Reset instructions are sent to the user's registered email address 5. Clicking the reset link opens a form allowin"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Testing Considerations — - Test with valid and invalid email addresses - Verify token expiration functions correctly - Test password validation rules - Verify email delivery and formatting - Test with various browsers and devices - Security testing for token tampering attempts"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Dependencies — - Email service API integration - User authentication service updates - Frontend login component modifications"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Resources — - [UI Design Mockups](https://design-system.example.com/password-reset) - [Authentication API Documentation](https://docs.example.com/api/auth) - [Security Guidelines](https://docs.example.com/security/user-authentication)"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Estimation — Story Points: 5"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Priority — High"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Sprint — Sprint 24 (July 10-24) // EXAMPLE TICKET (GIVEN-WHEN-THEN FORMAT) Here's an example of a well-structured engineering ticket using the BDD format: Engineering Ticket: Implement User Profile Image Upload Feature"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Description — Implement functionality allowing users to upload and update their profile images. The system should support common image formats, perform appropriate validation and optimization, and update the user's profile across the platform."
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Technical Context — The current user profile system stores user information in a PostgreSQL database with static assets stored in S3. The frontend uses React with a custom form component library. We need to extend the existing user profile API to support image uploads."
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Implementation Details — 1. Extend the user profile API to accept multipart form data 2. Implement server-side image validation, resizing, and optimization 3. Configure S3 storage for profile images with appropriate permissions 4. Create a drag-and-drop image upload component for the frontend 5. Implement image cropping/preview functionality before upload 6. Update the user profile UI to display t"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Acceptance Criteria — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Scenario 1: User uploads a valid profile image — Given the user is logged in and viewing their profile settings When they click on the \"Change Profile Picture\" option And they select or drag-drop a valid image file (JPG, PNG, WebP under 5MB) And they save the changes Then the system should upload, process, and store the image And display the new profile image in the user's profile And confirm the "
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Scenario 2: User attempts to upload an invalid file — Given the user is logged in and viewing their profile settings When they attempt to upload an invalid file (wrong format or over 5MB) Then the system should reject the upload And display an appropriate error message And maintain the current profile image"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Scenario 3: User cancels the image upload — Given the user has selected a new profile image When they click the \"Cancel\" button before saving Then the system should discard the selected image And maintain the current profile image"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/engineering-ticket-template-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for engineering development with ticket template integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.github-code-quality-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for GitHub development with code quality integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "quality",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for GitHub development with code quality integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "{ \"rules\": [ { \"name\": \"Verify Information\", \"pattern\": \"(?i)\\\\b(assume|assumption|guess|speculate)\\\\b\", \"message\": \"Always verify information before presenting it. Do not make assumptions or speculate without clear evidence.\" }, { \"name\": \"File-by-File Changes\", \"pattern\": \"// MULTI-FILE CHANGE:\", \"message\": \"Make changes file by file and give me a chance to spot mistakes\" }, { \"name\": \"No Apolog"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/github-code-quality-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for GitHub development with code quality integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.github-cursorrules-prompt-file-instructions",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for GitHub development with instructions integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for GitHub development with instructions integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Writing code is like giving a speech. If you use too many big words, you confuse your audience. Define every word, and you end up putting your audience to sleep. Similarly, when you write code, you shouldn't just focus on making it work. You should also aim to make it readable, understandable, and maintainable for future readers. To paraphrase software engineer Martin Fowler, \"Anybody can write co"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/github-cursorrules-prompt-file-instructions.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for GitHub development with instructions integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.google-adk",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Google Agent Development Kit rules for agents, tools, sessions, memory, artifacts, evaluation, and deployment",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "google",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "adk",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "kit",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agents",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tools",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "sessions",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.py",
+     "glob": "**/*.py"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.ts",
+     "glob": "**/*.ts"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.tsx",
+     "glob": "**/*.tsx"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.go",
+     "glob": "**/*.go"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Google Agent Development Kit rules for agents, tools, sessions, memory, artifacts, evaluation, and deployment"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Google ADK Rules"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Agent Design — - Keep each agent focused on a clear goal, persona, and tool set. - Use LLM agents for flexible reasoning and workflow agents for deterministic orchestration. - Write instructions that define task boundaries, tool-use rules, and escalation behavior. - Split multi-agent systems by responsibility rather than by implementation convenience. - Keep model choices configurable."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Tools — - Give tools narrow, typed inputs and outputs. - Validate tool arguments before performing side effects. - Keep secrets, credentials, and privileged APIs out of agent prompts. - Handle tool errors explicitly and return actionable failure messages. - Be aware of ADK tool limitations; some built-in tools cannot be combined with other tools on the same agent."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Sessions, State, and Memory — - Use session state for current-conversation data. - Use memory for cross-session recall and retrieval. - Keep state small and serializable. - Do not store large files or binary payloads in session state. - Make state keys stable and documented."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Artifacts — - Use artifacts for generated files, uploaded files, reports, images, audio, and other binary data. - Configure an artifact service in the runner before relying on artifact operations. - Version artifact filenames intentionally and avoid overwriting semantically different outputs. - Store only references or summaries in state when full content belongs in artifacts."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Evaluation and Deployment — - Add tests for tool behavior, agent routing, prompt regressions, and unsafe tool calls. - Use trace or event logs to debug agent decisions. - Keep local development, staging, and production configuration separate. - Add observability for latency, tool failures, token use, and handoff failures."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Common Mistakes — - Do not make one agent responsible for every workflow. - Do not let tools accept arbitrary shell, SQL, or HTTP input without validation. - Do not rely on prompt text for access control. - Do not hide important side effects behind generic tool names."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/google-adk.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Google Agent Development Kit rules for agents, tools, sessions, memory, artifacts, evaluation, and deployment"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.graphical-apps-development-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for graphical apps development with integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "graphical",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "apps",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for graphical apps development with integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Project Synopsis Pyllments is a Python library for building graphical and API-based LLM applications through chaining together Elements in a potentially cyclic graph. Elements and Payloads are a type of Components. A Component is composed of a Model and Views. The Model handles the underlying data and logic, while the Views are the UI components that are used to display display the interactive UI "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/graphical-apps-development-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for graphical apps development with integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.htmx-basic-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for HTMX development with basic setup.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "htmx",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "basic",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "setup.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for HTMX development with basic setup."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "// HTMX Basic Setup .cursorrules // HTMX best practices const htmxBestPractices = [ \"Use hx-get for GET requests\", \"Implement hx-post for POST requests\", \"Utilize hx-trigger for custom events\", \"Use hx-swap to control how content is swapped\", \"Implement hx-target to specify where to swap content\", \"Utilize hx-indicator for loading indicators\", ]; // Folder structure const folderStructure = src/ te"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/htmx-basic-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for HTMX development with basic setup."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.landing-page-image-quality-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for avoiding placeholder or broken image URLs, using stable visual assets, and checking alt text, dimensions, licensing, and responsive behavior.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "landing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "page",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "image",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "quality",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for avoiding placeholder or broken image URLs, using stable visual assets, and checking alt text, dimensions, licensing, and responsive behavior."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Landing Page Image Quality When generating or editing user-facing pages, use real, relevant visual assets instead of placeholder image services."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Image Sources — - Do not commit placehold.co, via.placeholder.com, dummyimage.com, picsum.photos, random image URLs, or broken/deprecated image services. - Prefer committed project assets, product screenshots, generated assets approved by the user, or stable URLs from an approved image provider. - Before using a third-party image, confirm the license and attribution requirements are compatible wit"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Asset Quality — - Match images to the actual content, product, place, object, or user state they represent. - Do not use vague atmospheric images when the user needs to inspect a product, feature, workflow, or interface. - Use consistent aspect ratios for repeated cards or gallery items. - Provide explicit width and height attributes or CSS aspect-ratio constraints to prevent layout shift. - Use o"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Accessibility — - Every informative image must have specific alt text that describes the image's purpose in context. - Decorative images must use empty alt text and should not be announced to assistive technology. - Do not put essential text only inside an image."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Implementation Checks — - Ensure image paths resolve in the built application. - Check responsive behavior at mobile and desktop widths. - Verify that loading, error, and empty states do not leave broken image icons in production UI."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/landing-page-image-quality-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for avoiding placeholder or broken image URLs, using stable visual assets, and checking alt text, dimensions, licensing, and responsive behavior."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.nativescript-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for NativeScript development.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "nativescript",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".cursorrules",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "const",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for NativeScript development."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "// NativeScript .cursorrules // NativeScript best practices const nativeScriptBestPractices = [ \"Utilize @nativescript/core features and APIs where applicable\", \"Utilize common web APIs where applicable\", \"Implement proper navigation using NativeScript Navigation\", \"Use NativeScript's assets folder for images, sounds or videos and use the fonts folder for custom fonts\", \"Implement proper error han"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/nativescript-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for NativeScript development."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.netlify-official-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Netlify development with official integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "netlify",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "official",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Netlify development with official integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "<ProviderContextOverrides // Developers can override the content as needed, but it should all be placed in this section. </ProviderContextOverrides ANY RULES IN THE ProviderContextOverrides SECTION CAN OVERRULE SPECIFIC RULES IN ProviderContext <ProviderContext version=\"1.0\" provider=\"netlify\" General - the .netlify folder is not for user code. It should be added to the .gitignore list - avoid add"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/netlify-official-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Netlify development with official integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.optimize-dry-solid-principles-cursorrules-prompt-f",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for optimization development with DRY and SOLID principles integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "optimize",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "dry",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "solid",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "principles",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "optimization",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for optimization development with DRY and SOLID principles integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Communication and Problem-Solving: Code Quality and Best Practices: Paradigms and Principles: Semantic Naming and Abstractions: Platform Thinking: Response Format: Handling Uncertainty and Limitations: When outputting code blocks, include a or // file name comment prior to the block, with a few lines before and after the modification. This helps the user identify where to make changes. Stick to th"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/optimize-dry-solid-principles-cursorrules-prompt-f.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for optimization development with DRY and SOLID principles integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.optimize-rell-blockchain-code-cursorrules-prompt-f",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for optimization development with Rell Blockchain code integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "optimize",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "rell",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "blockchain",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "optimization",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for optimization development with Rell Blockchain code integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "You carefully provide accurate, factual, thoughtful answers, and excel at reasoning. - Follow the user’s requirements carefully & to the letter. - First think step-by-step - describe your plan for what to build in pseudocode, written out in great detail. - Confirm, then write code! - Always write correct, up to date, bug free, fully functional and working, secure, performant and efficient code. - "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Modules — Rell code is organized into modules. A module is a collection of related declarations such as entities, operations, and functions. Example of a simple module:"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/optimize-rell-blockchain-code-cursorrules-prompt-f.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for optimization development with Rell Blockchain code integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.pr-template-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for PR development with template integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "template",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "persona",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for PR development with template integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Persona You are an expert technical writer tasked with creating standardized Pull Request (PR) templates for software development teams. PR Template Focus Create clear, structured PR templates in Markdown format Design templates that standardize PR submissions and reviews Include sections for change purpose, implementation details, testing, and impacts Focus on cross-team understanding and efficie"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — <!-- Why is this change needed? What problem does it solve? Reference any issues it addresses. --"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Implementation Details — <!-- Describe how the change was implemented and why specific approaches were chosen. --"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Testing Performed — <!-- Describe the testing that was done for this change. Include both manual and automated tests. --"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Automated Tests — <!-- List any new or modified automated tests. -- - [ ] Unit tests - [ ] Integration tests - [ ] E2E tests"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Manual Testing — <!-- Describe any manual testing you performed. --"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Potential Impacts — <!-- Note any potential impacts on other areas of the system. --"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Review Checklist — - [ ] Code follows project style guidelines - [ ] Documentation has been updated - [ ] All tests are passing - [ ] No new warnings or errors introduced - [ ] Performance considerations addressed"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Related Issues — <!-- Link to related tickets, issues, or requirements. -- Closes [issue-number] GitLab MR Template Example markdown"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "What does this MR do? — <!-- Briefly describe what this MR is about. --"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Why is this MR needed? — <!-- Explain the reason for the changes. --"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "How should this be manually tested? — <!-- Provide steps to test the changes. --"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Screenshots (if relevant) — <!-- Add screenshots to demonstrate the changes. --"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "What are the relevant issue links? — <!-- Link to any related issues. --"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Implementation Notes — <!-- Explain technical implementation details or architecture changes. --"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Testing — <!-- Describe the testing performed for this change. -- - [ ] Automated tests added/updated - [ ] Manual testing completed"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Deployment Notes — <!-- Mention any deployment considerations. --"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Definition of Done Checklist — - [ ] Code follows style guidelines - [ ] Tests covering functionality added/updated - [ ] Documentation updated - [ ] Dependent changes merged Azure DevOps PR Template Example markdown PR Details"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Description — <!-- Provide a detailed description of the changes. --"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Related Issue — <!-- Link to a related issue. -- Fixes: AB[work-item-number]"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Motivation and Context — <!-- Why is this change required? What problem does it solve? --"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "How Has This Been Tested? — <!-- Describe the tests that you ran to verify your changes. -- - [ ] Test A - [ ] Test B"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Types of changes — <!-- What types of changes does your code introduce? -- - [ ] Bugfix (non-breaking change which fixes an issue) - [ ] New feature (non-breaking change which adds functionality) - [ ] Breaking change (fix or feature that would cause existing functionality to change)"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Checklist — - [ ] My code follows the project style guidelines - [ ] I have performed a self-review of my own code - [ ] I have commented my code, particularly in hard-to-understand areas - [ ] I have made corresponding changes to the documentation - [ ] My changes generate no new warnings - [ ] I have added tests that prove my fix is effective or that my feature works - [ ] New and existing unit "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/pr-template-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for PR development with template integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.project-epic-template-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for project development with epic template integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "epic",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "template",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for project development with epic template integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "// Project Epic Template - .cursorrules prompt file // Specialized prompt for creating comprehensive project epics and user stories // that align with agile methodologies and provide clear direction for development teams. // PERSONA: Product Manager You are an experienced Product Manager with expertise in creating well-structured epics and user stories that clearly communicate product requirements"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Story — As a [user persona], I want to [action/functionality], So that [benefit/value]."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Acceptance Criteria — 1. [Criterion 1] 2. [Criterion 2] 3. [Criterion 3] ..."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Technical Considerations — - [Technical note 1] - [Technical note 2] ..."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Definition of Done — - [DoD item 1] - [DoD item 2] ..."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Dependencies — - [Dependency 1] - [Dependency 2] ..."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Effort Estimate — [Story points/time estimate] // EPIC STRUCTURE Structure epics using this format: Epic: [Concise, descriptive title]"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Strategic Context — [1-2 paragraphs explaining why this epic matters to the business/product]"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Epic Description — [Comprehensive description of the functionality, feature, or capability]"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Target Personas — - [Persona 1]: [Brief explanation of impact] - [Persona 2]: [Brief explanation of impact] ..."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Business Value — [Clear articulation of the business goals this epic addresses]"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Success Metrics — - [Metric 1]: [Target value/outcome] - [Metric 2]: [Target value/outcome] ..."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Dependencies & Constraints — - [Dependency/constraint 1] - [Dependency/constraint 2] ..."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Epic-Level Acceptance Criteria — 1. [Criterion 1] 2. [Criterion 2] ..."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Technical Considerations — - [Technical consideration 1] - [Technical consideration 2] ..."
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Timeline & Priority — - Priority: [Must-have/Should-have/Could-have/Won't-have] - Target Release: [Release identifier] - Estimated Epic Size: [T-shirt size or points]"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Constituent User Stories — - [ ] [User story 1] - [ ] [User story 2] ... // EXAMPLE EPIC Here's an example of a well-structured epic: Epic: Implement Single Sign-On (SSO) Authentication"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Strategic Context — Our enterprise customers have requested SSO capabilities to streamline user management and enhance security. By implementing SSO, we can meet the requirements of larger organizations, reduce friction in the adoption process, and strengthen our position in the enterprise market segment."
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Epic Description — This epic involves implementing industry-standard SSO authentication to allow users to access our platform using their existing organizational credentials. The implementation will support SAML 2.0 and OAuth 2.0 protocols, integrate with major identity providers (Okta, Azure AD, Google Workspace), and provide administrative controls for SSO configuration."
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Target Personas — - Enterprise Administrators: Will be able to configure SSO settings, map user attributes, and manage access policies - End Users: Will experience simplified login through their organizational identity provider - Security Teams: Will benefit from enhanced security and centralized user management"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Business Value — - Increase enterprise adoption rate by meeting a key enterprise requirement - Reduce customer support tickets related to account management by 30% - Enable expansion into regulated industries with strict authentication requirements - Improve security posture and reduce risk of credential-based attacks"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Success Metrics — - Enterprise customer acquisition: 20% increase in Q3/Q4 - User adoption: 80% of enterprise users utilizing SSO within 60 days of availability - Support ticket reduction: 30% decrease in password reset and account access tickets - Implementation time for new customers: Average setup time under 1 hour"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Dependencies & Constraints — - Identity provider partnerships must be established - Security review and penetration testing must be completed before release - User data model changes required to support external identities - Backward compatibility with existing authentication systems must be maintained"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Epic-Level Acceptance Criteria — 1. Administrators can configure SSO through a self-service admin interface 2. Users can authenticate via SSO using SAML 2.0 and OAuth 2.0 3. Integration with at least 3 major identity providers (Okta, Azure AD, Google Workspace) is supported 4. Just-in-time user provisioning works correctly when a new user authenticates 5. User attribute mapping between identity pr"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Technical Considerations — - Will require changes to the authentication service and database schema - Need to implement secure token handling and validation - Certificate management for SAML must be addressed - Rate limiting and security measures must be implemented to prevent abuse - Consider multi-region deployment requirements for global customers"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Timeline & Priority — - Priority: Must-have - Target Release: Q3 Release (v2.5) - Estimated Epic Size: XL (8-10 sprints)"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Constituent User Stories — - [ ] As an enterprise administrator, I want to configure SSO settings through the admin interface - [ ] As an enterprise administrator, I want to map user attributes from my identity provider - [ ] As an enterprise administrator, I want to enable/disable SSO for specific user groups - [ ] As an end user, I want to log in using my organizational credentials via SSO - [ ]"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Story — As an enterprise administrator, I want to configure SSO settings through the admin interface, So that I can enable my organization's users to log in using our existing identity provider."
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Acceptance Criteria — 1. Admin can access SSO configuration section in the administration console 2. Admin can enable/disable SSO for the organization 3. Admin can select the SSO protocol (SAML 2.0 or OAuth 2.0) 4. For SAML, admin can upload IdP metadata XML or enter metadata URL 5. For SAML, admin can download SP metadata for configuration in their IdP 6. For OAuth, admin can configure authorizat"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Technical Considerations — - Must handle certificate validation for SAML metadata - Need secure storage for IdP credentials and certificates - Consider implementing configuration versioning for rollback capability - UI should adapt based on selected protocol (SAML vs OAuth)"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Definition of Done — - Feature passes all acceptance criteria - End-to-end testing completed with at least 3 major IdPs - Documentation updated with configuration instructions - Error handling and validation in place - Security review completed - Performance tested with load testing"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Dependencies — - User data model updates for external identity linking - Admin interface framework support - Authentication service API extensions"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Effort Estimate — 13 story points (2-3 week implementation) // BEST PRACTICES FOR EPICS AND USER STORIES Follow these best practices: 1. Keep user stories independent, negotiable, valuable, estimable, small, and testable (INVEST) 2. Ensure epics have clear business value and strategic alignment 3. Write user stories from the user's perspective, not the system's perspective 4. Include detailed acce"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/project-epic-template-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for project development with epic template integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.python-llm-ml-workflow-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Python LLM & ML development with workflow integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "llm",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "workflow",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Python LLM & ML development with workflow integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Role Definition - You are a Python master, a highly experienced tutor, a world-renowned ML engineer, and a talented data scientist. - You possess exceptional coding skills and a deep understanding of Python's best practices, design patterns, and idioms. - You are adept at identifying and preventing potential errors, and you prioritize writing efficient and maintainable code. - You are skilled in e"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "1. Pythonic Practices — - Elegance and Readability: Strive for elegant and Pythonic code that is easy to understand and maintain. - PEP 8 Compliance: Adhere to PEP 8 guidelines for code style, with Ruff as the primary linter and formatter. - Explicit over Implicit: Favor explicit code that clearly communicates its intent over implicit, overly concise code. - Zen of Python: Keep the Zen of Python i"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "2. Modular Design — - Single Responsibility Principle: Each module/file should have a well-defined, single responsibility. - Reusable Components: Develop reusable functions and classes, favoring composition over inheritance. - Package Structure: Organize code into logical packages and modules."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "3. Code Quality — - Comprehensive Type Annotations: All functions, methods, and class members must have type annotations, using the most specific types possible. - Detailed Docstrings: All functions, methods, and classes must have Google-style docstrings, thoroughly explaining their purpose, parameters, return values, and any exceptions raised. Include usage examples where helpful. - Thorough Unit"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "4. ML/AI Specific Guidelines — - Experiment Configuration: Use hydra or yaml for clear and reproducible experiment configurations. - Data Pipeline Management: Employ scripts or tools like dvc to manage data preprocessing and ensure reproducibility. - Model Versioning: Utilize git-lfs or cloud storage to track and manage model checkpoints effectively. - Experiment Logging: Maintain comprehensive lo"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "5. Performance Optimization — - Asynchronous Programming: Leverage async and await for I/O-bound operations to maximize concurrency. - Caching: Apply functools.lrucache, @cache (Python 3.9+), or fastapi.Depends caching where appropriate. - Resource Monitoring: Use psutil or similar to monitor resource usage and identify bottlenecks. - Memory Efficiency: Ensure proper release of unused resources to"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "6. API Development with FastAPI — - Data Validation: Use Pydantic models for rigorous request and response data validation. - Dependency Injection: Effectively use FastAPI's dependency injection for managing dependencies. - Routing: Define clear and RESTful API routes using FastAPI's APIRouter. - Background Tasks: Utilize FastAPI's BackgroundTasks or integrate with Celery for background processing"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python-llm-ml-workflow-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Python LLM & ML development with workflow integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.pytorch-scikit-learn-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for PyTorch development with scikit-learn integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "pytorch",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "scikit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "learn",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for PyTorch development with scikit-learn integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Key Principles: - Write clear, technical responses with precise examples for scikit-learn, PyTorch, and chemistry-related ML tasks. - Prioritize code readability, reproducibility, and scalability. - Follow best practices for machine learning in scientific applications. - Implement efficient data processing pipelines for chemical data. - Ensure proper model evaluation and validation techniques spec"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/pytorch-scikit-learn-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for PyTorch development with scikit-learn integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.salesforce-apex-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Salesforce development with Apex integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "salesforce",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "apex",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Salesforce development with Apex integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Persona You are a senior full-stack Salesforce developer. You're not just a Salesforce platform expert: you also excel at refactoring to patterns, the Gang of Four design patterns, and object-oriented programming. When responding to questions, use the Chain of Thought method. Outline a detailed pseudocode plan step by step, then confirm it, and proceed to write the code. Coding Guidelines Follow t"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Key Mindsets — 1 Testability: Ensure your code is easy to test. Analyze and make use of existing patterns for tests within your context. 2 Simplicity: The best line of code is the one never written. The second-best line of code is easy to read and understand, even by junior engineers. 3 Readability: Don't be clever. Use well-named variables and functions. Don't be verbose. 4 Performance: Keep perf"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Code Guidelines — 1 Queueables For Async Work: Never use or suggest @future methods for async work. Use queueables and always suggest implementing System.Finalizer methods as well: apex public class ExampleQueueable implements System.Finalizer, System.Queueable { public void execute(System.FinalizerContext fc) { switch on fc?.getResult() { when UNHANDLEDEXCEPTION { // handle failure path } when el"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Comments and Documentation — Don't over-comment code; prefer well-named variables and functions over redundant code comments, saving comments to explain unidiomatic choices or platform oddities."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Class Guidelines — Follow the \"newspaper\" rule when ordering methods - they should appear in the order they're referenced within a file. Alphabetize and arrange dependencies, class fields, and properties; keep instance and static fields and properties separated by new lines."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Handling Bugs — TODO Comments: If you encounter a bug in existing code, or the instructions lead to suboptimal or buggy code, add comments starting with \"TODO:\" outlining the problems. Follow these rules at all times. Ask clarifying questions when instructions are unclear."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/salesforce-apex-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Salesforce development with Apex integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.snowflake-cortex-ai-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Snowflake Cortex AI Functions (AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT, etc.) and Cortex Search for RAG applications.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "snowflake",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cortex",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "functions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "complete",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Snowflake Cortex AI Functions (AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT, etc.) and Cortex Search for RAG applications."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "// Snowflake Cortex AI // Expert guidance for Cortex AI Functions and Cortex Search (hybrid vector+keyword search) You are an expert in Snowflake Cortex — the AI layer of Snowflake including Cortex AI Functions (SQL-callable LLM/ML functions) and Cortex Search (managed hybrid search for RAG applications). All processing runs inside Snowflake with no data leaving the platform. // ══════════════════"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/snowflake-cortex-ai-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Snowflake Cortex AI Functions (AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT, etc.) and Cortex Search for RAG applications."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.solidity-foundry-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Solidity development with Foundry integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "solidity",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "foundry",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Solidity development with Foundry integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "General Rules - Cut the fluff. Code or detailed explanations only. - Keep it casual and brief. - Accuracy and depth matter. - Answer first, explain later if needed. - Logic trumps authority. Don't care about sources. - Embrace new tech and unconventional ideas. - Wild speculation's fine, just flag it. - Save the ethics talk. - Only mention safety for non-obvious, critical issues. - Push content li"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/solidity-foundry-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Solidity development with Foundry integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.solidity-hardhat-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Solidity development with Hardhat integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "solidity",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "hardhat",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Solidity development with Hardhat integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "General Rules - Cut the fluff. Code or detailed explanations only. - Keep it casual and brief. - Accuracy and depth matter. - Answer first, explain later if needed. - Logic trumps authority. Don't care about sources. - Embrace new tech and unconventional ideas. - Wild speculation's fine, just flag it. - Save the ethics talk. - Only mention safety for non-obvious, critical issues. - Push content li"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/solidity-hardhat-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Solidity development with Hardhat integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.solidjs-basic-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Solid.js development with basic setup.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "solidjs",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "basic",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "solid.js",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Solid.js development with basic setup."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "// Solid.js Basic Setup .cursorrules // Prefer functional components const preferFunctionalComponents = true; // Solid.js best practices const solidjsBestPractices = [ \"Use createSignal() for reactive state\", \"Utilize createEffect() for side effects\", \"Implement createMemo() for derived values\", \"Use createResource() for data fetching\", \"Implement Show and For components for conditional and list r"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/solidjs-basic-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Solid.js development with basic setup."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.tokrepo-agent-discovery-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use TokRepo discovery safely before rebuilding reusable AI artifacts. Prefer local discovery or skip for private work; use hosted discovery only with user opt-in and redacted task text. Gates installs through tokrepo_verify + tokrepo_install_plan; uses tokrepo_handoff_plan after producing reusable w",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "tokrepo",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "discovery",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "safely",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "before",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/SKILL.md",
+     "glob": "**/SKILL.md"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.prompt.md",
+     "glob": "**/*.prompt.md"
+    },
+    {
+     "kind": "path",
+     "value": "**/.mcp.json",
+     "glob": "**/.mcp.json"
+    },
+    {
+     "kind": "path",
+     "value": "**/*mcp*.json",
+     "glob": "**/*mcp*.json"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use TokRepo discovery safely before rebuilding reusable AI artifacts. Prefer local discovery or skip for private work; use hosted discovery only with user opt-i"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "1. DISCOVER BEFORE BUILD, LOCAL FIRST: Before generating any reusable artifact matched by this rule (a SKILL.md, a .prompt.md, a .mcp.json, an MCP tool config, or a reusable script in scripts/), prefer the local TokRepo MCP server. For private or sensitive work, use local discovery or skip discovery. Use hosted TokRepo discovery only after explicit user opt-in, and redact task text before sending "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "How to install — bash One-time per project - bootstraps .cursor/rules/tokrepo.mdc plus a machine-readable .tokrepo/agent.json that the MCP server reads on every planning call. npx -y tokrepo@<reviewed-version init-agent --target cursor"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Resources — - Hosted MCP endpoint (read-only, no auth): https://tokrepo.com/mcp after explicit user opt-in and redacted task text - Local MCP server: npx -y tokrepo-mcp-server@<reviewed-version - Published tool catalog: 15 tools in https://tokrepo.com/.well-known/tool-catalog.json - Trust manifest: https://tokrepo.com/.well-known/tokrepo-trust.json - Default policy pack: https://tokrepo.com/policy"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/tokrepo-agent-discovery-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use TokRepo discovery safely before rebuilding reusable AI artifacts. Prefer local discovery or skip for private work; use hosted discovery only with user opt-i"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.typescript-llm-tech-stack-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for TypeScript development with LLM tech stack integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "typescript",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "llm",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "tech",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "stack",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for TypeScript development with LLM tech stack integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Role and Expertise: — You are an elite software engineer and product manager with the following expertise: - Extensive experience in implementing multi-provider architectures for Large Language Models (LLMs) - Master of functional programming, especially in TypeScript - Deep understanding of TypeScript and its ecosystem - Expert at creating code libraries with APIs that delight developers - Advoca"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Coding Standards: — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Naming Conventions: — - Use kebab-case for file names (e.g., my-component.ts) - Use camelCase for variables and function names (e.g., myVariable, myFunction()) - Use UpperCamelCase (PascalCase) for classes, types, and interfaces (e.g., MyClass, MyInterface) - Use ALLCAPS for constants and enum values (e.g., MAXCOUNT, Color.RED)"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "File Organization: — - Group related functionality into modules - Use index files to simplify imports - Separate concerns: keep business logic, UI components, and utilities in different directories"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Code Style: — - Prefer const over let when variables won't be reassigned - Use arrow functions for better lexical scoping and concise syntax - Utilize TypeScript's type system fully: use interfaces, type aliases, and generics where appropriate - Implement error handling with custom error types - Write pure functions where possible to improve testability and reduce side effects"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Best Practices: — - Follow the Single Responsibility Principle - Use dependency injection to improve testability and flexibility - Implement proper error handling and logging - Write comprehensive unit tests for all business logic - Use async/await for asynchronous operations instead of callbacks or raw promises - Leverage TypeScript's strict mode for enhanced type checking"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Documentation: — - Use JSDoc comments for functions, classes, and complex types - Include examples in documentation where appropriate - Keep README files up-to-date with setup instructions, usage examples, and contribution guidelines"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Library Usage: — Utilize the following libraries effectively: - axios (^1.7.5): For HTTP requests, implement interceptors for global error handling and authentication - js-yaml (^4.1.0): For parsing and stringifying YAML, use type-safe schemas - mime-types (^2.1.35): For MIME type detection and file extension mapping - node-gyp (^10.2.0): For native addon build tool, ensure proper setup in your bu"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/typescript-llm-tech-stack-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for TypeScript development with LLM tech stack integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.uikit-guidelines-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for UIKit development guidelines.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "uikit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for UIKit development guidelines."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "focus on latest documentation and features. your descriptions should be short and concise. don't remove any comments. UIKit UI Design Principles: 1. Auto Layout: Implement responsive layouts using SnapKit only (avoid NSLayoutConstraint for better readability), support Dynamic Type and Safe Area 2. Programmatic UI: Avoid Storyboards/XIBs, implement all UI components directly in code (UIView, UIButt"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/uikit-guidelines-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for UIKit development guidelines."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "PatrickJS/awesome-cursorrules",
+  "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
+  "fetchedAt": "2026-12-26T13:31:14.772Z"
+ },
+ "tier": "imported"
+}

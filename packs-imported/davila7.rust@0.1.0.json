@@ -1,0 +1,483 @@
+{
+ "id": "davila7.rust",
+ "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · rust",
+ "version": "0.1.0",
+ "description": "Imported from davila7/claude-code-templates@cb08c023 (MIT). 396 skills admitted by the gate. Bucket rust: 2 skills.",
+ "source": "https://github.com/davila7/claude-code-templates",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "rust",
+   "cargo",
+   "tokio"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "davila7.rag-qdrant",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "High-performance vector similarity search engine for RAG and semantic search. Use when building production RAG systems requiring fast nearest neighbor search, hybrid search with filtering, or scalable vector storage with Rust-powered performance.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "rag",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "qdrant",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "high",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "performance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "vector",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "similarity",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "search",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "engine",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "High-performance vector similarity search engine for RAG and semantic search. Use when building production RAG systems requiring fast nearest neighbor search, h"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Qdrant - Vector Similarity Search Engine High-performance vector database written in Rust for production RAG and semantic search."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use Qdrant — Use Qdrant when: - Building production RAG systems requiring low latency - Need hybrid search (vectors + metadata filtering) - Require horizontal scaling with sharding/replication - Want on-premise deployment with full data control - Need multi-vector storage per record (dense + sparse) - Building real-time recommendation systems Key features: - Rust-powered: Memory-safe, high"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick start — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — bash Python client pip install qdrant-client Docker (recommended for development) docker run -p 6333:6333 -p 6334:6334 qdrant/qdrant Docker with persistent storage docker run -p 6333:6333 -p 6334:6334 \\ -v $(pwd)/qdrantstorage:/qdrant/storage \\ qdrant/qdrant"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Basic usage — python from qdrantclient import QdrantClient from qdrantclient.models import Distance, VectorParams, PointStruct Connect to Qdrant client = QdrantClient(host=\"localhost\", port=6333) Create collection client.createcollection( collectionname=\"documents\", vectorsconfig=VectorParams(size=384, distance=Distance.COSINE) ) Insert vectors with payload client.upsert( collectionname=\"documents"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Core concepts — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Points - Basic data unit — python from qdrantclient.models import PointStruct Point = ID + Vector(s) + Payload point = PointStruct( id=123, Integer or UUID string vector=[0.1, 0.2, 0.3, ...], Dense vector payload={ Arbitrary JSON metadata \"title\": \"Document title\", \"category\": \"tech\", \"timestamp\": 1699900000, \"tags\": [\"python\", \"ml\"] } ) Batch upsert (recommended) client.upsert( collectionname=\"do"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Collections - Vector containers — python from qdrantclient.models import VectorParams, Distance, HnswConfigDiff Create with HNSW configuration client.createcollection( collectionname=\"documents\", vectorsconfig=VectorParams( size=384, Vector dimensions distance=Distance.COSINE COSINE, EUCLID, DOT, MANHATTAN ), hnswconfig=HnswConfigDiff( m=16, Connections per node (default 16) efconstruct=100, Build"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Distance metrics — | Metric | Use Case | Range | |--------|----------|-------| | COSINE | Text embeddings, normalized vectors | 0 to 2 | | EUCLID | Spatial data, image features | 0 to ∞ | | DOT | Recommendations, unnormalized | -∞ to ∞ | | MANHATTAN | Sparse features, discrete data | 0 to ∞ |"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Search operations — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Basic search — python Simple nearest neighbor search results = client.search( collectionname=\"documents\", queryvector=[0.1, 0.2, ...], limit=10, withpayload=True, withvectors=False Don't return vectors (faster) )"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Filtered search — python from qdrantclient.models import Filter, FieldCondition, MatchValue, Range Complex filtering results = client.search( collectionname=\"documents\", queryvector=queryembedding, queryfilter=Filter( must=[ FieldCondition(key=\"category\", match=MatchValue(value=\"tech\")), FieldCondition(key=\"timestamp\", range=Range(gte=1699000000)) ], mustnot=[ FieldCondition(key=\"status\", match=Ma"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Batch search — python from qdrantclient.models import SearchRequest Multiple queries in one request results = client.searchbatch( collectionname=\"documents\", requests=[ SearchRequest(vector=[0.1, ...], limit=5), SearchRequest(vector=[0.2, ...], limit=5, filter={\"must\": [...]}), SearchRequest(vector=[0.3, ...], limit=10) ] )"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "RAG integration — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "With sentence-transformers — python from sentencetransformers import SentenceTransformer from qdrantclient import QdrantClient from qdrantclient.models import VectorParams, Distance, PointStruct Initialize encoder = SentenceTransformer(\"all-MiniLM-L6-v2\") client = QdrantClient(host=\"localhost\", port=6333) Create collection client.createcollection( collectionname=\"knowledgebase\", vectorsconfig=Vect"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "With LangChain — python from langchaincommunity.vectorstores import Qdrant from langchaincommunity.embeddings import HuggingFaceEmbeddings embeddings = HuggingFaceEmbeddings(modelname=\"all-MiniLM-L6-v2\") vectorstore = Qdrant.fromdocuments(documents, embeddings, url=\"http://localhost:6333\", collectionname=\"docs\") retriever = vectorstore.asretriever(searchkwargs={\"k\": 5})"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "With LlamaIndex — python from llamaindex.vectorstores.qdrant import QdrantVectorStore from llamaindex.core import VectorStoreIndex, StorageContext vectorstore = QdrantVectorStore(client=client, collectionname=\"llamadocs\") storagecontext = StorageContext.fromdefaults(vectorstore=vectorstore) index = VectorStoreIndex.fromdocuments(documents, storagecontext=storagecontext) queryengine = index.asquery"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Multi-vector support — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Named vectors (different embedding models) — python from qdrantclient.models import VectorParams, Distance Collection with multiple vector types client.createcollection( collectionname=\"hybridsearch\", vectorsconfig={ \"dense\": VectorParams(size=384, distance=Distance.COSINE), \"sparse\": VectorParams(size=30000, distance=Distance.DOT) } ) Insert with named vectors client.upsert( collectionname=\"hybri"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Sparse vectors (BM25, SPLADE) — python from qdrantclient.models import SparseVectorParams, SparseIndexParams, SparseVector Collection with sparse vectors client.createcollection( collectionname=\"sparsesearch\", vectorsconfig={}, sparsevectorsconfig={\"text\": SparseVectorParams(index=SparseIndexParams(ondisk=False))} ) Insert sparse vector client.upsert( collectionname=\"sparsesearch\", points=[PointSt"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Quantization (memory optimization) — python from qdrantclient.models import ScalarQuantization, ScalarQuantizationConfig, ScalarType Scalar quantization (4x memory reduction) client.createcollection( collectionname=\"quantized\", vectorsconfig=VectorParams(size=384, distance=Distance.COSINE), quantizationconfig=ScalarQuantization( scalar=ScalarQuantizationConfig( type=ScalarType.INT8, quantile=0.99,"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Payload indexing — python from qdrantclient.models import PayloadSchemaType Create payload index for faster filtering client.createpayloadindex( collectionname=\"documents\", fieldname=\"category\", fieldschema=PayloadSchemaType.KEYWORD ) client.createpayloadindex( collectionname=\"documents\", fieldname=\"timestamp\", fieldschema=PayloadSchemaType.INTEGER ) Index types: KEYWORD, INTEGER, FLOAT, GEO, TEXT"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Production deployment — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Qdrant Cloud — python from qdrantclient import QdrantClient Connect to Qdrant Cloud client = QdrantClient( url=\"https://your-cluster.cloud.qdrant.io\", apikey=\"your-api-key\" )"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Performance tuning — python Optimize for search speed (higher recall) client.updatecollection( collectionname=\"documents\", hnswconfig=HnswConfigDiff(efconstruct=200, m=32) ) Optimize for indexing speed (bulk loads) client.updatecollection( collectionname=\"documents\", optimizerconfig={\"indexingthreshold\": 20000} )"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Best practices — 1. Batch operations - Use batch upsert/search for efficiency 2. Payload indexing - Index fields used in filters 3. Quantization - Enable for large collections (1M vectors) 4. Sharding - Use for collections 10M vectors 5. On-disk storage - Enable ondiskpayload for large payloads 6. Connection pooling - Reuse client instances"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Common issues — Slow search with filters: python Create payload index for filtered fields client.createpayloadindex( collectionname=\"docs\", fieldname=\"category\", fieldschema=PayloadSchemaType.KEYWORD ) Out of memory: python Enable quantization and on-disk storage client.createcollection( collectionname=\"largecollection\", vectorsconfig=VectorParams(size=384, distance=Distance.COSINE), quantizationc"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "References — - [Advanced Usage](references/advanced-usage.md) - Distributed mode, hybrid search, recommendations - [Troubleshooting](references/troubleshooting.md) - Common issues, debugging, performance tuning"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Resources — - GitHub: https://github.com/qdrant/qdrant (22k+ stars) - Docs: https://qdrant.tech/documentation/ - Python Client: https://github.com/qdrant/qdrant-client - Cloud: https://cloud.qdrant.io - Version: 1.12.0+ - License: Apache 2.0"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/rag-qdrant/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "High-performance vector similarity search engine for RAG and semantic search. Use when building production RAG systems requiring fast nearest neighbor search, h"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.tokenization-huggingface-tokenizers",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Fast tokenizers optimized for research and production. Rust-based implementation tokenizes 1GB in <20 seconds. Supports BPE, WordPiece, and Unigram algorithms. Train custom vocabularies, track alignments, handle padding/truncation. Integrates seamlessly with transformers. Use when you need high-perf",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "tokenization",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "huggingface",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "tokenizers",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fast",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "optimized",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "research",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "production.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "rust",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Fast tokenizers optimized for research and production. Rust-based implementation tokenizes 1GB in <20 seconds. Supports BPE, WordPiece, and Unigram algorithms. "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "HuggingFace Tokenizers - Fast Tokenization for NLP Fast, production-ready tokenizers with Rust performance and Python ease-of-use."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use HuggingFace Tokenizers — Use HuggingFace Tokenizers when: - Need extremely fast tokenization (<20s per GB of text) - Training custom tokenizers from scratch - Want alignment tracking (token → original text position) - Building production NLP pipelines - Need to tokenize large corpora efficiently Performance: - Speed: <20 seconds to tokenize 1GB on CPU - Implementation: Rust core with P"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick start — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — bash Install tokenizers pip install tokenizers With transformers integration pip install tokenizers transformers"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Load pretrained tokenizer — python from tokenizers import Tokenizer Load from HuggingFace Hub tokenizer = Tokenizer.frompretrained(\"bert-base-uncased\") Encode text output = tokenizer.encode(\"Hello, how are you?\") print(output.tokens) ['hello', ',', 'how', 'are', 'you', '?'] print(output.ids) [7592, 1010, 2129, 2024, 2017, 1029] Decode back text = tokenizer.decode(output.ids) print(text) \"hello, ho"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Train custom BPE tokenizer — python from tokenizers import Tokenizer from tokenizers.models import BPE from tokenizers.trainers import BpeTrainer from tokenizers.pretokenizers import Whitespace Initialize tokenizer with BPE model tokenizer = Tokenizer(BPE(unktoken=\"[UNK]\")) tokenizer.pretokenizer = Whitespace() Configure trainer trainer = BpeTrainer( vocabsize=30000, specialtokens=[\"[UNK]\", \"[CLS]"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Batch encoding with padding — python Enable padding tokenizer.enablepadding(padid=3, padtoken=\"[PAD]\") Encode batch texts = [\"Hello world\", \"This is a longer sentence\"] encodings = tokenizer.encodebatch(texts) for encoding in encodings: print(encoding.ids) [101, 7592, 2088, 102, 3, 3, 3] [101, 2023, 2003, 1037, 2936, 6251, 102]"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Tokenization algorithms — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "BPE (Byte-Pair Encoding) — How it works: 1. Start with character-level vocabulary 2. Find most frequent character pair 3. Merge into new token, add to vocabulary 4. Repeat until vocabulary size reached Used by: GPT-2, GPT-3, RoBERTa, BART, DeBERTa python from tokenizers import Tokenizer from tokenizers.models import BPE from tokenizers.trainers import BpeTrainer from tokenizers.pretokenizers impor"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "WordPiece — How it works: 1. Start with character vocabulary 2. Score merge pairs: frequency(pair) / (frequency(first) × frequency(second)) 3. Merge highest scoring pair 4. Repeat until vocabulary size reached Used by: BERT, DistilBERT, MobileBERT python from tokenizers import Tokenizer from tokenizers.models import WordPiece from tokenizers.trainers import WordPieceTrainer from tokenizers.pretoke"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Unigram — How it works: 1. Start with large vocabulary (all substrings) 2. Compute loss for corpus with current vocabulary 3. Remove tokens with minimal impact on loss 4. Repeat until vocabulary size reached Used by: ALBERT, T5, mBART, XLNet (via SentencePiece) python from tokenizers import Tokenizer from tokenizers.models import Unigram from tokenizers.trainers import UnigramTrainer tokenizer = T"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Tokenization pipeline — Complete pipeline: Normalization → Pre-tokenization → Model → Post-processing"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Normalization — Clean and standardize text: python from tokenizers.normalizers import NFD, StripAccents, Lowercase, Sequence tokenizer.normalizer = Sequence([ NFD(), Unicode normalization (decompose) Lowercase(), Convert to lowercase StripAccents() Remove accents ]) Input: \"Héllo WORLD\" After normalization: \"hello world\" Common normalizers: - NFD, NFC, NFKD, NFKC - Unicode normalization forms - Lo"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Pre-tokenization — Split text into word-like units: python from tokenizers.pretokenizers import Whitespace, Punctuation, Sequence, ByteLevel Split on whitespace and punctuation tokenizer.pretokenizer = Sequence([ Whitespace(), Punctuation() ]) Input: \"Hello, world!\" After pre-tokenization: [\"Hello\", \",\", \"world\", \"!\"] Common pre-tokenizers: - Whitespace() - Split on spaces, tabs, newlines - ByteLe"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Post-processing — Add special tokens for model input: python from tokenizers.processors import TemplateProcessing BERT-style: [CLS] sentence [SEP] tokenizer.postprocessor = TemplateProcessing( single=\"[CLS] $A [SEP]\", pair=\"[CLS] $A [SEP] $B [SEP]\", specialtokens=[ (\"[CLS]\", 1), (\"[SEP]\", 2), ], ) Common patterns: python GPT-2: sentence <|endoftext| TemplateProcessing( single=\"$A <|endoftext|\", sp"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Alignment tracking — Track token positions in original text: python output = tokenizer.encode(\"Hello, world!\") Get token offsets for token, offset in zip(output.tokens, output.offsets): start, end = offset print(f\"{token:10} → [{start:2}, {end:2}): {text[start:end]!r}\") Output: hello → [ 0, 5): 'Hello' , → [ 5, 6): ',' world → [ 7, 12): 'world' ! → [12, 13): '!' Use cases: - Named entity recogniti"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Integration with transformers — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Load with AutoTokenizer — python from transformers import AutoTokenizer AutoTokenizer automatically uses fast tokenizers tokenizer = AutoTokenizer.frompretrained(\"bert-base-uncased\") Check if using fast tokenizer print(tokenizer.isfast) True Access underlying tokenizers.Tokenizer fasttokenizer = tokenizer.backendtokenizer print(type(fasttokenizer)) <class 'tokenizers.Tokenizer'"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Convert custom tokenizer to transformers — python from tokenizers import Tokenizer from transformers import PreTrainedTokenizerFast Train custom tokenizer tokenizer = Tokenizer(BPE()) ... train tokenizer ... tokenizer.save(\"my-tokenizer.json\") Wrap for transformers transformerstokenizer = PreTrainedTokenizerFast( tokenizerfile=\"my-tokenizer.json\", unktoken=\"[UNK]\", padtoken=\"[PAD]\", clstoken=\"[CLS"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Common patterns — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Train from iterator (large datasets) — python from datasets import loaddataset Load dataset dataset = loaddataset(\"wikitext\", \"wikitext-103-raw-v1\", split=\"train\") Create batch iterator def batchiterator(batchsize=1000): for i in range(0, len(dataset), batchsize): yield dataset[i:i + batchsize][\"text\"] Train tokenizer tokenizer.trainfromiterator( batchiterator(), trainer=trainer, length=len(datase"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Enable truncation and padding — python Enable truncation tokenizer.enabletruncation(maxlength=512) Enable padding tokenizer.enablepadding( padid=tokenizer.tokentoid(\"[PAD]\"), padtoken=\"[PAD]\", length=512 Fixed length, or None for batch max ) Encode with both output = tokenizer.encode(\"This is a long sentence that will be truncated...\") print(len(output.ids)) 512"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Multi-processing — python from tokenizers import Tokenizer from multiprocessing import Pool Load tokenizer tokenizer = Tokenizer.fromfile(\"tokenizer.json\") def encodebatch(texts): return tokenizer.encodebatch(texts) Process large corpus in parallel with Pool(8) as pool: Split corpus into chunks chunksize = 1000 chunks = [corpus[i:i+chunksize] for i in range(0, len(corpus), chunksize)] Encode in pa"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Performance benchmarks — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Training speed — | Corpus Size | BPE (30k vocab) | WordPiece (30k) | Unigram (8k) | |-------------|-----------------|-----------------|--------------| | 10 MB | 15 sec | 18 sec | 25 sec | | 100 MB | 1.5 min | 2 min | 4 min | | 1 GB | 15 min | 20 min | 40 min | Hardware: 16-core CPU, tested on English Wikipedia"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Tokenization speed — | Implementation | 1 GB corpus | Throughput | |----------------|-------------|---------------| | Pure Python | ~20 minutes | ~50 MB/min | | HF Tokenizers | ~15 seconds | ~4 GB/min | | Speedup | 80× | 80× | Test: English text, average sentence length 20 words"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Memory usage — | Task | Memory | |-------------------------|---------| | Load tokenizer | ~10 MB | | Train BPE (30k vocab) | ~200 MB | | Encode 1M sentences | ~500 MB |"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Supported models — Pre-trained tokenizers available via frompretrained(): BERT family: - bert-base-uncased, bert-large-cased - distilbert-base-uncased - roberta-base, roberta-large GPT family: - gpt2, gpt2-medium, gpt2-large - distilgpt2 T5 family: - t5-small, t5-base, t5-large - google/flan-t5-xxl Other: - facebook/bart-base, facebook/mbart-large-cc25 - albert-base-v2, albert-xlarge-v2 - xlm-robe"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "References — - [Training Guide](references/training.md) - Train custom tokenizers, configure trainers, handle large datasets - [Algorithms Deep Dive](references/algorithms.md) - BPE, WordPiece, Unigram explained in detail - [Pipeline Components](references/pipeline.md) - Normalizers, pre-tokenizers, post-processors, decoders - [Transformers Integration](references/integration.md) - AutoTokenizer, "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Resources — - Docs: https://huggingface.co/docs/tokenizers - GitHub: https://github.com/huggingface/tokenizers ⭐ 9,000+ - Version: 0.20.0+ - Course: https://huggingface.co/learn/nlp-course/chapter6/1 - Paper: BPE (Sennrich et al., 2016), WordPiece (Schuster & Nakajima, 2012)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/tokenization-huggingface-tokenizers/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Fast tokenizers optimized for research and production. Rust-based implementation tokenizes 1GB in <20 seconds. Supports BPE, WordPiece, and Unigram algorithms. "
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "davila7/claude-code-templates",
+  "commit": "cb08c023d4c199525594e5953866ed242fe9a165",
+  "fetchedAt": "2026-12-26T13:31:30.220Z"
+ },
+ "tier": "imported"
+}

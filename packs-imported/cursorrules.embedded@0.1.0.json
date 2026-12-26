@@ -1,0 +1,293 @@
+{
+ "id": "cursorrules.embedded",
+ "name": "Cursor rules community collection · embedded",
+ "version": "0.1.0",
+ "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket embedded: 2 skills.",
+ "source": "https://github.com/PatrickJS/awesome-cursorrules",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "ros",
+   "ros2",
+   "arduino"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "cursorrules.embedded-stm32-hal",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Embedded C/C++ rules for MCU, STM32, HAL, interrupts, DMA, memory constraints, and hardware-focused testing",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "embedded",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "stm32",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "hal",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "c++",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mcu",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "interrupts",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dma",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "memory",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.c",
+     "glob": "**/*.c"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.h",
+     "glob": "**/*.h"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.cpp",
+     "glob": "**/*.cpp"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.hpp",
+     "glob": "**/*.hpp"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Embedded C/C++ rules for MCU, STM32, HAL, interrupts, DMA, memory constraints, and hardware-focused testing"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Embedded MCU, STM32, and HAL Rules"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Project Structure — - Keep board support, drivers, middleware, application logic, and tests separate. - Isolate generated CubeMX or vendor code from hand-written application code. - Put hardware abstraction behind narrow interfaces so logic can be tested without hardware. - Document clock tree, pin mappings, peripheral ownership, and interrupt priorities."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "STM32 HAL and Peripherals — - Initialize peripherals in one place and avoid hidden reconfiguration. - Check return values from HAL calls and handle timeout/error cases. - Keep blocking HAL calls out of time-critical paths. - Use DMA for high-throughput UART, SPI, I2C, ADC, or timer capture paths when appropriate. - Document buffer ownership and lifetime for DMA operations. - Use volatile only for "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Interrupts and Concurrency — - Keep ISRs short and deterministic. - Defer heavy work from interrupts to the main loop, RTOS task, or event queue. - Protect shared data with critical sections, atomics, queues, or RTOS primitives. - Avoid dynamic allocation in interrupts. - Make interrupt priority decisions explicit."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Memory and Timing — - Avoid heap allocation in firmware unless the project explicitly allows it. - Check stack usage for ISRs and RTOS tasks. - Keep lookup tables const so they can live in flash. - Use fixed-width integer types for hardware-facing code. - Add timeouts for hardware waits. - Treat watchdog configuration as part of application design, not a late add-on."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Testing and Debugging — - Unit test pure logic on host builds. - Use hardware-in-the-loop tests for peripheral behavior. - Add assertions for impossible hardware states in debug builds. - Use SWD/JTAG, logic analyzers, and serial logs with rate limits. - Keep fault handlers useful: capture reset reason, fault registers, and build version when possible."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Common Mistakes — - Do not modify generated files unless the workflow preserves changes. - Do not busy-wait forever on hardware flags. - Do not share buffers between DMA and CPU without synchronization. - Do not assume peripheral reset state after low-power modes."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/embedded-stm32-hal.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Embedded C/C++ rules for MCU, STM32, HAL, interrupts, DMA, memory constraints, and hardware-focused testing"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.ros-ros2",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "ROS and ROS2 rules for packages, nodes, launch files, messages, services, actions, simulation, and testing",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "ros",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "ros2",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "packages",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "nodes",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "launch",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "files",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "messages",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "services",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.py",
+     "glob": "**/*.py"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.cpp",
+     "glob": "**/*.cpp"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.hpp",
+     "glob": "**/*.hpp"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.h",
+     "glob": "**/*.h"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "ROS and ROS2 rules for packages, nodes, launch files, messages, services, actions, simulation, and testing"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "ROS and ROS2 Rules"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Package Structure — - Keep packages focused on one robot capability or integration boundary. - Use package.xml and CMakeLists.txt or setup.py consistently with the package type. - Keep launch files under launch/, configs under config/, messages under msg/, services under srv/, and actions under action/. - Use namespaces and remapping instead of hardcoded topic names when nodes may be reused."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Nodes and Interfaces — - Keep nodes small and composable. - Use parameters for tunable behavior; declare ROS2 parameters explicitly. - Prefer messages for state streams, services for quick request/response operations, and actions for long-running goals with feedback. - Use standard message types before creating custom interfaces. - Document topic, service, action, frame, and parameter contracts."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Timing and Frames — - Use ROS time when simulation or bag replay matters. - Use tf2 for frame transforms and document frame names. - Avoid blocking callbacks; move long work to timers, worker threads, or actions. - Set QoS profiles intentionally for sensor data, latched-like config, and reliable command paths."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Build and Test — - Use colcon build and keep package dependencies explicit. - Run linters and formatters used by the workspace. - Add launch tests or integration tests for multi-node behavior. - Use simulation, bags, or recorded fixtures for repeatable sensor scenarios. - Test failure cases such as missing transforms, stale sensor data, and unavailable services."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Common Mistakes — - Do not hardcode absolute paths; use package share directories. - Do not publish commands without validating frame, units, and timestamp assumptions. - Do not create custom messages when a standard message fits. - Do not ignore QoS mismatches between publishers and subscribers."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/ros-ros2.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "ROS and ROS2 rules for packages, nodes, launch files, messages, services, actions, simulation, and testing"
+   },
+   "flags": [],
+   "bounded": true
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "PatrickJS/awesome-cursorrules",
+  "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
+  "fetchedAt": "2026-12-26T13:31:14.772Z"
+ },
+ "tier": "imported"
+}

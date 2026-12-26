@@ -1,0 +1,1249 @@
+{
+ "id": "wshobson.cloud",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · cloud",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket cloud: 6 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "aws",
+   "azure",
+   "cloud"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.secrets-management",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement secure secrets management for CI/CD pipelines using Vault, AWS Secrets Manager, or native platform solutions. Use when handling sensitive credentials, rotating secrets, or securing CI/CD environments.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "secrets",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "management",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "secure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pipelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "vault",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "aws",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "manager",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement secure secrets management for CI/CD pipelines using Vault, AWS Secrets Manager, or native platform solutions. Use when handling sensitive credentials,"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Secrets Management Secure secrets management practices for CI/CD pipelines using Vault, AWS Secrets Manager, and other tools."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Implement secure secrets management in CI/CD pipelines without hardcoding sensitive information."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Store API keys and credentials - Manage database passwords - Handle TLS certificates - Rotate secrets automatically - Implement least-privilege access"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Secrets Management Tools — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "HashiCorp Vault — - Centralized secrets management - Dynamic secrets generation - Secret rotation - Audit logging - Fine-grained access control"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "AWS Secrets Manager — - AWS-native solution - Automatic rotation - Integration with RDS - CloudFormation support"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Azure Key Vault — - Azure-native solution - HSM-backed keys - Certificate management - RBAC integration"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Google Secret Manager — - GCP-native solution - Versioning - IAM integration"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "HashiCorp Vault Integration — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Setup Vault — bash Start Vault dev server vault server -dev Set environment export VAULTADDR='http://127.0.0.1:8200' export VAULTTOKEN='root' Enable secrets engine vault secrets enable -path=secret kv-v2 Store secret vault kv put secret/database/config username=admin password=secret"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "GitHub Actions with Vault — yaml name: Deploy with Vault Secrets on: [push] jobs: deploy: runs-on: ubuntu-latest steps: - uses: actions/checkout@v4 - name: Import Secrets from Vault uses: hashicorp/vault-action@v2 with: url: https://vault.example.com:8200 token: ${{ secrets.VAULTTOKEN }} secrets: | secret/data/database username | DBUSERNAME ; secret/data/database password | DBPASSWORD ; secret/dat"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "GitLab CI with Vault — yaml deploy: image: vault:1.17 beforescript: - export VAULTADDR=https://vault.example.com:8200 - export VAULTTOKEN=$VAULTTOKEN - apk add curl jq script: - | DBPASSWORD=$(vault kv get -field=password secret/database/config) APIKEY=$(vault kv get -field=key secret/api/credentials) echo \"Deploying with secrets...\" Use $DBPASSWORD, $APIKEY"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "AWS Secrets Manager — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Store Secret — bash aws secretsmanager create-secret \\ --name production/database/password \\ --secret-string \"super-secret-password\""
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Retrieve in GitHub Actions — yaml - name: Configure AWS credentials uses: aws-actions/configure-aws-credentials@v4 with: aws-access-key-id: ${{ secrets.AWSACCESSKEYID }} aws-secret-access-key: ${{ secrets.AWSSECRETACCESSKEY }} aws-region: us-west-2 - name: Get secret from AWS run: | SECRET=$(aws secretsmanager get-secret-value \\ --secret-id production/database/password \\ --query SecretString \\ --o"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Terraform with AWS Secrets Manager — hcl data \"awssecretsmanagersecretversion\" \"dbpassword\" { secretid = \"production/database/password\" } resource \"awsdbinstance\" \"main\" { allocatedstorage = 100 engine = \"postgres\" instanceclass = \"db.t3.large\" username = \"admin\" password = jsondecode(data.awssecretsmanagersecretversion.dbpassword.secretstring)[\"password\"] }"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "GitHub Secrets — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Organization/Repository Secrets — yaml - name: Use GitHub secret env: APIKEY: ${{ secrets.APIKEY }} DATABASEURL: ${{ secrets.DATABASEURL }} run: | Secrets are injected as env vars — never print them to logs ./deploy.sh"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Environment Secrets — yaml deploy: runs-on: ubuntu-latest environment: production steps: - name: Deploy env: PRODAPIKEY: ${{ secrets.PRODAPIKEY }} run: | Secret injected as env var — never print to logs ./deploy.sh"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "GitLab CI/CD Variables — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Project Variables — yaml deploy: script: Fail if a variable is missing, but never print its value - test -n \"$APIKEY\" || { echo \"APIKEY is not set\"; exit 1; } - test -n \"$DATABASEURL\" || { echo \"DATABASEURL is not set\"; exit 1; }"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Protected and Masked Variables — - Protected: Only available in protected branches - Masked: Hidden in job logs - File type: Stored as file"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Best Practices — 1. Never commit secrets to Git 2. Use different secrets per environment 3. Rotate secrets regularly 4. Implement least-privilege access 5. Enable audit logging 6. Use secret scanning (GitGuardian, TruffleHog) 7. Mask secrets in logs 8. Encrypt secrets at rest 9. Use short-lived tokens when possible 10. Document secret requirements"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Secret Rotation — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Automated Rotation with AWS — python import boto3 import json def lambdahandler(event, context): client = boto3.client('secretsmanager') Get current secret response = client.getsecretvalue(SecretId='my-secret') currentsecret = json.loads(response['SecretString']) Generate new password newpassword = generatestrongpassword() Update database password updatedatabasepassword(newpassword) Update secret "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Manual Rotation Process — 1. Generate new secret 2. Update secret in secret store 3. Update applications to use new secret 4. Verify functionality 5. Revoke old secret"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "External Secrets Operator — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Kubernetes Integration — yaml apiVersion: external-secrets.io/v1beta1 kind: SecretStore metadata: name: vault-backend namespace: production spec: provider: vault: server: \"https://vault.example.com:8200\" path: \"secret\" version: \"v2\" auth: kubernetes: mountPath: \"kubernetes\" role: \"production\" --- apiVersion: external-secrets.io/v1beta1 kind: ExternalSecret metadata: name: database-credentials name"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Secret Scanning — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Pre-commit Hook — bash !/bin/bash .git/hooks/pre-commit Check for secrets with TruffleHog docker run --rm -v \"$(pwd):/repo\" \\ trufflesecurity/trufflehog:3.88 \\ filesystem --directory=/repo if [ $? -ne 0 ]; then echo \"❌ Secret detected! Commit blocked.\" exit 1 fi"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "CI/CD Secret Scanning — yaml secret-scan: stage: security image: trufflesecurity/trufflehog:3.88 script: - trufflehog filesystem . allowfailure: false"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Related Skills — - github-actions-templates - For GitHub Actions integration - gitlab-ci-patterns - For GitLab CI integration - deployment-pipeline-design - For pipeline architecture"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/cicd-automation/skills/secrets-management/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement secure secrets management for CI/CD pipelines using Vault, AWS Secrets Manager, or native platform solutions. Use when handling sensitive credentials,"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.cost-optimization",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Optimize cloud costs across AWS, Azure, GCP, and OCI through resource rightsizing, tagging strategies, reserved instances, and spending analysis. Use when reducing cloud expenses, analyzing infrastructure costs, or implementing cost governance policies.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "cost",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "optimization",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "optimize",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "costs",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "across",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "aws",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "azure",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Optimize cloud costs across AWS, Azure, GCP, and OCI through resource rightsizing, tagging strategies, reserved instances, and spending analysis. Use when reduc"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Cloud Cost Optimization Strategies and patterns for optimizing cloud costs across AWS, Azure, GCP, and OCI."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Implement systematic cost optimization strategies to reduce cloud spending while maintaining performance and reliability."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Reduce cloud spending - Right-size resources - Implement cost governance - Optimize multi-cloud costs - Meet budget constraints"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Cost Optimization Framework — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Visibility — - Implement cost allocation tags - Use cloud cost management tools - Set up budget alerts - Create cost dashboards"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Right-Sizing — - Analyze resource utilization - Downsize over-provisioned resources - Use auto-scaling - Remove idle resources"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Pricing Models — - Use reserved capacity - Leverage spot/preemptible instances - Implement savings plans - Use committed use discounts"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. Architecture Optimization — - Use managed services - Implement caching - Optimize data transfer - Use lifecycle policies"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "AWS Cost Optimization — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Reserved Instances — Savings: 30-72% vs On-Demand Term: 1 or 3 years Payment: All/Partial/No upfront Flexibility: Standard or Convertible"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Savings Plans — Compute Savings Plans: 66% savings EC2 Instance Savings Plans: 72% savings Applies to: EC2, Fargate, Lambda Flexible across: Instance families, regions, OS"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Spot Instances — Savings: Up to 90% vs On-Demand Best for: Batch jobs, CI/CD, stateless workloads Risk: 2-minute interruption notice Strategy: Mix with On-Demand for resilience"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "S3 Cost Optimization — hcl resource \"awss3bucketlifecycleconfiguration\" \"example\" { bucket = awss3bucket.example.id rule { id = \"transition-to-ia\" status = \"Enabled\" transition { days = 30 storageclass = \"STANDARDIA\" } transition { days = 90 storageclass = \"GLACIER\" } expiration { days = 365 } } }"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Azure Cost Optimization — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Reserved VM Instances — - 1 or 3 year terms - Up to 72% savings - Flexible sizing - Exchangeable"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Azure Hybrid Benefit — - Use existing Windows Server licenses - Up to 80% savings with RI - Available for Windows and SQL Server"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Azure Advisor Recommendations — - Right-size VMs - Delete unused resources - Use reserved capacity - Optimize storage"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "GCP Cost Optimization — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Committed Use Discounts — - 1 or 3 year commitment - Up to 57% savings - Applies to vCPUs and memory - Resource-based or spend-based"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Sustained Use Discounts — - Automatic discounts - Up to 30% for running instances - No commitment required - Applies to Compute Engine, GKE"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Preemptible VMs — - Up to 80% savings - 24-hour maximum runtime - Best for batch workloads"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "OCI Cost Optimization — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Flexible Shapes — - Scale OCPUs and memory independently - Match instance sizing to workload demand - Reduce wasted capacity from fixed VM shapes"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Commitments and Budgets — - Use annual commitments for predictable spend - Set compartment-level budgets with alerts - Track monthly forecasts with OCI Cost Analysis"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Preemptible Capacity — - Use preemptible instances for batch and ephemeral workloads - Keep interruption-tolerant autoscaling groups - Mix with standard capacity for critical services"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Tagging Strategy — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "AWS Tagging — hcl locals { commontags = { Environment = \"production\" Project = \"my-project\" CostCenter = \"engineering\" Owner = \"team@example.com\" ManagedBy = \"terraform\" } } resource \"awsinstance\" \"example\" { ami = \"ami-12345678\" instancetype = \"t3.medium\" tags = merge( local.commontags, { Name = \"web-server\" } ) } Reference: See references/tagging-standards.md"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Cost Monitoring — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Budget Alerts — hcl AWS Budget resource \"awsbudgetsbudget\" \"monthly\" { name = \"monthly-budget\" budgettype = \"COST\" limitamount = \"1000\" limitunit = \"USD\" timeperiodstart = \"2024-01-0100:00\" timeunit = \"MONTHLY\" notification { comparisonoperator = \"GREATERTHAN\" threshold = 80 thresholdtype = \"PERCENTAGE\" notificationtype = \"ACTUAL\" subscriberemailaddresses = [\"team@example.com\"] } }"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Cost Anomaly Detection — - AWS Cost Anomaly Detection - Azure Cost Management alerts - GCP Budget alerts - OCI Budgets and Cost Analysis"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Architecture Patterns — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Pattern 1: Serverless First — - Use Lambda/Functions for event-driven - Pay only for execution time - Auto-scaling included - No idle costs"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Pattern 2: Right-Sized Databases — Development: t3.small RDS Staging: t3.large RDS Production: r6g.2xlarge RDS with read replicas"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Pattern 3: Multi-Tier Storage — Hot data: S3 Standard Warm data: S3 Standard-IA (30 days) Cold data: S3 Glacier (90 days) Archive: S3 Deep Archive (365 days)"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Pattern 4: Auto-Scaling — hcl resource \"awsautoscalingpolicy\" \"scaleup\" { name = \"scale-up\" scalingadjustment = 2 adjustmenttype = \"ChangeInCapacity\" cooldown = 300 autoscalinggroupname = awsautoscalinggroup.main.name } resource \"awscloudwatchmetricalarm\" \"cpuhigh\" { alarmname = \"cpu-high\" comparisonoperator = \"GreaterThanThreshold\" evaluationperiods = \"2\" metricname = \"CPUUtilization\" namespace ="
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Cost Optimization Checklist — - [ ] Implement cost allocation tags - [ ] Delete unused resources (EBS, EIPs, snapshots) - [ ] Right-size instances based on utilization - [ ] Use reserved capacity for steady workloads - [ ] Implement auto-scaling - [ ] Optimize storage classes - [ ] Use lifecycle policies - [ ] Enable cost anomaly detection - [ ] Set budget alerts - [ ] Review costs weekly - [ ] Us"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Tools — - AWS: Cost Explorer, Cost Anomaly Detection, Compute Optimizer - Azure: Cost Management, Advisor - GCP: Cost Management, Recommender - OCI: Cost Analysis, Budgets, Cloud Advisor - Multi-cloud: CloudHealth, Cloudability, Kubecost"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Related Skills — - terraform-module-library - For resource provisioning - multi-cloud-architecture - For cloud selection"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/cloud-infrastructure/skills/cost-optimization/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Optimize cloud costs across AWS, Azure, GCP, and OCI through resource rightsizing, tagging strategies, reserved instances, and spending analysis. Use when reduc"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.hybrid-cloud-networking",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Configure secure, high-performance connectivity between on-premises infrastructure and cloud platforms using VPN and dedicated connections. Use when building hybrid cloud architectures, connecting data centers to cloud, or implementing secure cross-premises networking.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "hybrid",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "networking",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "secure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "high",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "performance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "connectivity",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Configure secure, high-performance connectivity between on-premises infrastructure and cloud platforms using VPN and dedicated connections. Use when building hy"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Hybrid Cloud Networking Configure secure, high-performance connectivity between on-premises and cloud environments using VPN, Direct Connect, ExpressRoute, Interconnect, and FastConnect."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Establish secure, reliable network connectivity between on-premises data centers and cloud providers (AWS, Azure, GCP, OCI)."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Connect on-premises to cloud - Extend datacenter to cloud - Implement hybrid active-active setups - Meet compliance requirements - Migrate to cloud gradually"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Connection Options — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "AWS Connectivity — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "1. Site-to-Site VPN — - IPSec VPN over internet - Up to 1.25 Gbps per tunnel - Cost-effective for moderate bandwidth - Higher latency, internet-dependent hcl resource \"awsvpngateway\" \"main\" { vpcid = awsvpc.main.id tags = { Name = \"main-vpn-gateway\" } } resource \"awscustomergateway\" \"main\" { bgpasn = 65000 ipaddress = \"203.0.113.1\" type = \"ipsec.1\" } resource \"awsvpnconnection\" \"main\" { vpngateway"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "2. AWS Direct Connect — - Dedicated network connection - 1 Gbps to 100 Gbps - Lower latency, consistent bandwidth - More expensive, setup time required Reference: See references/direct-connect.md"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Azure Connectivity — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "1. Site-to-Site VPN — hcl resource \"azurermvirtualnetworkgateway\" \"vpn\" { name = \"vpn-gateway\" location = azurermresourcegroup.main.location resourcegroupname = azurermresourcegroup.main.name type = \"Vpn\" vpntype = \"RouteBased\" sku = \"VpnGw1\" ipconfiguration { name = \"vnetGatewayConfig\" publicipaddressid = azurermpublicip.vpn.id privateipaddressallocation = \"Dynamic\" subnetid = azurermsubnet.gatew"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "2. Azure ExpressRoute — - Private connection via connectivity provider - Up to 100 Gbps - Low latency, high reliability - Premium for global connectivity"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "GCP Connectivity — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "1. Cloud VPN — - IPSec VPN (Classic or HA VPN) - HA VPN: 99.99% SLA - Up to 3 Gbps per tunnel"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "2. Cloud Interconnect — - Dedicated (10 Gbps, 100 Gbps) - Partner (50 Mbps to 50 Gbps) - Lower latency than VPN"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "OCI Connectivity — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "1. IPSec VPN Connect — - IPSec VPN with redundant tunnels - Dynamic routing through DRG - Good fit for branch offices and migration phases"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "2. OCI FastConnect — - Private dedicated connectivity through Oracle or partner edge - Suitable for predictable throughput and lower-latency hybrid traffic - Commonly paired with DRG for hub-and-spoke designs"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Hybrid Network Patterns — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Pattern 1: Hub-and-Spoke — On-Premises Datacenter ↓ VPN/Direct Connect ↓ Transit Gateway (AWS) / vWAN (Azure) ↓ ├─ Production VPC/VNet ├─ Staging VPC/VNet └─ Development VPC/VNet"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Pattern 2: Multi-Region Hybrid — On-Premises ├─ Direct Connect → us-east-1 └─ Direct Connect → us-west-2 ↓ Cross-Region Peering"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Pattern 3: Multi-Cloud Hybrid — On-Premises Datacenter ├─ Direct Connect → AWS ├─ ExpressRoute → Azure ├─ Interconnect → GCP └─ FastConnect → OCI"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Routing Configuration — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "BGP Configuration — On-Premises Router: - AS Number: 65000 - Advertise: 10.0.0.0/8 Cloud Router: - AS Number: 64512 (AWS), 65515 (Azure), provider-assigned for GCP/OCI - Advertise: Cloud VPC/VNet CIDRs"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Route Propagation — - Enable route propagation on route tables - Use BGP for dynamic routing - Implement route filtering - Monitor route advertisements"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Security Best Practices — 1. Use private connectivity (Direct Connect/ExpressRoute/Interconnect/FastConnect) 2. Implement encryption for VPN tunnels 3. Use VPC endpoints to avoid internet routing 4. Configure network ACLs and security groups 5. Enable VPC Flow Logs for monitoring 6. Implement DDoS protection 7. Use PrivateLink/Private Endpoints 8. Monitor connections with CloudWatch/Azure Monitor/"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "High Availability — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Dual VPN Tunnels — hcl resource \"awsvpnconnection\" \"primary\" { vpngatewayid = awsvpngateway.main.id customergatewayid = awscustomergateway.primary.id type = \"ipsec.1\" } resource \"awsvpnconnection\" \"secondary\" { vpngatewayid = awsvpngateway.main.id customergatewayid = awscustomergateway.secondary.id type = \"ipsec.1\" }"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Active-Active Configuration — - Multiple connections from different locations - BGP for automatic failover - Equal-cost multi-path (ECMP) routing - Monitor health of all connections"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Monitoring and Troubleshooting — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Key Metrics — - Tunnel status (up/down) - Bytes in/out - Packet loss - Latency - BGP session status"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Troubleshooting — bash AWS VPN aws ec2 describe-vpn-connections aws ec2 get-vpn-connection-telemetry Azure VPN az network vpn-connection show az network vpn-connection show-device-config-script OCI IPSec VPN oci network ip-sec-connection list oci network cpe list"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Cost Optimization — 1. Right-size connections based on traffic 2. Use VPN for low-bandwidth workloads 3. Consolidate traffic through fewer connections 4. Minimize data transfer costs 5. Use dedicated private links for high bandwidth 6. Implement caching to reduce traffic"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Related Skills — - multi-cloud-architecture - For architecture decisions - terraform-module-library - For IaC implementation"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/cloud-infrastructure/skills/hybrid-cloud-networking/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Configure secure, high-performance connectivity between on-premises infrastructure and cloud platforms using VPN and dedicated connections. Use when building hy"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.multi-cloud-architecture",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Design multi-cloud architectures using a decision framework to select and integrate services across AWS, Azure, GCP, and OCI. Use when building multi-cloud systems, avoiding vendor lock-in, or leveraging best-of-breed services from multiple providers.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "multi",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "architecture",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "architectures",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "decision",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "framework",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "select",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Design multi-cloud architectures using a decision framework to select and integrate services across AWS, Azure, GCP, and OCI. Use when building multi-cloud syst"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Multi-Cloud Architecture Decision framework and patterns for architecting applications across AWS, Azure, GCP, and OCI."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Design cloud-agnostic architectures and make informed decisions about service selection across cloud providers."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Design multi-cloud strategies - Migrate between cloud providers - Select cloud services for specific workloads - Implement cloud-agnostic architectures - Optimize costs across providers"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Cloud Service Comparison — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Compute Services — | AWS | Azure | GCP | OCI | Use Case | | ------- | ------------------- | --------------- | ------------------- | ------------------ | | EC2 | Virtual Machines | Compute Engine | Compute | IaaS VMs | | ECS | Container Instances | Cloud Run | Container Instances | Containers | | EKS | AKS | GKE | OKE | Kubernetes | | Lambda | Functions | Cloud Functions | Functions | Serverless | "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Storage Services — | AWS | Azure | GCP | OCI | Use Case | | ------- | --------------- | --------------- | -------------- | -------------- | | S3 | Blob Storage | Cloud Storage | Object Storage | Object storage | | EBS | Managed Disks | Persistent Disk | Block Volumes | Block storage | | EFS | Azure Files | Filestore | File Storage | File storage | | Glacier | Archive Storage | Archive Storage | Ar"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Database Services — | AWS | Azure | GCP | OCI | Use Case | | ----------- | ---------------- | ------------- | ------------------- | --------------- | | RDS | SQL Database | Cloud SQL | MySQL HeatWave | Managed SQL | | DynamoDB | Cosmos DB | Firestore | NoSQL Database | NoSQL | | Aurora | PostgreSQL/MySQL | Cloud Spanner | Autonomous Database | Distributed SQL | | ElastiCache | Cache for Redis | Me"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Multi-Cloud Patterns — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Pattern 1: Single Provider with DR — - Primary workload in one cloud - Disaster recovery in another - Database replication across clouds - Automated failover"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern 2: Best-of-Breed — - Use best service from each provider - AI/ML on GCP - Enterprise apps on Azure - Regulated data platforms on OCI - General compute on AWS"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern 3: Geographic Distribution — - Serve users from nearest cloud region - Data sovereignty compliance - Global load balancing - Regional failover"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern 4: Cloud-Agnostic Abstraction — - Kubernetes for compute - PostgreSQL for database - S3-compatible storage (MinIO) - Open source tools"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Cloud-Agnostic Architecture — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Use Cloud-Native Alternatives — - Compute: Kubernetes (EKS/AKS/GKE/OKE) - Database: PostgreSQL/MySQL (RDS/SQL Database/Cloud SQL/MySQL HeatWave) - Message Queue: Apache Kafka or managed streaming (MSK/Event Hubs/Confluent/OCI Streaming) - Cache: Redis (ElastiCache/Azure Cache/Memorystore/OCI Cache) - Object Storage: S3-compatible API - Monitoring: Prometheus/Grafana - Service Mesh: Istio/Linkerd"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Abstraction Layers — Application Layer ↓ Infrastructure Abstraction (Terraform) ↓ Cloud Provider APIs ↓ AWS / Azure / GCP / OCI"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Cost Comparison — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Compute Pricing Factors — - AWS: On-demand, Reserved, Spot, Savings Plans - Azure: Pay-as-you-go, Reserved, Spot - GCP: On-demand, Committed use, Preemptible - OCI: Pay-as-you-go, annual commitments, burstable/flexible shapes, preemptible instances"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Cost Optimization Strategies — 1. Use reserved/committed capacity (30-70% savings) 2. Leverage spot/preemptible instances 3. Right-size resources 4. Use serverless for variable workloads 5. Optimize data transfer costs 6. Implement lifecycle policies 7. Use cost allocation tags 8. Monitor with cloud cost tools Reference: See references/multi-cloud-patterns.md"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Migration Strategy — "
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Phase 1: Assessment — - Inventory current infrastructure - Identify dependencies - Assess cloud compatibility - Estimate costs"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Phase 2: Pilot — - Select pilot workload - Implement in target cloud - Test thoroughly - Document learnings"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Phase 3: Migration — - Migrate workloads incrementally - Maintain dual-run period - Monitor performance - Validate functionality"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Phase 4: Optimization — - Right-size resources - Implement cloud-native services - Optimize costs - Enhance security"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use infrastructure as code (Terraform/OpenTofu) 2. Implement CI/CD pipelines for deployments 3. Design for failure across clouds 4. Use managed services when possible 5. Implement comprehensive monitoring 6. Automate cost optimization 7. Follow security best practices 8. Document cloud-specific configurations 9. Test disaster recovery procedures 10. Train teams on multiple clou"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Related Skills — - terraform-module-library - For IaC implementation - cost-optimization - For cost management - hybrid-cloud-networking - For connectivity"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/cloud-infrastructure/skills/multi-cloud-architecture/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Design multi-cloud architectures using a decision framework to select and integrate services across AWS, Azure, GCP, and OCI. Use when building multi-cloud syst"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.terraform-module-library",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build reusable Terraform modules for AWS, Azure, GCP, and OCI infrastructure following infrastructure-as-code best practices. Use when creating infrastructure modules, standardizing cloud provisioning, or implementing reusable IaC components.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "terraform",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "module",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "library",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reusable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "modules",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "aws",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "azure",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build reusable Terraform modules for AWS, Azure, GCP, and OCI infrastructure following infrastructure-as-code best practices. Use when creating infrastructure m"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Terraform Module Library Production-ready Terraform module patterns for AWS, Azure, GCP, and OCI infrastructure."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Create reusable, well-tested Terraform modules for common cloud infrastructure patterns across multiple cloud providers."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Build reusable infrastructure components - Standardize cloud resource provisioning - Implement infrastructure as code best practices - Create multi-cloud compatible modules - Establish organizational Terraform standards"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Module Structure — terraform-modules/ ├── aws/ │ ├── vpc/ │ ├── eks/ │ ├── rds/ │ └── s3/ ├── azure/ │ ├── vnet/ │ ├── aks/ │ └── storage/ ├── gcp/ │ ├── vpc/ │ ├── gke/ │ └── cloud-sql/ └── oci/ ├── vcn/ ├── oke/ └── object-storage/"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Standard Module Pattern — module-name/ ├── main.tf Main resources ├── variables.tf Input variables ├── outputs.tf Output values ├── versions.tf Provider versions ├── README.md Documentation ├── examples/ Usage examples │ └── complete/ │ ├── main.tf │ └── variables.tf └── tests/ Terratest files └── moduletest.go"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "AWS VPC Module Example — main.tf: hcl resource \"awsvpc\" \"main\" { cidrblock = var.cidrblock enablednshostnames = var.enablednshostnames enablednssupport = var.enablednssupport tags = merge( { Name = var.name }, var.tags ) } resource \"awssubnet\" \"private\" { count = length(var.privatesubnetcidrs) vpcid = awsvpc.main.id cidrblock = var.privatesubnetcidrs[count.index] availabilityzone = var.availabilit"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use semantic versioning for modules 2. Document all variables with descriptions 3. Provide examples in examples/ directory 4. Use validation blocks for input validation 5. Output important attributes for module composition 6. Pin provider versions in versions.tf 7. Use locals for computed values 8. Implement conditional resources with count/foreach 9. Test modules with Terrates"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Module Composition — hcl module \"vpc\" { source = \"../../modules/aws/vpc\" name = \"production\" cidrblock = \"10.0.0.0/16\" availabilityzones = [\"us-west-2a\", \"us-west-2b\", \"us-west-2c\"] privatesubnetcidrs = [ \"10.0.1.0/24\", \"10.0.2.0/24\", \"10.0.3.0/24\" ] tags = { Environment = \"production\" ManagedBy = \"terraform\" } } module \"rds\" { source = \"../../modules/aws/rds\" identifier = \"production-db\" engine ="
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Testing — go // tests/vpctest.go package test import ( \"testing\" \"github.com/gruntwork-io/terratest/modules/terraform\" \"github.com/stretchr/testify/assert\" ) func TestVPCModule(t testing.T) { terraformOptions := &terraform.Options{ TerraformDir: \"../examples/complete\", } defer terraform.Destroy(t, terraformOptions) terraform.InitAndApply(t, terraformOptions) vpcID := terraform.Output(t, terraformO"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Related Skills — - multi-cloud-architecture - For architectural decisions - cost-optimization - For cost-effective designs"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/cloud-infrastructure/skills/terraform-module-library/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build reusable Terraform modules for AWS, Azure, GCP, and OCI infrastructure following infrastructure-as-code best practices. Use when creating infrastructure m"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.protect-mcp-setup",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Configure Cedar policy enforcement and Ed25519 signed receipts for Claude Code tool calls. Use when setting up projects that need cryptographic audit trails, policy-gated tool execution, or compliance-ready evidence of agent actions.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "protect",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "setup",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cedar",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "policy",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "enforcement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ed25519",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Configure Cedar policy enforcement and Ed25519 signed receipts for Claude Code tool calls. Use when setting up projects that need cryptographic audit trails, po"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "protect-mcp — Policy Enforcement + Signed Receipts Cryptographic governance for every Claude Code tool call. Each invocation is evaluated against a Cedar policy and produces an Ed25519-signed receipt that anyone can verify offline."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Claude Code runs powerful tools: Bash, Edit, Write, WebFetch. By default there is no audit trail, no policy enforcement, and no way to prove what was decided after the fact. protect-mcp closes all three gaps: - Cedar policies (AWS's open authorization engine) evaluate every tool call before execution. Cedar deny is authoritative. - Ed25519 receipts record the name of each tool that ran,"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Problem — AI agents make decisions that affect money, safety, and rights. The Claude Code session log records what happened, but the log is: - Mutable — anyone with access can edit it - Unsigned — there is no way to prove integrity - Operator-bound — verification requires trusting whoever holds the log For compliance contexts (finance, healthcare, regulated research), this is not sufficient. You n"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Solution — Add protect-mcp to your Claude Code project: bash 1. Install the plugin (adds hooks + skill to your project) claude plugin install wshobson/agents/protect-mcp 2. Create ./protect.cedar (see below). The plugin installs the hooks. 3. Create the signing key once (protect-mcp 0.32.5 sign does not create it). An existing key is never replaced. See references/receipt-format.md to rotate. if ["
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Hook Configuration — Installing the plugin adds both hooks from hooks/hooks.json. Each hook runs a script bundled with the plugin: json { \"hooks\": { \"PreToolUse\": [ { \"matcher\": \".\", \"hooks\": [ { \"type\": \"command\", \"command\": \"\\\"${CLAUDEPLUGINROOT}\\\"/hooks/evaluate.sh\" } ] } ], \"PostToolUse\": [ { \"matcher\": \".\", \"hooks\": [ { \"type\": \"command\", \"command\": \"\\\"${CLAUDEPLUGINROOT}\\\"/hooks/sign.sh\" } ]"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "What each hook does — PreToolUse — Runs BEFORE the tool executes. Evaluates the tool call against your Cedar policy file. If Cedar returns deny, the hook exits with code 2 and Claude Code blocks the tool call entirely. PostToolUse runs AFTER the tool completes. It signs a receipt that names the tool and appends it to ./receipts/receipts.jsonl. This hook does not pass the tool input or output to th"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Cedar Policy File — Create ./protect.cedar at the project root: cedar // Read-only tools: one rule can name several tools in when. Add WebFetch // with your own URL rule. permit (principal, action == Action::\"MCP::Tool::call\", resource) when { resource == Tool::\"Read\" || resource == Tool::\"Glob\" || resource == Tool::\"Grep\" }; // Safe commands only; git limited to read subcommands permit (principal"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Verification — Verify every receipt against the public key in ./protect-mcp.key: bash PUB=$(node -p 'JSON.parse(require(\"fs\").readFileSync(\"./protect-mcp.key\")).publicKey') npx runs programs from nodemodules in the current folder and its parents first. Start it in /, because the agent can write in the project and in /tmp. (cd / && npx @veritasacta/verify@0.11.1 --replay-chain \"$OLDPWD/receipts/rec"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Receipt Format — Each receipt is one line of ./receipts/receipts.jsonl. See [references/receipt-format.md](references/receipt-format.md) for a sample. - Ed25519 signatures (RFC 8032) over the canonical payload - JCS canonicalization (RFC 8785) before signing - Signed public key in the payload; supply a trusted key with --key - Hash link to the previous receipt, checked during replay The verifier d"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Why This Matters — | Before | After | |--------|-------| | \"Trust me, the agent only read files\" | Cryptographically provable: every Read logged and signed | | \"The log shows it happened\" | The receipt proves it happened, and no one can edit it | | \"You'd have to audit our system\" | Anyone can verify every receipt offline | | \"Logs might be different by now\" | Ed25519 signatures lock the record at"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Standards — - Ed25519 — RFC 8032 (digital signatures) - JCS — RFC 8785 (deterministic JSON canonicalization) - Cedar — AWS's open authorization policy language - IETF draft — [draft-farley-acta-signed-receipts](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/)"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Related — - npm: [protect-mcp](https://www.npmjs.com/package/protect-mcp) - Verify CLI: [@veritasacta/verify](https://www.npmjs.com/package/@veritasacta/verify) - Source: [github.com/ScopeBlind/scopeblind-gateway](https://github.com/ScopeBlind/scopeblind-gateway) - Protocol: [veritasacta.com](https://veritasacta.com) - Integrations: Microsoft Agent Governance Toolkit (PR 667), AWS cedar-policy/ced"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/protect-mcp/skills/protect-mcp-setup/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Configure Cedar policy enforcement and Ed25519 signed receipts for Claude Code tool calls. Use when setting up projects that need cryptographic audit trails, po"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
+ },
+ "tier": "imported"
+}

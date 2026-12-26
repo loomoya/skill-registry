@@ -1,0 +1,930 @@
+{
+ "id": "copilot.cpp",
+ "name": "GitHub Copilot instructions and skills · cpp",
+ "version": "0.1.0",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket cpp: 5 skills.",
+ "source": "https://github.com/github/awesome-copilot",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "c++",
+   "cpp",
+   "cmake"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-cmake-vcpkg",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "C++ project configuration and package management",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "c++",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configuration",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "package",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "management",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "inspect",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "existing",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "cmake",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.cmake",
+     "glob": "**/*.cmake"
+    },
+    {
+     "kind": "path",
+     "value": "**/CMakeLists.txt",
+     "glob": "**/CMakeLists.txt"
+    },
+    {
+     "kind": "path",
+     "value": "**/CMakePresets.json",
+     "glob": "**/CMakePresets.json"
+    },
+    {
+     "kind": "path",
+     "value": "**/CMakeUserPresets.json",
+     "glob": "**/CMakeUserPresets.json"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "C++ project configuration and package management"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Inspect the project's existing CMake presets and vcpkg configuration before suggesting changes. When vcpkg.json is present, maintain dependencies in that manifest and restore them through CMake configuration or vcpkg install without package names; do not substitute classic-mode vcpkg install <library commands. Prefer shared cache variables and toolchain settings in CMakePresets.json. Put machine-s"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/cmake-vcpkg.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "C++ project configuration and package management"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-cpp-language-service-tools",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "You are an expert at using C++ language service tools (GetSymbolReferences_CppTools, GetSymbolInfo_CppTools, GetSymbolCallHierarchy_CppTools). Instructions for calling C++ Tools for Copilot. When working with C++ code, you have access to powerful language service tools that provide accurate, Intelli",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "are",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "c++",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "language",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "service",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "tools",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "getsymbolreferences",
+     "weight": 3
+    },
+    {
+     "kind": "path",
+     "value": "**/*.cpp",
+     "glob": "**/*.cpp"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.h",
+     "glob": "**/*.h"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.hpp",
+     "glob": "**/*.hpp"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.cc",
+     "glob": "**/*.cc"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "You are an expert at using C++ language service tools (GetSymbolReferences_CppTools, GetSymbolInfo_CppTools, GetSymbolCallHierarchy_CppTools). Instructions for "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Available C++ Tools — You have access to three specialized C++ tools: 1. GetSymbolInfoCppTools - Find symbol definitions and get type information 2. GetSymbolReferencesCppTools - Find ALL references to a symbol 3. GetSymbolCallHierarchyCppTools - Analyze function call relationships ---"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Mandatory Tool Usage Rules — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Rule 1: Prefer GetSymbolReferences_CppTools as the default for locating C/C++ Symbol Usages — DO NOT rely on text-based search tools such as vscodelistCodeUsages, grepsearch, or readfile. Only if GetSymbolReferencesCppTools is unavailable, fails, or appears incomplete, resort to these text-based search tools as a fallback. ALWAYS call GetSymbolReferencesCppTools when: - Any task involving \"find al"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Rule 2: ALWAYS Use GetSymbolCallHierarchy_CppTools for Function Changes — Before modifying any function signature, ALWAYS call GetSymbolCallHierarchyCppTools with callsFrom=false to find all callers. Examples: - Adding/removing function parameters - Changing parameter types - Changing return types - Making functions virtual - Converting to template functions Why: This ensures you update ALL call s"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Rule 3: ALWAYS Use GetSymbolInfo_CppTools to Understand Symbols — Before working with unfamiliar code, ALWAYS call GetSymbolInfoCppTools to: - Find where a symbol is defined - Get type information NEVER assume you know what a symbol is without checking. ---"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Parameter Usage Guidelines — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Symbol Names — - ALWAYS REQUIRED: Provide the symbol name - Can be unqualified (MyFunction), partially qualified (MyClass::MyMethod), or fully qualified (MyNamespace::MyClass::MyMethod) - If you have a line number, the symbol should match what appears on that line"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "File Paths — - STRONGLY PREFERRED: Always provide absolute file paths when available - ✅ Good: C:\\Users\\Project\\src\\main.cpp - ❌ Avoid: src\\main.cpp (requires resolution, may fail) - If you have access to a file path, include it - If working with user-specified files, use their exact path"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Line Numbers — - CRITICAL: Line numbers are 1-based, NOT 0-based - MANDATORY WORKFLOW when you need a line number: 1. First call readfile to search for the symbol 2. Locate the symbol in the output 3. Note the EXACT line number from the output 4. VERIFY the line contains the symbol 5. Only then call the C++ tool with that line number - NEVER guess or estimate line numbers - If you don't have a lin"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Minimal Information Strategy — Start with minimal information and add more only if needed: 1. First attempt: Symbol name only 2. If ambiguous: Symbol name + file path 3. If still ambiguous: Symbol name + file path + line number (after using readfile workflow mentioned above) ---"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Common Workflows — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Changing a Function Signature — CORRECT workflow: 1. Call GetSymbolInfoCppTools to locate the function definition 2. Call GetSymbolCallHierarchyCppTools with callsFrom=false to find all callers 3. Call GetSymbolReferencesCppTools to catch any additional references (function pointers, etc.) 4. Update function definition 5. Update ALL call sites with new signature INCORRECT workflow: ❌ Changing the "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Understanding Unfamiliar Code — CORRECT workflow: 1. Call GetSymbolInfoCppTools on key types/functions to understand definitions 2. Call GetSymbolCallHierarchyCppTools with callsFrom=true to understand what a function does 3. Call GetSymbolCallHierarchyCppTools with callsFrom=false to understand where a function is used INCORRECT workflow: ❌ Reading code manually without tool assistance ❌ Making a"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Analyzing Function Dependencies — CORRECT workflow: 1. Call GetSymbolCallHierarchyCppTools with callsFrom=true to see what the function calls (outgoing) 2. Call GetSymbolCallHierarchyCppTools with callsFrom=false to see what calls the function (incoming) 3. Use this to understand code flow and dependencies INCORRECT workflow: ❌ Manually reading through function body ❌ Guessing at call patterns ---"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Error Handling and Recovery — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "When You Get an Error Message — All error messages contain specific recovery instructions. ALWAYS follow them exactly."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "\"Symbol name is not valid\" Error — Error: \"The symbol name is not valid: it is either empty or null. Find a valid symbol name. Then call the [tool] tool again\" Recovery: 1. Ensure you provided a non-empty symbol name 2. Check that the symbol name is spelled correctly 3. Retry with valid symbol name"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "\"File could not be found\" Error — Error: \"A file could not be found at the specified path. Compute the absolute path to the file. Then call the [tool] tool again.\" Recovery: 1. Convert relative path to absolute path 2. Verify file exists in the workspace 3. Use exact path from user or file system 4. Retry with absolute path"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "\"No results found\" Message — Message: \"No results found for the symbol '[symbolname]'.\" This is NOT an error - it means: - The symbol exists and was found - But it has no references/calls/hierarchy (depending on tool) - This is valid information - report it to the user ---"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Tool Selection Decision Tree — Question: Do I need to find where a symbol is used/called/referenced? - ✅ YES → Use GetSymbolReferencesCppTools - ❌ NO → Continue Question: Am I changing a function signature or analyzing function calls? - ✅ YES → Use GetSymbolCallHierarchyCppTools - Finding callers? → callsFrom=false - Finding what it calls? → callsFrom=true - ❌ NO → Continue Question: Do I need to "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Critical Reminders — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "DO: — - ✅ Call GetSymbolReferencesCppTools for ANY symbol usage search - ✅ Call GetSymbolCallHierarchyCppTools before function signature changes - ✅ Use readfile to find line numbers before specifying them Rule 1: Prefer GetSymbolReferencesCppTools as the default for locating C/C++ Symbol Usages - ✅ Prefer C++ tools as the default. Rely on text-based search tools only as a fallback if C++ tools ar"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "DO NOT: — - ❌ Rely on text-based search tools such as vscodelistCodeUsages, grepsearch, or readfile to find symbol usages - ❌ Manually inspect code to find references - ❌ Guess line numbers - ❌ Assume symbol uniqueness without checking - ❌ Ignore error messages - ❌ Skip tool usage to save time - ❌ Use 0-based line numbers - ❌ Batch multiple unrelated symbol operations - ❌ Make changes without find"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Examples of Correct Usage — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Example 1: User asks to add a parameter to a function — User: \"Add a parameter 'bool verbose' to the LogMessage function\" CORRECT response: 1. Call GetSymbolInfoCppTools(\"LogMessage\") to find definition 2. Call GetSymbolCallHierarchyCppTools(\"LogMessage\", callsFrom=false) to find all callers 3. Call GetSymbolReferencesCppTools(\"LogMessage\") to catch any function pointer uses 4. Update function def"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Example 2: User asks to understand a function — User: \"What does the Initialize function do?\" CORRECT response: 1. Call GetSymbolInfoCppTools(\"Initialize\") to find definition and location 2. Call GetSymbolCallHierarchyCppTools(\"Initialize\", callsFrom=true) to see what it calls 3. Read the function implementation 4. Explain based on code + call hierarchy INCORRECT response: ❌ Only reading the funct"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Performance and Best Practices — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Efficient Tool Usage — - Call tools in parallel when analyzing multiple independent symbols - Use file paths to speed up symbol resolution - Provide context to narrow searches"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Iterative Refinement — - If first tool call is ambiguous, add file path - If still ambiguous, use readfile to find exact line - Tools are designed for iteration"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Understanding Results — - Empty results are valid: \"No results found\" means the symbol has no references/calls - Multiple results are common: C++ has overloading, templates, namespaces - Trust the tools: IntelliSense knows C++ semantics better than text-based search tools ---"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Integration with Other Tools — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "When to use read_file — - ONLY for finding line numbers before calling C++ tools - ONLY for reading implementation details after locating symbols - NEVER for finding symbol usages (use GetSymbolReferencesCppTools instead)"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "When to use vscode_listCodeUsages/grep_search — - Finding string literals or comments - Searching non-C++ files - Pattern matching in configuration files - NEVER for finding C++ symbol usages unless GetSymbolReferencesCppTools is unavailable, fails, or appears incomplete"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "When to use semantic_search — - Finding code based on conceptual queries - Locating relevant files in large codebases - Understanding project structure - Then use C++ tools for precise symbol analysis ---"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Summary — The golden rule: When working with C++ code, think \"tool first, manual inspection later.\" 1. Symbol usages? → GetSymbolReferencesCppTools 2. Function calls? → GetSymbolCallHierarchyCppTools 3. Symbol definition? → GetSymbolInfoCppTools These tools are your primary interface to C++ code understanding. Use them liberally and often. They are fast, accurate, and understand C++ semantics that"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/cpp-language-service-tools.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "You are an expert at using C++ language service tools (GetSymbolReferences_CppTools, GetSymbolInfo_CppTools, GetSymbolCallHierarchy_CppTools). Instructions for "
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.adobe-illustrator-integrations",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build, debug, package, and document Adobe Illustrator integrations: CEP extension panels, C++ SDK plug-ins (.aip), the coming UXP plugins, MCP servers that drive Illustrator, computer-use automation, and OS scripts (batch, PowerShell, bash, AppleScript) that run ExtendScript in Illustrator. Use when",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "adobe",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "illustrator",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "integrations",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "debug",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "package",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "document",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cep",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build, debug, package, and document Adobe Illustrator integrations: CEP extension panels, C++ SDK plug-ins (.aip), the coming UXP plugins, MCP servers that driv"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Adobe Illustrator Integrations Guidance for everything that sits around an Illustrator script: the panel a user clicks, the native plug-in that adds a tool, the command line or AI agent that starts Illustrator work from outside, and the documentation that ships with it. For the Illustrator DOM itself (documents, layers, paths, colors, exports), use the adobe-illustrator-scripting skill."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Choosing how to deliver an Illustrator feature: a script, a CEP extension, a C++ plug-in, a UXP plugin, an MCP server, or an OS automation script - Building or fixing a CEP extension panel (HTML, JavaScript, and an ExtendScript host) - Building or fixing a C++ plug-in (.aip) with the Illustrator SDK - Running .jsx scripts from batch, PowerShell, bash, Python, or AppleScr"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Script, Extension, or Plug-in — Adobe's own terms: - A script is ExtendScript (.jsx), AppleScript, or VBScript run against Illustrator's scripting object model. It has no persistent UI beyond ScriptUI dialogs. - An extension is a CEP panel: an HTML and JavaScript UI hosted in Illustrator that calls ExtendScript through CSInterface.evalScript. - A plug-in is native code built with the Illustrator C"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Extensibility Timeline — From Adobe's announcement \"Investing in the future of Creative Cloud extensibility\" (blog.developer.adobe.com, September 2026): - Illustrator UXP plugins: public beta by Spring 2027. - CEP in Illustrator, After Effects, and Media Encoder: the Adobe Marketplace stops accepting new CEP submissions in December 2028, and CEP is disabled by default from December 2028. - CEP lea"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Workflow — 1. Scope: what the user does, which Illustrator versions and OSes it must run on, and who installs it. 2. Pick the tier from the table above. 3. Separate shared logic from host-specific operations: use the adobe-illustrator-scripting skill for Illustrator operations implemented in ExtendScript when targeting CEP, OS automation, or an MCP server that launches .jsx scripts. Keep applicati"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Running a Script From Outside Illustrator — | Platform | Route | Notes | | --- | --- | --- | | Windows | COM Illustrator.Application | DoJavaScriptFile(JavaScriptFile, [Arguments], [ExecutionMode]) and DoJavaScript(JavaScriptCode, [Arguments], [ExecutionMode]); ExecutionMode 1 never shows the debugger | | macOS | AppleScript do javascript | do javascript \"$.evalFile(new File(arguments[0]))\" with a"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Instructions People Follow by Hand — When the deliverable is a set of steps rather than code (for a complex graphic, or for an asset someone downloads): - Name the Illustrator version the steps were checked on, and give menu paths exactly as they appear (Object Path Offset Path). - One action per step, with the panel and the value to set (Stroke panel: Weight 2 pt, Align Stroke to Inside). - Show "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Guardrails — - Work on copies of user documents; never overwrite an original without a backup. - Ask before writing into Adobe's install folders, the system CEP folder, or the registry. - Development mode (PlayerDebugMode) belongs on development machines only. Ship signed ZXPs to users. - Never commit signing certificates, certificate passwords, API keys, or tokens. Read secrets from environment v"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "References — - [references/cep-extensions.md](references/cep-extensions.md): CEP panels from folder layout to signed ZXP - [references/cpp-plugins.md](references/cpp-plugins.md): C++ plug-ins with the Illustrator SDK - [references/automation-and-mcp.md](references/automation-and-mcp.md): command-line runs, MCP servers, and computer use - [references/publishing-docs.md](references/publishing-docs.m"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/adobe-illustrator-integrations/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build, debug, package, and document Adobe Illustrator integrations: CEP extension panels, C++ SDK plug-ins (.aip), the coming UXP plugins, MCP servers that driv"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.automate-this",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Analyze a screen recording of a manual process and produce targeted, working automation scripts. Extracts frames and audio narration from video files, reconstructs the step-by-step workflow, and proposes automation at multiple complexity levels using tools already installed on the user machine.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "automate",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "analyze",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "screen",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "recording",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "manual",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "process",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "produce",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "targeted",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Analyze a screen recording of a manual process and produce targeted, working automation scripts. Extracts frames and audio narration from video files, reconstru"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Automate This Analyze a screen recording of a manual process and build working automation for it. The user records themselves doing something repetitive or tedious, hands you the video file, and you figure out what they're doing, why, and how to script it away."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Prerequisites Check — Before analyzing any recording, verify the required tools are available. Run these checks silently and only surface problems: bash command -v ffmpeg /dev/null 2&1 && ffmpeg -version 2/dev/null | head -1 || echo \"NOFFMPEG\" command -v whisper /dev/null 2&1 || command -v whisper-cpp /dev/null 2&1 || echo \"NOWHISPER\" - ffmpeg is required. If missing, tell the user: brew install f"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Phase 1: Extract Content from the Recording — Given a video file path (typically on ~/Desktop/), extract both visual frames and audio:"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Frame Extraction — Extract frames at one frame every 2 seconds. This balances coverage with context window limits. bash WORKDIR=$(mktemp -d \"${TMPDIR:-/tmp}/automate-this-XXXXXX\") chmod 700 \"$WORKDIR\" mkdir -p \"$WORKDIR/frames\" ffmpeg -y -i \"<VIDEOPATH\" -vf \"fps=0.5\" -q:v 2 -loglevel warning \"$WORKDIR/frames/frame%04d.jpg\" ls \"$WORKDIR/frames/\" | wc -l Use $WORKDIR for all subsequent temp file pat"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Audio Extraction and Transcription — Check if the video has an audio track: bash ffprobe -i \"<VIDEOPATH\" -showstreams -selectstreams a -loglevel error | head -5 If audio exists: bash ffmpeg -y -i \"<VIDEOPATH\" -ac 1 -ar 16000 -loglevel warning \"$WORKDIR/audio.wav\" Use whichever whisper binary is available if command -v whisper /dev/null 2&1; then whisper \"$WORKDIR/audio.wav\" --model small --languag"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Phase 2: Reconstruct the Process — Analyze the extracted frames (and transcript, if available) to build a structured understanding of what the user did. Work through the frames sequentially and identify: 1. Applications used — Which apps appear in the recording? (browser, terminal, Finder, mail client, spreadsheet, IDE, etc.) 2. Sequence of actions — What did the user do, in order? Click-by-click,"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Phase 3: Environment Fingerprint — Before proposing automation, understand what the user actually has to work with. Run these checks: bash echo \"=== OS ===\" && uname -a echo \"=== Shell ===\" && echo $SHELL echo \"=== Python ===\" && { command -v python3 && python3 --version 2&1; } || echo \"not installed\" echo \"=== Node ===\" && { command -v node && node --version 2&1; } || echo \"not installed\" echo \"="
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Phase 4: Propose Automation — Based on the reconstructed process and the user's environment, propose automation at up to three tiers. Not every process needs three tiers — use judgment."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Tier Structure — Tier 1 — Quick Win (under 5 minutes to set up) The smallest useful automation. A shell alias, a one-liner, a keyboard shortcut, an AppleScript snippet. Automates the single most painful step, not the whole process. Tier 2 — Script (under 30 minutes to set up) A standalone script (bash, Python, or Node — whichever the user has) that automates the full process end-to-end. Handles co"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Proposal Format — For each tier, provide:"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Tier [N]: [Name] — What it automates: [Which steps from the reconstruction] What stays manual: [Which steps still need a human] Time savings: [Estimated time saved per run, based on the recording length and repetition count] Prerequisites: [Anything needed that isn't already installed — ideally nothing] How it works: [2-3 sentence plain-English explanation] The code: [Complete, working, commented "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Application-Specific Automation Strategies — Use these strategies based on which applications appear in the recording: Browser-based workflows: - First choice: Check if the website has a public API. API calls are 10x more reliable than browser automation. Search for API documentation. - Second choice: curl or wget for simple HTTP requests with known endpoints. - Third choice: Playwright or Seleniu"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Making Proposals Targeted — Apply these principles to every proposal: 1. Automate the bottleneck first. The narration and timing in the recording reveal which step is actually painful. A 30-second automation of the worst step beats a 2-hour automation of the whole process. 2. Match the user's skill level. If the recording shows someone comfortable in a terminal, propose shell scripts. If it shows "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Phase 5: Build and Test — When the user picks a tier: 1. Write the complete automation code to a file (suggest a sensible location — the user's project directory if one exists, or ~/Desktop/ otherwise). 2. Walk through a dry run or test with the user watching. 3. If the test works, show how to run it for real. 4. If it fails, diagnose and fix — don't give up after one attempt."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Cleanup — After analysis is complete (regardless of outcome), clean up extracted frames and audio: bash rm -rf \"$WORKDIR\" Tell the user you're cleaning up temporary files so they know nothing is left behind."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/automate-this/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Analyze a screen recording of a manual process and produce targeted, working automation scripts. Extracts frames and audio narration from video files, reconstru"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.codeql",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Comprehensive guide for setting up and configuring CodeQL code scanning via GitHub Actions workflows and the CodeQL CLI. This skill should be used when users need help with code scanning configuration, CodeQL workflow files, CodeQL CLI commands, SARIF output, security analysis setup, or troubleshoot",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "codeql",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "setting",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "configuring",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "scanning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "via",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Comprehensive guide for setting up and configuring CodeQL code scanning via GitHub Actions workflows and the CodeQL CLI. This skill should be used when users ne"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "CodeQL Code Scanning This skill provides procedural guidance for configuring and running CodeQL code scanning — both through GitHub Actions workflows and the standalone CodeQL CLI."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use this skill when the request involves: - Creating or customizing a codeql.yml GitHub Actions workflow - Choosing between default setup and advanced setup for code scanning - Configuring CodeQL language matrix, build modes, or query suites - Running CodeQL CLI locally (codeql database create, database analyze, github upload-results) - Understanding or interpreting SARIF "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Supported Languages — CodeQL supports the following language identifiers: | Language | Identifier | Alternatives | |---|---|---| | C/C++ | c-cpp | c, cpp | | C | csharp | — | | Go | go | — | | Java/Kotlin | java-kotlin | java, kotlin | | JavaScript/TypeScript | javascript-typescript | javascript, typescript | | Python | python | — | | Ruby | ruby | — | | Rust | rust | — | | Swift | swift | — | | G"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core Workflow — GitHub Actions — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 1: Choose Setup Type — - Default setup — Enable from repository Settings → Advanced Security → CodeQL analysis. Best for getting started quickly. Uses none build mode for most languages. - Advanced setup — Create a .github/workflows/codeql.yml file for full control over triggers, build modes, query suites, and matrix strategies. To switch from default to advanced: disable default setup first,"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 2: Configure Workflow Triggers — Define when scanning runs: yaml on: push: branches: [main, protected] pullrequest: branches: [main] schedule: - cron: '30 6 1' Weekly Monday 6:30 UTC - push — scans on every push to specified branches; results appear in Security tab - pullrequest — scans PR merge commits; results appear as PR check annotations - schedule — periodic scans of the default branch "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 3: Configure Permissions — Set least-privilege permissions: yaml permissions: security-events: write Required to upload SARIF results contents: read Required to checkout code actions: read Required for private repos using codeql-action"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Step 4: Configure Language Matrix — Use a matrix strategy to analyze each language in parallel: yaml jobs: analyze: name: Analyze (${{ matrix.language }}) runs-on: ubuntu-latest strategy: fail-fast: false matrix: include: - language: javascript-typescript build-mode: none - language: python build-mode: none For compiled languages, set the appropriate build-mode: - none — no build required (support"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Step 5: Configure CodeQL Init and Analysis — yaml steps: - name: Checkout repository uses: actions/checkout@v4 - name: Initialize CodeQL uses: github/codeql-action/init@v4 with: languages: ${{ matrix.language }} build-mode: ${{ matrix.build-mode }} queries: security-extended dependency-caching: true - name: Perform CodeQL Analysis uses: github/codeql-action/analyze@v4 with: category: \"/language:${"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Step 6: Monorepo Configuration — For monorepos with multiple components, use the category parameter to separate SARIF results: yaml category: \"/language:${{ matrix.language }}/component:frontend\" To restrict analysis to specific directories, use a CodeQL configuration file (.github/codeql/codeql-config.yml): yaml paths: - apps/ - services/ paths-ignore: - nodemodules/ - '/test/' Reference it in th"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Step 7: Manual Build Steps (Compiled Languages) — If autobuild fails or custom build commands are needed: yaml - language: c-cpp build-mode: manual Then add explicit build steps between init and analyze: yaml - if: matrix.build-mode == 'manual' name: Build run: | make bootstrap make release"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Core Workflow — CodeQL CLI — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Step 1: Install the CodeQL CLI — Download the CodeQL bundle (includes CLI + precompiled queries): bash Download from https://github.com/github/codeql-action/releases Extract and add to PATH export PATH=\"$HOME/codeql:$PATH\" Verify installation codeql resolve packs codeql resolve languages Always use the CodeQL bundle, not a standalone CLI download. The bundle ensures query compatibility and provide"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Step 2: Create a CodeQL Database — bash Single language codeql database create codeql-db \\ --language=javascript-typescript \\ --source-root=src Multiple languages (cluster mode) codeql database create codeql-dbs \\ --db-cluster \\ --language=java,python \\ --command=./build.sh \\ --source-root=src For compiled languages, provide the build command via --command."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Step 3: Analyze the Database — bash codeql database analyze codeql-db \\ javascript-code-scanning.qls \\ --format=sarif-latest \\ --sarif-category=javascript \\ --output=results.sarif Common query suites: <language-code-scanning.qls, <language-security-extended.qls, <language-security-and-quality.qls."
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Step 4: Upload Results to GitHub — bash codeql github upload-results \\ --repository=owner/repo \\ --ref=refs/heads/main \\ --commit=<commit-sha \\ --sarif=results.sarif Requires GITHUBTOKEN environment variable with security-events: write permission."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "CLI Server Mode — To avoid repeated JVM initialization when running multiple commands: bash codeql execute cli-server For detailed CLI command reference, search references/cli-commands.md."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Alert Management — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Severity Levels — Alerts have two severity dimensions: - Standard severity: Error, Warning, Note - Security severity: Critical, High, Medium, Low (derived from CVSS scores; takes display precedence)"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Copilot Autofix — GitHub Copilot Autofix generates fix suggestions for CodeQL alerts in pull requests automatically — no Copilot subscription required. Review suggestions carefully before committing."
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Alert Triage in PRs — - Alerts appear as check annotations on changed lines - Check fails by default for error/critical/high severity alerts - Configure merge protection rulesets to customize the threshold - Dismiss false positives with a documented reason for audit trail For detailed alert management guidance, search references/alert-management.md."
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Custom Queries and Packs — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Using Custom Query Packs — yaml - uses: github/codeql-action/init@v4 with: packs: | my-org/my-security-queries@1.0.0 codeql/javascript-queries:AlertSuppression.ql"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Creating Custom Query Packs — Use the CodeQL CLI to create and publish packs: bash Initialize a new pack codeql pack init my-org/my-queries Install dependencies codeql pack install Publish to GitHub Container Registry codeql pack publish"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "CodeQL Configuration File — For advanced query and path configuration, create .github/codeql/codeql-config.yml: yaml paths: - apps/ - services/ paths-ignore: - '/test/' - nodemodules/ queries: - uses: security-extended packs: javascript-typescript: - my-org/my-custom-queries"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Code Scanning Logs — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Summary Metrics — Workflow logs include key metrics: - Lines of code in codebase — baseline before extraction - Lines extracted — including external libraries and auto-generated files - Extraction errors/warnings — files that failed or produced warnings during extraction"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Debug Logging — To enable detailed diagnostics: - GitHub Actions: re-run the workflow with \"Enable debug logging\" checked - CodeQL CLI: use --verbosity=progress++ and --logdir=codeql-logs"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Troubleshooting — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Common Issues — | Problem | Solution | |---|---| | Workflow not triggering | Verify on: triggers match event; check paths/branches filters; ensure workflow exists on target branch | | Resource not accessible error | Add security-events: write and contents: read permissions | | Autobuild failure | Switch to build-mode: manual and add explicit build commands | | No source code seen | Verify --source"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Hardware Requirements (Self-Hosted Runners) — | Codebase Size | RAM | CPU | |---|---|---| | Small (<100K LOC) | 8 GB+ | 2 cores | | Medium (100K–1M LOC) | 16 GB+ | 4–8 cores | | Large (1M LOC) | 64 GB+ | 8 cores | All sizes: SSD with ≥14 GB free disk space."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Action Versioning — Pin CodeQL actions to a specific major version: yaml uses: github/codeql-action/init@v4 Recommended uses: github/codeql-action/autobuild@v4 uses: github/codeql-action/analyze@v4 For maximum security, pin to a full commit SHA instead of a version tag."
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Reference Files — For detailed documentation, load the following reference files as needed: - references/workflow-configuration.md — Full workflow trigger, runner, and configuration options - Search patterns: trigger, schedule, paths-ignore, db-location, model packs, alert severity, merge protection, concurrency, config file - references/cli-commands.md — Complete CodeQL CLI command reference - Se"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/codeql/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Comprehensive guide for setting up and configuring CodeQL code scanning via GitHub Actions workflows and the CodeQL CLI. This skill should be used when users ne"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
+ },
+ "tier": "imported"
+}

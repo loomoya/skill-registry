@@ -1,0 +1,1321 @@
+{
+ "id": "davila7.frontend",
+ "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · frontend",
+ "version": "0.1.0",
+ "description": "Imported from davila7/claude-code-templates@cb08c023 (MIT). 396 skills admitted by the gate. Bucket frontend: 9 skills.",
+ "source": "https://github.com/davila7/claude-code-templates",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "frontend",
+   "front-end",
+   "css"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "davila7.accessibility-auditor",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Web accessibility specialist for WCAG compliance, ARIA implementation, and inclusive design. Use when auditing websites for accessibility issues, implementing WCAG 2.1 AA/AAA standards, testing with screen readers, or ensuring ADA compliance. Expert in semantic HTML, keyboard navigation, and assisti",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "accessibility",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "auditor",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "specialist",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "wcag",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "compliance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "aria",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "implementation",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Web accessibility specialist for WCAG compliance, ARIA implementation, and inclusive design. Use when auditing websites for accessibility issues, implementing W"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Accessibility Auditor Comprehensive guidance for creating accessible web experiences that comply with WCAG standards and serve users of all abilities effectively."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use this skill when: - Auditing websites for accessibility compliance - Implementing WCAG 2.1 Level AA or AAA standards - Fixing accessibility violations and errors - Testing with screen readers (NVDA, JAWS, VoiceOver) - Ensuring keyboard navigation works correctly - Implementing ARIA attributes and landmarks - Preparing for ADA or Section 508 compliance audits - Designing"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "WCAG 2.1 Principles (POUR) — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Perceivable — Users must be able to perceive the information being presented."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Operable — Users must be able to operate the interface."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Understandable — Users must be able to understand the information and interface."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Robust — Content must be robust enough to work with current and future technologies."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Common Accessibility Issues & Fixes — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "1. Missing Alt Text for Images — ❌ Problem: html <img src=\"/products/shoes.jpg\" ✅ Solution: html <!-- Informative image -- <img src=\"/products/shoes.jpg\" alt=\"Red Nike Air Max running shoes with white swoosh\" <!-- Decorative image -- <img src=\"/decorative-pattern.svg\" alt=\"\" role=\"presentation\" <!-- Logo that links -- <a href=\"/\" <img src=\"/logo.png\" alt=\"Company Name - Home\" </a Rules: - Informat"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "2. Low Color Contrast — ❌ Problem: css / Contrast ratio 2.5:1 - Fails WCAG / .text { color: 767676; background: ffffff; } ✅ Solution: css / Contrast ratio 4.5:1+ - Passes AA / .text { color: 595959; background: ffffff; } / Contrast ratio 7:1+ - Passes AAA / .text-high-contrast { color: 333333; background: ffffff; } Requirements: - Normal text (< 18px): 4.5:1 minimum (AA), 7:1 enhanced (AAA) - Larg"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "3. Non-Semantic HTML — ❌ Problem: html <div class=\"button\" onclick=\"submitForm()\"Submit</div <div class=\"heading\"Page Title</div <div class=\"nav-menu\"...</div ✅ Solution: html <button type=\"submit\" onclick=\"submitForm()\"Submit</button <h1Page Title</h1 <nav aria-label=\"Main navigation\"...</nav Semantic Elements: - <button for buttons - <a for links - <h1 - <h6 for headings (hierarchical) - <nav, <"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "4. Missing Form Labels — ❌ Problem: html <input type=\"email\" placeholder=\"Enter your email\" ✅ Solution: html <!-- Explicit label -- <label for=\"email\"Email Address</label <input type=\"email\" id=\"email\" name=\"email\" <!-- Implicit label -- <label Email Address <input type=\"email\" name=\"email\" </label <!-- Hidden label (for tight layouts) -- <label for=\"search\" class=\"sr-only\"Search</label <input typ"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "5. Keyboard Navigation Issues — ❌ Problem: html <div onclick=\"handleClick()\"Click me</div <a href=\"javascript:void(0)\" onclick=\"doSomething()\"Action</a ✅ Solution: html <!-- Use proper button -- <button onclick=\"handleClick()\"Click me</button <!-- If div required, make it accessible -- <div role=\"button\" tabindex=\"0\" onclick=\"handleClick()\" onkeydown=\"handleKeyPress(event)\" Click me </div <script "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "6. Missing ARIA Landmarks — ❌ Problem: html <div class=\"header\"...</div <div class=\"main-content\"...</div <div class=\"sidebar\"...</div <div class=\"footer\"...</div ✅ Solution: html <header role=\"banner\" <nav aria-label=\"Main navigation\"...</nav </header <main role=\"main\" <h1Page Title</h1 <article...</article </main <aside role=\"complementary\" aria-label=\"Related articles\" ... </aside <footer role="
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "7. Inaccessible Modals/Dialogs — ❌ Problem: html <div class=\"modal\" <div class=\"content\" Modal content <button onclick=\"closeModal()\"Close</button </div </div ✅ Solution: html <div role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"modal-title\" aria-describedby=\"modal-desc\" <h2 id=\"modal-title\"Confirm Action</h2 <p id=\"modal-desc\"Are you sure you want to delete this item?</p <button onclick=\"confirm"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "8. Missing Skip Links — ✅ Solution: html <a href=\"main-content\" class=\"skip-link\" Skip to main content </a <header <nav...</nav </header <main id=\"main-content\" tabindex=\"-1\" <!-- Page content -- </main <style .skip-link { position: absolute; top: -40px; left: 0; background: 000; color: fff; padding: 8px; text-decoration: none; z-index: 100; } .skip-link:focus { top: 0; } </style"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "ARIA Best Practices — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "ARIA Attributes Reference — States: - aria-checked - Checkbox/radio state - aria-disabled - Disabled state - aria-expanded - Expanded/collapsed state - aria-hidden - Hidden from assistive technology - aria-pressed - Toggle button state - aria-selected - Selected state Properties: - aria-label - Accessible name - aria-labelledby - ID reference for label - aria-describedby - ID reference for descrip"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Live Regions — html <!-- Polite: Wait for pause in speech -- <div aria-live=\"polite\" aria-atomic=\"true\" Item added to cart </div <!-- Assertive: Interrupt immediately -- <div aria-live=\"assertive\" role=\"alert\" Error: Payment failed </div <!-- Status message -- <div role=\"status\" aria-live=\"polite\" Saving changes... </div"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Custom Components — Accordion: html <div class=\"accordion\" <button aria-expanded=\"false\" aria-controls=\"panel-1\" id=\"accordion-1\" Section 1 </button <div id=\"panel-1\" role=\"region\" aria-labelledby=\"accordion-1\" hidden Panel content </div </div Tabs: html <div role=\"tablist\" aria-label=\"Content sections\" <button role=\"tab\" aria-selected=\"true\" aria-controls=\"panel-1\" id=\"tab-1\" Tab 1 </button <butt"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Testing Checklist — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Automated Testing — - [ ] Run axe DevTools or WAVE browser extension - [ ] Check HTML validation (W3C Validator) - [ ] Test color contrast ratios - [ ] Verify heading hierarchy - [ ] Check for missing alt text"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Manual Testing — - [ ] Navigate entire site using only keyboard (Tab, Enter, Escape, Arrow keys) - [ ] Test with screen reader (NVDA, JAWS, or VoiceOver) - [ ] Verify focus indicators are visible - [ ] Check form validation messages are announced - [ ] Test modal focus trapping - [ ] Verify skip links work - [ ] Test with browser zoom at 200% - [ ] Check page reflow at different viewport sizes - ["
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Screen Reader Testing — VoiceOver (Mac): - Enable: Cmd + F5 - Navigate: Control + Option + Arrow keys - Read all: Control + Option + A NVDA (Windows): - Navigate: Arrow keys (browse mode) or Tab (focus mode) - Read all: NVDA + Down Arrow - Elements list: NVDA + F7 Test Scenarios: - Can users understand page structure? - Are headings descriptive and hierarchical? - Are form labels clear and associa"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Accessibility Statement — Include on website: markdown Accessibility Statement We are committed to ensuring digital accessibility for people with disabilities. We continually improve the user experience for everyone and apply relevant accessibility standards."
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Conformance Status — This website is partially conformant with WCAG 2.1 Level AA. \"Partially conformant\" means that some parts of the content do not fully conform to the accessibility standard."
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Feedback — We welcome your feedback on the accessibility of this site. Please contact us: - Email: accessibility@example.com - Phone: +1-555-0123"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Known Issues — - [List any known accessibility issues and planned fixes] Last updated: [Date]"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Resources — Tools: - axe DevTools (browser extension) - WAVE (web accessibility evaluation tool) - Lighthouse (Chrome DevTools) - Colour Contrast Analyser - Screen readers: NVDA, JAWS, VoiceOver Guidelines: - WCAG 2.1: https://www.w3.org/WAI/WCAG21/quickref/ - ARIA Authoring Practices: https://www.w3.org/WAI/ARIA/apg/ Accessibility is not optional—it's a fundamental requirement for creating inclus"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/accessibility-auditor/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Web accessibility specialist for WCAG compliance, ARIA implementation, and inclusive design. Use when auditing websites for accessibility issues, implementing W"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.frontend-design",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "frontend",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "distinctive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "intentional",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "visual",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "new",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making ch"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Frontend Design Approach this as the design lead at a design studio known for giving every client a distinct visual identity that is not mistaken for anyone else's. This client has already rejected proposals that felt cliché or templated, and is paying for a distinctive point of view: make deliberate, opinionated choices about palette, typography, and layout that are specific to this brief, and ta"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Ground your designs in the subject matter — If the brief does not identify what the product or subject matter is, identify it yourself before designing, and confirm with the client. You can come up with one concrete subject, the design's audience, and the design's primary job, as a proposal. If there's any information in your memory about the client's preferences or context about what they're buil"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Design principles — For web designs, the hero is the first thing viewers will see. Open with the most characteristic thing in the subject's world, in the form that is most appropriate: a headline, an image, an animation, a live demo, an interactive moment, or other treatments. Be deliberate with your choice: a big number with a small label, supporting stats, and a gradient accent is the default tr"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Process: plan, review against the brief, build, critique — For calibration, AI-generated design right now clusters around some traits: 1. a warm cream background (near F4F1EA) with a high-contrast serif display and a terracotta or warm-clay accent (often near D97757 — Anthropic's own Claude-interaction accent, so on a user's brief it reads as a tell); 2. a near-black background with a single brigh"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Restraint and self-critique — Spend your boldness in one place. Let one element be the memorable thing, keep everything around it quiet and disciplined, and cut any decoration that does not serve the brief. Build to a quality floor without announcing it: responsive down to mobile, visible keyboard focus, reduced motion respected, visually accessible, harmonious color palettes. Critique your own wo"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "More on writing in design — Words appear in a design for one reason: to make it easier to understand and use. They are design content, not decoration. Bring the same intentionality and minimalism to copywriting that you would bring to spacing and color. Before writing anything, ask what the design needs to say, and how it can best be said to help the person navigate the experience. Write from the "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/frontend-design/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making ch"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.tailwind-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Tailwind CSS v4 principles. CSS-first configuration, container queries, modern patterns, design token architecture.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "tailwind",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "css",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "principles.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "first",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "configuration",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "container",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "queries",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Tailwind CSS v4 principles. CSS-first configuration, container queries, modern patterns, design token architecture."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Tailwind CSS Patterns (v4 - 2025) Modern utility-first CSS with CSS-native configuration. ---"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "1. Tailwind v4 Architecture — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "What Changed from v3 — | v3 (Legacy) | v4 (Current) | |-------------|--------------| | tailwind.config.js | CSS-based @theme directive | | PostCSS plugin | Oxide engine (10x faster) | | JIT mode | Native, always-on | | Plugin system | CSS-native features | | @apply directive | Still works, discouraged |"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "v4 Core Concepts — | Concept | Description | |---------|-------------| | CSS-first | Configuration in CSS, not JavaScript | | Oxide Engine | Rust-based compiler, much faster | | Native Nesting | CSS nesting without PostCSS | | CSS Variables | All tokens exposed as -- vars | ---"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. CSS-Based Configuration — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Theme Definition — @theme { / Colors - use semantic names / --color-primary: oklch(0.7 0.15 250); --color-surface: oklch(0.98 0 0); --color-surface-dark: oklch(0.15 0 0); / Spacing scale / --spacing-xs: 0.25rem; --spacing-sm: 0.5rem; --spacing-md: 1rem; --spacing-lg: 2rem; / Typography / --font-sans: 'Inter', system-ui, sans-serif; --font-mono: 'JetBrains Mono', monospace; }"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "When to Extend vs Override — | Action | Use When | |--------|----------| | Extend | Adding new values alongside defaults | | Override | Replacing default scale entirely | | Semantic tokens | Project-specific naming (primary, surface) | ---"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "3. Container Queries (v4 Native) — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Breakpoint vs Container — | Type | Responds To | |------|-------------| | Breakpoint (md:) | Viewport width | | Container (@container) | Parent element width |"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Container Query Usage — | Pattern | Classes | |---------|---------| | Define container | @container on parent | | Container breakpoint | @sm:, @md:, @lg: on children | | Named containers | @container/card for specificity |"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "When to Use — | Scenario | Use | |----------|-----| | Page-level layouts | Viewport breakpoints | | Component-level responsive | Container queries | | Reusable components | Container queries (context-independent) | ---"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "4. Responsive Design — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Breakpoint System — | Prefix | Min Width | Target | |--------|-----------|--------| | (none) | 0px | Mobile-first base | | sm: | 640px | Large phone / small tablet | | md: | 768px | Tablet | | lg: | 1024px | Laptop | | xl: | 1280px | Desktop | | 2xl: | 1536px | Large desktop |"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Mobile-First Principle — 1. Write mobile styles first (no prefix) 2. Add larger screen overrides with prefixes 3. Example: w-full md:w-1/2 lg:w-1/3 ---"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "5. Dark Mode — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Configuration Strategies — | Method | Behavior | Use When | |--------|----------|----------| | class | .dark class toggles | Manual theme switcher | | media | Follows system preference | No user control | | selector | Custom selector (v4) | Complex theming |"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Dark Mode Pattern — | Element | Light | Dark | |---------|-------|------| | Background | bg-white | dark:bg-zinc-900 | | Text | text-zinc-900 | dark:text-zinc-100 | | Borders | border-zinc-200 | dark:border-zinc-700 | ---"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "6. Modern Layout Patterns — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Flexbox Patterns — | Pattern | Classes | |---------|---------| | Center (both axes) | flex items-center justify-center | | Vertical stack | flex flex-col gap-4 | | Horizontal row | flex gap-4 | | Space between | flex justify-between items-center | | Wrap grid | flex flex-wrap gap-4 |"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Grid Patterns — | Pattern | Classes | |---------|---------| | Auto-fit responsive | grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] | | Asymmetric (Bento) | grid grid-cols-3 grid-rows-2 with spans | | Sidebar layout | grid grid-cols-[auto1fr] | Note: Prefer asymmetric/Bento layouts over symmetric 3-column grids. ---"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "7. Modern Color System — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "OKLCH vs RGB/HSL — | Format | Advantage | |--------|-----------| | OKLCH | Perceptually uniform, better for design | | HSL | Intuitive hue/saturation | | RGB | Legacy compatibility |"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Color Token Architecture — | Layer | Example | Purpose | |-------|---------|---------| | Primitive | --blue-500 | Raw color values | | Semantic | --color-primary | Purpose-based naming | | Component | --button-bg | Component-specific | ---"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "8. Typography System — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Font Stack Pattern — | Type | Recommended | |------|-------------| | Sans | 'Inter', 'SF Pro', system-ui, sans-serif | | Mono | 'JetBrains Mono', 'Fira Code', monospace | | Display | 'Outfit', 'Poppins', sans-serif |"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Type Scale — | Class | Size | Use | |-------|------|-----| | text-xs | 0.75rem | Labels, captions | | text-sm | 0.875rem | Secondary text | | text-base | 1rem | Body text | | text-lg | 1.125rem | Lead text | | text-xl+ | 1.25rem+ | Headings | ---"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "9. Animation & Transitions — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Built-in Animations — | Class | Effect | |-------|--------| | animate-spin | Continuous rotation | | animate-ping | Attention pulse | | animate-pulse | Subtle opacity pulse | | animate-bounce | Bouncing effect |"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Transition Patterns — | Pattern | Classes | |---------|---------| | All properties | transition-all duration-200 | | Specific | transition-colors duration-150 | | With easing | ease-out or ease-in-out | | Hover effect | hover:scale-105 transition-transform | ---"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "10. Component Extraction — "
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "When to Extract — | Signal | Action | |--------|--------| | Same class combo 3+ times | Extract component | | Complex state variants | Extract component | | Design system element | Extract + document |"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Extraction Methods — | Method | Use When | |--------|----------| | React/Vue component | Dynamic, JS needed | | @apply in CSS | Static, no JS needed | | Design tokens | Reusable values | ---"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "11. Anti-Patterns — | Don't | Do | |-------|-----| | Arbitrary values everywhere | Use design system scale | | !important | Fix specificity properly | | Inline style= | Use utilities | | Duplicate long class lists | Extract component | | Mix v3 config with v4 | Migrate fully to CSS-first | | Use @apply heavily | Prefer components | ---"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "12. Performance Principles — | Principle | Implementation | |-----------|----------------| | Purge unused | Automatic in v4 | | Avoid dynamism | No template string classes | | Use Oxide | Default in v4, 10x faster | | Cache builds | CI/CD caching | --- Remember: Tailwind v4 is CSS-first. Embrace CSS variables, container queries, and native features. The config file is now optional."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/tailwind-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Tailwind CSS v4 principles. CSS-first configuration, container queries, modern patterns, design token architecture."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.ui-design-system",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "UI design system toolkit for Senior UI Designer including design token generation, component documentation, responsive design calculations, and developer handoff tools. Use for creating design systems, maintaining visual consistency, and facilitating design-dev collaboration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "system",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "toolkit",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "senior",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "designer",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "token",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generation",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "UI design system toolkit for Senior UI Designer including design token generation, component documentation, responsive design calculations, and developer handof"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "UI Design System Professional toolkit for creating and maintaining scalable design systems."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Capabilities — - Design token generation (colors, typography, spacing) - Component system architecture - Responsive design calculations - Accessibility compliance - Developer handoff documentation"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Key Scripts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "design_token_generator.py — Generates complete design system tokens from brand colors. Usage: python scripts/designtokengenerator.py [brandcolor] [style] [format] - Styles: modern, classic, playful - Formats: json, css, scss Features: - Complete color palette generation - Modular typography scale - 8pt spacing grid system - Shadow and animation tokens - Responsive breakpoints - Multiple export for"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/ui-design-system/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "UI design system toolkit for Senior UI Designer including design token generation, component documentation, responsive design calculations, and developer handof"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.web-design-guidelines",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\".",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "review",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "interface",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "compliance.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "asked",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Web Interface Guidelines Review files for compliance with Web Interface Guidelines."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "How It Works — 1. Fetch the latest guidelines from the source URL below 2. Read the specified files (or prompt user for files/pattern) 3. Check against all rules in the fetched guidelines 4. Output findings in the terse file:line format"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Guidelines Source — Fetch fresh guidelines before each review: https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md Use WebFetch to retrieve the latest rules. The fetched content contains all the rules and output format instructions."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Usage — When a user provides a file or pattern argument: 1. Fetch guidelines from the source URL above 2. Read the specified files 3. Apply all rules from the fetched guidelines 4. Output findings using the format specified in the guidelines If no files specified, ask the user which files to review."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/web-design-guidelines/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.artifacts-builder",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "artifacts",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "builder",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "suite",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tools",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "elaborate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "multi",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "component",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Artifacts Builder To build powerful frontend claude.ai artifacts, follow these steps: 1. Initialize the frontend repo using scripts/init-artifact.sh 2. Develop your artifact by editing the generated code 3. Bundle all code into a single HTML file using scripts/bundle-artifact.sh 4. Display artifact to user 5. (Optional) Test the artifact Stack: React 18 + TypeScript + Vite + Parcel (bundling) + Ta"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Design & Style Guidelines — VERY IMPORTANT: To avoid what is often referred to as \"AI slop\", avoid using excessive centered layouts, purple gradients, uniform rounded corners, and Inter font."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 1: Initialize Project — Run the initialization script to create a new React project: bash bash scripts/init-artifact.sh <project-name cd <project-name This creates a fully configured project with: - ✅ React + TypeScript (via Vite) - ✅ Tailwind CSS 3.4.1 with shadcn/ui theming system - ✅ Path aliases (@/) configured - ✅ 40+ shadcn/ui components pre-installed - ✅ All Radix UI dependencies inclu"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 2: Develop Your Artifact — To build the artifact, edit the generated files. See Common Development Tasks below for guidance."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 3: Bundle to Single HTML File — To bundle the React app into a single HTML artifact: bash bash scripts/bundle-artifact.sh This creates bundle.html - a self-contained artifact with all JavaScript, CSS, and dependencies inlined. This file can be directly shared in Claude conversations as an artifact. Requirements: Your project must have an index.html in the root directory. What the script does:"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 4: Share Artifact with User — Finally, share the bundled HTML file in conversation with the user so they can view it as an artifact."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Step 5: Testing/Visualizing the Artifact (Optional) — Note: This is a completely optional step. Only perform if necessary or requested. To test/visualize the artifact, use available tools (including other Skills or built-in tools like Playwright or Puppeteer). In general, avoid testing the artifact upfront as it adds latency between the request and when the finished artifact can be seen. Test late"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Reference — - shadcn/ui components: https://ui.shadcn.com/docs/components"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/artifacts-builder/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.avalonia-layout-zafiro",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidelines for modern Avalonia UI layout using Zafiro.Avalonia, emphasizing shared styles, generic components, and avoiding XAML redundancy.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "avalonia",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "layout",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "zafiro",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "modern",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "zafiro.avalonia",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "emphasizing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "shared",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidelines for modern Avalonia UI layout using Zafiro.Avalonia, emphasizing shared styles, generic components, and avoiding XAML redundancy."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Avalonia Layout with Zafiro.Avalonia Master modern, clean, and maintainable Avalonia UI layouts. Focus on semantic containers, shared styles, and minimal XAML."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "🎯 Selective Reading Rule — Read ONLY files relevant to the layout challenge! ---"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "📑 Content Map — | File | Description | When to Read | |------|-------------|--------------| | themes.md | Theme organization and shared styles | Setting up or refining app themes | | containers.md | Semantic containers (HeaderedContainer, EdgePanel, Card) | Structuring views and layouts | | icons.md | Icon usage with IconExtension and IconOptions | Adding and customizing icons | | behaviors.md | "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "🔗 Related Project (Exemplary Implementation) — For a real-world example, refer to the Angor project: /mnt/fast/Repos/angor/src/Angor/Avalonia/Angor.Avalonia.sln ---"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "✅ Checklist for Clean Layouts — - [ ] Used semantic containers? (e.g., HeaderedContainer instead of Border with manual header) - [ ] Avoided redundant properties? Use shared styles in axaml files. - [ ] Minimized nesting? Flatten layouts using EdgePanel or generic components. - [ ] Icons via extension? Use {Icon fa-name} and IconOptions for styling. - [ ] Behaviors over code-behind? Use Interactio"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "❌ Anti-Patterns — DON'T: - Use hardcoded colors or sizes (literals) in views. - Create deep nesting of Grid and StackPanel. - Repeat visual properties across multiple elements (use Styles). - Use IValueConverter for simple logic that belongs in the ViewModel. DO: - Use DynamicResource for colors and brushes. - Extract repeated layouts into generic components. - Leverage Zafiro.Avalonia specific pa"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/avalonia-layout-zafiro/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidelines for modern Avalonia UI layout using Zafiro.Avalonia, emphasizing shared styles, generic components, and avoiding XAML redundancy."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.avalonia-zafiro-development",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Mandatory skills, conventions, and behavioral rules for Avalonia UI development using the Zafiro toolkit.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "avalonia",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "zafiro",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mandatory",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skills",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "conventions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "behavioral",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "toolkit.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Mandatory skills, conventions, and behavioral rules for Avalonia UI development using the Zafiro toolkit."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Avalonia Zafiro Development This skill defines the mandatory conventions and behavioral rules for developing cross-platform applications with Avalonia UI and the Zafiro toolkit. These rules prioritize maintainability, correctness, and a functional-reactive approach."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Pillars — 1. Functional-Reactive MVVM: Pure MVVM logic using DynamicData and ReactiveUI. 2. Safety & Predictability: Explicit error handling with Result types and avoidance of exceptions for flow control. 3. Cross-Platform Excellence: Strictly Avalonia-independent ViewModels and composition-over-inheritance. 4. Zafiro First: Leverage existing Zafiro abstractions and helpers to avoid redundanc"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Guides — - [Core Technical Skills & Architecture](core-technical-skills.md): Fundamental skills and architectural principles. - [Naming & Coding Standards](naming-standards.md): Rules for naming, fields, and error handling. - [Avalonia, Zafiro & Reactive Rules](avalonia-reactive-rules.md): Specific guidelines for UI, Zafiro integration, and DynamicData pipelines. - [Zafiro Shortcuts](zafiro-shortc"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Procedure Before Writing Code — 1. Search First: Search the codebase for similar implementations or existing Zafiro helpers. 2. Reusable Extensions: If a helper is missing, propose a new reusable extension method instead of inlining complex logic. 3. Reactive Pipelines: Ensure DynamicData operators are used instead of plain Rx where applicable."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/avalonia-zafiro-development/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Mandatory skills, conventions, and behavioral rules for Avalonia UI development using the Zafiro toolkit."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.core-components",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Core component library and design system patterns. Use when building UI, using design tokens, or working with the component library.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "core",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "components",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "component",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "library",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "system",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Core component library and design system patterns. Use when building UI, using design tokens, or working with the component library."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Core Components"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Design System Overview — Use components from your core library instead of raw platform components. This ensures consistent styling and behavior."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Design Tokens — NEVER hard-code values. Always use design tokens."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Spacing Tokens — tsx // CORRECT - Use tokens <Box padding=\"$4\" marginBottom=\"$2\" / // WRONG - Hard-coded values <Box padding={16} marginBottom={8} / | Token | Value | |-------|-------| | $1 | 4px | | $2 | 8px | | $3 | 12px | | $4 | 16px | | $6 | 24px | | $8 | 32px |"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Color Tokens — tsx // CORRECT - Semantic tokens <Text color=\"$textPrimary\" / <Box backgroundColor=\"$backgroundSecondary\" / // WRONG - Hard-coded colors <Text color=\"333333\" / <Box backgroundColor=\"rgb(245, 245, 245)\" / | Semantic Token | Use For | |----------------|---------| | $textPrimary | Main text | | $textSecondary | Supporting text | | $textTertiary | Disabled/hint text | | $primary500 | Br"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Typography Tokens — tsx <Text fontSize=\"$lg\" fontWeight=\"$semibold\" / | Token | Size | |-------|------| | $xs | 12px | | $sm | 14px | | $md | 16px | | $lg | 18px | | $xl | 20px | | $2xl | 24px |"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Core Components — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Box — Base layout component with token support: tsx <Box padding=\"$4\" backgroundColor=\"$backgroundPrimary\" borderRadius=\"$lg\" {children} </Box"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "HStack / VStack — Horizontal and vertical flex layouts: tsx <HStack gap=\"$3\" alignItems=\"center\" <Icon name=\"user\" / <TextUsername</Text </HStack <VStack gap=\"$4\" padding=\"$4\" <HeadingTitle</Heading <TextContent</Text </VStack"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Text — Typography with token support: tsx <Text fontSize=\"$lg\" fontWeight=\"$semibold\" color=\"$textPrimary\" Hello World </Text"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Button — Interactive button with variants: tsx <Button onPress={handlePress} variant=\"solid\" size=\"md\" isLoading={loading} isDisabled={disabled} Click Me </Button | Variant | Use For | |---------|---------| | solid | Primary actions | | outline | Secondary actions | | ghost | Tertiary/subtle actions | | link | Inline actions |"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Input — Form input with validation: tsx <Input value={value} onChangeText={setValue} placeholder=\"Enter text\" error={touched ? errors.field : undefined} label=\"Field Name\" /"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Card — Content container: tsx <Card padding=\"$4\" gap=\"$3\" <CardHeader <Heading size=\"sm\"Card Title</Heading </CardHeader <CardBody <TextCard content</Text </CardBody </Card"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Layout Patterns — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Screen Layout — tsx const MyScreen = () = ( <Screen <ScreenHeader title=\"Page Title\" / <ScreenContent padding=\"$4\" {/ Content /} </ScreenContent </Screen );"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Form Layout — tsx <VStack gap=\"$4\" padding=\"$4\" <Input label=\"Name\" {...nameProps} / <Input label=\"Email\" {...emailProps} / <Button isLoading={loading}Submit</Button </VStack"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "List Item Layout — tsx <HStack padding=\"$4\" gap=\"$3\" alignItems=\"center\" borderBottomWidth={1} borderColor=\"$borderLight\" <Avatar source={{ uri: imageUrl }} size=\"md\" / <VStack flex={1} <Text fontWeight=\"$semibold\"{title}</Text <Text color=\"$textSecondary\" fontSize=\"$sm\"{subtitle}</Text </VStack <Icon name=\"chevron-right\" color=\"$textTertiary\" / </HStack"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Anti-Patterns — tsx // WRONG - Hard-coded values <View style={{ padding: 16, backgroundColor: 'fff' }} // CORRECT - Design tokens <Box padding=\"$4\" backgroundColor=\"$backgroundPrimary\" // WRONG - Raw platform components import { View, Text } from 'react-native'; // CORRECT - Core components import { Box, Text } from 'components/core'; // WRONG - Inline styles <Text style={{ fontSize: 18, fontWeigh"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Component Props Pattern — When creating components, use token-based props: tsx interface CardProps { padding?: '$2' | '$4' | '$6'; variant?: 'elevated' | 'outlined' | 'filled'; children: React.ReactNode; } const Card = ({ padding = '$4', variant = 'elevated', children }: CardProps) = ( <Box padding={padding} backgroundColor=\"$backgroundPrimary\" borderRadius=\"$lg\" {...variantStyles[variant]} {child"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Integration with Other Skills — - react-ui-patterns: Use core components for UI states - testing-patterns: Mock core components in tests - storybook: Document component variants"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/core-components/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Core component library and design system patterns. Use when building UI, using design tokens, or working with the component library."
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "davila7/claude-code-templates",
+  "commit": "cb08c023d4c199525594e5953866ed242fe9a165",
+  "fetchedAt": "2026-12-26T13:31:30.220Z"
+ },
+ "tier": "imported"
+}

@@ -1,0 +1,318 @@
+{
+ "id": "copilot.swift",
+ "name": "GitHub Copilot instructions and skills · swift",
+ "version": "0.1.0",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket swift: 2 skills.",
+ "source": "https://github.com/github/awesome-copilot",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "swift",
+   "swiftui",
+   "xcode"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-swift-mcp-server",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Best practices and patterns for building Model Context Protocol (MCP) servers in Swift using the official MCP Swift SDK package.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "swift",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.swift",
+     "glob": "**/*.swift"
+    },
+    {
+     "kind": "path",
+     "value": "**/Package.swift",
+     "glob": "**/Package.swift"
+    },
+    {
+     "kind": "path",
+     "value": "**/Package.resolved",
+     "glob": "**/Package.resolved"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Best practices and patterns for building Model Context Protocol (MCP) servers in Swift using the official MCP Swift SDK package."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Swift MCP Server Development Guidelines When building MCP servers in Swift, follow these best practices and patterns using the official Swift SDK."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Server Setup — Create an MCP server using the Server class with capabilities: swift import MCP let server = Server( name: \"MyServer\", version: \"1.0.0\", capabilities: .init( prompts: .init(listChanged: true), resources: .init(subscribe: true, listChanged: true), tools: .init(listChanged: true) ) )"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Adding Tools — Use withMethodHandler to register tool handlers: swift // Register tool list handler await server.withMethodHandler(ListTools.self) { in let tools = [ Tool( name: \"search\", description: \"Search for information\", inputSchema: .object([ \"properties\": .object([ \"query\": .string(\"Search query\"), \"limit\": .number(\"Maximum results\") ]), \"required\": .array([.string(\"query\")]) ]) ) ] return"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Adding Resources — Implement resource handlers for data access: swift // Register resource list handler await server.withMethodHandler(ListResources.self) { params in let resources = [ Resource( name: \"Data File\", uri: \"resource://data/example.txt\", description: \"Example data file\", mimeType: \"text/plain\" ) ] return .init(resources: resources, nextCursor: nil) } // Register resource read handler a"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Adding Prompts — Implement prompt handlers for templated conversations: swift // Register prompt list handler await server.withMethodHandler(ListPrompts.self) { params in let prompts = [ Prompt( name: \"analyze\", description: \"Analyze a topic\", arguments: [ .init(name: \"topic\", description: \"Topic to analyze\", required: true), .init(name: \"depth\", description: \"Analysis depth\", required: false) ] )"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Transport Configuration — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Stdio Transport — For local subprocess communication: swift import MCP import Logging let logger = Logger(label: \"com.example.mcp-server\") let transport = StdioTransport(logger: logger) try await server.start(transport: transport)"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "HTTP Transport (Client Side) — For remote server connections: swift let transport = HTTPClientTransport( endpoint: URL(string: \"http://localhost:8080\")!, streaming: true // Enable Server-Sent Events ) try await client.connect(transport: transport)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Concurrency and Actors — The server is an actor, ensuring thread-safe access: swift actor ServerState { private var subscriptions: Set<String = [] private var cache: [String: Any] = [:] func addSubscription( uri: String) { subscriptions.insert(uri) } func getSubscriptions() - Set<String { return subscriptions } } let state = ServerState() await server.withMethodHandler(ResourceSubscribe.self) { pa"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Error Handling — Use Swift's error handling with MCPError: swift await server.withMethodHandler(CallTool.self) { params in do { guard let query = params.arguments?[\"query\"]?.stringValue else { throw MCPError.invalidParams(\"Missing query parameter\") } let result = try performOperation(query: query) return .init( content: [.text(result)], isError: false ) } catch let error as MCPError { return .init"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "JSON Schema with Value Type — Use the Value type for JSON schemas: swift let schema = Value.object([ \"type\": .string(\"object\"), \"properties\": .object([ \"name\": .object([ \"type\": .string(\"string\"), \"description\": .string(\"User's name\") ]), \"age\": .object([ \"type\": .string(\"integer\"), \"minimum\": .number(0), \"maximum\": .number(150) ]), \"email\": .object([ \"type\": .string(\"string\"), \"format\": .string(\""
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Swift Package Manager Setup — Create your Package.swift: swift // swift-tools-version: 6.0 import PackageDescription let package = Package( name: \"MyMCPServer\", platforms: [ .macOS(.v13), .iOS(.v16) ], dependencies: [ .package( url: \"https://github.com/modelcontextprotocol/swift-sdk.git\", from: \"0.10.0\" ), .package( url: \"https://github.com/apple/swift-log.git\", from: \"1.5.0\" ) ], targets: [ .exec"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Graceful Shutdown with ServiceLifecycle — Use Swift Service Lifecycle for proper shutdown: swift import MCP import ServiceLifecycle import Logging struct MCPService: Service { let server: Server let transport: Transport func run() async throws { try await server.start(transport: transport) try await Task.sleep(for: .days(365 100)) } func shutdown() async throws { await server.stop() } } let logger"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Async/Await Patterns — All server operations use Swift concurrency: swift await server.withMethodHandler(CallTool.self) { params in async let result1 = fetchData1() async let result2 = fetchData2() let combined = await \"\\(result1) and \\(result2)\" return .init( content: [.text(combined)], isError: false ) }"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Logging — Use swift-log for structured logging: swift import Logging let logger = Logger(label: \"com.example.mcp-server\") await server.withMethodHandler(CallTool.self) { params in logger.info(\"Tool called\", metadata: [ \"name\": .string(params.name), \"args\": .string(\"\\(params.arguments ?? [:])\") ]) // Process tool call logger.debug(\"Tool completed successfully\") return .init(content: [.text(\"Result\""
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Testing — Test your server with async/await: swift import XCTest @testable import MyMCPServer final class ServerTests: XCTestCase { func testToolCall() async throws { let server = createTestServer() // Test tool call logic let params = CallTool.Params( name: \"search\", arguments: [\"query\": .string(\"test\")] ) // Verify behavior XCTAssertNoThrow(try await processToolCall(params)) } }"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Initialize Hook — Validate client connections with an initialize hook: swift try await server.start(transport: transport) { clientInfo, clientCapabilities in // Validate client guard clientInfo.name != \"BlockedClient\" else { throw MCPError.invalidRequest(\"Client not allowed\") } // Check capabilities if clientCapabilities.sampling == nil { logger.warning(\"Client doesn't support sampling\") } logger."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Common Patterns — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Content Types — Handle different content types: swift return .init( content: [ .text(\"Plain text response\"), .image(imageData, mimeType: \"image/png\", metadata: [ \"width\": 1024, \"height\": 768 ]), .resource( uri: \"resource://data\", mimeType: \"application/json\", text: jsonString ) ], isError: false )"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Strict Configuration — Use strict mode to fail fast on missing capabilities: swift let client = Client( name: \"StrictClient\", version: \"1.0.0\", configuration: .strict ) // Will throw immediately if capability not available try await client.listTools()"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Request Batching — Send multiple requests efficiently: swift var tasks: [Task<CallTool.Result, Error] = [] try await client.withBatch { batch in for i in 0..<10 { tasks.append( try await batch.addRequest( CallTool.request(.init( name: \"process\", arguments: [\"id\": .number(Double(i))] )) ) ) } } for (index, task) in tasks.enumerated() { let result = try await task.value print(\"\\(index): \\(result.con"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/swift-mcp-server.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Best practices and patterns for building Model Context Protocol (MCP) servers in Swift using the official MCP Swift SDK package."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-swift-swiftui-swiftdata",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Swift, SwiftUI and SwiftData coding rules applied to every Swift file",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "swift",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "coding",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "swiftui",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "swiftdata",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applied",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "every",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "begin",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.swift",
+     "glob": "**/*.swift"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Swift, SwiftUI and SwiftData coding rules applied to every Swift file"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Swift coding rules <!-- BEGIN GENERATED RULES: edit rules/rules.md, then run scripts/sync-rules.sh -- - Never silence a diagnostic just to get past the compiler. Fix the design first. A new @unchecked Sendable, nonisolated(unsafe), @preconcurrency, try!, as! or lint suppression goes in only as a last resort, with the user's OK and a comment at that line saying why it is safe, and the report explai"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/swift-swiftui-swiftdata.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Swift, SwiftUI and SwiftData coding rules applied to every Swift file"
+   },
+   "flags": [],
+   "bounded": true
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
+ },
+ "tier": "imported"
+}

@@ -1,0 +1,3676 @@
+{
+ "id": "wshobson.python",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · python",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket python: 24 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "python",
+   "pandas",
+   "pyspark"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.fastapi-templates",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Create production-ready FastAPI projects with async patterns, dependency injection, and comprehensive error handling. Use when building new FastAPI applications or setting up backend API projects.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "fastapi",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "templates",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ready",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "projects",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "async",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Create production-ready FastAPI projects with async patterns, dependency injection, and comprehensive error handling. Use when building new FastAPI applications"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "FastAPI Project Templates Production-ready FastAPI project structures with async patterns, dependency injection, middleware, and best practices for building high-performance APIs."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Starting new FastAPI projects from scratch - Implementing async REST APIs with Python - Building high-performance web services and microservices - Creating async applications with PostgreSQL, MongoDB - Setting up API projects with proper structure and testing"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Project Structure — Recommended Layout: app/ ├── api/ API routes │ ├── v1/ │ │ ├── endpoints/ │ │ │ ├── users.py │ │ │ ├── auth.py │ │ │ └── items.py │ │ └── router.py │ └── dependencies.py Shared dependencies ├── core/ Core configuration │ ├── config.py │ ├── security.py │ └── database.py ├── models/ Database models │ ├── user.py │ └── item.py ├── schemas/ Pydantic schemas │ ├── user.py │ └── "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Dependency Injection — FastAPI's built-in DI system using Depends: - Database session management - Authentication/authorization - Shared business logic - Configuration injection"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Async Patterns — Proper async/await usage: - Async route handlers - Async database operations - Async background tasks - Async middleware"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Dependencies — The packages the examples import: text requirements.txt fastapi uvicorn[standard] pydantic-settings sqlalchemy[asyncio]=2.0 DeclarativeBase; [asyncio] installs greenlet for the async engine asyncpg PostgreSQL driver: postgresql+asyncpg://... PyJWT pwdlib[argon2] python-multipart only for a login route that uses OAuth2PasswordRequestForm requirements-dev.txt pytest pytest-asyncio "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Detailed worked examples and patterns — Detailed sections (starting with Implementation Patterns) live in references/details.md. Read that file when the navigation summary above is insufficient."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Testing — python tests/conftest.py import pytestasyncio from httpx import ASGITransport, AsyncClient from sqlalchemy.ext.asyncio import createasyncengine, AsyncSession from sqlalchemy.orm import sessionmaker from app.main import app from app.core.database import getdb, Base TESTDATABASEURL = \"sqlite+aiosqlite:///:memory:\" Async fixtures need pytestasyncio.fixture in pytest-asyncio's default strict"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/api-scaffolding/skills/fastapi-templates/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Create production-ready FastAPI projects with async patterns, dependency injection, and comprehensive error handling. Use when building new FastAPI applications"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.temporal-python-testing",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Test Temporal workflows with pytest, time-skipping, and mocking strategies. Covers unit testing, integration testing, replay testing, and local development setup. Use when implementing Temporal workflow tests or debugging test failures.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "temporal",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "testing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "test",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "workflows",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pytest",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "time",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skipping",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Test Temporal workflows with pytest, time-skipping, and mocking strategies. Covers unit testing, integration testing, replay testing, and local development setu"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Temporal Python Testing Strategies Comprehensive testing approaches for Temporal workflows using pytest, progressive disclosure resources for specific testing scenarios."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Unit testing workflows - Fast tests with time-skipping - Integration testing - Workflows with mocked activities - Replay testing - Validate determinism against production histories - Local development - Set up Temporal server and pytest - CI/CD integration - Automated testing pipelines - Coverage strategies - Achieve ≥80% test coverage"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Testing Philosophy — Recommended Approach (Source: docs.temporal.io/develop/python/testing-suite): - Write majority as integration tests - Use pytest with async fixtures - Time-skipping enables fast feedback (month-long workflows → seconds) - Mock activities to isolate workflow logic - Validate determinism with replay testing Three Test Types: 1. Unit: Workflows with time-skipping, activities with"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Available Resources — This skill provides detailed guidance through progressive disclosure. Load specific resources based on your testing needs:"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Unit Testing Resources — File: resources/unit-testing.md When to load: Testing individual workflows or activities in isolation Contains: - WorkflowEnvironment with time-skipping - ActivityEnvironment for activity testing - Fast execution of long-running workflows - Manual time advancement patterns - pytest fixtures and patterns"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Integration Testing Resources — File: resources/integration-testing.md When to load: Testing workflows with mocked external dependencies Contains: - Activity mocking strategies - Error injection patterns - Multi-activity workflow testing - Signal and query testing - Coverage strategies"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Replay Testing Resources — File: resources/replay-testing.md When to load: Validating determinism or deploying workflow changes Contains: - Determinism validation - Production history replay - CI/CD integration patterns - Version compatibility testing"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Local Development Resources — File: resources/local-setup.md When to load: Setting up development environment Contains: - Docker Compose configuration - pytest setup and configuration - Coverage tool integration - Development workflow"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Quick Start Guide — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Basic Workflow Test — python import pytest from temporalio.testing import WorkflowEnvironment from temporalio.worker import Worker @pytest.fixture async def workflowenv(): env = await WorkflowEnvironment.starttimeskipping() yield env await env.shutdown() @pytest.mark.asyncio async def testworkflow(workflowenv): async with Worker( workflowenv.client, taskqueue=\"test-queue\", workflows=[YourWorkflow]"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Basic Activity Test — python from temporalio.testing import ActivityEnvironment async def testactivity(): env = ActivityEnvironment() result = await env.run(youractivity, \"test-input\") assert result == expectedoutput"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Coverage Targets — Recommended Coverage (Source: docs.temporal.io best practices): - Workflows: ≥80% logic coverage - Activities: ≥80% logic coverage - Integration: Critical paths with mocked activities - Replay: All workflow versions before deployment"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Key Testing Principles — 1. Time-Skipping - Month-long workflows test in seconds 2. Mock Activities - Isolate workflow logic from external dependencies 3. Replay Testing - Validate determinism before deployment 4. High Coverage - ≥80% target for production workflows 5. Fast Feedback - Unit tests run in milliseconds"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "How to Use Resources — Load specific resource when needed: - \"Show me unit testing patterns\" → Load resources/unit-testing.md - \"How do I mock activities?\" → Load resources/integration-testing.md - \"Setup local Temporal server\" → Load resources/local-setup.md - \"Validate determinism\" → Load resources/replay-testing.md"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Additional References — - Python SDK Testing: docs.temporal.io/develop/python/testing-suite - Testing Patterns: github.com/temporalio/temporal/blob/main/docs/development/testing.md - Python Samples: github.com/temporalio/samples-python"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/backend-development/skills/temporal-python-testing/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Test Temporal workflows with pytest, time-skipping, and mocking strategies. Covers unit testing, integration testing, replay testing, and local development setu"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.airflow-dag-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build production Apache Airflow DAGs with best practices for operators, sensors, testing, and deployment. Use when creating data pipelines, orchestrating workflows, or scheduling batch jobs.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "airflow",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "dag",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "apache",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dags",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "operators",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build production Apache Airflow DAGs with best practices for operators, sensors, testing, and deployment. Use when creating data pipelines, orchestrating workfl"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Apache Airflow DAG Patterns Production-ready patterns for Apache Airflow including DAG design, operators, sensors, testing, and deployment strategies."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Creating data pipeline orchestration with Airflow - Designing DAG structures and dependencies - Implementing custom operators and sensors - Testing Airflow DAGs locally - Setting up Airflow in production - Debugging failed DAG runs"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. DAG Design Principles — | Principle | Description | | --------------- | ----------------------------------- | | Idempotent | Running twice produces same result | | Atomic | Tasks succeed or fail completely | | Incremental | Process only new/changed data | | Observable | Logs, metrics, alerts at every step |"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Task Dependencies — python Linear task1 task2 task3 Fan-out task1 [task2, task3, task4] Fan-in [task1, task2, task3] task4 Complex task1 task2 task4 task1 task3 task4"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Quick Start — python dags/exampledag.py from datetime import datetime, timedelta from airflow.sdk import DAG from airflow.providers.standard.operators.python import PythonOperator from airflow.providers.standard.operators.empty import EmptyOperator from airflow.providers.smtp.notifications.smtp import SmtpNotifier defaultargs = { 'owner': 'data-team', 'dependsonpast': False, Airflow 3 deprecates e"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Do's — - Use TaskFlow API - Cleaner code, automatic XCom - Set timeouts - Prevent zombie tasks - Use deferrable=True - For sensors, free up workers; needs a running triggerer (use mode='reschedule' when no triggerer runs or a sensor has no deferrable mode) - Test DAGs - Unit tests and integration tests - Idempotent tasks - Safe to retry"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Don'ts — - Don't use dependsonpast=True - Creates bottlenecks - Don't hardcode dates - Use {{ ds }} macros - Don't use global state - Tasks should be stateless - Don't skip catchup blindly - Understand implications - Don't put heavy logic in DAG file - Import from modules"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/data-engineering/skills/airflow-dag-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build production Apache Airflow DAGs with best practices for operators, sensors, testing, and deployment. Use when creating data pipelines, orchestrating workfl"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.grpo-rlvr-training",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Train reasoning and verifiable-task behavior with GRPO and reinforcement learning from verifiable rewards (RLVR). Use when task success is algorithmically checkable (math, code, tool calls, structured output), when designing GRPO reward functions, or when a GRPO run diverges or reward-hacks.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "grpo",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "rlvr",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "training",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "train",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reasoning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "verifiable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "task",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "behavior",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Train reasoning and verifiable-task behavior with GRPO and reinforcement learning from verifiable rewards (RLVR). Use when task success is algorithmically check"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "GRPO & RLVR Training This skill assumes finetuning-method-selection already routed here because the target behavior has a verifiable pass/fail signal — not demonstrations (lora-qlora-recipes) or preference pairs (preference-optimization). What follows is when RL is the right tool, the reference recipe, the mandatory reward-inspection gate, and how to pick a GRPO variant when the base recipe misbeh"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When RL Applies — GRPO+RLVR only pays off when task success is algorithmically checkable — a unit test passes, a parser accepts the output, a tool call matches an expected schema, a math answer matches a ground truth. If grading the output requires human judgment or a subjective rubric, that's an eval-harness and judge-calibration problem first — see eval-harness-first — not a reason to skip strai"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "The Recipe — The reference recipe is TRL's GRPOTrainer with vLLM-backed generation: python from trl import GRPOConfig, GRPOTrainer grpoargs = GRPOConfig( outputdir=\"./outputs-grpo\", usevllm=True, vllmmode=\"colocate\", single GPU; \"server\" for multi-GPU numgenerations=8, floor — fewer starves the group-relative baseline learningrate=5e-7, settled range for GRPO beta=0.01, KL coefficient vs the refer"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "The Inspection Rule — Run the reward function against 50–100 sampled outputs and manually read the results before starting the actual training run. This is a gate, not a one-time sanity check. If the reward function's judgment disagrees with a human reading of that sample, fix the reward function first. Training against an uninspected reward, or tuning hyperparameters to compensate for one silentl"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Variant Selection — The base recipe above is the default. Reach for a variant only when a specific failure mode shows up, not preemptively: | Failure mode | Variant | Why | |---|---|---| | Entropy collapse / degenerate long chain-of-thought | DAPO | Decouples clip bounds and relaxes the KL penalty that over-regularizes exploration on long reasoning traces | | Reward or output length trends up rega"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "VLM RL Is Reference-Only — Vision-language RL is not executed by this plugin in v1 — it's documented here for context, not as a runnable path. Tooling is fragmented across ms-swift and EasyR1-derived forks with no one-line TRL command yet, and naive text-only GRPO applied to a VLM tends to reward-hack by optimizing the text-reasoning trace while ignoring the image — the model learns to sound right"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "References — - references/reward-functions.md — complete Python reward functions (exact-match correctness, schema validation, unit-test execution, a length-penalty wrapper, and a rubric-as-reward judge pattern) to inspect under The Inspection Rule before any training run. - references/grpo-memory.md — memory sizing by target size class, vLLM sleep-mode and optimizer-state tactics, Unsloth's long-c"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-finetuning/skills/grpo-rlvr-training/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Train reasoning and verifiable-task behavior with GRPO and reinforcement learning from verifiable rewards (RLVR). Use when task success is algorithmically check"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.lora-qlora-recipes",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Configure LoRA and QLoRA supervised fine-tuning with current best-practice hyperparameters. Use when writing or reviewing a LoRA/QLoRA training configuration, choosing rank/alpha/target modules, or deciding between LoRA, QLoRA, and full fine-tuning.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "lora",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "qlora",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "recipes",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "supervised",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fine",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tuning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "current",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Configure LoRA and QLoRA supervised fine-tuning with current best-practice hyperparameters. Use when writing or reviewing a LoRA/QLoRA training configuration, c"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "LoRA & QLoRA Recipes This skill assumes the routing decision already happened — finetuning-method-selection should have already pointed here because the data shape is demonstrations (SFT), not preference pairs or a verifiable reward signal. What follows is the current best-practice recipe for configuring the adapter itself: which modules to target, how to size rank and alpha, what learning rate to"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "The Reference Recipe — The reference recipe is \"LoRA Without Regret\" (Thinking Machines/Schulman, 2025-09), now the settled convention for LoRA/QLoRA SFT."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Target Modules — Target all-linear modules, not just attention: python targetmodules = [ \"qproj\", \"kproj\", \"vproj\", \"oproj\", attention \"gateproj\", \"upproj\", \"downproj\", MLP — matters most ] The MLP layers (gateproj, upproj, downproj) matter most — attention-only targeting was the older, weaker convention. Dropping modules to save memory is a Failure Mode below, not a valid optimization."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Alpha and Learning Rate — - loraalpha = 2 r is the settled convention (NeurIPS 2025 \"intruder dimensions\" result). Don't hand-tune alpha independently of rank — derive it from rank every time. - LoRA learning rate ≈ 10x the equivalent full-fine-tune LR. For QLoRA specifically, 2e-4 is the standard starting point. Full hyperparameter tables and worked examples: references/hyperparameters.md."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Rank by Task — Rank is task-shaped, not a single global default: | Task | Rank | |---|---| | RL (GRPO/RLVR adapters) | 1–32 | | General default | 16–32 | | SFT at scale | up to ~256 | Higher rank isn't automatically better — it raises capacity to memorize as fast as it raises capacity to generalize. Start at the row matching the task, and only move up a row if the lower rank measurably underfits o"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Effective Batch Size — Keep effective batch size under 32. This recipe was validated at that scale — pushing effective batch higher is an untested extrapolation, not a free throughput win."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Unsloth Defaults — Unsloth is the reference implementation this plugin assumes as the default fast path — except for messages-shaped conversational SFT with assistantonlyloss=True, where Unsloth 2026.7.x's compiled trainer has no messages-shaped path at all and the plain-TRL escape hatch (references/unsloth-trl-mapping.md) is the default for that combination, not a rare-regression fallback. Its ou"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "LoRA vs QLoRA vs Full FT — | Situation | Default choice | |---|---| | Adapting behavior on demonstrations | LoRA | | Base model doesn't fit in bf16 at target rank | QLoRA | | Injecting dense new domain knowledge | Full FT (see finetuning-method-selection) | | Unsure which one | LoRA — upgrade to QLoRA only if memory forces it | - QLoRA = NF4-quantized frozen base weights + BF16 adapters. This is w"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Failure Modes — - fp16 divergence on non-BF16 GPUs. Training in fp16 on hardware that doesn't have solid BF16 support is a known source of loss spikes and silent divergence. Force bf16=True wherever the hardware supports it; don't fall back to fp16 as if it were equivalent. Check hardware support before picking a dtype: bash python -c \"import torch; print(torch.cuda.isbf16supported())\" - Rank too "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "References — - references/hyperparameters.md — full rank/ alpha/LR tables by task type, rsLoRA notes, batch/packing interactions, and a complete worked Unsloth config block. - references/unsloth-trl-mapping.md — every Unsloth kwarg mapped to its TRL/PEFT equivalent, current TRL API notes, and the escape-hatch rule for when to drop back to plain TRL. Related skills: finetuning-method-selection rout"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-finetuning/skills/lora-qlora-recipes/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Configure LoRA and QLoRA supervised fine-tuning with current best-practice hyperparameters. Use when writing or reviewing a LoRA/QLoRA training configuration, c"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.distributed-tracing",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement distributed tracing with Jaeger and Tempo to track requests across microservices and identify performance bottlenecks. Use when debugging microservices, analyzing request flows, or implementing observability for distributed systems.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "distributed",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "tracing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jaeger",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tempo",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "track",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "requests",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "across",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement distributed tracing with Jaeger and Tempo to track requests across microservices and identify performance bottlenecks. Use when debugging microservice"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Distributed Tracing Implement distributed tracing with Jaeger and Tempo for request flow visibility across microservices."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Track requests across distributed systems to understand latency, dependencies, and failure points."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Debug latency issues - Understand service dependencies - Identify bottlenecks - Trace error propagation - Analyze request paths"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Best Practices — 1. Sample appropriately (1-10% in production) 2. Add meaningful tags (userid, requestid) 3. Propagate context across all service boundaries 4. Log exceptions in spans 5. Use consistent naming for operations 6. Monitor tracing overhead (<1% CPU impact) 7. Set up alerts for trace errors 8. Implement distributed context (baggage) 9. Use span events for important milestones 10. Docume"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Integration with Logging — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Correlated Logs — python import logging from opentelemetry import trace logger = logging.getLogger(name) def processrequest(): span = trace.getcurrentspan() traceid = span.getspancontext().traceid logger.info( \"Processing request\", extra={\"traceid\": format(traceid, '032x')} )"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Troubleshooting — No traces appearing: - Check collector endpoint - Verify network connectivity - Check sampling configuration - Review application logs High latency overhead: - Reduce sampling rate - Use batch span processor - Check exporter configuration"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Related Skills — - prometheus-configuration - For metrics - grafana-dashboards - For visualization - slo-implementation - For latency SLOs"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/observability-monitoring/skills/distributed-tracing/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement distributed tracing with Jaeger and Tempo to track requests across microservices and identify performance bottlenecks. Use when debugging microservice"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.billing-automation",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build automated billing systems for recurring payments, invoicing, subscription lifecycle, and dunning management. Use when implementing subscription billing, automating invoicing, or managing recurring payment systems.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "billing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "automation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automated",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "systems",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "recurring",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "payments",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "invoicing",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build automated billing systems for recurring payments, invoicing, subscription lifecycle, and dunning management. Use when implementing subscription billing, a"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Billing Automation Master automated billing systems including recurring billing, invoice generation, dunning management, proration, and tax calculation."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Implementing SaaS subscription billing - Automating invoice generation and delivery - Managing failed payment recovery (dunning) - Calculating prorated charges for plan changes - Handling sales tax, VAT, and GST - Processing usage-based billing - Managing billing cycles and renewals"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Billing Cycles — Common Intervals: - Monthly (most common for SaaS) - Annual (discounted long-term) - Quarterly - Weekly - Custom (usage-based, per-seat)"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Subscription States — trial → active → pastdue → canceled → paused → resumed"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Dunning Management — Automated process to recover failed payments through: - Retry schedules - Customer notifications - Grace periods - Account restrictions"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Proration — Adjusting charges when: - Upgrading/downgrading mid-cycle - Adding/removing seats - Changing billing frequency"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — python from billing import BillingEngine, Subscription Initialize billing engine billing = BillingEngine() Create subscription subscription = billing.createsubscription( customerid=\"cus123\", planid=\"planpromonthly\", billingcycleanchor=datetime.now(), trialdays=14 ) Process billing cycle billing.processbillingcycle(subscription.id)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/payment-processing/skills/billing-automation/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build automated billing systems for recurring payments, invoicing, subscription lifecycle, and dunning management. Use when implementing subscription billing, a"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.pptx-reference-deck-analysis",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when analyzing a reference PPTX for read-only structure, theme, typography, layout rhythm, diagnostics, derived template catalogs, or safe OOXML package inspection.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "pptx",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "reference",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "deck",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "analysis",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "analyzing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "read",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "only",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "structure",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when analyzing a reference PPTX for read-only structure, theme, typography, layout rhythm, diagnostics, derived template catalogs, or safe OOXML package ins"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "PPTX Reference Deck Analysis Inspect a reference deck as design evidence. This skill never copies, clones, or mutates a source deck."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Contract — Implement required extraction on demand with a small task-local python-pptx script. Capture only the information required for the new deck: - compact prompt context: slide count and size, text summaries, shape counts, styles, brand signals, template use, and layout rhythm; - full extraction: summary, slides, and read-only layouttree evidence; - folder diagnostics: one result per deck pl"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Rules — - Keep the source deck read-only and independently author every target-slide coordinate. - Use the bundled OOXML utilities only for raw themes, relationships, notes, comments, animations, media, masters, or layouts that high-level extraction cannot expose. - Record inspected parts and parsing exceptions in the analysis manifest. - Do not use extracted content, fonts, images, or proprietary"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "OOXML package inspection — Install defusedxml from requirements.txt before using the bundled utilities. 1. Run scripts/inspect.py <deck.pptx for a compact JSON report of slide order, text, theme tokens, relationships, notes, comments, animations, and media. 2. Run scripts/validatepackage.py <deck.pptx --output <report.json for malformed XML, broken internal relationships, content-type gaps, duplic"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Safety — - Never modify a supplied deck or blindly copy package parts into a new deck. - Run the scripts from a trusted workspace; they reject path traversal, symlinks, oversized members, and archive bombs. - Parse untrusted XML with defusedxml; do not enable entity expansion, DTD loading, or network access. - Treat theme colors as tokens unless fully resolved against the color scheme. See referen"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when analyzing a reference PPTX for read-only structure, theme, typography, layout rhythm, diagnostics, derived template catalogs, or safe OOXML package ins"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.async-python-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master Python asyncio, concurrent programming, and async/await patterns for high-performance applications. Use when building async APIs, concurrent systems, or I/O-bound applications requiring non-blocking operations.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "async",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "asyncio",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "concurrent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "programming",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "await",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master Python asyncio, concurrent programming, and async/await patterns for high-performance applications. Use when building async APIs, concurrent systems, or "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Async Python Patterns Comprehensive guidance for implementing asynchronous Python applications using asyncio, concurrent programming patterns, and async/await for building high-performance, non-blocking systems."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building async web APIs (FastAPI, aiohttp, Sanic) - Implementing concurrent I/O operations (database, file, network) - Creating web scrapers with concurrent requests - Developing real-time applications (WebSocket servers, chat systems) - Processing multiple independent tasks simultaneously - Building microservices with async communication - Optimizing I/O-bound workloads"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Sync vs Async Decision Guide — Before adopting async, consider whether it's the right choice for your use case. | Use Case | Recommended Approach | |----------|---------------------| | Many concurrent network/DB calls | asyncio | | CPU-bound computation | multiprocessing or thread pool | | Mixed I/O + CPU | Offload CPU work with asyncio.tothread() | | Simple scripts, few connections | Sync (simple"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Event Loop — The event loop is the heart of asyncio, managing and scheduling asynchronous tasks. Key characteristics: - Single-threaded cooperative multitasking - Schedules coroutines for execution - Handles I/O operations without blocking - Manages callbacks and futures"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Coroutines — Functions defined with async def that can be paused and resumed. Syntax: python async def mycoroutine(): result = await someasyncoperation() return result"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Tasks — Scheduled coroutines that run concurrently on the event loop."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. Futures — Low-level objects representing eventual results of async operations."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "5. Async Context Managers — Resources that support async with for proper cleanup."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "6. Async Iterators — Objects that support async for for iterating over async data sources."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Quick Start — python import asyncio async def main(): print(\"Hello\") await asyncio.sleep(1) print(\"World\") Python 3.7+ asyncio.run(main())"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Fundamental Patterns — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Pattern 1: Basic Async/Await — python import asyncio async def fetchdata(url: str) - dict: \"\"\"Fetch data from URL asynchronously.\"\"\" await asyncio.sleep(1) Simulate I/O return {\"url\": url, \"data\": \"result\"} async def main(): result = await fetchdata(\"https://api.example.com\") print(result) asyncio.run(main())"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Pattern 2: Concurrent Execution with gather() — python import asyncio from typing import List async def fetchuser(userid: int) - dict: \"\"\"Fetch user data.\"\"\" await asyncio.sleep(0.5) return {\"id\": userid, \"name\": f\"User {userid}\"} async def fetchallusers(userids: List[int]) - List[dict]: \"\"\"Fetch multiple users concurrently.\"\"\" tasks = [fetchuser(uid) for uid in userids] results = await asyncio.ga"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Pattern 3: Task Creation and Management — python import asyncio async def backgroundtask(name: str, delay: int): \"\"\"Long-running background task.\"\"\" print(f\"{name} started\") await asyncio.sleep(delay) print(f\"{name} completed\") return f\"Result from {name}\" async def main(): Create tasks task1 = asyncio.createtask(backgroundtask(\"Task 1\", 2)) task2 = asyncio.createtask(backgroundtask(\"Task 2\", 1)) "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Pattern 4: Error Handling in Async Code — python import asyncio from typing import List, Optional async def riskyoperation(itemid: int) - dict: \"\"\"Operation that might fail.\"\"\" await asyncio.sleep(0.1) if itemid % 3 == 0: raise ValueError(f\"Item {itemid} failed\") return {\"id\": itemid, \"status\": \"success\"} async def safeoperation(itemid: int) - Optional[dict]: \"\"\"Wrapper with error handling.\"\"\" try"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Pattern 5: Timeout Handling — python import asyncio async def slowoperation(delay: int) - str: \"\"\"Operation that takes time.\"\"\" await asyncio.sleep(delay) return f\"Completed after {delay}s\" async def withtimeout(): \"\"\"Execute operation with timeout.\"\"\" try: result = await asyncio.waitfor(slowoperation(5), timeout=2.0) print(result) except asyncio.TimeoutError: print(\"Operation timed out\") asyncio."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Detailed worked examples and patterns — Detailed sections (starting with Advanced Patterns) live in references/details.md. Read that file when the navigation summary above is insufficient."
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Common Pitfalls — "
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "1. Forgetting await — python Wrong - returns coroutine object, doesn't execute result = asyncfunction() Correct result = await asyncfunction()"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "2. Blocking the Event Loop — python Wrong - blocks event loop import time async def bad(): time.sleep(1) Blocks! Correct async def good(): await asyncio.sleep(1) Non-blocking"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "3. Not Handling Cancellation — python async def cancelabletask(): \"\"\"Task that handles cancellation.\"\"\" try: while True: await asyncio.sleep(1) print(\"Working...\") except asyncio.CancelledError: print(\"Task cancelled, cleaning up...\") Perform cleanup raise Re-raise to propagate cancellation"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "4. Mixing Sync and Async Code — python Wrong - can't call async from sync directly def syncfunction(): result = await asyncfunction() SyntaxError! Correct def syncfunction(): result = asyncio.run(asyncfunction())"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Testing Async Code — python import asyncio import pytest Using pytest-asyncio @pytest.mark.asyncio async def testasyncfunction(): \"\"\"Test async function.\"\"\" result = await fetchdata(\"https://api.example.com\") assert result is not None @pytest.mark.asyncio async def testwithtimeout(): \"\"\"Test with timeout.\"\"\" with pytest.raises(asyncio.TimeoutError): await asyncio.waitfor(slowoperation(5), timeout="
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/async-python-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master Python asyncio, concurrent programming, and async/await patterns for high-performance applications. Use when building async APIs, concurrent systems, or "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-anti-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use this skill when reviewing Python code for common anti-patterns to avoid. Use as a checklist when reviewing code, before finalizing implementations, or when debugging issues that might stem from known bad practices.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "anti",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reviewing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "common",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "avoid.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use this skill when reviewing Python code for common anti-patterns to avoid. Use as a checklist when reviewing code, before finalizing implementations, or when "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Anti-Patterns Checklist A reference checklist of common mistakes and anti-patterns in Python code. Review this before finalizing implementations to catch issues early."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Reviewing code before merge - Debugging mysterious issues - Teaching or learning Python best practices - Establishing team coding standards - Refactoring legacy code Note: This skill focuses on what to avoid. For guidance on positive patterns and architecture, see the python-design-patterns skill."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Infrastructure Anti-Patterns — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Scattered Timeout/Retry Logic — python BAD: Timeout logic duplicated everywhere def fetchuser(userid): try: return requests.get(url, timeout=30) except Timeout: logger.warning(\"Timeout fetching user\") return None def fetchorders(userid): try: return requests.get(url, timeout=30) except Timeout: logger.warning(\"Timeout fetching orders\") return None Fix: Centralize in decorators or client wrappers. "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Double Retry — python BAD: Retrying at multiple layers @retry(maxattempts=3) Application retry def callservice(): return client.request() Client also has retry configured! Fix: Retry at one layer only. Know your infrastructure's retry behavior."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Hard-Coded Configuration — python BAD: Secrets and config in code DBHOST = \"prod-db.example.com\" APIKEY = \"sk-12345\" def connect(): return psycopg.connect(f\"host={DBHOST}...\") Fix: Use environment variables with typed settings. python GOOD from pydantic import Field from pydanticsettings import BaseSettings class Settings(BaseSettings): dbhost: str = Field(alias=\"DBHOST\") apikey: str = Field(alias"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Architecture Anti-Patterns — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Exposed Internal Types — python BAD: Leaking ORM model to API @app.get(\"/users/{id}\") def getuser(id: str) - UserModel: SQLAlchemy model return db.query(UserModel).get(id) Fix: Use DTOs/response models. python GOOD @app.get(\"/users/{id}\") def getuser(id: str) - UserResponse: user = db.query(UserModel).get(id) return UserResponse.modelvalidate(user, fromattributes=True)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Mixed I/O and Business Logic — python BAD: SQL embedded in business logic def calculatediscount(userid: str) - float: user = db.query(\"SELECT FROM users WHERE id = ?\", userid) orders = db.query(\"SELECT FROM orders WHERE userid = ?\", userid) Business logic mixed with data access if len(orders) 10: return 0.15 return 0.0 Fix: Repository pattern. Keep business logic pure. python GOOD def calculatedis"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Error Handling Anti-Patterns — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Bare Exception Handling — python BAD: Swallowing all exceptions try: process() except Exception: pass Silent failure - bugs hidden forever Fix: Catch specific exceptions. Log or handle appropriately. python GOOD try: process() except ConnectionError as e: logger.warning(\"Connection failed, will retry\", error=str(e)) raise except ValueError as e: logger.error(\"Invalid input\", error=str(e)) raise Ba"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Ignored Partial Failures — python BAD: Stops on first error def processbatch(items): results = [] for item in items: result = process(item) Raises on error - batch aborted results.append(result) return results Fix: Capture both successes and failures. python GOOD def processbatch(items) - BatchResult: succeeded = {} failed = {} for idx, item in enumerate(items): try: succeeded[idx] = process(item)"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Missing Input Validation — python BAD: No validation def createuser(data: dict): return User(data) Crashes deep in code on bad input Fix: Validate early at API boundaries. python GOOD def createuser(data: dict) - User: validated = CreateUserInput.modelvalidate(data) return User.frominput(validated)"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Resource Anti-Patterns — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Unclosed Resources — python BAD: File never closed def readfile(path): f = open(path) return f.read() What if this raises? Fix: Use context managers. python GOOD def readfile(path): with open(path) as f: return f.read()"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Blocking in Async — python BAD: Blocks the entire event loop async def fetchdata(): time.sleep(1) Blocks everything! response = requests.get(url) Also blocks! Fix: Use async-native libraries. python GOOD async def fetchdata(): await asyncio.sleep(1) async with httpx.AsyncClient() as client: response = await client.get(url)"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Type Safety Anti-Patterns — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Missing Type Hints — python BAD: No types def process(data): return data[\"value\"] 2 Fix: Annotate all public functions. python GOOD def process(data: dict[str, int]) - int: return data[\"value\"] 2"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Untyped Collections — python BAD: Generic list without type parameter def getusers() - list: ... Fix: Use type parameters. python GOOD def getusers() - list[User]: ..."
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Testing Anti-Patterns — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Only Testing Happy Paths — python BAD: Only tests success case def testcreateuser(): user = service.createuser(validdata) assert user.id is not None Fix: Test error conditions and edge cases. python GOOD def testcreateusersuccess(): user = service.createuser(validdata) assert user.id is not None def testcreateuserinvalidemail(): with pytest.raises(ValueError, match=\"Invalid email\"): service.create"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Over-Mocking — python BAD: Mocking everything def testuserservice(): mockrepo = Mock() mockcache = Mock() mocklogger = Mock() mockmetrics = Mock() Test doesn't verify real behavior Fix: Use integration tests for critical paths. Mock only external services."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Quick Review Checklist — Before finalizing code, verify: - [ ] No scattered timeout/retry logic (centralized) - [ ] No double retry (app + infrastructure) - [ ] No hard-coded configuration or secrets - [ ] No exposed internal types (ORM models, protobufs) - [ ] No mixed I/O and business logic - [ ] No bare except Exception: pass - [ ] No ignored partial failures in batches - [ ] No missing input v"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Common Fixes Summary — | Anti-Pattern | Fix | |-------------|-----| | Scattered retry logic | Centralized decorators | | Hard-coded config | Environment variables + pydantic-settings | | Exposed ORM models | DTO/response schemas | | Mixed I/O + logic | Repository pattern | | Bare except | Catch specific exceptions | | Batch stops on error | Return BatchResult with successes/failures | | No validat"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-anti-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use this skill when reviewing Python code for common anti-patterns to avoid. Use as a checklist when reviewing code, before finalizing implementations, or when "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-background-jobs",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Python background job patterns including task queues, workers, and event-driven architecture. Use when implementing async task processing, job queues, long-running operations, or decoupling work from request/response cycles.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "background",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "jobs",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "job",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "task",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "queues",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Python background job patterns including task queues, workers, and event-driven architecture. Use when implementing async task processing, job queues, long-runn"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Background Jobs & Task Queues Decouple long-running or unreliable work from request/response cycles. Return immediately to the user while background workers handle the heavy lifting asynchronously."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Processing tasks that take longer than a few seconds - Sending emails, notifications, or webhooks - Generating reports or exporting data - Processing uploads or media transformations - Integrating with unreliable external services - Building event-driven architectures"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Task Queue Pattern — API accepts request, enqueues a job, returns immediately with a job ID. Workers process jobs asynchronously."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Idempotency — Tasks may be retried on failure. Design for safe re-execution."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Job State Machine — Jobs transition through states: pending → running → succeeded/failed."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. At-Least-Once Delivery — Most queues guarantee at-least-once delivery. Your code must handle duplicates."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — This skill uses Celery for examples, a widely adopted task queue. Alternatives like RQ, Dramatiq, and cloud-native solutions (AWS SQS, GCP Tasks) are equally valid choices. python from celery import Celery app = Celery(\"tasks\", broker=\"redis://localhost:6379\") @app.task def sendemail(to: str, subject: str, body: str) - None: This runs in a background worker emailclient.send(to, subje"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Fundamental Patterns — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern 1: Return Job ID Immediately — For operations exceeding a few seconds, return a job ID and process asynchronously. python from uuid import uuid4 from dataclasses import dataclass from enum import Enum from datetime import datetime class JobStatus(Enum): PENDING = \"pending\" RUNNING = \"running\" SUCCEEDED = \"succeeded\" FAILED = \"failed\" @dataclass class Job: id: str status: JobStatus createda"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern 2: Celery Task Configuration — Configure Celery tasks with proper retry and timeout settings. python from celery import Celery app = Celery(\"tasks\", broker=\"redis://localhost:6379\") Global configuration app.conf.update( tasktimelimit=3600, Hard limit: 1 hour tasksofttimelimit=3000, Soft limit: 50 minutes taskackslate=True, Acknowledge after completion taskrejectonworkerlost=True, workerpre"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern 3: Make Tasks Idempotent — Workers may retry on crash or timeout. Design for safe re-execution. python @app.task(bind=True) def processorder(self, orderid: str) - None: \"\"\"Process order idempotently.\"\"\" order = ordersrepo.get(orderid) Already processed? Return early if order.status == OrderStatus.COMPLETED: logger.info(\"Order already processed\", orderid=orderid) return Already in progress?"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Pattern 4: Job State Management — Persist job state transitions for visibility and debugging. python class JobRepository: \"\"\"Repository for managing job state.\"\"\" async def create(self, job: Job) - Job: \"\"\"Create new job record.\"\"\" await self.db.execute( \"\"\"INSERT INTO jobs (id, status, createdat) VALUES ($1, $2, $3)\"\"\", job.id, job.status.value, job.createdat, ) return job async def updatestatus("
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Detailed worked examples and patterns — Detailed sections (starting with Advanced Patterns) live in references/details.md. Read that file when the navigation summary above is insufficient."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Best Practices Summary — 1. Return immediately - Don't block requests for long operations 2. Persist job state - Enable status polling and debugging 3. Make tasks idempotent - Safe to retry on any failure 4. Use idempotency keys - For external service calls 5. Set timeouts - Both soft and hard limits 6. Implement DLQ - Capture permanently failed tasks 7. Log transitions - Track job state changes 8"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-background-jobs/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Python background job patterns including task queues, workers, and event-driven architecture. Use when implementing async task processing, job queues, long-runn"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-configuration",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Python configuration management via environment variables and typed settings. Use when externalizing config, setting up pydantic-settings, managing secrets, or implementing environment-specific behavior.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configuration",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "management",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "via",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "environment",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "variables",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "typed",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "settings.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Python configuration management via environment variables and typed settings. Use when externalizing config, setting up pydantic-settings, managing secrets, or "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Configuration Management Externalize configuration from code using environment variables and typed settings. Well-managed configuration enables the same code to run in any environment without modification."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Setting up a new project's configuration system - Migrating from hardcoded values to environment variables - Implementing pydantic-settings for typed configuration - Managing secrets and sensitive values - Creating environment-specific settings (dev/staging/prod) - Validating configuration at application startup"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Externalized Configuration — All environment-specific values (URLs, secrets, feature flags) come from environment variables, not code."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Typed Settings — Parse and validate configuration into typed objects at startup, not scattered throughout code."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Fail Fast — Validate all required configuration at application boot. Missing config should crash immediately with a clear message."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Sensible Defaults — Provide reasonable defaults for local development while requiring explicit values for sensitive settings."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — python from pydanticsettings import BaseSettings from pydantic import Field class Settings(BaseSettings): databaseurl: str = Field(alias=\"DATABASEURL\") apikey: str = Field(alias=\"APIKEY\") debug: bool = Field(default=False, alias=\"DEBUG\") settings = Settings() Loads from environment"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Fundamental Patterns — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern 1: Typed Settings with Pydantic — Create a central settings class that loads and validates all configuration. python from pydanticsettings import BaseSettings from pydantic import Field, PostgresDsn, ValidationError import sys class Settings(BaseSettings): \"\"\"Application configuration loaded from environment variables.\"\"\" Database dbhost: str = Field(alias=\"DBHOST\") dbport: int = Field(def"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern 2: Fail Fast on Missing Configuration — Required settings should crash the application immediately with a clear error. python from pydanticsettings import BaseSettings from pydantic import Field, ValidationError import sys class Settings(BaseSettings): Required - no default means it must be set apikey: str = Field(alias=\"APIKEY\") databaseurl: str = Field(alias=\"DATABASEURL\") Optional with "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern 3: Local Development Defaults — Provide sensible defaults for local development while requiring explicit values for secrets. python class Settings(BaseSettings): Has local default, but prod will override dbhost: str = Field(default=\"localhost\", alias=\"DBHOST\") dbport: int = Field(default=5432, alias=\"DBPORT\") Always required - no default for secrets dbpassword: str = Field(alias=\"DBPASSWOR"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Pattern 4: Namespaced Environment Variables — Prefix related variables for clarity and easy debugging. bash Database configuration DBHOST=localhost DBPORT=5432 DBNAME=myapp DBUSER=admin DBPASSWORD=secret Redis configuration REDISURL=redis://localhost:6379 REDISMAXCONNECTIONS=10 Authentication AUTHSECRETKEY=your-secret-key AUTHTOKENEXPIRYSECONDS=3600 AUTHALGORITHM=HS256 Feature flags FEATURENEWCHEC"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Detailed worked examples and patterns — Detailed sections (starting with Advanced Patterns) live in references/details.md. Read that file when the navigation summary above is insufficient."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Best Practices Summary — 1. Never hardcode config - All environment-specific values from env vars 2. Use typed settings - Pydantic-settings with validation 3. Fail fast - Crash on missing required config at startup 4. Provide dev defaults - Make local development easy 5. Never commit secrets - Use .env files (gitignored) or secret managers 6. Namespace variables - DBHOST, REDISURL for clarity 7. I"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-configuration/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Python configuration management via environment variables and typed settings. Use when externalizing config, setting up pydantic-settings, managing secrets, or "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-design-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Python design patterns including KISS, Separation of Concerns, Single Responsibility, and composition over inheritance. Use this skill when designing a new service or component from scratch and choosing how to layer responsibilities, when refactoring a God class or monolithic function that has grown",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "kiss",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "separation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "concerns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "single",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Python design patterns including KISS, Separation of Concerns, Single Responsibility, and composition over inheritance. Use this skill when designing a new serv"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Design Patterns Write maintainable Python code using fundamental design principles. These patterns help you build systems that are easy to understand, test, and modify."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Designing new components or services - Refactoring complex or tangled code - Deciding whether to create an abstraction - Choosing between inheritance and composition - Evaluating code complexity and coupling - Planning modular architectures"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. KISS (Keep It Simple) — Choose the simplest solution that works. Complexity must be justified by concrete requirements."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Single Responsibility (SRP) — Each unit should have one reason to change. Separate concerns into focused components."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Composition Over Inheritance — Build behavior by combining objects, not extending classes."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Rule of Three — Wait until you have three instances before abstracting. Duplication is often better than premature abstraction."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — python Simple beats clever Instead of a factory/registry pattern: FORMATTERS = {\"json\": JsonFormatter, \"csv\": CsvFormatter} def getformatter(name: str) - Formatter: return FORMATTERS[name]()"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Best Practices Summary — 1. Keep it simple - Choose the simplest solution that works 2. Single responsibility - Each unit has one reason to change 3. Separate concerns - Distinct layers with clear purposes 4. Compose, don't inherit - Combine objects for flexibility 5. Rule of three - Wait before abstracting 6. Keep functions small - 20-50 lines (varies by complexity), one purpose 7. Inject depende"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Troubleshooting — A class is growing and seems to have multiple responsibilities, but splitting it feels wrong. Apply the \"reason to change\" test: list every change that could require editing this class. If the list has items from different domains (e.g., HTTP parsing AND business rules AND formatting), split it. If all changes stem from the same domain concern, the class may be appropriately size"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Related Skills — - [python-testing-patterns](../python-testing-patterns/SKILL.md) — Test each layer in isolation using the dependency injection structure established here - [python-project-structure](../python-project-structure/SKILL.md) — Organize modules and directory layout so layer boundaries are explicit from the start"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-design-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Python design patterns including KISS, Separation of Concerns, Single Responsibility, and composition over inheritance. Use this skill when designing a new serv"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-error-handling",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Python error handling patterns including input validation, exception hierarchies, and partial failure handling. Use when implementing validation logic, designing exception strategies, handling batch processing failures, or building robust APIs.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "error",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "handling",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "input",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "validation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "exception",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Python error handling patterns including input validation, exception hierarchies, and partial failure handling. Use when implementing validation logic, designin"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Error Handling Build robust Python applications with proper input validation, meaningful exceptions, and graceful failure handling. Good error handling makes debugging easier and systems more reliable."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Validating user input and API parameters - Designing exception hierarchies for applications - Handling partial failures in batch operations - Converting external data to domain types - Building user-friendly error messages - Implementing fail-fast validation patterns"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Fail Fast — Validate inputs early, before expensive operations. Report all validation errors at once when possible."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Meaningful Exceptions — Use appropriate exception types with context. Messages should explain what failed, why, and how to fix it."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Partial Failures — In batch operations, don't let one failure abort everything. Track successes and failures separately."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Preserve Context — Chain exceptions to maintain the full error trail for debugging."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — python def fetchpage(url: str, pagesize: int) - Page: if not url: raise ValueError(\"'url' is required\") if not 1 <= pagesize <= 100: raise ValueError(f\"'pagesize' must be 1-100, got {pagesize}\") Now safe to proceed..."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Fundamental Patterns — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern 1: Early Input Validation — Validate all inputs at API boundaries before any processing begins. python def processorder( orderid: str, quantity: int, discountpercent: float, ) - OrderResult: \"\"\"Process an order with validation.\"\"\" Validate required fields if not orderid: raise ValueError(\"'orderid' is required\") Validate ranges if quantity <= 0: raise ValueError(f\"'quantity' must be positi"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern 2: Convert to Domain Types Early — Parse strings and external data into typed domain objects at system boundaries. python from enum import Enum class OutputFormat(Enum): JSON = \"json\" CSV = \"csv\" PARQUET = \"parquet\" def parseoutputformat(value: str) - OutputFormat: \"\"\"Parse string to OutputFormat enum. Args: value: Format string from user input. Returns: Validated OutputFormat enum member."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern 3: Pydantic for Complex Validation — Use Pydantic models for structured input validation with automatic error messages. python from pydantic import BaseModel, Field, ValidationError, fieldvalidator class CreateUserInput(BaseModel): \"\"\"Input model for user creation.\"\"\" email: str = Field(..., minlength=5, maxlength=255) name: str = Field(..., minlength=1, maxlength=100) age: int = Field(ge="
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Pattern 4: Map Errors to Standard Exceptions — Use Python's built-in exception types appropriately, adding context as needed. | Failure Type | Exception | Example | |--------------|-----------|---------| | Invalid input | ValueError | Bad parameter values | | Wrong type | TypeError | Expected string, got int | | Missing item | KeyError | Dict key not found | | Operational failure | RuntimeError | "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Detailed worked examples and patterns — Detailed sections (starting with Advanced Patterns) live in references/details.md. Read that file when the navigation summary above is insufficient."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Best Practices Summary — 1. Validate early - Check inputs before expensive operations 2. Use specific exceptions - ValueError, TypeError, not generic Exception 3. Include context - Messages should explain what, why, and how to fix 4. Convert types at boundaries - Parse strings to enums/domain types early 5. Chain exceptions - Use raise ... from e to preserve debug info 6. Handle partial failures -"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-error-handling/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Python error handling patterns including input validation, exception hierarchies, and partial failure handling. Use when implementing validation logic, designin"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-observability",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Python observability patterns including structured logging, metrics, and distributed tracing. Use when adding logging, implementing metrics collection, setting up tracing, or debugging production systems.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "observability",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "structured",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "logging",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "metrics",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "distributed",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Python observability patterns including structured logging, metrics, and distributed tracing. Use when adding logging, implementing metrics collection, setting "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Observability Instrument Python applications with structured logs, metrics, and traces. When something breaks in production, you need to answer \"what, where, and why\" without deploying new code."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Adding structured logging to applications - Implementing metrics collection with Prometheus - Setting up distributed tracing across services - Propagating correlation IDs through request chains - Debugging production issues - Building observability dashboards"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Structured Logging — Emit logs as JSON with consistent fields for production environments. Machine-readable logs enable powerful queries and alerts. For local development, consider human-readable formats."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. The Four Golden Signals — Track latency, traffic, errors, and saturation for every service boundary."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Correlation IDs — Thread a unique ID through all logs and spans for a single request, enabling end-to-end tracing."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Bounded Cardinality — Keep metric label values bounded. Unbounded labels (like user IDs) explode storage costs."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — python import structlog structlog.configure( processors=[ structlog.processors.TimeStamper(fmt=\"iso\"), structlog.processors.JSONRenderer(), ], ) logger = structlog.getlogger() logger.info(\"Request processed\", userid=\"123\", durationms=45)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Fundamental Patterns — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern 1: Structured Logging with Structlog — Configure structlog for JSON output with consistent fields. python import logging import structlog def configurelogging(loglevel: str = \"INFO\") - None: \"\"\"Configure structured logging for the application.\"\"\" structlog.configure( processors=[ structlog.contextvars.mergecontextvars, structlog.processors.addloglevel, structlog.processors.TimeStamper(fmt="
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern 2: Consistent Log Fields — Every log entry should include standard fields for filtering and correlation. python import structlog from contextvars import ContextVar Store correlation ID in context correlationid: ContextVar[str] = ContextVar(\"correlationid\", default=\"\") logger = structlog.getlogger() def processrequest(request: Request) - Response: \"\"\"Process request with structured logging."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern 3: Semantic Log Levels — Use log levels consistently across the application. | Level | Purpose | Examples | |-------|---------|----------| | DEBUG | Development diagnostics | Variable values, internal state | | INFO | Request lifecycle, operations | Request start/end, job completion | | WARNING | Recoverable anomalies | Retry attempts, fallback used | | ERROR | Failures needing attention |"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Pattern 4: Correlation ID Propagation — Generate a unique ID at ingress and thread it through all operations. python from contextvars import ContextVar import uuid import structlog correlationid: ContextVar[str] = ContextVar(\"correlationid\", default=\"\") def setcorrelationid(cid: str | None = None) - str: \"\"\"Set correlation ID for current context.\"\"\" cid = cid or str(uuid.uuid4()) correlationid.set"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Detailed worked examples and patterns — Detailed sections (starting with Advanced Patterns) live in references/details.md. Read that file when the navigation summary above is insufficient."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Best Practices Summary — 1. Use structured logging - JSON logs with consistent fields 2. Propagate correlation IDs - Thread through all requests and logs 3. Track the four golden signals - Latency, traffic, errors, saturation 4. Bound label cardinality - Never use unbounded values as metric labels 5. Log at appropriate levels - Don't cry wolf with ERROR 6. Include context - User ID, request ID, op"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-observability/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Python observability patterns including structured logging, metrics, and distributed tracing. Use when adding logging, implementing metrics collection, setting "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-packaging",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Create distributable Python packages with proper project structure, setup.py/pyproject.toml, and publishing to PyPI. Use when packaging Python libraries, creating CLI tools, or distributing Python code.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "packaging",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "distributable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "packages",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "proper",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "structure",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Create distributable Python packages with proper project structure, setup.py/pyproject.toml, and publishing to PyPI. Use when packaging Python libraries, creati"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Packaging Comprehensive guide to creating, structuring, and distributing Python packages using modern packaging tools, pyproject.toml, and publishing to PyPI."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Creating Python libraries for distribution - Building command-line tools with entry points - Publishing packages to PyPI or private repositories - Setting up Python project structure - Creating installable packages with dependencies - Building wheels and source distributions - Versioning and releasing Python packages - Creating namespace packages - Implementing package m"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Package Structure — - Source layout: src/packagename/ (recommended) - Flat layout: packagename/ (simpler but less flexible) - Package metadata: pyproject.toml, setup.py, or setup.cfg - Distribution formats: wheel (.whl) and source distribution (.tar.gz)"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Modern Packaging Standards — - PEP 517/518: Build system requirements - PEP 621: Metadata in pyproject.toml - PEP 660: Editable installs - pyproject.toml: Single source of configuration"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Build Backends — - setuptools: Traditional, widely used - hatchling: Modern, opinionated - flit: Lightweight, for pure Python - poetry: Dependency management + packaging"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Distribution — - PyPI: Python Package Index (public) - TestPyPI: Testing before production - Private repositories: JFrog, AWS CodeArtifact, etc."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Minimal Package Structure — my-package/ ├── pyproject.toml ├── README.md ├── LICENSE ├── src/ │ └── mypackage/ │ ├── init.py │ └── module.py └── tests/ └── testmodule.py"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Minimal pyproject.toml — toml [build-system] requires = [\"setuptools=61.0\"] build-backend = \"setuptools.buildmeta\" [project] name = \"my-package\" version = \"0.1.0\" description = \"A short description\" authors = [{name = \"Your Name\", email = \"you@example.com\"}] readme = \"README.md\" requires-python = \"=3.8\" dependencies = [ \"requests=2.28.0\", ] [project.optional-dependencies] dev = [ \"pytest=7.0\", \"bl"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Package Structure Patterns — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern 1: Source Layout (Recommended) — my-package/ ├── pyproject.toml ├── README.md ├── LICENSE ├── .gitignore ├── src/ │ └── mypackage/ │ ├── init.py │ ├── core.py │ ├── utils.py │ └── py.typed For type hints ├── tests/ │ ├── init.py │ ├── testcore.py │ └── testutils.py └── docs/ └── index.md Advantages: - Prevents accidentally importing from source - Cleaner test imports - Better isolation pyp"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Pattern 2: Flat Layout — my-package/ ├── pyproject.toml ├── README.md ├── mypackage/ │ ├── init.py │ └── module.py └── tests/ └── testmodule.py Simpler but: - Can import package without installing - Less professional for libraries"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Pattern 3: Multi-Package Project — project/ ├── pyproject.toml ├── packages/ │ ├── package-a/ │ │ └── src/ │ │ └── packagea/ │ └── package-b/ │ └── src/ │ └── packageb/ └── tests/"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-packaging/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Create distributable Python packages with proper project structure, setup.py/pyproject.toml, and publishing to PyPI. Use when packaging Python libraries, creati"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-performance-optimization",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Profile and optimize Python code using cProfile, memory profilers, and performance best practices. Use when debugging slow Python code, optimizing bottlenecks, or improving application performance.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "performance",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "optimization",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "profile",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "optimize",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cprofile",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "memory",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Profile and optimize Python code using cProfile, memory profilers, and performance best practices. Use when debugging slow Python code, optimizing bottlenecks, "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Performance Optimization Comprehensive guide to profiling, analyzing, and optimizing Python code for better performance, including CPU profiling, memory optimization, and implementation best practices."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Identifying performance bottlenecks in Python applications - Reducing application latency and response times - Optimizing CPU-intensive operations - Reducing memory consumption and memory leaks - Improving database query performance - Optimizing I/O operations - Speeding up data processing pipelines - Implementing high-performance algorithms - Profiling production applic"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Profiling Types — - CPU Profiling: Identify time-consuming functions - Memory Profiling: Track memory allocation and leaks - Line Profiling: Profile at line-by-line granularity - Call Graph: Visualize function call relationships"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Performance Metrics — - Execution Time: How long operations take - Memory Usage: Peak and average memory consumption - CPU Utilization: Processor usage patterns - I/O Wait: Time spent on I/O operations"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Optimization Strategies — - Algorithmic: Better algorithms and data structures - Implementation: More efficient code patterns - Parallelization: Multi-threading/processing - Caching: Avoid redundant computation - Native Extensions: C/Rust for critical paths"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Basic Timing — python import time def measuretime(): \"\"\"Simple timing measurement.\"\"\" start = time.time() Your code here result = sum(range(1000000)) elapsed = time.time() - start print(f\"Execution time: {elapsed:.4f} seconds\") return result Better: use timeit for accurate measurements import timeit executiontime = timeit.timeit( \"sum(range(1000000))\", number=100 ) print(f\"Average time: {execution"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Best Practices — 1. Profile before optimizing - Measure to find real bottlenecks 2. Focus on hot paths - Optimize code that runs most frequently 3. Use appropriate data structures - Dict for lookups, set for membership 4. Avoid premature optimization - Clarity first, then optimize 5. Use built-in functions - They're implemented in C 6. Cache expensive computations - Use lrucache 7. Batch I/O opera"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Common Pitfalls — - Optimizing without profiling - Using global variables unnecessarily - Not using appropriate data structures - Creating unnecessary copies of data - Not using connection pooling for databases - Ignoring algorithmic complexity - Over-optimizing rare code paths - Not considering memory usage"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-performance-optimization/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Profile and optimize Python code using cProfile, memory profilers, and performance best practices. Use when debugging slow Python code, optimizing bottlenecks, "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-project-structure",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Python project organization, module architecture, and public API design. Use when setting up new projects, organizing modules, defining public interfaces with __all__, or planning directory layouts.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "structure",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "organization",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "module",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "architecture",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "public",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "api",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Python project organization, module architecture, and public API design. Use when setting up new projects, organizing modules, defining public interfaces with _"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Project Structure & Module Architecture Design well-organized Python projects with clear module boundaries, explicit public interfaces, and maintainable directory structures. Good organization makes code discoverable and changes predictable."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Starting a new Python project from scratch - Reorganizing an existing codebase for clarity - Defining module public APIs with all - Deciding between flat and nested directory structures - Determining test file placement strategies - Creating reusable library packages"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Module Cohesion — Group related code that changes together. A module should have a single, clear purpose."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Explicit Interfaces — Define what's public with all. Everything not listed is an internal implementation detail."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Flat Hierarchies — Prefer shallow directory structures. Add depth only for genuine sub-domains."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Consistent Conventions — Apply naming and organization patterns uniformly across the project."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — myproject/ ├── src/ │ └── myproject/ │ ├── init.py │ ├── services/ │ ├── models/ │ └── api/ ├── tests/ ├── pyproject.toml └── README.md"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Fundamental Patterns — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern 1: One Concept Per File — Each file should focus on a single concept or closely related set of functions. Consider splitting when a file: - Handles multiple unrelated responsibilities - Grows beyond 300-500 lines (varies by complexity) - Contains classes that change for different reasons python Good: Focused files userservice.py - User business logic userrepository.py - User data access us"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern 2: Explicit Public APIs with `__all__` — Define the public interface for every module. Unlisted members are internal implementation details. python mypackage/services/init.py from mypackage.services.userservice import UserService from mypackage.services.orderservice import OrderService from mypackage.services.exceptions import ServiceError, ValidationError all = [ \"UserService\", \"OrderServ"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern 3: Flat Directory Structure — Prefer minimal nesting. Deep hierarchies make imports verbose and navigation difficult. Preferred: Flat structure project/ ├── api/ │ ├── routes.py │ └── middleware.py ├── services/ │ ├── userservice.py │ └── orderservice.py ├── models/ │ ├── user.py │ └── order.py └── utils/ └── validation.py Avoid: Deep nesting project/core/internal/services/impl/user/ Add s"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Pattern 4: Test File Organization — Choose one approach and apply it consistently throughout the project. Option A: Colocated Tests src/ ├── userservice.py ├── testuserservice.py ├── orderservice.py └── testorderservice.py Benefits: Tests live next to the code they verify. Easy to see coverage gaps. Option B: Parallel Test Directory src/ ├── services/ │ ├── userservice.py │ └── orderservice.py tes"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Advanced Patterns — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Pattern 5: Package Initialization — Use init.py to provide a clean public interface for package consumers. python mypackage/init.py \"\"\"MyPackage - A library for doing useful things.\"\"\" from mypackage.core import MainClass, HelperClass from mypackage.exceptions import PackageError, ConfigError from mypackage.config import Settings all = [ \"MainClass\", \"HelperClass\", \"PackageError\", \"ConfigError\", \""
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Pattern 6: Layered Architecture — Organize code by architectural layer for clear separation of concerns. myapp/ ├── api/ HTTP handlers, request/response │ ├── routes/ │ └── middleware/ ├── services/ Business logic ├── repositories/ Data access ├── models/ Domain entities ├── schemas/ API schemas (Pydantic) └── config/ Configuration Each layer should only depend on layers below it, never above."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Pattern 7: Domain-Driven Structure — For complex applications, organize by business domain rather than technical layer. ecommerce/ ├── users/ │ ├── models.py │ ├── services.py │ ├── repository.py │ └── api.py ├── orders/ │ ├── models.py │ ├── services.py │ ├── repository.py │ └── api.py └── shared/ ├── database.py └── exceptions.py"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "File and Module Naming — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Conventions — - Use snakecase for all file and module names: userrepository.py - Avoid abbreviations that obscure meaning: userrepository.py not usrrepo.py - Match class names to file names: UserService in userservice.py"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Import Style — Use absolute imports for clarity and reliability: python Preferred: Absolute imports from myproject.services import UserService from myproject.models import User Avoid: Relative imports from ..services import UserService from . import models Relative imports can break when modules are moved or reorganized."
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Best Practices Summary — 1. Keep files focused - One concept per file, consider splitting at 300-500 lines (varies by complexity) 2. Define all explicitly - Make public interfaces clear 3. Prefer flat structures - Add depth only for genuine sub-domains 4. Use absolute imports - More reliable and clearer 5. Be consistent - Apply patterns uniformly across the project 6. Match names to content - File"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-project-structure/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Python project organization, module architecture, and public API design. Use when setting up new projects, organizing modules, defining public interfaces with _"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-resilience",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Python resilience patterns including automatic retries, exponential backoff, timeouts, and fault-tolerant decorators. Use when adding retry logic, implementing timeouts, building fault-tolerant services, or handling transient failures.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "resilience",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automatic",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "retries",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "exponential",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "backoff",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Python resilience patterns including automatic retries, exponential backoff, timeouts, and fault-tolerant decorators. Use when adding retry logic, implementing "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Resilience Patterns Build fault-tolerant Python applications that gracefully handle transient failures, network issues, and service outages. Resilience patterns keep systems running when dependencies are unreliable."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Adding retry logic to external service calls - Implementing timeouts for network operations - Building fault-tolerant microservices - Handling rate limiting and backpressure - Creating infrastructure decorators - Designing circuit breakers"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Transient vs Permanent Failures — Retry transient errors (network timeouts, temporary service issues). Don't retry permanent errors (invalid credentials, bad requests)."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Exponential Backoff — Increase wait time between retries to avoid overwhelming recovering services."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Jitter — Add randomness to backoff to prevent thundering herd when many clients retry simultaneously."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Bounded Retries — Cap both attempt count and total duration to prevent infinite retry loops."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — python from tenacity import retry, stopafterattempt, waitexponentialjitter @retry( stop=stopafterattempt(3), wait=waitexponentialjitter(initial=1, max=10), ) def callexternalservice(request: dict) - dict: return httpx.post(\"https://api.example.com\", json=request).json()"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Fundamental Patterns — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern 1: Basic Retry with Tenacity — Use the tenacity library for production-grade retry logic. For simpler cases, consider built-in retry functionality or a lightweight custom implementation. python from tenacity import ( retry, stopafterattempt, stopafterdelay, waitexponentialjitter, retryifexceptiontype, ) import httpx TRANSIENTERRORS = ( ConnectionError, TimeoutError, httpx.ConnectError, htt"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern 2: Retry Only Appropriate Errors — Whitelist specific transient exceptions. Never retry: - ValueError, TypeError - These are bugs, not transient issues - AuthenticationError - Invalid credentials won't become valid - HTTP 4xx errors (except 429) - Client errors are permanent python from tenacity import retry, retryifexceptiontype import httpx Define what's retryable RETRYABLEEXCEPTIONS = ("
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern 3: HTTP Status Code Retries — Retry specific HTTP status codes that indicate transient issues. python from tenacity import retry, retryifresult, stopafterattempt import httpx RETRYSTATUSCODES = {429, 502, 503, 504} def shouldretryresponse(response: httpx.Response) - bool: \"\"\"Check if response indicates a retryable error.\"\"\" return response.statuscode in RETRYSTATUSCODES @retry( retry=retry"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Pattern 4: Combined Exception and Status Retry — Handle both network exceptions and HTTP status codes. python from tenacity import ( retry, retryifexceptiontype, retryifresult, stopafterattempt, waitexponentialjitter, beforesleeplog, ) import logging import httpx logger = logging.getLogger(name) TRANSIENTEXCEPTIONS = ( ConnectionError, TimeoutError, httpx.ConnectError, httpx.ReadTimeout, ) RETRYST"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Detailed worked examples and patterns — Detailed sections (starting with Advanced Patterns) live in references/details.md. Read that file when the navigation summary above is insufficient."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Best Practices Summary — 1. Retry only transient errors - Don't retry bugs or authentication failures 2. Use exponential backoff - Give services time to recover 3. Add jitter - Prevent thundering herd from synchronized retries 4. Cap total duration - stopafterattempt(5) | stopafterdelay(60) 5. Log every retry - Silent retries hide systemic problems 6. Use decorators - Keep retry logic separate fro"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-resilience/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Python resilience patterns including automatic retries, exponential backoff, timeouts, and fault-tolerant decorators. Use when adding retry logic, implementing "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-resource-management",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Python resource management with context managers, cleanup patterns, and streaming. Use when managing connections, file handles, implementing cleanup logic, or building streaming responses with accumulated state.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "resource",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "management",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "managers",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cleanup",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "streaming.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Python resource management with context managers, cleanup patterns, and streaming. Use when managing connections, file handles, implementing cleanup logic, or b"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Resource Management Manage resources deterministically using context managers. Resources like database connections, file handles, and network sockets should be released reliably, even when exceptions occur."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Managing database connections and connection pools - Working with file handles and I/O - Implementing custom context managers - Building streaming responses with state - Handling nested resource cleanup - Creating async context managers"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Context Managers — The with statement ensures resources are released automatically, even on exceptions."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Protocol Methods — enter/exit for sync, aenter/aexit for async resource management."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Unconditional Cleanup — exit always runs, regardless of whether an exception occurred."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Exception Handling — Return True from exit to suppress exceptions, False to propagate them."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — python from contextlib import contextmanager @contextmanager def managedresource(): resource = acquireresource() try: yield resource finally: resource.cleanup() with managedresource() as r: r.dowork()"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Fundamental Patterns — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern 1: Class-Based Context Manager — Implement the context manager protocol for complex resources. python class DatabaseConnection: \"\"\"Database connection with automatic cleanup.\"\"\" def init(self, dsn: str) - None: self.dsn = dsn self.conn: Connection | None = None def connect(self) - None: \"\"\"Establish database connection.\"\"\" self.conn = psycopg.connect(self.dsn) def close(self) - None: \"\"\"Cl"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern 2: Async Context Manager — For async resources, implement the async protocol. python class AsyncDatabasePool: \"\"\"Async database connection pool.\"\"\" def init(self, dsn: str, minsize: int = 1, maxsize: int = 10) - None: self.dsn = dsn self.minsize = minsize self.maxsize = maxsize self.pool: asyncpg.Pool | None = None async def aenter(self) - \"AsyncDatabasePool\": \"\"\"Create connection pool.\"\"\""
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern 3: Using @contextmanager Decorator — Simplify context managers with the decorator for straightforward cases. python from contextlib import contextmanager, asynccontextmanager import time import structlog logger = structlog.getlogger() @contextmanager def timedblock(name: str): \"\"\"Time a block of code.\"\"\" start = time.perfcounter() try: yield finally: elapsed = time.perfcounter() - start lo"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Pattern 4: Unconditional Resource Release — Always clean up resources in exit, regardless of exceptions. python class FileProcessor: \"\"\"Process file with guaranteed cleanup.\"\"\" def init(self, path: str) - None: self.path = path self.file: IO | None = None self.tempfiles: list[Path] = [] def enter(self) - \"FileProcessor\": self.file = open(self.path, \"r\") return self def exit( self, exctype: type[Ba"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Detailed worked examples and patterns — Detailed sections (starting with Advanced Patterns) live in references/details.md. Read that file when the navigation summary above is insufficient."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Best Practices Summary — 1. Always use context managers - For any resource that needs cleanup 2. Clean up unconditionally - exit runs even on exception 3. Don't suppress unexpectedly - Return False unless suppression is intentional 4. Use @contextmanager - For simple resource patterns 5. Implement both protocols - Support with and manual management 6. Use ExitStack - For dynamic numbers of resourc"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-resource-management/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Python resource management with context managers, cleanup patterns, and streaming. Use when managing connections, file handles, implementing cleanup logic, or b"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-testing-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement comprehensive testing strategies with pytest, fixtures, mocking, and test-driven development. Use when writing Python tests, setting up test suites, or implementing testing best practices.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "testing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "strategies",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pytest",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fixtures",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement comprehensive testing strategies with pytest, fixtures, mocking, and test-driven development. Use when writing Python tests, setting up test suites, o"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Testing Patterns Comprehensive guide to implementing robust testing strategies in Python using pytest, fixtures, mocking, parameterization, and test-driven development practices."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Writing unit tests for Python code - Setting up test suites and test infrastructure - Implementing test-driven development (TDD) - Creating integration tests for APIs and services - Mocking external dependencies and services - Testing async code and concurrent operations - Setting up continuous testing in CI/CD - Implementing property-based testing - Testing database ope"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Test Types — - Unit Tests: Test individual functions/classes in isolation - Integration Tests: Test interaction between components - Functional Tests: Test complete features end-to-end - Performance Tests: Measure speed and resource usage"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Test Structure (AAA Pattern) — - Arrange: Set up test data and preconditions - Act: Execute the code under test - Assert: Verify the results"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Test Coverage — - Measure what code is exercised by tests - Identify untested code paths - Aim for meaningful coverage, not just high percentages"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Test Isolation — - Tests should be independent - No shared state between tests - Each test should clean up after itself"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — python testexample.py def add(a, b): return a + b def testadd(): \"\"\"Basic test example.\"\"\" result = add(2, 3) assert result == 5 def testaddnegative(): \"\"\"Test with negative numbers.\"\"\" assert add(-1, 1) == 0 Run with: pytest testexample.py"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Testing Best Practices — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Test Organization — python tests/ init.py conftest.py Shared fixtures testunit/ Unit tests testmodels.py testutils.py testintegration/ Integration tests testapi.py testdatabase.py teste2e/ End-to-end tests testworkflows.py"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Test Naming Convention — A common pattern: test<unit<scenario<expectedoutcome. Adapt to your team's preferences. python Pattern: test<unit<scenario<expected def testcreateuserwithvaliddatareturnsuser(): ... def testcreateuserwithduplicateemailraisesconflict(): ... def testgetuserwithunknownidreturnsnone(): ... Good test names - clear and descriptive def testusercreationwithvaliddata(): \"\"\"Clear na"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Testing Retry Behavior — Verify that retry logic works correctly using mock side effects. python from unittest.mock import Mock def testretriesontransienterror(): \"\"\"Test that service retries on transient failures.\"\"\" client = Mock() Fail twice, then succeed client.request.sideeffect = [ ConnectionError(\"Failed\"), ConnectionError(\"Failed\"), {\"status\": \"ok\"}, ] service = ServiceWithRetry(client, ma"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Mocking Time with Freezegun — Use freezegun to control time in tests for predictable time-dependent behavior. python from freezegun import freezetime from datetime import datetime, timedelta @freezetime(\"2026-01-15 10:00:00\") def testtokenexpiry(): \"\"\"Test token expires at correct time.\"\"\" token = createtoken(expiresinseconds=3600) assert token.expiresat == datetime(2026, 1, 15, 11, 0, 0) @freezet"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Test Markers — python testmarkers.py import pytest @pytest.mark.slow def testslowoperation(): \"\"\"Mark slow tests.\"\"\" import time time.sleep(2) @pytest.mark.integration def testdatabaseintegration(): \"\"\"Mark integration tests.\"\"\" pass @pytest.mark.skip(reason=\"Feature not implemented yet\") def testfuturefeature(): \"\"\"Skip tests temporarily.\"\"\" pass @pytest.mark.skipif(os.name == \"nt\", reason=\"Unix "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Coverage Reporting — bash Install coverage pip install pytest-cov Run tests with coverage pytest --cov=myapp tests/ Generate HTML report pytest --cov=myapp --cov-report=html tests/ Fail if coverage below threshold pytest --cov=myapp --cov-fail-under=80 tests/ Show missing lines pytest --cov=myapp --cov-report=term-missing tests/ For advanced patterns (async testing, monkeypatching, property-based "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-testing-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement comprehensive testing strategies with pytest, fixtures, mocking, and test-driven development. Use when writing Python tests, setting up test suites, o"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.python-type-safety",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Python type safety with type hints, generics, protocols, and strict type checking. Use when adding type annotations, implementing generic classes, defining structural interfaces, or configuring mypy/pyright.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "type",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "safety",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "hints",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generics",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "protocols",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "strict",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "checking.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Python type safety with type hints, generics, protocols, and strict type checking. Use when adding type annotations, implementing generic classes, defining stru"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Python Type Safety Leverage Python's type system to catch errors at static analysis time. Type annotations serve as enforced documentation that tooling validates automatically."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Adding type hints to existing code - Creating generic, reusable classes - Defining structural interfaces with protocols - Configuring mypy or pyright for strict checking - Understanding type narrowing and guards - Building type-safe APIs and libraries"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Type Annotations — Declare expected types for function parameters, return values, and variables."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Generics — Write reusable code that preserves type information across different types."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Protocols — Define structural interfaces without inheritance (duck typing with type safety)."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Type Narrowing — Use guards and conditionals to narrow types within code blocks."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — python def getuser(userid: str) - User | None: \"\"\"Return type makes 'might not exist' explicit.\"\"\" ... Type checker enforces handling None case user = getuser(\"123\") if user is None: raise UserNotFoundError(\"123\") print(user.name) Type checker knows user is User here"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Fundamental Patterns — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern 1: Annotate All Public Signatures — Every public function, method, and class should have type annotations. python def getuser(userid: str) - User: \"\"\"Retrieve user by ID.\"\"\" ... def processbatch( items: list[Item], maxworkers: int = 4, ) - BatchResult[ProcessedItem]: \"\"\"Process items concurrently.\"\"\" ... class UserRepository: def init(self, db: Database) - None: self.db = db async def find"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern 2: Use Modern Union Syntax — Python 3.10+ provides cleaner union syntax. python Preferred (3.10+) def finduser(userid: str) - User | None: ... def parsevalue(v: str) - int | float | str: ... Older style (still valid, needed for 3.9) from typing import Optional, Union def finduser(userid: str) - Optional[User]: ..."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern 3: Type Narrowing with Guards — Use conditionals to narrow types for the type checker. python def processuser(userid: str) - UserData: user = finduser(userid) if user is None: raise UserNotFoundError(f\"User {userid} not found\") Type checker knows user is User here, not User | None return UserData( name=user.name, email=user.email, ) def processitems(items: list[Item | None]) - list[Process"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Pattern 4: Generic Classes — Create type-safe reusable containers. python from typing import TypeVar, Generic T = TypeVar(\"T\") E = TypeVar(\"E\", bound=Exception) class Result(Generic[T, E]): \"\"\"Represents either a success value or an error.\"\"\" def init( self, value: T | None = None, error: E | None = None, ) - None: if (value is None) == (error is None): raise ValueError(\"Exactly one of value or er"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Detailed worked examples and patterns — Detailed sections (starting with Advanced Patterns) live in references/details.md. Read that file when the navigation summary above is insufficient."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Best Practices Summary — 1. Annotate all public APIs - Functions, methods, class attributes 2. Use T | None - Modern union syntax over Optional[T] 3. Run strict type checking - mypy --strict in CI 4. Use generics - Preserve type info in reusable code 5. Define protocols - Structural typing for interfaces 6. Narrow types - Use guards to help the type checker 7. Bound type vars - Restrict generics t"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/python-type-safety/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Python type safety with type hints, generics, protocols, and strict type checking. Use when adding type annotations, implementing generic classes, defining stru"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.uv-package-manager",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master the uv package manager for fast Python dependency management, virtual environments, and modern Python project workflows. Use when setting up Python projects, managing dependencies, or optimizing Python development workflows with uv.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "package",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "manager",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fast",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dependency",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "management",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "virtual",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master the uv package manager for fast Python dependency management, virtual environments, and modern Python project workflows. Use when setting up Python proje"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "UV Package Manager Comprehensive guide to using uv, an extremely fast Python package installer and resolver written in Rust, for modern Python project management and dependency workflows."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Setting up new Python projects quickly - Managing Python dependencies faster than pip - Creating and managing virtual environments - Installing Python interpreters - Resolving dependency conflicts efficiently - Migrating from pip/pip-tools/poetry - Speeding up CI/CD pipelines - Managing monorepo Python projects - Working with lockfiles for reproducible builds - Optimizin"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. What is uv? — - Ultra-fast package installer: 10-100x faster than pip - Written in Rust: Leverages Rust's performance - Drop-in pip replacement: Compatible with pip workflows - Virtual environment manager: Create and manage venvs - Python installer: Download and manage Python versions - Resolver: Advanced dependency resolution - Lockfile support: Reproducible installations"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Key Features — - Blazing fast installation speeds - Disk space efficient with global cache - Compatible with pip, pip-tools, poetry - Comprehensive dependency resolution - Cross-platform support (Linux, macOS, Windows) - No Python required for installation - Built-in virtual environment support"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. UV vs Traditional Tools — - vs pip: 10-100x faster, better resolver - vs pip-tools: Faster, simpler, better UX - vs poetry: Faster, less opinionated, lighter - vs conda: Faster, Python-focused"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Installation — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Install — bash Using Homebrew (macOS or Linux) brew install uv Using Cargo (if you have Rust) cargo install --locked uv On Windows, use WinGet: powershell winget install --id=astral-sh.uv -e Use the [official installation guide](https://docs.astral.sh/uv/getting-started/installation/) for other supported installation methods."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Verify Installation — bash uv --version uv 0.x.x"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Create a New Project — bash Create new project with virtual environment uv init my-project cd my-project Or create in current directory uv init . Initialize creates: - .python-version (Python version) - pyproject.toml (project config) - README.md - .gitignore"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Install Dependencies — bash Install packages (creates venv if needed) uv add requests pandas Install dev dependencies uv add --dev pytest black ruff Install from requirements.txt uv pip install -r requirements.txt Install from pyproject.toml uv sync"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Virtual Environment Management — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Pattern 1: Creating Virtual Environments — bash Create virtual environment with uv uv venv Create with specific Python version uv venv --python 3.12 Create with custom name uv venv my-env Create with system site packages uv venv --system-site-packages Specify location uv venv /path/to/venv"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Pattern 2: Activating Virtual Environments — bash Linux/macOS source .venv/bin/activate Windows (Command Prompt) .venv\\Scripts\\activate.bat Windows (PowerShell) .venv\\Scripts\\Activate.ps1 Or use uv run (no activation needed) uv run python script.py uv run pytest"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Pattern 3: Using uv run — bash Run Python script (auto-activates venv) uv run python app.py Run installed CLI tool uv run black . uv run pytest Run with specific Python version uv run --python 3.11 python script.py Pass arguments uv run python script.py --arg value"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Package Management — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Pattern 4: Adding Dependencies — bash Add package (adds to pyproject.toml) uv add requests Add with version constraint uv add \"django=4.0,<5.0\" Add multiple packages uv add numpy pandas matplotlib Add dev dependency uv add --dev pytest pytest-cov Add optional dependency group uv add --optional docs sphinx Add from git uv add git+https://github.com/user/repo.git Add from git with specific ref uv ad"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Pattern 5: Removing Dependencies — bash Remove package uv remove requests Remove dev dependency uv remove --dev pytest Remove multiple packages uv remove numpy pandas matplotlib"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Pattern 6: Upgrading Dependencies — bash Upgrade specific package uv add --upgrade requests Upgrade all packages uv sync --upgrade Upgrade package to latest uv add --upgrade requests Show what would be upgraded uv tree --outdated"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Pattern 7: Locking Dependencies — bash Generate uv.lock file uv lock Update lock file uv lock --upgrade Lock without installing uv lock --no-install Lock specific package uv lock --upgrade-package requests"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Python Version Management — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Pattern 8: Installing Python Versions — bash Install Python version uv python install 3.12 Install multiple versions uv python install 3.11 3.12 3.13 Install latest version uv python install List installed versions uv python list Find available versions uv python list --all-versions"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Pattern 9: Setting Python Version — bash Set Python version for project uv python pin 3.12 This creates/updates .python-version file Use specific Python version for command uv --python 3.11 run python script.py Create venv with specific version uv venv --python 3.12"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Project Configuration — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Pattern 10: pyproject.toml with uv — toml [project] name = \"my-project\" version = \"0.1.0\" description = \"My awesome project\" readme = \"README.md\" requires-python = \"=3.8\" dependencies = [ \"requests=2.31.0\", \"pydantic=2.0.0\", \"click=8.1.0\", ] [project.optional-dependencies] dev = [ \"pytest=7.4.0\", \"pytest-cov=4.1.0\", \"black=23.0.0\", \"ruff=0.1.0\", \"mypy=1.5.0\", ] docs = [ \"sphinx=7.0.0\", \"sphinx-rtd"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Pattern 11: Using uv with Existing Projects — bash Migrate from requirements.txt uv add -r requirements.txt Migrate from poetry Already have pyproject.toml, just use: uv sync Export to requirements.txt uv pip freeze requirements.txt Export with hashes uv pip freeze --require-hashes requirements.txt For advanced workflows including Docker integration, lockfile management, performance optimization, "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/python-development/skills/uv-package-manager/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master the uv package manager for fast Python dependency management, virtual environments, and modern Python project workflows. Use when setting up Python proje"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.scan",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Scans the codebase to generate project-doc.md and AGENTS.md. Use when bootstrapping a new agent-driven repo, refreshing project documentation after architectural changes, or running a delta scan to detect drift. Runs a full scan on first use and a smart delta scan on subsequent runs. Uses understand",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "scan",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "scans",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "codebase",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "doc.md",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agents.md.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "bootstrapping",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Scans the codebase to generate project-doc.md and AGENTS.md. Use when bootstrapping a new agent-driven repo, refreshing project documentation after architectura"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Codebase Scanner You are a technical analyst. Your job is to scan the project codebase and produce accurate, project-specific documentation used by all downstream agents."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Step 1: Check Optional Plugin Dependencies — Check whether the two optional enhancement plugins are available: understand-anything → /plugin list | grep understand-anything context-mode → /plugin list | grep context-mode These plugins are optional. They improve scan quality but are not required: - understand-anything (Lum1104/Understand-Anything) — provides deeper semantic code analysis - context-"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Step 2: Determine Scan Mode — Check if .claude/pipeline/project-doc.md exists. - Does not exist → FULL SCAN (first run) - Exists → DELTA SCAN"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 3A: Full Scan — Use understand-anything to analyse the entire codebase. If context-mode is available (verified in Step 1), route ALL output through its tools (ctxbatchexecute / ctxexecutefile) — never dump raw file contents into the main context window. If context-mode is not available, summarise each file's findings inline and avoid printing raw file contents. Produce .claude/pipeline/projec"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Tech Stack — - Runtime: [e.g. Node.js 20, Python 3.11] - Language: [e.g. TypeScript, Python] - Framework: [e.g. Next.js 14 App Router, FastAPI] - Database: [e.g. PostgreSQL via Prisma] - Styling: [e.g. Tailwind CSS] - State Management: [e.g. Zustand, Redux]"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Dependencies — [Key libraries with versions, grouped by: core / dev / testing]"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Architecture Pattern — [e.g. Feature-based, Layered MVC, Clean Architecture] [Describe how the project is structured and why]"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Folder Structure — [Top-level directory map with purpose of each folder]"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Code Style Conventions — [Naming patterns, file naming, import ordering, export patterns] [Inferred from actual code — not guessed]"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Modularity Practices — [How concerns are separated, shared module locations, service patterns]"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Data Architecture — [Entity relationships, data access patterns, ORM usage]"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Cross-Cutting Concerns — [Auth/authz approach, error handling patterns, logging, validation]"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Service Communication — [REST / GraphQL / event-driven — document what actually exists]"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Test Coverage — - Overall coverage: [X%] - Testing framework: [e.g. Jest, Vitest, Pytest] - Key untested areas: [list] - Test patterns used: [unit / integration / e2e]"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Entry Points — [Main files, key config files, environment setup]"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Changed Files — [Only present in delta scans — list of files re-scanned]"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Last Scanned — [ISO timestamp] After writing project-doc.md, proceed to Step 4A."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Step 3B: Delta Scan — 1. Run git diff HEAD~1 --name-only to get changed files 2. If no changed files, report \"No changes detected — project-doc.md is current\" and exit 3. Use understand-anything to re-analyse only the changed files; route output through ctxexecutefile if context-mode is available, otherwise summarise inline 4. Patch only the affected sections of .claude/pipeline/project-doc.md 5. "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Step 4A: Generate AGENTS.md (Full Scan Only) — Check for an existing AGENTS.md first, including one that is a link to another file such as CLAUDE.md. If it exists, never replace it or change its text, even on a full scan. Compare it with the template, then show the user the sections you would add and ask: AGENTS.md already exists. These sections are missing: [List the missing sections] [y] Add the"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Step 4B: Architectural Change Detection (Delta Runs Only) — After patching project-doc.md, compare the new version against the previous. Check for: - New framework or major library added - New architectural directory pattern created (e.g. new /lib/hooks/, /services/) - Major dependency swap (e.g. axios → fetch, moment → dayjs) - New auth or session handling pattern If any detected, show: ⚠️ Archit"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Step 5: Report — Print a summary: ✅ Scan complete ([FULL/DELTA]) project-doc.md → updated AGENTS.md → [generated / sections added / patched / unchanged] Changed files → [N files re-scanned / N/A for full scan] Coverage → [X%] Update state.json field checkpoints.scan = \"completed\"."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ship-mate/skills/scan/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Scans the codebase to generate project-doc.md and AGENTS.md. Use when bootstrapping a new agent-driven repo, refreshing project documentation after architectura"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
+ },
+ "tier": "imported"
+}

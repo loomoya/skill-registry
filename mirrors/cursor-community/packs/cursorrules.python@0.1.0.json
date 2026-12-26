@@ -1179,7 +1179,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 21 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Always specify an explicit frame — Without a frame, Spark picks one that changes depending on whether orderBy is present. python BAD — F.sum gives running sum with orderBy, total without. Surprising. w = W.partitionBy('key').orderBy('num') GOOD — explicit about what you want w = W.partitionBy('key').orderBy('num').rowsBetween(W.unboundedPreceding, W.unboundedFollowing)"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "`row_number` + filter vs `first` — know the difference — - rownumber + filter = drop rows, keep the best one - first over window = overwrite a column value, keep all rows"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Use `ignorenulls=True` with `first` and `last` — Without it, a null in the first row gives null for the entire partition. python BAD — returns None if first row is null F.first('version').over(window) GOOD F.first('version', ignorenulls=True).over(window)"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Avoid empty `partitionBy()` — It forces all data into one partition. Use .agg() instead for global aggregations. python BAD — single partition, kills performance w = W.partitionBy() df.select(F.sum('num').over(w)) GOOD df.agg(F.sum('num').alias('total'))"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "5. Map & Array Higher-Order Functions — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Use `map_zip_with` when merging maps with complex logic — mapconcat is fine for simple merges with no key overlap. When you need custom logic per key (e.g., keep the newer timestamp, pick the higher value), use mapzipwith — it gives you a per-key merge function instead of blindly letting one side win. python BAD — no control over conflict resolution mapconcat(existingmap, newmap) GOOD — keep the e"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Use `transform` + `array_max` to extract from nested structs — python Extract max eventts from a map of structs arraymax(transform(mapvalues(mymap), lambda x: x.eventts))"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Avoid UDFs — use native Spark functions first — UDFs break Catalyst optimization and add serialization overhead. Before writing one, check if a built-in Spark function or higher-order function can do the job."
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "6. Cumulative / Snapshot Table Patterns — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Merges must be idempotent — Re-running with the same data should produce the same result, not create duplicates."
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Merges must be order-independent — Backfilling old data should not overwrite newer data. Use an explicit ordering criterion (e.g., event timestamp, version number, partition date) to resolve conflicts — don't rely on positional precedence like coalesce argument order."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Validate primary key uniqueness after writes — Add audit steps that validate primary key uniqueness and check for nulls in key columns."
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "7. Data Quality & Performance — "
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Use `F.lit(None)` for empty columns, never empty strings — python BAD df = df.withColumn('foo', F.lit('')) df = df.withColumn('foo', F.lit('NA')) GOOD df = df.withColumn('foo', F.lit(None))"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Avoid `.otherwise()` as a general catch-all — Unknown values silently collapse into the otherwise bucket, hiding data quality issues. python BAD — a new platformtype you didn't anticipate becomes \"Other\" silently F.when(F.col('platformtype') == 'android', 'Mobile') .when(F.col('platformtype') == 'ios', 'Mobile') .otherwise('Other') GOOD — unmapped values stay null, surfacing gaps in your logic F.w"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "No `.show()`, `.collect()`, `.printSchema()` in production — These trigger full materialization or add unnecessary driver overhead. Use them only for local debugging, never in deployed ETL code. .count() is acceptable when used intentionally (e.g., logging row counts for monitoring, forcing materialization before a DAG fork)."
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Use `persist()` intentionally — Only persist a DataFrame when it's referenced in multiple subsequent actions — otherwise the write action will materialize it for you. .persist() + .count() is a common pattern to force materialization and log row counts for debugging; use it when needed but be aware it adds a full scan. Choose the storage level based on your use case: - MEMORYANDDISK — safe default"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "8. Iceberg Write Patterns — "
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Use `.byName()` for schema evolution safety — Column ordering doesn't matter — Spark matches by name, not position. python df.write.byName().mode(\"overwrite\").insertInto(\"catalog.mytable\")"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Use `__partitions` metadata table for latest partition reads — Iceberg exposes a partitions metadata table. Use it to find the latest snapshot instead of scanning the full table. python partitiondf = spark.read.table(\"catalog.mytablepartitions\").select( \"partition.partitiondate\", \"partition.partitionhour\" ) maxpartition = partitiondf.orderBy( F.col(\"partitiondate\").desc(), F.col(\"partitionhour\").d"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 1 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -2822,7 +2922,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 30 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Importing Contracts — - Use importlib.importmodule(contractname) for dynamic contract imports - Static contract imports can be done with import <contractname - Only use 'import' syntax for contracts, not for libraries or Python modules - Trying to import standard libraries will not work within a contract (they're automatically available) - Dynamic imports are preferred when the contract name is de"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Assertions — - Use assert statements for validation and error checking - Include error messages: assert condition, \"Error message\""
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "No Try/Except — - Exception handling with try/except is not allowed - Use conditional logic with if/else statements instead python DO NOT USE: try: result = 100 / value except: result = 0 CORRECT APPROACH: assert value != 0, \"Cannot divide by zero\" result = 100 / value OR if value == 0: result = 0 else: result = 100 / value"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Prohibited Built-ins — - getattr is an illegal built-in function and must not be used - Other Python built-ins may also be restricted for security reasons"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Modules — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Random — - Seed RNG with random.seed() - Generate random integers with random.randint(min, max)"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Datetime — - Available by default without importing - Compare timestamps with standard comparison operators - Use the built-in now variable for current time"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Crypto — - Provides cryptographic functionality using the PyNaCl library under the hood - Employs the Ed25519 signature scheme for digital signatures - Main function is verify for signature validation python Verify a signature isvalid = crypto.verify(vk, msg, signature) Returns True if the signature is valid for the given message and verification key Example usage in a contract: python @export def"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Hashlib — - Xian provides a simplified version of hashlib with a different API than Python's standard library - Does not require setting up an object and updating it with bytes - Functions directly accept and return hexadecimal strings python Hash a hex string with SHA3 (256 bit) hashresult = hashlib.sha3(\"68656c6c6f20776f726c64\") hex for \"hello world\" If not a valid hex string, it will encode the"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Testing — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Setting Up Tests — - Use Python's unittest framework - Client available via from contracting.client import ContractingClient - Flush client before and after each test"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Setting Test Environment — - Pass environment variables like now (datetime) in a dictionary python from contracting.stdlib.bridge.time import Datetime env = {\"now\": Datetime(year=2021, month=1, day=1, hour=0)} result = self.somecontract.somefn(somearg=somevalue, environment=env)"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Specifying Signer — - Specify the signer when calling contract functions in tests python result = self.somecontract.somefn(somearg=somevalue, signer=\"somesigner\")"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Events — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Defining Events — - Use LogEvent to define events at the top level of a contract - Each event has a name and a schema of parameters with their types - Set idx: True for parameters that should be indexed for querying python TransferEvent = LogEvent( event=\"Transfer\", params={ \"from\": {'type': str, 'idx': True}, \"to\": {'type': str, 'idx': True}, \"amount\": {'type': (int, float, decimal)} } ) Approval"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Emitting Events — - Call the event variable as a function and pass a dictionary of parameter values - All parameters defined in the event schema must be provided - Event parameters must match the specified types python @export def transfer(amount: float, to: str): sender = ctx.caller ... perform transfer logic ... Emit the transfer event TransferEvent({ \"from\": sender, \"to\": to, \"amount\": amount }"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Testing Events — - Use returnfulloutput=True when calling contract functions in tests to capture events - Access events in the result dictionary's 'events' key - Assert on event types and parameters in tests python In your test function result = self.contract.transfer( amount=100, to=\"recipient\", signer=\"sender\", returnfulloutput=True ) Verify events events = result['events'] assert len(events) =="
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Common Event Types — - Transfer: When value moves between accounts - Approval: When spending permissions are granted - Mint/Burn: When tokens are created or destroyed - StateChange: When significant contract state changes - ActionPerformed: When important contract actions execute"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Smart Contract Testing Best Practices — "
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 10 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -2847,7 +3047,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-25T18:19:25.064Z"
+  "fetchedAt": "2026-12-26T13:31:14.772Z"
  },
  "tier": "imported"
 }

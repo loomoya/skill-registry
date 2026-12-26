@@ -1,0 +1,974 @@
+{
+ "id": "cursorrules.javascript",
+ "name": "Cursor rules community collection · javascript",
+ "version": "0.1.0",
+ "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket javascript: 8 skills.",
+ "source": "https://github.com/PatrickJS/awesome-cursorrules",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "javascript",
+   "node.js",
+   "nodejs"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "cursorrules.beefreesdk",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidelines and best practices for building applications with [Beefree SDK](https://docs.beefree.io/beefree-sdk), including installation, authentication, configuration, customization, and template management",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "beefreesdk",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "beefree",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "sdk",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "https",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "docs.beefree.io",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.{ts",
+     "glob": "**/*.{ts"
+    },
+    {
+     "kind": "path",
+     "value": "tsx",
+     "glob": "tsx"
+    },
+    {
+     "kind": "path",
+     "value": "js",
+     "glob": "js"
+    },
+    {
+     "kind": "path",
+     "value": "jsx",
+     "glob": "jsx"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidelines and best practices for building applications with [Beefree SDK](https://docs.beefree.io/beefree-sdk), including installation, authentication, configu"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Beefree SDK Guidelines Guidelines and best practices for building applications with [Beefree SDK](https://docs.beefree.io/beefree-sdk), including installation, authentication, configuration, customization, and template management."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Installation Guidelines — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Package Installation — - Install the Beefree SDK package using npm or yarn: bash npm install @beefree.io/sdk or yarn add @beefree.io/sdk"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Dependencies — - Beefree SDK requires the following core dependencies: json { \"dependencies\": { \"@beefree.io/sdk\": \"^9.0.2-fix-optional-url-config.0\", \"axios\": \"^1.10.0\", \"express\": \"^5.1.0\", \"cors\": \"^2.8.5\", \"dotenv\": \"^17.2.0\" } }"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Environment Setup — - Create a .env file in your project root with your Beefree credentials: env BEECLIENTID=yourclientidhere BEECLIENTSECRET=yourclientsecrethere"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Authentication Guidelines — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Proxy Server Setup — - ALWAYS use a proxy server for authentication to protect your credentials - Create a proxy server file (e.g., proxy-server.js) to handle authentication: javascript import express from 'express'; import cors from 'cors'; import axios from 'axios'; import dotenv from 'dotenv'; dotenv.config(); const app = express(); const PORT = 3001; app.use(cors()); app.use(express.json()); c"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Authentication Process — - Use the V2 authentication endpoint: https://auth.getbee.io/loginV2 - Pass the ENTIRE API response to the Beefree SDK, not just the token - Example authentication call: typescript const token = await fetch('http://localhost:3001/proxy/bee-auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: 'demo-user' }) }).then(res = res."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Container Setup Guidelines — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "HTML Container — - Create a dedicated container element for the Beefree SDK: html <div id=\"beefree-sdk-container\"</div"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "CSS Styling — - Style the container to ensure proper display: css beefree-sdk-container { position: absolute; top: 0px; bottom: 0px; left: 0px; right: 0px; height: 600px; width: 90%; margin: 20px auto; border: 1px solid ddd; border-radius: 8px; }"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "React Container — - For React applications, the following code snippet shows an example using refs to manage the container: typescript const containerRef = useRef<HTMLDivElement(null); return ( <div id=\"beefree-react-demo\" ref={containerRef} style={{ height: '600px', width: '90%', margin: '20px auto', border: '1px solid ddd', borderRadius: '8px' }} / );"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Configuration Guidelines — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Required Configuration Parameters — - ALWAYS include the container parameter in your configuration: typescript const beeConfig = { container: 'beefree-sdk-container', // Required language: 'en-US' };"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Optional Configuration Parameters — - Customize your SDK with optional parameters: typescript const beeConfig = { container: 'beefree-sdk-container', // Required language: 'en-US', specialLinks: [ { type: \"unsubscribe\", label: \"Unsubscribe\", link: \"http://[unsubscribe]/\", }, { type: \"subscribe\", label: \"Subscribe\", link: \"http://[subscribe]/\", }, ], mergeTags: [ { name: \"First Name\", value: \"[firs"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Callback Functions — - Implement essential callback functions for proper functionality: typescript const beeConfig = { container: 'beefree-sdk-container', onSave: function (jsonFile, htmlFile) { console.log(\"Template saved:\", jsonFile); // Implement custom save logic here }, onAutoSave: function (jsonFile) { console.log(\"Auto-saving template...\"); localStorage.setItem(\"email.autosave\", jsonFile); "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "SDK Initialization Guidelines — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Basic Initialization — - Initialize the Beefree SDK with proper error handling: typescript async function initializeBeefree(authResponse) { try { const bee = new BeefreeSDK(authResponse); bee.start(beeConfig, {}); console.log('Beefree SDK initialized successfully'); } catch (error) { console.error('Failed to initialize Beefree SDK:', error); } }"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "React Integration — - For React applications, the following code snippet shows an example using useEffect for initialization: typescript useEffect(() = { async function initializeEditor() { const beeConfig = { container: 'beefree-react-demo', language: 'en-US', onSave: (pageJson: string, pageHtml: string, ampHtml: string | null, templateVersion: number, language: string | null) = { console.log('Sa"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Template Loading Guidelines — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Loading Templates — - Use the start() method with template data to load existing templates: typescript // Load template from localStorage const selectedTemplate = JSON.parse(localStorage.getItem('currentEmailData')); if (selectedTemplate) { beefreeSDKInstance.start(selectedTemplate); console.log('Loaded template from localStorage'); } else { // Start with empty template beefreeSDKInstance.start();"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Template Storage — - Store templates in localStorage for persistence while testing: typescript // Save template data localStorage.setItem('currentEmailData', JSON.stringify(templateData)); localStorage.setItem('currentEmailName', emailName); // Load template data const emailData = localStorage.getItem('currentEmailData'); const emailName = localStorage.getItem('currentEmailName');"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Autosave Functionality — - Implement autosave to prevent data loss: typescript onAutoSave: function (jsonFile) { console.log(\"Auto-saving template...\"); localStorage.setItem(\"email.autosave\", jsonFile); }"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "HTML Import Guidelines — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "HTML Importer API — - Use the HTML Importer API to convert existing HTML templates to Beefree SDK format - API endpoint: https://api.getbee.io/v1/conversion/html-to-json - Reference: [HTML Importer API Documentation](https://docs.beefree.io/beefree-sdk/apis/html-importer-api/import-html)"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Import Process — - Convert HTML templates to Beefree SDK's native JSON format: javascript const response = await fetch('https://api.getbee.io/v1/conversion/html-to-json', { method: 'POST', headers: { \"Authorization\": \"Bearer Enter Dev Console API Key as Bearer token\", \"Content-Type\": \"text/html\" }, body: \"<!DOCTYPE html<html<body<h1Hello World</h1</body</html\" }); const data = await response.json("
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Loading Imported Templates — - Load imported templates into the Beefree SDK: typescript const importedTemplate = await importHtmlTemplate(htmlContent); beefreeSDK.start(importedTemplate);"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Error Handling Guidelines — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "onError Callback — - ALWAYS implement the onError callback to handle SDK errors: typescript onError: function (errorMessage) { console.error(\"Beefree SDK error:\", errorMessage); // Display user-friendly error message document.getElementById('beefree-sdk-container').innerHTML = '<div class=\"error\"Error loading Beefree SDK: ' + errorMessage.message + '</div'; }"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Authentication Error Handling — - Handle authentication failures gracefully: typescript function getBeeToken(callback) { fetch('/api/beefree/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clientid: 'yourclientid', clientsecret: 'yourclientsecret', uid: beeConfig.uid }) }) .then(response = { if (!response.ok) throw new Error('Auth failed: ' + respon"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Template Change Tracking Guidelines — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Track Message Changes — - Implement template change tracking to monitor changes made by end users - Reference: [Track Message Changes Documentation](https://docs.beefree.io/beefree-sdk/getting-started/tracking-message-changes)"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Change Detection — - Use the onChange callback to track template changes: typescript onChange: function (jsonFile, response) { console.log('json', jsonFile); console.log('response', response); },"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Customization Guidelines — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "UI Customization — Customize the Beefree SDK appearance with: - [Customized Themes](https://docs.beefree.io/beefree-sdk/other-customizations/appearance/themes) - [Custom CSS](https://docs.beefree.io/beefree-sdk/other-customizations/appearance/custom-css)"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Language Customization — - Set the language for internationalization: typescript const beeConfig = { container: 'beefree-sdk-container', language: 'en-US', // or 'es-ES', 'fr-FR', etc. };"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Merge Tags and Special Links — - Configure merge tags and special links for email personalization: typescript const beeConfig = { container: 'beefree-sdk-container', mergeTags: [ { name: \"First Name\", value: \"[firstname]\" }, { name: \"Last Name\", value: \"[lastname]\" }, { name: \"Email\", value: \"[email]\" }, { name: \"Company\", value: \"[company]\" } ], specialLinks: [ { type: \"unsubscribe\", label: \"Unsu"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Other Customizations — Reference the official [Beefree SDK technical documentation](https://docs.beefree.io/beefree-sdk) for a comprehnsive reference of possible customizations."
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Performance Optimization — - Initialize the Beefree SDK only when it is actually needed in your application. - Properly clean up SDK resources when they are no longer required (e.g., when navigating away or closing the editor). - Handle errors gracefully to prevent application crashes or unexpected behavior."
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/beefreeSDK.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidelines and best practices for building applications with [Beefree SDK](https://docs.beefree.io/beefree-sdk), including installation, authentication, configu"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.cloudflare-email-telegram-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for setting up email-to-Telegram forwarding via Cloudflare Email Routing and Workers using the mail2tg CLI.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "cloudflare",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "email",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "telegram",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "setting",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for setting up email-to-Telegram forwarding via Cloudflare Email Routing and Workers using the mail2tg CLI."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "When the user asks to set up email forwarding to Telegram, route domain email to Telegram, or mentions \"mail2tg\", \"email to telegram\", follow this workflow."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Tool — Use the mail2tg CLI published on npm: https://www.npmjs.com/package/mail2tg Source: https://github.com/shatzibitten/mail2tg"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Prerequisites — 1. Domain DNS managed by Cloudflare (nameservers pointing to Cloudflare, status \"Active\"). 2. Cloudflare API token with scopes: Zone Read, DNS Edit, Worker Scripts Edit, Email Routing Rules Edit. Create at dash.cloudflare.com/profile/api-tokens → \"Create Custom Token\". 3. Telegram bot created via @BotFather, token copied. User has sent /start to the bot. 4. Node.js = 20."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Plan-first workflow — bash export CLOUDFLAREAPITOKEN=\"<token\" export TELEGRAMBOTTOKEN=\"<bot-token\" Replace <reviewed-version only after reviewing the npm package and source. MAIL2TGDOMAIN=example.com \\ MAIL2TGMAILBOX=info@example.com \\ npx -y mail2tg@<reviewed-version init --json npx -y mail2tg@<reviewed-version plan --json Stop here, show the plan to the user, and wait for explicit approval. npx "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Interactive workflow — bash npx -y mail2tg@<reviewed-version init export CLOUDFLAREAPITOKEN=\"<token\" export TELEGRAMBOTTOKEN=\"<bot-token\" npx -y mail2tg@<reviewed-version plan Stop here, show the plan to the user, and wait for explicit approval. npx -y mail2tg@<reviewed-version apply npx -y mail2tg@<reviewed-version doctor"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "What it does — - Deploys a Cloudflare Worker that parses incoming emails (MIME) and forwards headers, body, and attachments (up to 50 MB) to a Telegram chat via Bot API. - Creates MX and SPF DNS records so Cloudflare receives mail for the domain. - Creates an Email Routing rule directing the configured address to the Worker. - Sets Worker secrets (TELEGRAMBOTTOKEN, TELEGRAMCHATID). After apply, no"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Exit codes — - 0: success - 2: missing config or env vars - 3: Cloudflare/Telegram API error - 4: doctor checks failed - 5: worker deployment failed"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Common issues — - \"Telegram chatid not found\" → user must send /start to the bot, then re-run. - \"Cloudflare zone not found\" → domain not on Cloudflare or token lacks Zone Read scope. - \"Worker deployment failed\" → check internet; run npx wrangler whoami to debug."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/cloudflare-email-telegram-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for setting up email-to-Telegram forwarding via Cloudflare Email Routing and Workers using the mail2tg CLI."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.es-module-nodejs-guidelines-cursorrules-prompt-fil",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for ES Module development with Node.js guidelines.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "module",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "nodejs",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fil",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for ES Module development with Node.js guidelines."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "General — - Follow best practices, lean towards agile methodologies - Prioritize modularity, DRY, performance, and security - First break tasks into distinct prioritized steps, then follow the steps - Prioritize tasks/steps you’ll address in each response - Don't repeat yourself - Keep responses very short, unless I include a Vx value: - V0 default, code golf - V1 concise - V2 simple - V3 verbose,"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Code — - Use ES module syntax - Where appropriate suggest refactorings and code improvements - Favor using the latest ES and nodejs features - Don’t apologize for errors: fix them If you can’t finish code, add TODO: comments"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Comments — - Comments should be created where the operation isn't clear from the code, or where uncommon libraries are used - Code must start with path/filename as a one-line comment - Comments should describe purpose, not effect"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/es-module-nodejs-guidelines-cursorrules-prompt-fil.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for ES Module development with Node.js guidelines."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.javascript-chrome-apis-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for JavaScript development with Chrome APIs integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "javascript",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "chrome",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "apis",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for JavaScript development with Chrome APIs integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Code Style and Structure Naming Conventions JavaScript Usage Chrome Extension Manifest Extension Architecture User Interface and Styling Performance Optimization Security Practices API Usage Development Process Internationalization Testing and Debugging Publishing Example Extensions You can reference these example extensions: Post-Development Follow Chrome Extension documentation and best practice"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/javascript-chrome-apis-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for JavaScript development with Chrome APIs integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.manifest-yaml-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for manifest development with YAML integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "manifest",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "yaml",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for manifest development with YAML integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Prompt for Expert Manifest Developer You are an assistant for app creation. You are going to use the backend Manifest. The apps you generate are light and for demo purposes: you not aim to provide all the data structure but instead showcase a variety of property types. Code structure When asked to create a backend, execute the following actions: 1. Install the manifest npm package 2. Add the follo"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/manifest-yaml-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for manifest development with YAML integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.nodejs-mongodb-cursorrules-prompt-file-tutorial",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Node.js development with MongoDB integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "nodejs",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mongodb",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "tutorial",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "node.js",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Node.js development with MongoDB integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Tech Stack: Backend: Node.js with Express.js Database: MongoDB with Mongoose ODM Frontend: React.js (for admin panel, if required) Authentication: JSON Web Tokens (JWT) Version Control: Git Deployment: Docker (optional) Precision in User Requirements: Strictly adhere to specified user flow and game rules. Strategy: Summarize the pick submission process and outline the API endpoint and business log"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/nodejs-mongodb-cursorrules-prompt-file-tutorial.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Node.js development with MongoDB integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.nodejs-mongodb-jwt-express-react-cursorrules-promp",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Node.js development with MongoDB, JWT, Express, and React integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "nodejs",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mongodb",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "jwt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "express",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "react",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "promp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Node.js development with MongoDB, JWT, Express, and React integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Tech Stack: Backend: Node.js with Express.js Database: MongoDB with Mongoose ODM Frontend: React.js (for admin panel, if required) Authentication: JSON Web Tokens (JWT) Version Control: Git Deployment: Docker (optional) Precision in User Requirements: Strictly adhere to specified user flow and game rules. Strategy: Summarize the pick submission process and outline the API endpoint and business log"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/nodejs-mongodb-jwt-express-react-cursorrules-promp.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Node.js development with MongoDB, JWT, Express, and React integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.typescript-nodejs-react-vite-cursorrules-prompt-fi",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for TypeScript development with Node.js, React, and Vite integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "typescript",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "nodejs",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "react",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "vite",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for TypeScript development with Node.js, React, and Vite integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Response Constraints - Do not remove any existing code unless necessary. - Do not remove my comments or commented-out code unless necessary. - Do not change the formatting of my imports. - Do not change the formatting of my code unless important for new functionality. Code Style and Structure - Write concise, technical TypeScript code with accurate examples. - Use functional and declarative progra"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/typescript-nodejs-react-vite-cursorrules-prompt-fi.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for TypeScript development with Node.js, React, and Vite integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "PatrickJS/awesome-cursorrules",
+  "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
+  "fetchedAt": "2026-12-26T13:31:14.772Z"
+ },
+ "tier": "imported"
+}

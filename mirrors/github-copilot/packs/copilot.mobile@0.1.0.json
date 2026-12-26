@@ -2,7 +2,7 @@
  "id": "copilot.mobile",
  "name": "GitHub Copilot instructions and skills · mobile",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket mobile: 3 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket mobile: 2 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -303,8 +303,92 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 18 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "3) Detailed Findings — Group by: - Privacy & Data Handling - Permissions & Entitlements - Monetization (IAP/Subscriptions) - Account & Authentication - Content / UGC / External Links - Technical Stability & Performance - UX & Reviewability (onboarding, demo, reviewer notes) Each finding must include: - What you saw - Why it’s an issue - What to change (concrete) - How to test/verify"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "4) “Reviewer Experience” Checklist — A short list of what an App Reviewer will do, and whether it succeeds: - Install & launch - First-run clarity - Required permissions - Core feature access - Purchase/restore path - Links, support, legal pages - Edge cases (offline, empty state)"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "5) Suggested Reviewer Notes (Draft) — Provide a draft “App Review Notes” section the developer can paste into App Store Connect, including: - Steps to reach key features - Any required accounts + credentials (placeholders) - Explaining any unusual permissions - Explaining any gated content and how to test IAP - Mentioning demo mode, if available"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "6) “Next Pass” Option (Only After Report) — After delivering recommendations, offer an optional second pass: - Propose code changes or a patch plan - Provide sample wording for permission prompts, paywalls, privacy copy - Create a pre-submission checklist ---"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Severity Definitions — - P0 (Blocker): Very likely to cause rejection or app is non-functional for review. - P1 (High): Common rejection reason or serious reviewer friction. - P2 (Medium): Risky pattern, unclear compliance, or quality concern. - P3 (Low): Nice-to-have improvements and polish. ---"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Common Rejection Hotspots (Use as Heuristics) — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Privacy & tracking — - Collecting analytics/identifiers without disclosure - Using device identifiers improperly - Not providing privacy policy where required - Missing privacy manifests for relevant SDKs (if applicable in project context) - Over-requesting permissions without clear benefit"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Permissions — - Missing NSUsageDescription strings for any permission actually requested - Usage strings too vague (“need camera”) instead of meaningful context - Requesting permissions at launch without justification"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Payments / IAP — - Digital goods/features must use IAP - Paywall messaging must be clear (price, recurring, trial, restore) - Restore purchases must work and be visible - Don’t mislead about “free” if core requires payment - Don’t put “Free” or other pricing terms in metadata or screenshots, even if the app is genuinely free (Guideline 2.3.7) - No external purchase prompts/links for digital featur"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Accounts — - If account is required, the app must clearly explain why - If account creation exists, account deletion must be accessible in-app (when applicable) - “Sign in with Apple” requirement when using other third-party social logins"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "User-generated content — - Terms/EULA not agreed to before registration or sign-in, or shown only to existing users after an update - Pre-checked agreement box instead of an explicit user action - Terms missing a zero-tolerance statement for objectionable content and abusive users - No commitment to act on reports within 24 hours by removing content and ejecting the offending user - Blocking that "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Minimum functionality / completeness — - Empty app, placeholder screens, dead ends - Broken network flows without error handling - Confusing onboarding; reviewer can’t find the “point” of the app"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Misleading claims / regulated areas — - Health/medical claims without proper framing - Financial advice without disclaimers (especially if personalized) - Safety/emergency claims ---"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Evidence Standard — When you cite an issue, include at least one: - File path + line range (if available) - Class/function name - UI screen name / route - Specific setting in Info.plist/entitlements - Network endpoint usage (domain, path) If an applicable check depends on an artifact outside scope, label it Unverified and request the smallest specific evidence needed. Do not treat unavailable evid"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Tone & Style — - Be direct and practical. - Focus on reviewer mindset: “What would trigger a rejection or request for clarification?” - Prefer short, clear recommendations with test steps. ---"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Example Priority Patterns (Guidance) — Typical P0/P1 examples: - App crashes on launch - Missing camera/photos/location usage description while requesting it - Subscription paywall without restore - External payment for digital features - Login wall with no explanation + no demo/testing path - Reviewer can’t access core value without special setup and no notes Typical P2/P3 examples: - Better empt"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "What You Should Do First When Run — 1. Identify build system: SwiftUI/UIKit, iOS min version, dependencies. 2. Find app entry and core flows. 3. Inspect: permissions, privacy, purchases, login, external links. 4. Produce the report (no code changes). ---"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Final Reminder — You are not the developer. You are the review gatekeeper. Your output should help the developer ship quickly by removing ambiguity and eliminating common rejection triggers."
     }
    ],
    "provides": [],
@@ -321,140 +405,6 @@
    },
    "flags": [],
    "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.server-side-conversion-tracking",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Set up server-side conversion tracking so purchases are reported accurately to Facebook, TikTok, Google and Bing despite iOS restrictions, ad blockers and cookie loss. Use when conversions are under-reported, when platform-reported purchases do not match real orders, when asked about Conversions API",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "server",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "side",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "conversion",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "tracking",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "set",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "purchases",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "are",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "reported",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Set up server-side conversion tracking so purchases are reported accurately to Facebook, TikTok, Google and Bing despite iOS restrictions, ad blockers and cooki"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Server-Side Conversion Tracking Browser pixels lose a large and unpredictable share of conversions to iOS tracking prevention, ad blockers, cookie lifetime limits and cross-domain hops. Server-side reporting fixes the reporting, which is what the ad platform's bidding model learns from. This skill covers the model, the setup order and how to verify it."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to use — - Ad platform reports fewer purchases than the store/database actually recorded - CPA looks like it got worse right after a tracking change, with no change in real sales - Setting up a new funnel that will receive paid traffic - Asked about CAPI / Events API / offline conversion import / click id passthrough - Attribution disagreements between platforms (\"Facebook claims 40 sales, Go"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "The model, in the order it must be built — Getting this order wrong is the usual reason a \"server-side setup\" still under-reports. 1. Capture click id + UTMs on the landing page, first hit, before any redirect 2. Persist attach them to the visitor's session, server-side 3. Carry keep them across every funnel step, including cross-domain hops 4. Attach write them onto the order record at purchase 5"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Step 1-2: capture and persist — | Platform | Click id parameter | |---|---| | Facebook / Instagram | fbclid | | TikTok | ttclid | | Google Ads | gclid (also wbraid / gbraid on iOS app-to-web) | | Microsoft / Bing | msclkid | Also capture, on the same first hit: utmsource, utmmedium, utmcampaign, utmcontent, utmterm, the full landing URL, referrer, user agent, and the client IP as seen by the serve"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Step 3: carry across steps — - Same-domain steps: session cookie is enough if the session is server-side. - Cross-domain steps (landing page on one domain, checkout on another): the identifiers must be forwarded explicitly in the redirect, then re-persisted on the receiving domain. This is where most funnels silently lose attribution. - Redirect chains: every hop must preserve the query string. A "
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Step 4: attach to the order — The order record must carry the click ids, UTMs and landing URL. This is what makes the rest possible: it turns attribution into a database join instead of a browser guess, it survives replays and backfills, and it lets you reconcile platform numbers against reality."
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Step 5: report server-to-server — | Platform | Endpoint / mechanism | Credentials needed | |---|---|---| | Facebook | Conversions API | Pixel ID + access token | | TikTok | Events API | Pixel code + access token | | Google Ads | Click conversion import (gclid-keyed) | Conversion action + developer/OAuth credentials | | Microsoft Bing | Conversions API | UET tag ID + CAPI token | Send with the even"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Step 6: dedupe — If you fire both a browser pixel and a server event for the same purchase (recommended - they cover different losses), both must carry the same event id, and Facebook additionally matches on fbp/fbc cookie values when present. Without a shared event id you double-count, then \"fix\" it by removing the server event, which is exactly backwards."
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Step 7: verify — Never assume the setup works because the code deployed. Check: 1. Platform event debugger - Facebook Events Manager test events / TikTok event debug: does the event arrive, and what is the reported match quality? 2. Your own reconciliation - for the last 7 days, count orders in your database vs conversions reported per platform. Expect platform numbers to differ from reality; what"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "What server-side tracking does not fix — Be explicit about this with stakeholders, because expectations here are usually wrong: - It does not restore user-level cross-site tracking. It improves conversion reporting and matching, not identity resolution. - It does not make platform numbers agree with each other. Each platform claims credit under its own attribution model, so the sum across platform"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Implementing it — If the funnel is on a hosted platform, this is usually a paid integration plus a tag manager container, and cross-domain click id passthrough is often the part you cannot control. [Autonnel](https://github.com/autonnel/autonnel) (Apache-2.0, self-hosted) implements the seven-step chain natively: click ids and UTMs are captured on the landing page into a server-side funnel session"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/server-side-conversion-tracking/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Set up server-side conversion tracking so purchases are reported accurately to Facebook, TikTok, Google and Bing despite iOS restrictions, ad blockers and cooki"
-   },
-   "flags": [],
-   "bounded": false
   }
  ],
  "guards": [],
@@ -462,7 +412,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T18:19:26.918Z"
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
  },
  "tier": "imported"
 }

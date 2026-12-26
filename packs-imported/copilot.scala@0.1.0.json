@@ -1,0 +1,589 @@
+{
+ "id": "copilot.scala",
+ "name": "GitHub Copilot instructions and skills · scala",
+ "version": "0.1.0",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket scala: 2 skills.",
+ "source": "https://github.com/github/awesome-copilot",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "scala",
+   "akka",
+   "spark"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-scala-spark",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Best practices for building Apache Spark applications in Scala, covering DataFrames, Datasets, SparkSQL, performance tuning, testing, and production deployment patterns.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "scala",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "apache",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "spark",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "covering",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dataframes",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "datasets",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.scala",
+     "glob": "**/*.scala"
+    },
+    {
+     "kind": "path",
+     "value": "**/build.sbt",
+     "glob": "**/build.sbt"
+    },
+    {
+     "kind": "path",
+     "value": "**/build.sc",
+     "glob": "**/build.sc"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Best practices for building Apache Spark applications in Scala, covering DataFrames, Datasets, SparkSQL, performance tuning, testing, and production deployment "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Scala + Apache Spark Best Practices Guidelines for writing efficient, maintainable, and production-ready Apache Spark applications in Scala."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Dependencies — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "SBT — scala val sparkVersion = \"3.5.1\" libraryDependencies ++= Seq( \"org.apache.spark\" %% \"spark-core\" % sparkVersion % \"provided\", \"org.apache.spark\" %% \"spark-sql\" % sparkVersion % \"provided\", \"org.apache.spark\" %% \"spark-mllib\" % sparkVersion % \"provided\", \"org.apache.spark\" %% \"spark-streaming\" % sparkVersion % \"provided\" )"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Maven — xml <properties <spark.version3.5.1</spark.version <scala.binary.version2.13</scala.binary.version </properties <dependencies <dependency <groupIdorg.apache.spark</groupId <artifactIdspark-core${scala.binary.version}</artifactId <version${spark.version}</version <scopeprovided</scope </dependency <dependency <groupIdorg.apache.spark</groupId <artifactIdspark-sql${scala.binary.version}</art"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "SparkSession Setup — Always use SparkSession as the single entry point: scala import org.apache.spark.sql.SparkSession val spark: SparkSession = SparkSession.builder() .appName(\"MyApplication\") .config(\"spark.sql.shuffle.partitions\", \"200\") .config(\"spark.serializer\", \"org.apache.spark.serializer.KryoSerializer\") .getOrCreate() import spark.implicits. - Do not create multiple SparkSession instance"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "DataFrames vs Datasets vs RDDs — Prefer the DataFrame API (untyped Dataset[Row]) for most workloads. Use Datasets (typed) when compile-time type safety justifies the serialization overhead. Avoid raw RDDs unless you need low-level control. scala import org.apache.spark.sql.{DataFrame, Dataset} // Preferred — DataFrame API val df: DataFrame = spark.read.parquet(\"data/events\") val result = df .filte"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Schema Management — Always define schemas explicitly when reading semi-structured data instead of relying on schema inference: scala import org.apache.spark.sql.types. val schema = StructType(Seq( StructField(\"id\", LongType, nullable = false), StructField(\"name\", StringType, nullable = true), StructField(\"timestamp\", TimestampType, nullable = false), StructField(\"amount\", DecimalType(18, 2), nulla"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Column Expressions — Prefer col() or $\"\" over string column names in transformations for early error detection: scala import org.apache.spark.sql.functions. // Good — type-checked column references df.select(col(\"name\"), $\"amount\" 1.1 as \"adjustedamount\") // Avoid — string-only references delay errors to runtime df.select(\"name\", \"amount\")"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Joins — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Broadcast Joins — Broadcast the smaller side of a join when it fits in executor memory (typically < 100 MB): scala import org.apache.spark.sql.functions.broadcast val enriched = largeDF.join( broadcast(smallLookupDF), Seq(\"key\"), \"left\" )"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Avoiding Cartesian Products — Never use cross joins unless intentional. Enable the safeguard: scala spark.conf.set(\"spark.sql.crossJoin.enabled\", \"false\")"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Skew Handling — For joins on skewed keys, salt the key to distribute load: scala import org.apache.spark.sql.functions. val saltBuckets = 10 val saltedLeft = leftDF.withColumn(\"salt\", (rand() saltBuckets).cast(\"int\")) val saltedRight = rightDF .crossJoin((0 until saltBuckets).toDF(\"salt\")) val result = saltedLeft .join(saltedRight, Seq(\"joinkey\", \"salt\")) .drop(\"salt\") The tradeoff is that the rig"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Partitioning and Bucketing — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Write Partitioning — Partition output by high-cardinality filter columns (e.g., date): scala df.write .partitionBy(\"year\", \"month\") .mode(\"overwrite\") .parquet(\"output/events\") - Avoid partitioning on high-cardinality columns (e.g., user ID) which creates millions of small files."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Shuffle Partitions — Tune spark.sql.shuffle.partitions based on data volume: scala // Default is 200; adjust based on data size // Rule of thumb: target 128 MB per partition spark.conf.set(\"spark.sql.shuffle.partitions\", \"400\")"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Repartition vs Coalesce — scala // Repartition — full shuffle, use to increase or evenly distribute partitions df.repartition(100, $\"key\") // Coalesce — no shuffle, use only to reduce partition count df.coalesce(10) Never use coalesce(1) on large datasets — it forces all data through a single task."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Caching and Persistence — Cache only when a DataFrame is reused multiple times: scala import org.apache.spark.storage.StorageLevel val cached = expensiveDF.persist(StorageLevel.MEMORYANDDISK) cached.count() // materialize the cache // Use cached DF multiple times val summary = cached.groupBy(\"region\").count() val filtered = cached.filter($\"amount\" 1000) // Always unpersist when done cached.unpersi"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "UDFs — Use Sparingly — Prefer built-in Spark SQL functions over UDFs. UDFs disable Catalyst optimizations and require serialization: scala import org.apache.spark.sql.functions. // Good — use built-in functions df.withColumn(\"uppername\", upper($\"name\")) .withColumn(\"namelength\", length($\"name\")) // Avoid — UDF for something built-in functions handle val upperUdf = udf((s: String) = s.toUpperCase) "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Window Functions — Use window functions for ranking, running totals, and lag/lead calculations: scala import org.apache.spark.sql.expressions.Window val windowSpec = Window .partitionBy(\"department\") .orderBy($\"salary\".desc) val ranked = df .withColumn(\"rank\", rank().over(windowSpec)) .withColumn(\"denserank\", denserank().over(windowSpec)) .withColumn(\"rownumber\", rownumber().over(windowSpec)) .wit"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Corrupt Record Handling — scala val df = spark.read .option(\"mode\", \"PERMISSIVE\") // default: keeps corrupt rows .option(\"columnNameOfCorruptRecord\", \"corruptrecord\") .schema(schema) .json(\"data/events\") val clean = df.filter($\"corruptrecord\".isNull).drop(\"corruptrecord\") val bad = df.filter($\"corruptrecord\".isNotNull) bad.write.json(\"data/quarantine\")"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Accumulator-Based Error Counting — scala val parseErrors = spark.sparkContext.longAccumulator(\"parseErrors\") val parsed = df.map { row = try { parseRow(row) } catch { case : Exception = parseErrors.add(1) null } }.filter( != null) println(s\"Parse errors: ${parseErrors.value}\") Caveat: Accumulators are only guaranteed accurate inside actions (count, collect, write). If tasks are retried due to fail"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Streaming (Structured Streaming) — scala val stream = spark.readStream .format(\"kafka\") .option(\"kafka.bootstrap.servers\", \"broker:9092\") .option(\"subscribe\", \"events\") .option(\"startingOffsets\", \"latest\") .load() val parsed = stream .selectExpr(\"CAST(value AS STRING) as json\") .select(fromjson($\"json\", schema).as(\"data\")) .select(\"data.\") val query = parsed.writeStream .format(\"delta\") .option(\"c"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Delta Lake Integration — scala import io.delta.tables.DeltaTable // Upsert / merge val target = DeltaTable.forPath(spark, \"data/customers\") target.as(\"t\") .merge(updatesDF.as(\"s\"), \"t.id = s.id\") .whenMatched.updateAll() .whenNotMatched.insertAll() .execute() // Time travel val yesterday = spark.read .format(\"delta\") .option(\"timestampAsOf\", \"2025-01-15\") .load(\"data/customers\") // Optimize and va"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Performance Tuning Checklist — 1. Minimize shuffles — use broadcast joins, pre-partition data, avoid unnecessary groupBy. 2. Avoid collect() on large DataFrames — it pulls all data to the driver. 3. Prefer explain(true) to inspect physical plans before running expensive jobs. 4. Enable Adaptive Query Execution (AQE): scala spark.conf.set(\"spark.sql.adaptive.enabled\", \"true\") spark.conf.set(\"spark."
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Testing — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Unit Testing Transformations — Test pure transformation functions without a SparkSession when possible: scala import org.scalatest.funsuite.AnyFunSuite class TransformationsTest extends AnyFunSuite { test(\"parseStatus maps known values correctly\") { assert(parseStatus(\"active\") == \"ACTIVE\") assert(parseStatus(\"DISABLED\") == \"INACTIVE\") assert(parseStatus(null) == \"UNKNOWN\") } }"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Integration Testing with SparkSession — Use a shared SparkSession for DataFrame-level tests: scala import org.apache.spark.sql.SparkSession import org.scalatest.BeforeAndAfterAll import org.scalatest.funsuite.AnyFunSuite trait SparkTestBase extends AnyFunSuite with BeforeAndAfterAll { lazy val spark: SparkSession = SparkSession.builder() .master(\"local[2]\") .appName(\"test\") .config(\"spark.sql.shuf"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Application Packaging — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Fat JAR with sbt-assembly — scala // project/plugins.sbt addSbtPlugin(\"com.eed3si9n\" % \"sbt-assembly\" % \"2.1.5\") // build.sbt assembly / assemblyMergeStrategy := { case PathList(\"META-INF\", ) = MergeStrategy.discard case = MergeStrategy.first }"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Spark Submit — bash spark-submit \\ --class com.example.MainApp \\ --master yarn \\ --deploy-mode cluster \\ --num-executors 10 \\ --executor-memory 8g \\ --executor-cores 4 \\ --conf spark.sql.adaptive.enabled=true \\ --conf spark.serializer=org.apache.spark.serializer.KryoSerializer \\ target/scala-2.13/my-app-assembly-1.0.jar \\ --input s3://bucket/input \\ --output s3://bucket/output"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Common Anti-Patterns — | Anti-Pattern | Why It's Bad | Fix | |---|---|---| | collect() on large data | OOM on driver | Use take(n), show(), or write to storage | | count() inside loops | Triggers full DAG evaluation each time | Cache and count once | | UDF for built-in operations | Disables Catalyst optimizer | Use org.apache.spark.sql.functions. | | var for DataFrames | Mutable references cause c"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Dynamic Allocation — Enable dynamic allocation to let Spark scale executors up and down based on workload demand. This is essential for shared clusters where fixed executor counts waste resources during idle stages: scala spark.conf.set(\"spark.dynamicAllocation.enabled\", \"true\") spark.conf.set(\"spark.dynamicAllocation.minExecutors\", \"2\") spark.conf.set(\"spark.dynamicAllocation.maxExecutors\", \"50\")"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/scala-spark.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Best practices for building Apache Spark applications in Scala, covering DataFrames, Datasets, SparkSQL, performance tuning, testing, and production deployment "
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-scala2",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Scala 2.12/2.13 programming language coding conventions and best practices following Databricks style guide for functional programming, type safety, and production code quality.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "scala",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "2.12",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "2.13",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "programming",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "language",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "coding",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "conventions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "following",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.scala",
+     "glob": "**/*.scala"
+    },
+    {
+     "kind": "path",
+     "value": "**/build.sbt",
+     "glob": "**/build.sbt"
+    },
+    {
+     "kind": "path",
+     "value": "**/build.sc",
+     "glob": "**/build.sc"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Scala 2.12/2.13 programming language coding conventions and best practices following Databricks style guide for functional programming, type safety, and product"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Scala Best Practices Based on the [Databricks Scala Style Guide](https://github.com/databricks/scala-style-guide)"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Principles — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Write Simple Code — Code is written once but read and modified multiple times. Optimize for long-term readability and maintainability by writing simple code."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Immutability by Default — - Always prefer val over var - Use immutable collections from scala.collection.immutable - Case class constructor parameters should NOT be mutable - Use copy constructor to create modified instances scala // Good - Immutable case class case class Person(name: String, age: Int) // Bad - Mutable case class case class Person(name: String, var age: Int) // To change values, u"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Pure Functions — - Functions should be deterministic and side-effect free - Separate pure logic from effects - Use explicit types for methods with effects scala // Good - Pure function def calculateTotal(items: List[Item]): BigDecimal = items.map(.price).sum // Bad - Impure function with side effects def calculateTotal(items: List[Item]): BigDecimal = { println(s\"Calculating total for ${items.size"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Naming Conventions — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Classes and Objects — scala // Classes, traits, objects - PascalCase class ClusterManager trait Expression object Configuration // Packages - all lowercase ASCII package com.databricks.resourcemanager // Methods/functions - camelCase def getUserById(id: Long): Option[User] def processData(input: String): Result // Constants - uppercase in companion object object Configuration { val DEFAULTPORT = 1"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Variables and Parameters — scala // Variables - camelCase, self-evident names val serverPort = 1000 val clientPort = 2000 val maxRetryAttempts = 3 // One-character names OK in small, localized scope for (i <- 0 until 10) { // ... } // Do NOT use \"l\" (Larry) - looks like \"1\", \"|\", \"I\""
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Enumerations — scala // Enumeration object - PascalCase // Values - UPPERCASE with underscores private object ParseState extends Enumeration { type ParseState = Value val PREFIX, TRIMBEFORESIGN, SIGN, VALUE, UNITBEGIN, UNITEND = Value }"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Syntactic Style — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Line Length and Spacing — scala // Limit lines to 100 characters // One space before and after operators def add(int1: Int, int2: Int): Int = int1 + int2 // One space after commas val list = List(\"a\", \"b\", \"c\") // One space after colons def getConf(key: String, defaultValue: String): String = { // code } // Use 2-space indentation if (true) { println(\"Wow!\") } // 4-space indentation for long param"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Rule of 30 — - A method should contain less than 30 lines of code - A class should contain less than 30 methods"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Curly Braces — scala // Always use curly braces for multi-line blocks if (true) { println(\"Wow!\") } // Exception: one-line ternary (side-effect free) val result = if (condition) value1 else value2 // Always use braces for try-catch try { foo() } catch { case e: Exception = handle(e) }"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Long Literals — scala // Use uppercase L for long literals val longValue = 5432L // Do this val badValue = 5432l // Don't do this - hard to see"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Parentheses — scala // Methods with side-effects - use parentheses class Job { def killJob(): Unit = { ... } // Correct - changes state def getStatus: JobStatus = { ... } // Correct - no side-effect } // Callsite should match declaration new Job().killJob() // Correct new Job().getStatus // Correct"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Imports — scala // Avoid wildcard imports unless importing 6+ entities import scala.collection.mutable.{Map, HashMap, ArrayBuffer} // OK to use wildcard for implicits or 6+ items import scala.collection.JavaConverters. import java.util.{Map, HashMap, List, ArrayList, Set, HashSet} // Always use absolute paths import scala.util.Random // Good // import util.Random // Don't use relative // Import or"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Pattern Matching — scala // Put match on same line if method is entirely pattern match def test(msg: Message): Unit = msg match { case TextMessage(text) = handleText(text) case ImageMessage(url) = handleImage(url) } // Single case closures - same line list.zipWithIndex.map { case (elem, i) = // process } // Multiple cases - indent and wrap list.map { case a: Foo = processFoo(a) case b: Bar = proce"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Anonymous Functions — scala // Avoid excessive parentheses // Correct list.map { item = transform(item) } // Correct list.map(item = transform(item)) // Wrong - unnecessary braces list.map(item = { transform(item) }) // Wrong - excessive nesting list.map({ item = ... })"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Infix Methods — scala // Avoid infix for non-symbolic methods list.map(func) // Correct list map func // Wrong // OK for operators arrayBuffer += elem"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Language Features — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Avoid apply() on Classes — scala // Avoid apply on classes - hard to trace class TreeNode { def apply(name: String): TreeNode = { ... } // Don't do this } // OK on companion objects as factory object TreeNode { def apply(name: String): TreeNode = new TreeNode(name) // OK }"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "override Modifier — scala // Always use override - even for abstract methods trait Parent { def hello(data: Map[String, String]): Unit } class Child extends Parent { // Without override, this might not actually override! override def hello(data: Map[String, String]): Unit = { println(data) } }"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Avoid Destructuring in Constructors — scala // Don't use destructuring binds in constructors class MyClass { // Bad - creates non-transient Tuple2 @transient private val (a, b) = someFuncThatReturnsTuple2() // Good @transient private val tuple = someFuncThatReturnsTuple2() @transient private val a = tuple.1 @transient private val b = tuple.2 }"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Avoid Call-by-Name — scala // Avoid call-by-name parameters // Bad - caller can't tell if executed once or many times def print(value: = Int): Unit = { println(value) println(value + 1) } // Good - explicit function type def print(value: () = Int): Unit = { println(value()) println(value() + 1) }"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Avoid Multiple Parameter Lists — scala // Avoid multiple parameter lists (except for implicits) // Bad case class Person(name: String, age: Int)(secret: String) // Good case class Person(name: String, age: Int, secret: String) // Exception: separate list for implicits (but avoid implicits!) def foo(x: Int)(implicit ec: ExecutionContext): Future[Int]"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Symbolic Methods — scala // Only use for arithmetic operators class Vector { def +(other: Vector): Vector = { ... } // OK def -(other: Vector): Vector = { ... } // OK } // Don't use for other methods // Bad channel ! msg stream1 = stream2 // Good channel.send(msg) stream1.join(stream2)"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Type Inference — scala // Always type public methods def getUserById(id: Long): Option[User] = { ... } // Always type implicit methods implicit def stringToInt(s: String): Int = s.toInt // Type variables when not obvious (3 second rule) val user: User = complexComputation() // OK to omit when obvious val count = 5 val name = \"Alice\""
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Return Statements — scala // Avoid return in closures - uses exceptions under the hood def receive(rpc: WebSocketRPC): Option[Response] = { tableFut.onComplete { table = if (table.isFailure) { return None // Don't do this - wrong thread! } } } // Use return as guard to simplify control flow def doSomething(obj: Any): Any = { if (obj eq null) { return null } // do something } // Use return to break"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Recursion and Tail Recursion — scala // Avoid recursion unless naturally recursive (trees, graphs) // Use @tailrec for tail-recursive methods @scala.annotation.tailrec def max0(data: Array[Int], pos: Int, max: Int): Int = { if (pos == data.length) { max } else { max0(data, pos + 1, if (data(pos) max) data(pos) else max) } } // Prefer explicit loops for clarity def max(data: Array[Int]): Int = { va"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Implicits — scala // Avoid implicits unless: // 1. Building a DSL // 2. Implicit type parameters (ClassTag, TypeTag) // 3. Private type conversions within your class // If you must use them, don't overload object ImplicitHolder { // Bad - can't selectively import def toRdd(seq: Seq[Int]): RDD[Int] = { ... } def toRdd(seq: Seq[Long]): RDD[Long] = { ... } } // Good - distinct names object ImplicitHo"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Type Safety — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Algebraic Data Types — scala // Sum types - sealed traits with case classes sealed trait PaymentMethod case class CreditCard(number: String, cvv: String) extends PaymentMethod case class PayPal(email: String) extends PaymentMethod case class BankTransfer(account: String, routing: String) extends PaymentMethod def processPayment(payment: PaymentMethod): Either[Error, Receipt] = payment match { case"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Option over null — scala // Use Option instead of null def findUserById(id: Long): Option[User] = { database.query(id) } // Use Option() to guard against nulls def myMethod1(input: String): Option[String] = Option(transform(input)) // Don't use Some() - it won't protect against null def myMethod2(input: String): Option[String] = Some(transform(input)) // Bad // Pattern matching on Option def proce"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Error Handling with Either — scala sealed trait ValidationError case class InvalidEmail(email: String) extends ValidationError case class InvalidAge(age: Int) extends ValidationError case class MissingField(field: String) extends ValidationError def validateUser(data: Map[String, String]): Either[ValidationError, User] = { for { name <- data.get(\"name\").toRight(MissingField(\"name\")) email <- data."
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Try vs Exceptions — scala // Don't return Try from APIs // Bad def getUser(id: Long): Try[User] // Good - explicit throws @throws(classOf[DatabaseConnectionException]) def getUser(id: Long): Option[User] // Use NonFatal for catching exceptions import scala.util.control.NonFatal try { dangerousOperation() } catch { case NonFatal(e) = logger.error(\"Operation failed\", e) case e: InterruptedException "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Collections — "
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Prefer Immutable Collections — scala import scala.collection.immutable. // Good val numbers = List(1, 2, 3, 4, 5) val doubled = numbers.map( 2) val evens = numbers.filter( % 2 == 0) val userMap = Map( 1L - \"Alice\", 2L - \"Bob\" ) val updated = userMap + (3L - \"Charlie\") // Use Stream (Scala 2.12) or LazyList (Scala 2.13) for lazy sequences val fibonacci: LazyList[BigInt] = BigInt(0) :: BigInt(1) :: "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Monadic Chaining — scala // Avoid chaining more than 3 operations // Break after flatMap // Don't chain with if-else blocks // Bad - too complex database.get(name).flatMap { elem = elem.data.get(\"address\").flatMap(Option.apply) } // Good - more readable def getAddress(name: String): Option[String] = { if (!database.contains(name)) { return None } database(name).data.get(\"address\") match { case Som"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Performance — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Use while Loops — scala // For performance-critical code, use while instead of for/map val arr = Array.fill(1000)(Random.nextInt()) // Slow val newArr = arr.zipWithIndex.map { case (elem, i) = if (i % 2 == 0) 0 else elem } // Fast val newArr = new Array[Int](arr.length) var i = 0 while (i < arr.length) { newArr(i) = if (i % 2 == 0) 0 else arr(i) i += 1 }"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/scala2.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Scala 2.12/2.13 programming language coding conventions and best practices following Databricks style guide for functional programming, type safety, and product"
+   },
+   "flags": [],
+   "bounded": true
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
+ },
+ "tier": "imported"
+}

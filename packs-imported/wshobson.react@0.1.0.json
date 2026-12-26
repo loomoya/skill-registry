@@ -1,0 +1,690 @@
+{
+ "id": "wshobson.react",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · react",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket react: 5 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "react",
+   "next.js",
+   "nextjs"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.react-modernization",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Upgrade React applications to latest versions, migrate from class components to hooks, and adopt concurrent features. Use when modernizing React codebases, migrating to React Hooks, or upgrading to latest React versions.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "react",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "modernization",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "upgrade",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "latest",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "versions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "migrate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "class",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Upgrade React applications to latest versions, migrate from class components to hooks, and adopt concurrent features. Use when modernizing React codebases, migr"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "React Modernization Master React version upgrades, class to hooks migration, concurrent features adoption, and codemods for automated transformation."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Upgrading React applications to latest versions - Migrating class components to functional components with hooks - Adopting concurrent React features (Suspense, transitions) - Applying codemods for automated refactoring - Modernizing state management patterns - Updating to TypeScript - Improving performance with React 18+ features"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Version Upgrade Path — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "React 16 → 17 → 18 — Breaking Changes by Version: React 17: - Event delegation changes - No event pooling - Effect cleanup timing - JSX transform (no React import needed) React 18: - Automatic batching - Concurrent rendering - Strict Mode changes (double invocation) - New root API - Suspense on server"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Class to Hooks Migration — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "State Management — javascript // Before: Class component class Counter extends React.Component { constructor(props) { super(props); this.state = { count: 0, name: \"\", }; } increment = () = { this.setState({ count: this.state.count + 1 }); }; render() { return ( <div <pCount: {this.state.count}</p <button onClick={this.increment}Increment</button </div ); } } // After: Functional component with hoo"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Lifecycle Methods to Hooks — javascript // Before: Lifecycle methods class DataFetcher extends React.Component { state = { data: null, loading: true }; componentDidMount() { this.fetchData(); } componentDidUpdate(prevProps) { if (prevProps.id !== this.props.id) { this.fetchData(); } } componentWillUnmount() { this.cancelRequest(); } fetchData = async () = { const data = await fetch(/api/${this.pro"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Context and HOCs to Hooks — javascript // Before: Context consumer and HOC const ThemeContext = React.createContext(); class ThemedButton extends React.Component { static contextType = ThemeContext; render() { return ( <button style={{ background: this.context.theme }} {this.props.children} </button ); } } // After: useContext hook function ThemedButton({ children }) { const { theme } = useContext"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "React 18 Concurrent Features — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "New Root API — javascript // Before: React 17 import ReactDOM from \"react-dom\"; ReactDOM.render(<App /, document.getElementById(\"root\")); // After: React 18 import { createRoot } from \"react-dom/client\"; const root = createRoot(document.getElementById(\"root\")); root.render(<App /);"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Automatic Batching — javascript // React 18: All updates are batched function handleClick() { setCount((c) = c + 1); setFlag((f) = !f); // Only one re-render (batched) } // Even in async: setTimeout(() = { setCount((c) = c + 1); setFlag((f) = !f); // Still batched in React 18! }, 1000); // Opt out if needed import { flushSync } from \"react-dom\"; flushSync(() = { setCount((c) = c + 1); }); // Re-re"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Transitions — javascript import { useState, useTransition } from \"react\"; function SearchResults() { const [query, setQuery] = useState(\"\"); const [results, setResults] = useState([]); const [isPending, startTransition] = useTransition(); const handleChange = (e) = { // Urgent: Update input immediately setQuery(e.target.value); // Non-urgent: Update results (can be interrupted) startTransition(() "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Suspense for Data Fetching — javascript import { Suspense } from \"react\"; // Resource-based data fetching (with React 18) const resource = fetchProfileData(); function ProfilePage() { return ( <Suspense fallback={<Loading /} <ProfileDetails / <Suspense fallback={<Loading /} <ProfileTimeline / </Suspense </Suspense ); } function ProfileDetails() { // This will suspend if data not ready const user ="
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Additional patterns and templates — More detailed templates and worked examples live in references/details.md. Read that file for the full pattern library."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/framework-migration/skills/react-modernization/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Upgrade React applications to latest versions, migrate from class components to hooks, and adopt concurrent features. Use when modernizing React codebases, migr"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.nextjs-app-router-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master Next.js 14+ App Router with Server Components, streaming, parallel routes, and advanced data fetching. Use when building Next.js applications, implementing SSR/SSG, or optimizing React Server Components.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "nextjs",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "app",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "router",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "next.js",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "14+",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master Next.js 14+ App Router with Server Components, streaming, parallel routes, and advanced data fetching. Use when building Next.js applications, implementi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Next.js App Router Patterns Comprehensive patterns for Next.js 14+ App Router architecture, Server Components, and modern full-stack React development."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building new Next.js applications with App Router - Migrating from Pages Router to App Router - Implementing Server Components and streaming - Setting up parallel and intercepting routes - Optimizing data fetching and caching - Building full-stack features with Server Actions"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Rendering Modes — | Mode | Where | When to Use | | --------------------- | ------------ | ----------------------------------------- | | Server Components | Server only | Data fetching, heavy computation, secrets | | Client Components | Browser | Interactivity, hooks, browser APIs | | Static | Build time | Content that rarely changes | | Dynamic | Request time | Personalized or real-time data | "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. File Conventions — app/ ├── layout.tsx Shared UI wrapper ├── page.tsx Route UI ├── loading.tsx Loading UI (Suspense) ├── error.tsx Error boundary ├── not-found.tsx 404 UI ├── route.ts API endpoint ├── template.tsx Re-mounted layout ├── default.tsx Parallel route fallback └── opengraph-image.tsx OG image generation"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Quick Start — typescript // app/layout.tsx import { Inter } from 'next/font/google' import { Providers } from './providers' const inter = Inter({ subsets: ['latin'] }) export const metadata = { title: { default: 'My App', template: '%s | My App' }, description: 'Built with Next.js App Router', } export default function RootLayout({ children, }: { children: React.ReactNode }) { return ( <html lang="
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Do's — - Start with Server Components - Add 'use client' only when needed - Colocate data fetching - Fetch data where it's used - Use Suspense boundaries - Enable streaming for slow data - Leverage parallel routes - Independent loading states - Use Server Actions - For mutations with progressive enhancement"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Don'ts — - Don't pass serializable data - Server → Client boundary limitations - Don't use hooks in Server Components - No useState, useEffect - Don't fetch in Client Components - Use Server Components or React Query - Don't over-nest layouts - Each layout adds to the component tree - Don't ignore loading states - Always provide loading.tsx or Suspense"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/frontend-mobile-development/skills/nextjs-app-router-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master Next.js 14+ App Router with Server Components, streaming, parallel routes, and advanced data fetching. Use when building Next.js applications, implementi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.react-native-architecture",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build production React Native apps with Expo, navigation, native modules, offline sync, and cross-platform patterns. Use when developing mobile apps, implementing native integrations, or architecting React Native projects.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "react",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "native",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "architecture",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "apps",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "expo",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "navigation",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build production React Native apps with Expo, navigation, native modules, offline sync, and cross-platform patterns. Use when developing mobile apps, implementi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "React Native Architecture Production-ready patterns for React Native development with Expo, including navigation, state management, native modules, and offline-first architecture."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Starting a new React Native or Expo project - Implementing complex navigation patterns - Integrating native modules and platform APIs - Building offline-first mobile applications - Optimizing React Native performance - Setting up CI/CD for mobile releases"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Project Structure — src/ ├── app/ Expo Router screens │ ├── (auth)/ Auth group │ ├── (tabs)/ Tab navigation │ └── layout.tsx Root layout ├── components/ │ ├── ui/ Reusable UI components │ └── features/ Feature-specific components ├── hooks/ Custom hooks ├── services/ API and native services ├── stores/ State management ├── utils/ Utilities └── types/ TypeScript types"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Expo vs Bare React Native — | Feature | Expo | Bare RN | | ------------------ | -------------- | -------------- | | Setup complexity | Low | High | | Native modules | EAS Build | Manual linking | | OTA updates | Built-in | Manual setup | | Build service | EAS | Custom CI | | Custom native code | Config plugins | Direct access |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Quick Start — bash Create new Expo project npx create-expo-app@latest my-app -t expo-template-blank-typescript Install essential dependencies npx expo install expo-router expo-status-bar react-native-safe-area-context npx expo install @react-native-async-storage/async-storage npx expo install expo-secure-store expo-haptics typescript // app/layout.tsx import { Stack } from 'expo-router' import { T"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Do's — - Use Expo - Faster development, OTA updates, managed native code - FlashList over FlatList - Better performance for long lists - Memoize components - Prevent unnecessary re-renders - Use Reanimated - 60fps animations on native thread - Test on real devices - Simulators miss real-world issues"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Don'ts — - Don't inline styles - Use StyleSheet.create for performance - Don't fetch in render - Use useEffect or React Query - Don't ignore platform differences - Test on both iOS and Android - Don't store secrets in code - Use environment variables - Don't skip error boundaries - Mobile crashes are unforgiving"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/frontend-mobile-development/skills/react-native-architecture/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build production React Native apps with Expo, navigation, native modules, offline sync, and cross-platform patterns. Use when developing mobile apps, implementi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.react-state-management",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master modern React state management with Redux Toolkit, Zustand, Jotai, and React Query. Use when setting up global state, managing server state, or choosing between state management solutions.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "react",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "state",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "management",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "modern",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "redux",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "toolkit",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "zustand",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master modern React state management with Redux Toolkit, Zustand, Jotai, and React Query. Use when setting up global state, managing server state, or choosing b"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "React State Management Comprehensive guide to modern React state management patterns, from local component state to global stores and server state synchronization."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Setting up global state management in a React app - Choosing between Redux Toolkit, Zustand, or Jotai - Managing server state with React Query or SWR - Implementing optimistic updates - Debugging state-related issues - Migrating from legacy Redux to modern patterns"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. State Categories — | Type | Description | Solutions | | ---------------- | ---------------------------- | ----------------------------- | | Local State | Component-specific, UI state | useState, useReducer | | Global State | Shared across components | Redux Toolkit, Zustand, Jotai | | Server State | Remote data, caching | React Query, SWR, RTK Query | | URL State | Route parameters, search | Re"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Selection Criteria — Small app, simple state → Zustand or Jotai Large app, complex state → Redux Toolkit Heavy server interaction → React Query + light client state Atomic/granular updates → Jotai"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Zustand (Simplest) — typescript // store/useStore.ts import { create } from 'zustand' import { devtools, persist } from 'zustand/middleware' interface AppState { user: User | null theme: 'light' | 'dark' setUser: (user: User | null) = void toggleTheme: () = void } export const useStore = create<AppState()( devtools( persist( (set) = ({ user: null, theme: 'light', setUser: (user) = set({ user }), t"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Do's — - Colocate state - Keep state as close to where it's used as possible - Use selectors - Prevent unnecessary re-renders with selective subscriptions - Normalize data - Flatten nested structures for easier updates - Type everything - Full TypeScript coverage prevents runtime errors - Separate concerns - Server state (React Query) vs client state (Zustand)"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Don'ts — - Don't over-globalize - Not everything needs to be in global state - Don't duplicate server state - Let React Query manage it - Don't mutate directly - Always use immutable updates - Don't store derived data - Compute it instead - Don't mix paradigms - Pick one primary solution per category"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Migration Guides — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "From Legacy Redux to RTK — typescript // Before (legacy Redux) const ADDTODO = \"ADDTODO\"; const addTodo = (text) = ({ type: ADDTODO, payload: text }); function todosReducer(state = [], action) { switch (action.type) { case ADDTODO: return [...state, { text: action.payload, completed: false }]; default: return state; } } // After (Redux Toolkit) const todosSlice = createSlice({ name: \"todos\", initi"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/frontend-mobile-development/skills/react-state-management/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master modern React state management with Redux Toolkit, Zustand, Jotai, and React Query. Use when setting up global state, managing server state, or choosing b"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.react-native-design",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master React Native styling, navigation, and Reanimated animations for cross-platform mobile development. Use when building React Native apps, implementing navigation patterns, or creating performant animations.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "react",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "native",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "styling",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "navigation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reanimated",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "animations",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master React Native styling, navigation, and Reanimated animations for cross-platform mobile development. Use when building React Native apps, implementing navi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "React Native Design Master React Native styling patterns, React Navigation, and Reanimated 3 to build performant, cross-platform mobile applications with native-quality user experiences."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building cross-platform mobile apps with React Native - Implementing navigation with React Navigation 6+ - Creating performant animations with Reanimated 3 - Styling components with StyleSheet and styled-components - Building responsive layouts for different screen sizes - Implementing platform-specific designs (iOS/Android) - Creating gesture-driven interactions with Ge"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed section: Core Concepts — Originally a 6471-byte section in this SKILL.md. Moved to references/details.md to fit Codex's 8 KB skill body cap."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Quick Start Component — typescript import React from 'react'; import { View, Text, StyleSheet, Pressable, Image, } from 'react-native'; import Animated, { useSharedValue, useAnimatedStyle, withSpring, } from 'react-native-reanimated'; interface ItemCardProps { title: string; subtitle: string; imageUrl: string; onPress: () = void; } const AnimatedPressable = Animated.createAnimatedComponent(Pressab"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use TypeScript: Define navigation and prop types for type safety 2. Memoize Components: Use React.memo and useCallback to prevent unnecessary rerenders 3. Run Animations on UI Thread: Use Reanimated worklets for 60fps animations 4. Avoid Inline Styles: Use StyleSheet.create for performance 5. Handle Safe Areas: Use SafeAreaView or useSafeAreaInsets 6. Test on Real Devices: Simu"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Common Issues — - Gesture Conflicts: Wrap gestures with GestureDetector and use simultaneousHandlers - Navigation Type Errors: Define ParamList types for all navigators - Animation Jank: Move animations to UI thread with runOnUI worklets - Memory Leaks: Cancel animations and cleanup in useEffect - Font Loading: Use expo-font or react-native-asset for custom fonts - Safe Area Issues: Test on notche"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/react-native-design/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master React Native styling, navigation, and Reanimated animations for cross-platform mobile development. Use when building React Native apps, implementing navi"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
+ },
+ "tier": "imported"
+}

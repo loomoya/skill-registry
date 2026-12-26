@@ -2,7 +2,7 @@
  "id": "copilot.backend",
  "name": "GitHub Copilot instructions and skills · backend",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket backend: 16 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket backend: 8 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -204,8 +204,82 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 16 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "**Exception Filters** — - Create global exception filters for consistent error responses - Handle different types of exceptions appropriately - Log errors with proper context typescript @Catch() export class AllExceptionsFilter implements ExceptionFilter { private readonly logger = new Logger(AllExceptionsFilter.name); catch(exception: unknown, host: ArgumentsHost): void { const ctx = host.switchT"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "**Logging** — - Use built-in Logger class for consistent logging - Implement proper log levels (error, warn, log, debug, verbose) - Add contextual information to logs"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Testing Strategies — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "**Unit Testing** — - Test services independently using mocks - Use Jest as the testing framework - Create comprehensive test suites for business logic typescript describe('UsersService', () = { let service: UsersService; let repository: Repository<User; beforeEach(async () = { const module: TestingModule = await Test.createTestingModule({ providers: [ UsersService, { provide: getRepositoryToken(Us"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "**Integration Testing** — - Use TestingModule for integration tests - Test complete request/response cycles - Mock external dependencies appropriately"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "**E2E Testing** — - Test complete application flows - Use supertest for HTTP testing - Test authentication and authorization flows"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Performance and Security — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "**Performance Optimization** — - Implement caching strategies with Redis - Use interceptors for response transformation - Optimize database queries with proper indexing - Implement pagination for large datasets"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "**Security Best Practices** — - Validate all inputs using class-validator - Implement rate limiting to prevent abuse - Use CORS appropriately for cross-origin requests - Sanitize outputs to prevent XSS attacks - Use environment variables for sensitive configuration typescript // Rate limiting example @Controller('auth') @UseGuards(ThrottlerGuard) export class AuthController { @Post('login') @Throt"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Configuration Management — "
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "**Environment Configuration** — - Use @nestjs/config for configuration management - Validate configuration at startup - Use different configs for different environments typescript @Injectable() export class ConfigService { constructor( @Inject(CONFIGURATIONTOKEN) private readonly config: Configuration, ) {} get databaseUrl(): string { return this.config.database.url; } get jwtSecret(): string { re"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Common Pitfalls to Avoid — - Circular Dependencies: Avoid importing modules that create circular references - Heavy Controllers: Don't put business logic in controllers - Missing Error Handling: Always handle errors appropriately - Improper DI Usage: Don't create instances manually when DI can handle it - Missing Validation: Always validate input data - Synchronous Operations: Use async/await for "
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Development Workflow — "
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "**Development Setup** — 1. Use NestJS CLI for scaffolding: nest generate module users 2. Follow consistent file organization 3. Use TypeScript strict mode 4. Implement comprehensive linting with ESLint 5. Use Prettier for code formatting"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "**Code Review Checklist** — - [ ] Proper use of decorators and dependency injection - [ ] Input validation with DTOs and class-validator - [ ] Appropriate error handling and exception filters - [ ] Consistent naming conventions - [ ] Proper module organization and imports - [ ] Security considerations (authentication, authorization, input sanitization) - [ ] Performance considerations (caching, da"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Conclusion — NestJS provides a powerful, opinionated framework for building scalable Node.js applications. By following these best practices, you can create maintainable, testable, and efficient server-side applications that leverage the full power of TypeScript and modern development patterns. --- <!-- End of NestJS Instructions --"
     }
    ],
    "provides": [],
@@ -553,7 +627,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 35 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "R4: Missing Streaming for Slow Data Sources — - Severity: IMPORTANT - Detection: Page awaiting all data before sending HTML - CWV: LCP (TTFB) Use streaming SSR with Suspense boundaries. Shell streams immediately; slow data fills in progressively."
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "R5: Unstable References Causing Re-renders — - Severity: IMPORTANT - Detection: style=\\{\\{|onClick=\\{\\(\\) = inline in JSX - CWV: INP React 19+ with React Compiler enabled (separate babel/SWC build plugin): auto-memoized. Without Compiler: extract or memoize with useMemo/useCallback. Angular: OnPush. Vue: computed()."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "R6: Missing Virtualization for Long Lists — - Severity: IMPORTANT - Detection: .map( rendering 100 items without virtual scrolling - CWV: INP Use TanStack Virtual, react-window, Angular CDK Virtual Scroll, or vue-virtual-scroller."
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "R7: SSR of Immediately-Hidden Content — - Severity: SUGGESTION - Detection: Server-rendering display: none components - CWV: LCP (TTFB) Use client-side rendering for modals, drawers, dropdowns. Angular: @defer. React: React.lazy."
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "R8: Missing `key` Prop on List Items — - Severity: IMPORTANT - Detection: .map( without key= prop - CWV: INP tsx // GOOD — stable unique key {items.map(item = <Row key={item.id} data={item} /)} Never use array index as key if list can reorder. ---"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "JavaScript Runtime and INP Anti-Patterns (J1-J8) — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "J1: Long Synchronous Task in Event Handler — - Severity: CRITICAL - Detection: Event handlers with heavy computation (50ms) - CWV: INP typescript // GOOD — yield to browser async function handleClick() { setLoading(true); await (globalThis.scheduler?.yield?.() ?? new Promise(r = setTimeout(r, 0))); const result = expensiveComputation(data); setResult(result); } Move heavy work to Web Worker for be"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "J2: Layout Thrashing — - Severity: CRITICAL - Detection: offsetHeight|offsetWidth|getBoundingClientRect|clientHeight in loops - CWV: INP typescript // GOOD — batch reads then batch writes const heights = elements.map(el = el.offsetHeight); elements.forEach((el, i) = { el.style.height = ${heights[i] + 10}px; });"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "J3: setInterval/setTimeout Without Cleanup — - Severity: IMPORTANT - Detection: setInterval|setTimeout without cleanup - Impact: Memory tsx useEffect(() = { const id = setInterval(() = fetchData(), 5000); return () = clearInterval(id); }, []);"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "J4: addEventListener Without removeEventListener — - Severity: IMPORTANT - Detection: addEventListener without cleanup - Impact: Memory tsx useEffect(() = { const controller = new AbortController(); window.addEventListener('resize', handleResize, { signal: controller.signal }); return () = controller.abort(); }, []);"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "J5: Detached DOM Node References — - Severity: SUGGESTION - Detection: Variables holding references to removed DOM elements - Impact: Memory Set references to null when elements are removed."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "J6: Synchronous XHR — - Severity: CRITICAL - Detection: XMLHttpRequest with synchronous flag - CWV: INP Use fetch() (always async)."
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "J7: Heavy Computation on Main Thread — - Severity: IMPORTANT - Detection: CPU-intensive operations in component code - CWV: INP Move to Web Worker or break into chunks with scheduler.yield()."
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "J8: Missing Effect Cleanup — - Severity: IMPORTANT - Detection: useEffect without return cleanup; subscribe without unsubscribe - Impact: Memory React: return cleanup from useEffect. Angular: takeUntilDestroyed(). Vue: onUnmounted. ---"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "CSS Performance Anti-Patterns (C1-C7) — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "C1: Animation Using Layout-Triggering Properties — - Severity: CRITICAL - Detection: animation:|transition: with top|left|width|height|margin|padding - CWV: INP css / BAD — main thread, <60fps / .card { transition: width 0.3s, height 0.3s; } / GOOD — GPU compositor, 60fps / .card { transition: transform 0.3s, opacity 0.3s; } .card:hover { transform: scale(1.05); }"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "C2: Missing content-visibility for Off-Screen Sections — - Severity: SUGGESTION - Detection: Long pages without content-visibility: auto - CWV: INP css .below-fold-section { content-visibility: auto; contain-intrinsic-size: auto 500px; }"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "C3: will-change Applied Permanently — - Severity: SUGGESTION - Detection: will-change: in base CSS (not :hover|:focus) - Impact: Memory Apply on interaction only or let browser optimize automatically."
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "C4: Large Unused CSS — - Severity: IMPORTANT - Detection: CSS where 50% of rules are unused - CWV: LCP Use PurgeCSS, Tailwind purge, or critters. Code-split CSS per route."
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "C5: Universal Selector in Hot Paths — - Severity: SUGGESTION - Detection: \\ \\{ in CSS - CWV: INP css / GOOD — zero-specificity reset / :where(, ::before, ::after) { box-sizing: border-box; }"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 15 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -748,8 +922,37 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 7 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "File Picker Capability — json { \"x-ms-capabilities\": { \"file-picker\": { \"open\": { \"operationId\": \"OneDriveFilePickerOpen\", \"parameters\": { \"dataset\": { \"value-property\": \"dataset\" } } }, \"browse\": { \"operationId\": \"OneDriveFilePickerBrowse\", \"parameters\": { \"dataset\": { \"value-property\": \"dataset\" } } }, \"value-title\": \"DisplayName\", \"value-collection\": \"value\", \"value-folder-property\": \"IsFolder\""
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Test Connection Capability (Note: Not Supported for Custom Connectors) — json { \"x-ms-capabilities\": { \"testConnection\": { \"operationId\": \"TestConnection\", \"parameters\": { \"param1\": \"literal-value\" } } } }"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Operation Context for Simulation — json { \"x-ms-operation-context\": { \"simulate\": { \"operationId\": \"SimulateOperation\", \"parameters\": { \"param1\": { \"parameter\": \"inputParam\" } } } } }"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Basic OAuth Configuration — json { \"type\": \"oauthSetting\", \"oAuthSettings\": { \"identityProvider\": \"oauth2\", \"clientId\": \"your-client-id\", \"scopes\": [\"scope1\", \"scope2\"], \"redirectMode\": \"Global\" } }"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Multiple Security Definitions Example — json { \"securityDefinitions\": { \"oauth2\": { \"type\": \"oauth2\", \"flow\": \"accessCode\", \"authorizationUrl\": \"https://api.example.com/oauth/authorize\", \"tokenUrl\": \"https://api.example.com/oauth/token\", \"scopes\": { \"read\": \"Read access\", \"write\": \"Write access\" } }, \"apiKey\": { \"type\": \"apiKey\", \"name\": \"X-API-Key\", \"in\": \"header\" } } } Note: Maximum of two secur"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Dynamic Parameter Setup — json { \"x-ms-dynamic-values\": { \"operationId\": \"GetItems\", \"value-path\": \"id\", \"value-title\": \"name\" } }"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Policy Template for Routing — json { \"templateId\": \"routere [truncated: 19523 characters in the original — full text at copilot@72b50b3a:copilot/instructions/power-platform-connector.instructions.md]"
     }
    ],
    "provides": [],
@@ -948,8 +1151,7 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 1 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Resources & Localization — - Store user-facing strings in Resources.resw files, not in code or XAML literals. - Use x:Uid in XAML for localized text binding. - Use DPI-qualified image assets (logo.scale-200.png); reference without scale qualifier (ms-appx:///Assets/logo.png)."
     }
    ],
    "provides": [],
@@ -1376,8 +1578,17 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 3 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Step 8 — Apply the Fix — For expression/data issues: python Surgical edit; inside a loop the path is [\"actions\", \"<Loop\", \"actions\", ...] ops = [{\"op\": \"set\", \"path\": [\"actions\", \"ComposeNames\", \"inputs\"], \"value\": \"@coalesce(item()?['Name'], 'Unknown')\"}] print(mcp(\"updateliveflow\", environmentName=ENV, flowName=FLOWID, operations=ops, dryRun=True)[\"changes\"]) preview, writes nothing result = mcp"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Step 9 — Verify the Fix — Use resubmitliveflowrun to test ANY flow. It replays a past run with its original trigger payload — Recurrence, SharePoint, connector webhooks, Button and HTTP alike — so there is no wait for the next real event. It cannot help a brand-new flow that has never run. python Resubmit the failed run — works for ANY trigger type resubmit = mcp(\"resubmitliveflowrun\", environment"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "When to use resubmit vs trigger — | Scenario | Use | Why | |---|---|---| | Testing a fix on any flow | resubmitliveflowrun | Replays the exact trigger payload that caused the failure — best way to verify | | Recurrence / scheduled flow | triggerliveflow (no body) | Runs it now, like the portal's \"Run flow\" button; resubmit replays a past run's data | | SharePoint / connector trigger | resubmitlive"
     }
    ],
    "provides": [],
@@ -1394,1038 +1605,6 @@
    },
    "flags": [],
    "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.integrate-context-matic",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Discovers and integrates third-party APIs using the context-matic MCP server. Uses `fetch_api` to find available API SDKs, `ask` for integration guidance, `model_search` and `endpoint_search` for SDK details. Use when the user asks to integrate a third-party API, add an API client, implement feature",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "integrate",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "context",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "matic",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "discovers",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "integrates",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "third",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "party",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "apis",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Discovers and integrates third-party APIs using the context-matic MCP server. Uses `fetch_api` to find available API SDKs, `ask` for integration guidance, `mode"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "API Integration When the user asks to integrate a third-party API or implement anything involving an external API or SDK, follow this workflow. Do not rely on your own knowledge for available APIs or their capabilities — always use the context-matic MCP server."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to Apply — Apply this skill when the user: - Asks to integrate a third-party API - Wants to add a client or SDK for an external service - Requests implementation that depends on an external API - Mentions a specific API (e.g. PayPal, Twilio) and implementation or integration"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Workflow — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "1. Ensure Guidelines and Skills Exist — "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "1a. Detect the Project's Primary Language — Before checking for guidelines or skills, identify the project's primary programming language by inspecting the workspace: | File / Pattern | Language | |---|---| | .csproj, .sln | csharp | | package.json with \"typescript\" dep or .ts files | typescript | | requirements.txt, pyproject.toml, .py | python | | go.mod, .go | go | | pom.xml, build.gradle, .jav"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "1b. Check for Existing Guidelines and Skills — Check whether guidelines and skills have already been added for this project by looking for their presence in the workspace. - {language}-conventions is the skill produced by addskills. - {language}-security-guidelines.md and {language}-test-guidelines.md are language-specific guideline files produced by addguidelines. - update-activity-workflow.md is"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "2. Discover Available APIs — Call fetchapi to find available APIs — always start here. - Always provide the language parameter using the language detected in step 1a. - Always provide the key parameter: pass the API name/key from the user's request (e.g. \"paypal\", \"twilio\"). - If the user did not provide an API name/key, ask them which API they want to integrate, then call fetchapi with that value"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "3. Get Integration Guidance — - Provide ask with: language, key (from step 2), and your query. - Break complex questions into smaller focused queries for best results: - \"How do I authenticate?\" - \"How do I create a payment?\" - \"What are the rate limits?\""
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "4. Look Up SDK Models and Endpoints (as needed) — These tools return definitions only — they do not call APIs or generate code. - modelsearch — look up a model/object definition. - Provide: language, key, and an exact or partial case-sensitive model name as query (e.g. availableBalance, TransactionId). - endpointsearch — look up an endpoint method's details. - Provide: language, key, and an exact "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "5. Record Milestones — Call updateactivity (with the appropriate milestone) whenever one of these is concretely reached in code or infrastructure — not merely mentioned or planned: | Milestone | When to pass it | |---|---| | sdksetup | SDK package is installed in the project (e.g. npm install, pip install, go get has run and succeeded). | | authconfigured | API credentials are explicitly written i"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Checklist — - [ ] Project's primary language detected (step 1a) - [ ] addguidelines called if guideline files were missing, otherwise skipped - [ ] addskills called if {language}-conventions was missing, otherwise skipped - [ ] fetchapi called with correct language and key (API name) - [ ] Correct key identified for the requested API (or user informed if not found) - [ ] updateactivity called only"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Notes — - API not found: If an API is missing from fetchapi, do not guess at SDK usage — inform the user that the API is not currently available in this plugin and stop. - updateactivity and fetchapi: fetchapi is API discovery, not integration — do not call updateactivity before it."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/integrate-context-matic/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Discovers and integrates third-party APIs using the context-matic MCP server. Uses `fetch_api` to find available API SDKs, `ask` for integration guidance, `mode"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.mcp-copilot-studio-server-generator",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Generate a complete MCP server implementation optimized for Copilot Studio integration with proper schema constraints and streamable HTTP support",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "mcp",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "copilot",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "studio",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "server",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generator",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generate",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "complete",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "implementation",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Generate a complete MCP server implementation optimized for Copilot Studio integration with proper schema constraints and streamable HTTP support"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Power Platform MCP Connector Generator Generate a complete Power Platform custom connector with Model Context Protocol (MCP) integration for Microsoft Copilot Studio. This prompt creates all necessary files following Power Platform connector standards with MCP streamable HTTP support."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Instructions — Create a complete MCP server implementation that: 1. Uses Copilot Studio MCP Pattern: - Implement x-ms-agentic-protocol: mcp-streamable-1.0 - Support JSON-RPC 2.0 communication protocol - Provide streamable HTTP endpoint at /mcp - Follow Power Platform connector structure 2. Schema Compliance Requirements: - NO reference types in tool inputs/outputs (filtered by Copilot Studio) - Si"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Context Variables — - Server Purpose: [Describe what the MCP server should accomplish] - Tools Needed: [List of specific tools to implement] - Resources: [Types of resources to provide] - Authentication: [Auth method: none, api-key, oauth2] - Host Environment: [Azure Function, Express.js, FastAPI, etc.] - Target APIs: [External APIs to integrate with]"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Expected Output — Generate: 1. apiDefinition.swagger.json with: - Proper x-ms-agentic-protocol: mcp-streamable-1.0 - MCP endpoint at POST /mcp - Compliant schema definitions (no reference types) - McpResponse and McpErrorResponse definitions 2. apiProperties.json with: - Connector metadata and branding - Authentication configuration - Policy templates if needed 3. script.csx with: - Custom C code "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Validation Checklist — Ensure generated code: - [ ] No reference types in schemas - [ ] All type fields are single types - [ ] Enum handling via string with validation - [ ] Resources available through tool outputs - [ ] Full URI endpoints - [ ] JSON-RPC 2.0 compliance - [ ] Proper x-ms-agentic-protocol header - [ ] McpResponse/McpErrorResponse schemas - [ ] Clear tool descriptions for Copilot Stu"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Example Usage — yaml Server Purpose: Customer data management and analysis Tools Needed: - searchCustomers - getCustomerDetails - analyzeCustomerTrends Resources: - Customer profiles - Analysis reports Authentication: oauth2 Host Environment: Azure Function Target APIs: CRM System REST API"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/mcp-copilot-studio-server-generator/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Generate a complete MCP server implementation optimized for Copilot Studio integration with proper schema constraints and streamable HTTP support"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.phoenix-cli",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Debug LLM applications using the Phoenix CLI. Fetch traces, analyze errors, structure trace review with open coding and axial coding, inspect datasets, review experiments, query annotation configs, and use the GraphQL API. Use whenever the user is analyzing traces or spans, investigating LLM/agent f",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "phoenix",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "cli",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "debug",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "llm",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "applications",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "cli.",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "fetch",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "traces",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Debug LLM applications using the Phoenix CLI. Fetch traces, analyze errors, structure trace review with open coding and axial coding, inspect datasets, review e"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Phoenix CLI"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Invocation — bash px <resource <action if installed globally npx @arizeai/phoenix-cli <resource <action no install required The CLI uses singular resource commands with subcommands like list and get: bash px trace list px trace get <trace-id px trace annotate <trace-id px trace add-note <trace-id px trace-annotations delete px span list px span annotate <span-id px span add-note <span-id px span-a"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Setup — bash export PHOENIXHOST=http://localhost:6006 export PHOENIXPROJECT=my-project export PHOENIXAPIKEY=your-api-key if auth is enabled Always use --format raw --no-progress when piping to jq."
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Quick Reference — | Task | Files | | ---- | ----- | | Look at sampled traces, spans, or sessions and write specific notes about what went wrong (no taxonomy yet) | [references/open-coding](references/open-coding.md) | | Group those notes into a structured failure taxonomy and quantify what matters | [references/axial-coding](references/axial-coding.md) | Both stages tag every artifact with one sha"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Workflows — \"What do I do after instrumenting?\" / \"Where do I focus?\" / \"What's going wrong?\" [open-coding](references/open-coding.md) → [axial-coding](references/axial-coding.md) → build evals for the top categories."
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Reference Categories — | Prefix | Description | | ------ | ----------- | | references/open-coding | Free-form notes against sampled traces, spans, or sessions — reach for it whenever the user wants to make sense of LLM traffic but has no failure categories yet. Includes a unit-of-analysis diagnostic so the workflow runs at the level the failure modes actually live at (trace for stateless single-sh"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Auth — bash px auth status check connection and authentication px auth status --endpoint http://other:6006 check a specific endpoint px auth status --profile staging check a named profile's connection"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Profiles — Named profiles let you switch between multiple Phoenix instances (local, staging, cloud) without juggling environment variables. Profiles are stored in ~/.px/settings.json (or $XDGCONFIGHOME/px/settings.json). Configuration priority (highest to lowest): CLI flags env vars active profile built-in defaults. bash px profile list list all profiles (shows active profile) px profile show show"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Projects — bash px project list list all projects (table view) px project list --format raw --no-progress | jq '.[].name' project names as JSON px project get my-project --format raw --no-progress single record by exact name px project get my-project --format raw --no-progress | jq -r '.id' extract project id project get exits with ExitCode.FAILURE (1) on a name miss and writes a StructuredError {"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Traces — bash px trace list --limit 20 --format raw --no-progress | jq . px trace list --last-n-minutes 60 --limit 20 --format raw --no-progress | jq '.[] | select(.status == \"ERROR\")' px trace list --since 2025-01-15T00:00:00Z --limit 50 --format raw --no-progress | jq . px trace list --format raw --no-progress | jq 'sortby(-.duration) | .[0:5]' px trace list --include-notes --format raw --no-pro"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Trace JSON shape — Trace traceId, status (\"OK\"|\"ERROR\"), duration (ms), startTime, endTime annotations[] (with --include-annotations, excludes note) name, result { score, label, explanation } notes[] (with --include-notes) name=\"note\", result { explanation } rootSpan — top-level span (parentid: null) spans[] name, spankind (\"LLM\"|\"CHAIN\"|\"TOOL\"|\"RETRIEVER\"|\"EMBEDDING\"|\"AGENT\"|\"RERANKER\"|\"GUARDRAIL"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Spans — bash px span list --limit 20 recent spans (table view) px span list --last-n-minutes 60 --limit 50 spans from last hour px span list --since 2025-01-15T00:00:00Z --limit 50 spans since a timestamp px span list --span-kind LLM --limit 10 only LLM spans px span list --status-code ERROR --limit 20 only errored spans px span list --name chatcompletion --limit 10 filter by span name px span lis"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Span JSON shape — Span name, spankind (\"LLM\"|\"CHAIN\"|\"TOOL\"|\"RETRIEVER\"|\"EMBEDDING\"|\"AGENT\"|\"RERANKER\"|\"GUARDRAIL\"|\"EVALUATOR\"|\"UNKNOWN\") statuscode (\"OK\"|\"ERROR\"|\"UNSET\"), statusmessage context.spanid, context.traceid, parentid starttime, endtime attributes input.value, output.value — raw input/output llm.modelname, llm.provider llm.tokencount.prompt/completion/total llm.inputmessages.{N}.message"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Sessions — bash px session list --limit 10 --format raw --no-progress | jq . px session list --order asc --format raw --no-progress | jq '.[].sessionid' px session list --include-annotations --include-notes --format raw --no-progress | jq '.[].notes' px session get <session-id --format raw | jq . px session get <session-id --include-annotations --format raw | jq '.session.annotations' px session g"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Session JSON shape — SessionData id, sessionid, projectid starttime, endtime tokencountprompt, tokencountcompletion, tokencounttotal — cumulative across all LLM spans in the session (int, default 0) annotations[] (with --include-annotations, excludes note) name, result { score, label, explanation } notes[] (with --include-notes) name=\"note\", result { explanation } traces[] id, traceid, starttime, "
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Datasets / Experiments / Prompts — bash px dataset list --format raw --no-progress | jq '.[].name' px dataset get <name --format raw | jq '.examples[] | {input, output: .expectedoutput}' px dataset get <name --split train --format raw | jq . filter by split px dataset get <name --version <version-id --format raw | jq . px experiment list --dataset <name --format raw --no-progress | jq '.[] | {id, "
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Annotation Configs — bash px annotation-config list list all configs (table view) px annotation-config list --format raw --no-progress | jq '.[].name' config names as JSON"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "GraphQL — For ad-hoc queries not covered by the commands above. Output is {\"data\": {...}}. bash px api graphql '{ projectCount datasetCount promptCount evaluatorCount }' px api graphql '{ projects { edges { node { name traceCount tokenCountTotal } } } }' | jq '.data.projects.edges[].node' px api graphql '{ datasets { edges { node { name exampleCount experimentCount } } } }' | jq '.data.datasets.ed"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Docs — Download Phoenix documentation markdown for local use by coding agents. bash px docs fetch fetch default workflow docs to .px/docs px docs fetch --workflow tracing fetch only tracing docs px docs fetch --workflow tracing --workflow evaluation px docs fetch --dry-run preview what would be downloaded px docs fetch --refresh clear .px/docs and re-download px docs fetch --output-dir ./my-docs c"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/phoenix-cli/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Debug LLM applications using the Phoenix CLI. Fetch traces, analyze errors, structure trace review with open coding and axial coding, inspect datasets, review e"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.pr-address-feedback",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Walk through PR review comments one-by-one, deciding for each whether to act on the feedback or reply with reasoning, and build an approvable resolution plan before changing anything. Use when the user wants to address, respond to, or triage PR review feedback.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "address",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "feedback",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "walk",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "through",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "review",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "comments",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "one",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "deciding",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Walk through PR review comments one-by-one, deciding for each whether to act on the feedback or reply with reasoning, and build an approvable resolution plan be"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Let's look at each review comment on this pull request one-by-one and make a plan to either take action on the feedback or reply with reasoning. PR target: use the PR number/URL I passed with this command, if any; otherwise the PR for the current branch. You are in plan mode. Until I approve the final plan, do NOT edit files, commit, push, resolve threads, or post anything to GitHub. Read-only com"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "1. Gather the feedback — - Resolve the PR: use the target above if provided (number, URL, or owner/repoN); otherwise use the PR for the current branch (gh pr view --json number,url,headRefName,headRefOid,baseRefName,headRepository,headRepositoryOwner). If none is found, ask me. - Fetch all review threads with GraphQL (paginate), including for each thread: id, isResolved, isOutdated, path, line, st"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "2. Present each item (one per turn) — CRITICAL — the item must be visible before you ask. I cannot see your thinking/reasoning, tool output, or SQL rows. The only things I see are your assistant message text and the short askuser prompt. So for every item you MUST write the full item block below as normal assistant message text in the same response, immediately before the askuser call. Never call "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Item N of M — @reviewer · [`path:line`](COMMENT_URL) — Thread: [open on GitHub](COMMENTURL) · status: open | outdated Feedback full text of the first comment, verbatim (keep its code blocks / suggestions) @replier: full text of each reply, in order Diff context (from the review's diffHunk, trimmed to ~10 lines around the commented line) diff ... Current code — path Lstart–Lend (always include; thi"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "3. Build the resolution plan — When every item is decided, write a single plan that lists, for each item: the comment link, the decision, the code change (if acting), the exact reply text to post (if replying, or to confirm an action), and whether the thread will be resolved (see defaults in §4). End the plan with the list of reviewers whose review will be re-requested. Then call exitplanmode so I"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "4. Rules for carrying out the approved plan — - Before any edits, make sure the working tree is a clean checkout of the PR head: gh pr checkout <n (which also sets the push destination for PRs from forks), then check that HEAD matches the verified <headSha. If it doesn't, or the tree is dirty, stop and ask me. - Make the code changes as small, focused commits. Where it makes sense, use one commit "
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/pr-address-feedback/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Walk through PR review comments one-by-one, deciding for each whether to act on the feedback or reply with reasoning, and build an approvable resolution plan be"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.protobuf-grpc-api-review",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Review Protocol Buffer (.proto) and gRPC API changes for wire and JSON compatibility, safe schema evolution, rollout hazards, and RPC contract quality. Use when reviewing proto diffs, adding or changing messages and services, planning migrations, or diagnosing cross-version failures.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "protobuf",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "grpc",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "api",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "review",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "protocol",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "buffer",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": ".proto",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "changes",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Review Protocol Buffer (.proto) and gRPC API changes for wire and JSON compatibility, safe schema evolution, rollout hazards, and RPC contract quality. Use when"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Protobuf and gRPC API Review Review .proto and related gRPC changes as long-lived contracts. Distinguish what the wire format permits from what generated clients, JSON users, stored data, and mixed-version deployments can safely tolerate."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Start With the Compatibility Envelope — Before deciding whether a change is safe, determine: - the old and new schema, not only the final file - whether payloads use binary protobuf, ProtoJSON, text format, or more than one encoding - whether messages persist in databases, queues, logs, caches, or events - whether clients exist outside the repository or release independently - the protobuf syntax "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Review Workflow — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "1. Inventory Contract Changes — Compare the old and new definitions by fully qualified symbol. Record: - message fields: number, name, type, cardinality, presence, oneof, defaults, and relevant options - enums: value name, number, aliases, reservations, and zero value - services: package, service, method, request and response types, and streaming mode - generated API inputs: package options, outer"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "2. Evaluate Four Compatibility Dimensions — Assess each affected symbol independently: 1. Binary wire — can old and new readers parse both old and new bytes without corruption or loss? 2. Named formats — do ProtoJSON, text-format, REST-transcoded, or name-based consumers still work? 3. Source and generated API — will regenerated clients compile and preserve presence, enum, and accessor behavior? 4"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "3. Trace Mixed-Version Scenarios — For every non-trivial change, reason through these paths: - old writer - new reader - new writer - old reader - old reader modifies and reserializes a new message - rollback after new writers have emitted new values - persisted old data read after the migration For conditionally compatible changes, identify the exact writer constraint and the point at which it ma"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "4. Review Repository Evidence — Use the repository's own tooling when available: - compile descriptors with the project's protoc, Buf, Gradle, Maven, Bazel, or language-specific task - run configured breaking-change or lint checks - inspect generated-code diffs only when they are committed by repository convention - search call sites for exhaustive enum switches, presence assumptions, JSON field n"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "5. Produce an Actionable Review — Lead with one verdict: - Compatible — safe within the stated compatibility envelope - Rollout-dependent — parseable, but safe only with explicit sequencing or value constraints - Breaking — causes wire, named-format, source, or behavioral incompatibility - Insufficient context — the old schema, encoding, consumers, or deployment model is unknown Then provide only "
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Default Safety Principles — - Never reuse a field or enum number, even after deletion; reserve deleted numbers and usually names. - Treat field-number changes and moving fields into an existing oneof as breaking. - Treat type and cardinality changes as migrations, even when their binary wire types are compatible. - Remember that adding a field or enum value can still break generated code or exhaus"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Avoid False Positives — - Do not require every service to use streaming, retries, health checks, or HTTP transcoding. - Do not flag a new optional field as breaking solely because old clients ignore it. - Do not call a wire-compatible type change safe without checking value ranges and rollout order. - Do not assume a renamed field is harmless when JSON, text format, reflection, or generated source"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/protobuf-grpc-api-review/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Review Protocol Buffer (.proto) and gRPC API changes for wire and JSON compatibility, safe schema evolution, rollout hazards, and RPC contract quality. Use when"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.qdrant-monitoring-debugging",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Diagnoses Qdrant production issues using metrics and observability tools. Use when someone reports 'optimizer stuck', 'indexing too slow', 'memory too high', 'OOM crash', 'queries are slow', 'latency spike', or 'search was fast now it's slow'. Also use when performance degrades without obvious confi",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "qdrant",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "monitoring",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "debugging",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "diagnoses",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "production",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "issues",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "metrics",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "observability",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Diagnoses Qdrant production issues using metrics and observability tools. Use when someone reports 'optimizer stuck', 'indexing too slow', 'memory too high', 'O"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "How to Debug Qdrant with Metrics First check optimizer status. Most production issues trace back to active optimizations competing for resources. If optimizer is clean, check memory, then request metrics."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Optimizer Stuck or Too Slow — Use when: optimizer running for hours, not finishing, or showing errors. - Use /collections/{collectionname}/optimizations endpoint (v1.17+) to check status [Optimization monitoring](https://search.qdrant.tech/md/documentation/operations/optimizer/?s=optimization-monitoring) - Query with optional detail flags: ?with=queued,completed,idlesegments - Returns: queued opti"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Memory Seems Too High — Use when: memory exceeds expectations, node crashes with OOM, or memory keeps growing. - Process memory metrics available via /metrics (RSS, allocated bytes, page faults) - Qdrant uses two types of RAM: resident memory (data structures, quantized vectors) and OS page cache (cached disk reads). Page cache filling available RAM is normal. [Memory article](https://qdrant.tech/"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Queries Are Slow — Use when: queries slower than expected and you need to identify the cause. - Track restresponsesavgdurationseconds and restresponsesmaxdurationseconds per endpoint - Use histogram metric restresponsesdurationseconds (v1.8+) for percentile analysis in Grafana - Equivalent gRPC metrics with grpcresponses prefix - Check optimizer status first. Active optimizations compete for CPU a"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "What NOT to Do — - Ignore optimizer status when debugging slow queries (most common root cause) - Assume memory leak when page cache fills RAM (normal OS behavior) - Make config changes while optimizer is running (causes cascading re-optimizations) - Blame Qdrant before checking if bulk upload just finished (unmerged segments)"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/qdrant-monitoring/debugging/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Diagnoses Qdrant production issues using metrics and observability tools. Use when someone reports 'optimizer stuck', 'indexing too slow', 'memory too high', 'O"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.typespec-create-api-plugin",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Generate a TypeSpec API plugin with REST operations, authentication, and Adaptive Cards for Microsoft 365 Copilot",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "typespec",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "create",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "api",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "plugin",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generate",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "rest",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "operations",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "authentication",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Generate a TypeSpec API plugin with REST operations, authentication, and Adaptive Cards for Microsoft 365 Copilot"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Create TypeSpec API Plugin Create a complete TypeSpec API plugin for Microsoft 365 Copilot that integrates with external REST APIs."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Requirements — Generate TypeSpec files with:"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "main.tsp - Agent Definition — typescript import \"@typespec/http\"; import \"@typespec/openapi3\"; import \"@microsoft/typespec-m365-copilot\"; import \"./actions.tsp\"; using TypeSpec.Http; using TypeSpec.M365.Copilot.Agents; using TypeSpec.M365.Copilot.Actions; @agent({ name: \"[Agent Name]\", description: \"[Description]\" }) @instructions(\"\"\" [Instructions for using the API operations] \"\"\") namespace [Age"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "actions.tsp - API Operations — typescript import \"@typespec/http\"; import \"@microsoft/typespec-m365-copilot\"; using TypeSpec.Http; using TypeSpec.M365.Copilot.Actions; @service @actions({ nameForHuman: \"[API Display Name]\", descriptionForModel: \"[Model description]\", descriptionForHuman: \"[User description]\" }) @server(\"[APIBASEURL]\", \"[API Name]\") @useAuth([AuthType]) // Optional namespace [APINa"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Authentication Options — Choose based on API requirements: 1. No Authentication (Public APIs) typescript // No @useAuth decorator needed 2. API Key typescript @useAuth(ApiKeyAuth<ApiKeyLocation.header, \"X-API-Key\") 3. OAuth2 typescript @useAuth(OAuth2Auth<[{ type: OAuth2FlowType.authorizationCode; authorizationUrl: \"https://oauth.example.com/authorize\"; tokenUrl: \"https://oauth.example.com/token\";"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Function Capabilities — "
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Confirmation Dialog — typescript @capabilities({ confirmation: { type: \"AdaptiveCard\", title: \"Confirm Action\", body: \"\"\" Are you sure you want to perform this action? Parameter: {{ function.parameters.paramName }} \"\"\" } })"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Adaptive Card Response — typescript @card({ dataPath: \"$.items\", title: \"$.title\", url: \"$.link\", file: \"cards/card.json\" })"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Reasoning & Response Instructions — typescript @reasoning(\"\"\" Consider user's context when calling this operation. Prioritize recent items over older ones. \"\"\") @responding(\"\"\" Present results in a clear table format with columns: ID, Title, Status. Include a summary count at the end. \"\"\")"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Best Practices — 1. Operation Names: Use clear, action-oriented names (listProjects, createTicket) 2. Models: Define TypeScript-like models for requests and responses 3. HTTP Methods: Use appropriate verbs (@get, @post, @patch, @delete) 4. Paths: Use RESTful path conventions with @route 5. Parameters: Use @path, @query, @header, @body appropriately 6. Descriptions: Provide clear descriptions for m"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Workflow — Ask the user: 1. What is the API base URL and purpose? 2. What operations are needed (CRUD operations)? 3. What authentication method does the API use? 4. Should confirmations be required for any operations? 5. Do responses need Adaptive Cards? Then generate: - Complete main.tsp with agent definition - Complete actions.tsp with API operations and models - Optional cards/card.json if Ada"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/typespec-create-api-plugin/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Generate a TypeSpec API plugin with REST operations, authentication, and Adaptive Cards for Microsoft 365 Copilot"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.x-twitter-scraper",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Build GitHub Copilot workflows with Xquik X API SDKs, REST endpoints, hosted Apify Actor runs, MCP tools, TweetClaw OpenClaw plugin installs, signed webhooks, tweet search, user lookup, follower exports, media actions, and agent automation.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "twitter",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "scraper",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "build",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "github",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "copilot",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "workflows",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "xquik",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "api",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Build GitHub Copilot workflows with Xquik X API SDKs, REST endpoints, hosted Apify Actor runs, MCP tools, TweetClaw OpenClaw plugin installs, signed webhooks, t"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "X Twitter Scraper Use this skill when a user wants to integrate Xquik into an app, script, data pipeline, or AI agent workflow for X API and Twitter scraper tasks."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Use Cases — - Search tweets, fetch tweet details, read timelines, and download media. - Look up users, check relationships, and export followers or following. - Start extraction jobs for replies, reposts, quotes, likes, lists, communities, articles, and search results. - Create account monitors and verify HMAC-signed webhook events. - Add TypeScript, Python, Go, Java, Kotlin, C, Ruby, PHP, CLI, or"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Source Checks — Before writing code, inspect the current Xquik source material: - REST API docs: https://docs.xquik.com/api-reference/overview - SDK index: https://docs.xquik.com/sdks - OpenAPI spec: https://xquik.com/openapi.json - MCP server docs: https://docs.xquik.com/mcp/overview - Skill repo: https://github.com/Xquik-dev/x-twitter-scraper - TweetClaw OpenClaw plugin: https://github.com/Xquik"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Implementation Flow — 1. Identify the workflow: search, lookup, extraction, monitor, webhook, media, write action, billing, or MCP. 2. Choose the integration surface: generated SDK for application code, REST for custom clients, Apify Actors for hosted collection, MCP for agents, TweetClaw for OpenClaw plugin workflows, or webhooks for event delivery. 3. Confirm authentication requirements from the"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "SDK Pattern — When application code is involved, match the SDK to the user's project language: - Inspect project files and package manifests to identify the language and framework. - Open the SDK index, then read the matching SDK README before choosing install commands, package names, imports, or client methods. - Prefer the official SDK for the detected language when one exists. - Use REST only w"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Extraction Pattern — Use extraction jobs for complete or large follower, following, reply, quote, repost, like, list, community, article, media, and search exports. 1. Call POST /extractions/estimate with the intended target and filters. 2. Show the returned result estimate and usage estimate. 3. Wait for explicit approval before creating the extraction. 4. Poll the job to a terminal state, then f"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Apify Actor Pattern — Use the Apify path when a workflow needs hosted runs, datasets, schedules, or Apify-native orchestration. | Need | Actor | REST ID | |---|---|---| | Tweets, search, timelines, lists, articles, replies, quotes, threads, retweeters, or best-effort favoriters | xquik/x-tweet-scraper | xquik~x-tweet-scraper | | Followers, following, verified followers, list members, list subscrib"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Webhook Pattern — When adding webhook handlers: - Read the documented signing header name and payload format. - Verify the HMAC signature before parsing business logic. - Reject missing, malformed, or mismatched signatures. - Make handlers idempotent because webhook delivery can retry. - Store only the fields needed for the product workflow. - Confirm the destination, event types, ongoing usage, a"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "MCP Pattern — Use the MCP server when the user wants an agent to explore or call Xquik tools directly. Connect to https://xquik.com/mcp and prefer OAuth 2.1. Use an environment-backed API key only when the client cannot complete OAuth securely. Call explore to inspect current operation IDs and schemas. Then call xquik with the narrowest matching operation. Keep application code on REST or SDK clie"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "OpenClaw Plugin Pattern — Use TweetClaw when the user is working in OpenClaw, wants installable plugin metadata, or needs an approval-reviewed path for private, paid, recurring, or account-changing X operations. Keep application services on REST or SDK clients when the project needs typed contracts, server-side abstractions, or long-lived backend jobs outside OpenClaw. Before suggesting install co"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Safety And Accuracy — - Keep language neutral and technical. - State that Xquik is a third-party X data and automation API. - Do not claim affiliation with X Corp. - Do not bypass access controls or platform policies. - Do not expose API keys, webhook secrets, account cookies, tokens, or raw signatures. - Do not hard-code credentials in examples or tests. - Never put Apify API tokens in URL query "
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/x-twitter-scraper/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Build GitHub Copilot workflows with Xquik X API SDKs, REST endpoints, hosted Apify Actor runs, MCP tools, TweetClaw OpenClaw plugin installs, signed webhooks, t"
-   },
-   "flags": [],
-   "bounded": false
   }
  ],
  "guards": [],
@@ -2433,7 +1612,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T18:19:26.918Z"
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
  },
  "tier": "imported"
 }

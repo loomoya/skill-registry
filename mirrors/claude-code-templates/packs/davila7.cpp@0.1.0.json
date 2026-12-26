@@ -2,7 +2,7 @@
  "id": "davila7.cpp",
  "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · cpp",
  "version": "0.1.0",
- "description": "Imported from davila7/claude-code-templates@1c7e2684 (MIT). 871 skills admitted by the gate. Bucket cpp: 4 skills.",
+ "description": "Imported from davila7/claude-code-templates@cb08c023 (MIT). 396 skills admitted by the gate. Bucket cpp: 4 skills.",
  "source": "https://github.com/davila7/claude-code-templates",
  "signals": {
   "strong": [],
@@ -184,8 +184,22 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 4 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "GPU acceleration (Llama 2-7B Q4_K_M) — | GPU | Speed | vs CPU | Cost | |-----|-------|--------|------| | NVIDIA RTX 4090 | 120 tok/s | 3-4× | USD 0 (local) | | NVIDIA A10 | 80 tok/s | 2-3× | USD 1.00/hour | | AMD MI250 | 70 tok/s | 2× | USD 2.00/hour | | Apple M3 Max (Metal) | 50 tok/s | ~Same | USD 0 (local) |"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Supported models — LLaMA family: - Llama 2 (7B, 13B, 70B) - Llama 3 (8B, 70B, 405B) - Code Llama Mistral family: - Mistral 7B - Mixtral 8x7B, 8x22B Other: - Falcon, BLOOM, GPT-J - Phi-3, Gemma, Qwen - LLaVA (vision), Whisper (audio) Find models: https://huggingface.co/models?library=gguf"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "References — - [Quantization Guide](references/quantization.md) - GGUF formats, conversion, quality comparison - [Server Deployment](references/server.md) - API endpoints, Docker, monitoring - [Optimization](references/optimization.md) - Performance tuning, hybrid CPU+GPU"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Resources — - GitHub: https://github.com/ggerganov/llama.cpp - Models: https://huggingface.co/models?library=gguf - Discord: https://discord.gg/llama-cpp"
     }
    ],
    "provides": [],
@@ -194,7 +208,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/inference-serving-llama-cpp/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/inference-serving-llama-cpp/SKILL.md"
     }
    ],
    "fixtures": {
@@ -369,8 +383,67 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 13 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Use with OpenAI client — python from openai import OpenAI client = OpenAI( baseurl=\"http://localhost:8080/v1\", apikey=\"not-needed\" ) response = client.chat.completions.create( model=\"local-model\", messages=[{\"role\": \"user\", \"content\": \"Hello!\"}], maxtokens=256 ) print(response.choices[0].message.content)"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Hardware optimization — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Apple Silicon (Metal) — bash Build with Metal make clean && make GGMLMETAL=1 Run with Metal acceleration ./llama-cli -m model.gguf -ngl 99 -p \"Hello\" Python with Metal llm = Llama( modelpath=\"model.gguf\", ngpulayers=99, Offload all layers nthreads=1 Metal handles parallelism )"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "NVIDIA CUDA — bash Build with CUDA make clean && make GGMLCUDA=1 Run with CUDA ./llama-cli -m model.gguf -ngl 35 -p \"Hello\" Specify GPU CUDAVISIBLEDEVICES=0 ./llama-cli -m model.gguf -ngl 35"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "CPU optimization — bash Build with AVX2/AVX512 make clean && make Run with optimal threads ./llama-cli -m model.gguf -t 8 -p \"Hello\" Python CPU config llm = Llama( modelpath=\"model.gguf\", ngpulayers=0, CPU only nthreads=8, Match physical cores nbatch=512 Batch size for prompt processing )"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Integration with tools — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Ollama — bash Create Modelfile cat Modelfile << 'EOF' FROM ./model-q4km.gguf TEMPLATE \"\"\"{{ .System }} {{ .Prompt }}\"\"\" PARAMETER temperature 0.7 PARAMETER numctx 4096 EOF Create Ollama model ollama create mymodel -f Modelfile Run ollama run mymodel \"Hello!\""
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "LM Studio — 1. Place GGUF file in ~/.cache/lm-studio/models/ 2. Open LM Studio and select the model 3. Configure context length and GPU offload 4. Start inference"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "text-generation-webui — bash Place in models folder cp model-q4km.gguf text-generation-webui/models/ Start with llama.cpp loader python server.py --model model-q4km.gguf --loader llama.cpp --n-gpu-layers 35"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Best practices — 1. Use K-quants: Q4KM offers best quality/size balance 2. Use imatrix: Always use importance matrix for Q4 and below 3. GPU offload: Offload as many layers as VRAM allows 4. Context length: Start with 4096, increase if needed 5. Thread count: Match physical CPU cores, not logical 6. Batch size: Increase nbatch for faster prompt processing"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Common issues — Model loads slowly: bash Use mmap for faster loading ./llama-cli -m model.gguf --mmap Out of memory: bash Reduce GPU layers ./llama-cli -m model.gguf -ngl 20 Reduce from 35 Or use smaller quantization ./llama-quantize model-f16.gguf model-q3km.gguf Q3KM Poor quality at low bits: bash Always use imatrix for Q4 and below ./llama-imatrix -m model-f16.gguf -f calibration.txt -o model.i"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "References — - [Advanced Usage](references/advanced-usage.md) - Batching, speculative decoding, custom builds - [Troubleshooting](references/troubleshooting.md) - Common issues, debugging, benchmarks"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Resources — - Repository: https://github.com/ggml-org/llama.cpp - Python Bindings: https://github.com/abetlen/llama-cpp-python - Pre-quantized Models: https://huggingface.co/TheBloke - GGUF Converter: https://huggingface.co/spaces/ggml-org/gguf-my-repo - License: MIT"
     }
    ],
    "provides": [],
@@ -379,7 +452,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/optimization-gguf/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/optimization-gguf/SKILL.md"
     }
    ],
    "fixtures": {
@@ -554,8 +627,27 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 5 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Training speed — | Corpus | BPE (16k) | Unigram (8k) | |--------|-----------|--------------| | 100 MB | 1-2 min | 3-4 min | | 1 GB | 10-15 min | 30-40 min |"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Tokenization speed — - SentencePiece: 50,000 sentences/sec - HF Tokenizers: 200,000 sentences/sec (4× faster)"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Supported models — T5 family: t5-base, t5-large (32k vocab, Unigram) ALBERT: albert-base-v2 (30k vocab, Unigram) XLNet: xlnet-base-cased (32k vocab, Unigram) mBART: facebook/mbart-large-50 (250k vocab, BPE)"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "References — - [Training Guide](references/training.md) - Detailed options, corpus preparation - [Algorithms](references/algorithms.md) - BPE vs Unigram, subword regularization"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Resources — - GitHub: https://github.com/google/sentencepiece ⭐ 10,000+ - Paper: https://arxiv.org/abs/1808.06226 (EMNLP 2018) - Version: 0.2.0+"
     }
    ],
    "provides": [],
@@ -564,7 +656,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/tokenization-sentencepiece/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/tokenization-sentencepiece/SKILL.md"
     }
    ],
    "fixtures": {
@@ -673,7 +765,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/cpp-pro/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/cpp-pro/SKILL.md"
     }
    ],
    "fixtures": {
@@ -687,8 +779,8 @@
  "agents": [],
  "upstream": {
   "repo": "davila7/claude-code-templates",
-  "commit": "1c7e268428bedd77ebac16662747a78780ea95f3",
-  "fetchedAt": "2026-12-25T18:19:34.743Z"
+  "commit": "cb08c023d4c199525594e5953866ed242fe9a165",
+  "fetchedAt": "2026-12-26T13:31:30.220Z"
  },
  "tier": "imported"
 }

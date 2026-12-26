@@ -1,0 +1,770 @@
+{
+ "id": "wshobson.javascript",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · javascript",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket javascript: 5 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "javascript",
+   "node.js",
+   "nodejs"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.monorepo-management",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master monorepo management with Turborepo, Nx, and pnpm workspaces to build efficient, scalable multi-package repositories with optimized builds and dependency management. Use when setting up monorepos, optimizing builds, or managing shared dependencies.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "monorepo",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "management",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "turborepo",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pnpm",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "workspaces",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "efficient",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master monorepo management with Turborepo, Nx, and pnpm workspaces to build efficient, scalable multi-package repositories with optimized builds and dependency "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Monorepo Management Build efficient, scalable monorepos that enable code sharing, consistent tooling, and atomic changes across multiple packages and applications."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Setting up new monorepo projects - Migrating from multi-repo to monorepo - Optimizing build and test performance - Managing shared dependencies - Implementing code sharing strategies - Setting up CI/CD for monorepos - Versioning and publishing packages - Debugging monorepo-specific issues"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Why Monorepos? — Advantages: - Shared code and dependencies - Atomic commits across projects - Consistent tooling and standards - Easier refactoring - Simplified dependency management - Better code visibility Challenges: - Build performance at scale - CI/CD complexity - Access control - Large Git repository"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Monorepo Tools — Package Managers: - pnpm workspaces (recommended) - npm workspaces - Yarn workspaces Build Systems: - Turborepo (recommended for most) - Nx (feature-rich, complex) - Lerna (older, maintenance mode)"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Turborepo Setup — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Initial Setup — bash Create new monorepo npx create-turbo@latest my-monorepo cd my-monorepo Structure: apps/ web/ - Next.js app docs/ - Documentation site packages/ ui/ - Shared UI components config/ - Shared configurations tsconfig/ - Shared TypeScript configs turbo.json - Turborepo configuration package.json - Root package.json"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Configuration — json // turbo.json { \"$schema\": \"https://turbo.build/schema.json\", \"globalDependencies\": [\"/.env.local\"], \"tasks\": { \"build\": { \"dependsOn\": [\"^build\"], \"outputs\": [\"dist/\", \".next/\", \"!.next/cache/\"] }, \"test\": { \"dependsOn\": [\"build\"], \"outputs\": [\"coverage/\"] }, \"lint\": { \"outputs\": [] }, \"dev\": { \"cache\": false, \"persistent\": true }, \"type-check\": { \"dependsOn\": [\"^build\"], \"ou"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Package Structure — json // packages/ui/package.json { \"name\": \"@repo/ui\", \"version\": \"0.0.0\", \"private\": true, \"main\": \"./dist/index.js\", \"types\": \"./dist/index.d.ts\", \"exports\": { \".\": { \"import\": \"./dist/index.js\", \"types\": \"./dist/index.d.ts\" }, \"./button\": { \"import\": \"./dist/button.js\", \"types\": \"./dist/button.d.ts\" } }, \"scripts\": { \"build\": \"tsup src/index.ts --format esm,cjs --dts\", \"dev\""
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Best Practices — 1. Consistent Versioning: Lock dependency versions across workspace 2. Shared Configs: Centralize ESLint, TypeScript, Prettier configs 3. Dependency Graph: Keep it acyclic, avoid circular dependencies 4. Cache Effectively: Configure inputs/outputs correctly 5. Type Safety: Share types between frontend/backend 6. Testing Strategy: Unit tests in packages, E2E in apps 7. Documentatio"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Common Pitfalls — - Circular Dependencies: A depends on B, B depends on A - Phantom Dependencies: Using deps not in package.json - Incorrect Cache Inputs: Missing files in Turborepo inputs - Over-Sharing: Sharing code that should be separate - Under-Sharing: Duplicating code across packages - Large Monorepos: Without proper tooling, builds slow down"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Publishing Packages — bash Using Changesets pnpm add -Dw @changesets/cli pnpm changeset init Create changeset pnpm changeset Version packages pnpm changeset version Publish pnpm changeset publish yaml .github/workflows/release.yml - name: Create Release Pull Request or Publish uses: changesets/action@v1 with: publish: pnpm release env: GITHUBTOKEN: ${{ secrets.GITHUBTOKEN }} NPMTOKEN: ${{ secrets."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/developer-essentials/skills/monorepo-management/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master monorepo management with Turborepo, Nx, and pnpm workspaces to build efficient, scalable multi-package repositories with optimized builds and dependency "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.dependency-upgrade",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Manage major dependency version upgrades with compatibility analysis, staged rollout, and comprehensive testing. Use when upgrading framework versions, updating major dependencies, or managing breaking changes in libraries.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "dependency",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "upgrade",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "manage",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "major",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "version",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "upgrades",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "compatibility",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "analysis",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Manage major dependency version upgrades with compatibility analysis, staged rollout, and comprehensive testing. Use when upgrading framework versions, updating"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Dependency Upgrade Master major dependency version upgrades, compatibility analysis, staged upgrade strategies, and comprehensive testing approaches."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Upgrading major framework versions - Updating security-vulnerable dependencies - Modernizing legacy dependencies - Resolving dependency conflicts - Planning incremental upgrade paths - Testing compatibility matrices - Automating dependency updates"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Semantic Versioning Review — MAJOR.MINOR.PATCH (e.g., 2.3.1) MAJOR: Breaking changes MINOR: New features, backward compatible PATCH: Bug fixes, backward compatible ^2.3.1 = =2.3.1 <3.0.0 (minor updates) ~2.3.1 = =2.3.1 <2.4.0 (patch updates) 2.3.1 = exact version"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Dependency Analysis — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Audit Dependencies — bash npm npm outdated npm audit npm audit fix yarn yarn outdated yarn audit Check for major updates npx npm-check-updates npx npm-check-updates -u Update package.json"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Analyze Dependency Tree — bash See why a package is installed npm ls package-name yarn why package-name Find duplicate packages npm dedupe yarn dedupe Visualize dependencies npx madge --image graph.png src/"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Compatibility Matrix — javascript // compatibility-matrix.js const compatibilityMatrix = { react: { \"16.x\": { \"react-dom\": \"^16.0.0\", \"react-router-dom\": \"^5.0.0\", \"@testing-library/react\": \"^11.0.0\", }, \"17.x\": { \"react-dom\": \"^17.0.0\", \"react-router-dom\": \"^5.0.0 || ^6.0.0\", \"@testing-library/react\": \"^12.0.0\", }, \"18.x\": { \"react-dom\": \"^18.0.0\", \"react-router-dom\": \"^6.0.0\", \"@testing-library/"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Staged Upgrade Strategy — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Phase 1: Planning — bash 1. Identify current versions npm list --depth=0 2. Check for breaking changes Read CHANGELOG.md and MIGRATION.md 3. Create upgrade plan echo \"Upgrade order: 1. TypeScript 2. React 3. React Router 4. Testing libraries 5. Build tools\" UPGRADEPLAN.md"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Phase 2: Incremental Updates — bash Don't upgrade everything at once! Step 1: Update TypeScript npm install typescript@latest Test npm run test npm run build Step 2: Update React (one major version at a time) npm install react@17 react-dom@17 Test again npm run test Step 3: Continue with other packages npm install react-router-dom@6 And so on..."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Phase 3: Validation — javascript // tests/compatibility.test.js describe(\"Dependency Compatibility\", () = { it(\"should have compatible React versions\", () = { const reactVersion = require(\"react/package.json\").version; const reactDomVersion = require(\"react-dom/package.json\").version; expect(reactVersion).toBe(reactDomVersion); }); it(\"should not have peer dependency warnings\", () = { // Run npm l"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Breaking Change Handling — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Identifying Breaking Changes — bash Check the changelog directly curl https://raw.githubusercontent.com/facebook/react/master/CHANGELOG.md"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Codemod for Automated Fixes — bash Run jscodeshift with transform URL npx jscodeshift -t <transform-url <path Example: Rename unsafe lifecycle methods npx jscodeshift -t https://raw.githubusercontent.com/reactjs/react-codemod/master/transforms/rename-unsafe-lifecycles.js src/ For TypeScript files npx jscodeshift -t https://raw.githubusercontent.com/reactjs/react-codemod/master/transforms/rename-un"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Custom Migration Script — javascript // migration-script.js const fs = require(\"fs\"); const glob = require(\"glob\"); glob(\"src//.tsx\", (err, files) = { files.forEach((file) = { let content = fs.readFileSync(file, \"utf8\"); // Replace old API with new API content = content.replace( /componentWillMount/g, \"UNSAFEcomponentWillMount\", ); // Update imports content = content.replace( /import { Component }"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Testing Strategy — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Unit Tests — javascript // Ensure tests pass before and after upgrade npm run test // Update test utilities if needed npm install @testing-library/react@latest"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Integration Tests — javascript // tests/integration/app.test.js describe(\"App Integration\", () = { it(\"should render without crashing\", () = { render(<App /); }); it(\"should handle navigation\", () = { const { getByText } = render(<App /); fireEvent.click(getByText(\"Navigate\")); expect(screen.getByText(\"New Page\")).toBeInTheDocument(); }); });"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Visual Regression Tests — javascript // visual-regression.test.js describe(\"Visual Regression\", () = { it(\"should match snapshot\", () = { const { container } = render(<App /); expect(container.firstChild).toMatchSnapshot(); }); });"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "E2E Tests — javascript // cypress/e2e/app.cy.js describe(\"E2E Tests\", () = { it(\"should complete user flow\", () = { cy.visit(\"/\"); cy.get('[data-testid=\"login\"]').click(); cy.get('input[name=\"email\"]').type(\"user@example.com\"); cy.get('button[type=\"submit\"]').click(); cy.url().should(\"include\", \"/dashboard\"); }); });"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Automated Dependency Updates — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Renovate Configuration — json // renovate.json { \"extends\": [\"config:base\"], \"packageRules\": [ { \"matchUpdateTypes\": [\"minor\", \"patch\"], \"automerge\": true }, { \"matchUpdateTypes\": [\"major\"], \"automerge\": false, \"labels\": [\"major-update\"] } ], \"schedule\": [\"before 3am on Monday\"], \"timezone\": \"America/NewYork\" }"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Dependabot Configuration — yaml .github/dependabot.yml version: 2 updates: - package-ecosystem: \"npm\" directory: \"/\" schedule: interval: \"weekly\" open-pull-requests-limit: 5 reviewers: - \"team-leads\" commit-message: prefix: \"chore\" include: \"scope\""
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Rollback Plan — javascript // rollback.sh !/bin/bash Save current state git stash git checkout -b upgrade-branch Attempt upgrade npm install package@latest Run tests if npm run test; then echo \"Upgrade successful\" git add package.json package-lock.json git commit -m \"chore: upgrade package\" else echo \"Upgrade failed, rolling back\" git checkout main git branch -D upgrade-branch npm install Restore "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Common Upgrade Patterns — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Lock File Management — bash npm npm install --package-lock-only Update lock file only npm ci Clean install from lock file yarn yarn install --frozen-lockfile CI mode yarn upgrade-interactive Interactive upgrades"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Peer Dependency Resolution — bash npm 7+: strict peer dependencies npm install --legacy-peer-deps Ignore peer deps npm 8+: override peer dependencies npm install --force"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Workspace Upgrades — bash Update all workspace packages npm install --workspaces Update specific workspace npm install package@latest --workspace=packages/app"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/framework-migration/skills/dependency-upgrade/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Manage major dependency version upgrades with compatibility analysis, staged rollout, and comprehensive testing. Use when upgrading framework versions, updating"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.modern-javascript-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master ES6+ features including async/await, destructuring, spread operators, arrow functions, promises, modules, iterators, generators, and functional programming patterns for writing clean, efficient JavaScript code. Use when refactoring legacy code, implementing modern patterns, or optimizing Java",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "modern",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "javascript",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "es6+",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "features",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "async",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master ES6+ features including async/await, destructuring, spread operators, arrow functions, promises, modules, iterators, generators, and functional programmi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Modern JavaScript Patterns Comprehensive guide for mastering modern JavaScript (ES6+) features, functional programming patterns, and best practices for writing clean, maintainable, and performant code."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Refactoring legacy JavaScript to modern syntax - Implementing functional programming patterns - Optimizing JavaScript performance - Writing maintainable and readable code - Working with asynchronous operations - Building modern web applications - Migrating from callbacks to Promises/async-await - Implementing data transformation pipelines"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use const by default: Only use let when reassignment is needed 2. Prefer arrow functions: Especially for callbacks 3. Use template literals: Instead of string concatenation 4. Destructure objects and arrays: For cleaner code 5. Use async/await: Instead of Promise chains 6. Avoid mutating data: Use spread operator and array methods 7. Use optional chaining: Prevent \"Cannot read "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/javascript-typescript/skills/modern-javascript-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master ES6+ features including async/await, destructuring, spread operators, arrow functions, promises, modules, iterators, generators, and functional programmi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.social-publishing",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Schedule and publish social media posts across 13 platforms (X, LinkedIn, Instagram, Facebook Pages, TikTok, Discord, Telegram, YouTube, Reddit, WordPress, Pinterest) via the SocialClaw API. Use when the user wants to publish, schedule, or manage social media content programmatically. Requires SC_AP",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "social",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "publishing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "schedule",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "publish",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "media",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "posts",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "across",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "platforms",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Schedule and publish social media posts across 13 platforms (X, LinkedIn, Instagram, Facebook Pages, TikTok, Discord, Telegram, YouTube, Reddit, WordPress, Pint"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Social Publishing Agent-first social media publishing via [SocialClaw](https://getsocialclaw.com). One workspace API key, 13 platforms, zero per-platform OAuth setup."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use this skill when the user wants to: - Publish or schedule posts across multiple social media platforms - Orchestrate a multi-platform content campaign - Upload and attach media to social posts - Retrieve post-level engagement analytics - Manage a content calendar programmatically"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Supported Platforms — | Platform | Notes | |----------|-------| | X (Twitter) | Profile posts, threads | | LinkedIn | Profile posts + Company pages | | Instagram | Business + standalone accounts | | Facebook Pages | Page posts with link previews | | TikTok | Video descriptions | | Discord | Channel targeting, embeds | | Telegram | Channel/group messaging | | YouTube | Video descriptions and metada"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Setup — bash Install via npx, pinned to the commit we reviewed npx skills@1.11.0 add ndesv21/socialclaw@2071b1046251633205e894e974202ca54a79278a --skill socialclaw Or install as package npm install socialclaw@0.1.12 Set your workspace API key export SCAPIKEY=yourkeyhere Only for the command line tool, which doesn't read the variable. Skip this on a shared machine: other users can see the key while"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Workflow — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 1: Define Campaign — Specify platforms, message content, schedule, and any media attachments."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 2: Draft Platform Variants — Claude generates platform-optimized copy for each channel (character limits, hashtag norms, tone)."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Step 3: Upload Media (Optional) — Upload images or videos once — SocialClaw stores them for reuse across platforms."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Step 4: Validate Schedule — Claude checks platform-specific timing rules and rate limits before submitting."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Step 5: Publish or Schedule — Posts queue via the SocialClaw API. Receive post IDs and scheduled times for confirmation."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Step 6: Analytics — Pull engagement metrics (impressions, clicks, reactions) 24–48 hours after publishing."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Usage Examples — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Single Platform Post — Post to our company LinkedIn page: \"Excited to announce our Q2 product roadmap — here's what's coming next. [roadmap image]\""
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Multi-Platform Campaign — Announce our beta launch on X, LinkedIn, Instagram, and Discord. Message: \"Our beta is live! 100 spots available — sign up at example.com launch\" Schedule for tomorrow 9am PST"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Content Series — Create a 5-day drip campaign for our feature launch week. Platforms: X and LinkedIn. I'll provide copy for each day."
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Guidelines — 1. One key, all platforms — SCAPIKEY authenticates across all connected accounts 2. Platform-native copy — Adapt tone and format for each platform rather than copy-pasting 3. Validate timing — Always confirm schedule before submission to avoid rate limit errors 4. Media reuse — Upload assets once and reference by ID across multiple posts"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Limitations — - Requires active SocialClaw account with connected social accounts - Platform availability depends on workspace tier - Some platforms require video content for optimal reach (TikTok, YouTube, Instagram Reels)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/social-publishing/skills/social-publishing/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Schedule and publish social media posts across 13 platforms (X, LinkedIn, Instagram, Facebook Pages, TikTok, Discord, Telegram, YouTube, Reddit, WordPress, Pint"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.superself",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when a project keeps its state in Superself (a `<!-- superself:begin` block in AGENTS.md or CLAUDE.md, or `self setup` resolves the directory to a registered project): read `self context` at session start, attach work to a work unit, report with evidence, and record confirmed decisions so the ne",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "superself",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "keeps",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "its",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "state",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "begin",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "block",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agents.md",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when a project keeps its state in Superself (a `<!-- superself:begin` block in AGENTS.md or CLAUDE.md, or `self setup` resolves the directory to a registere"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Superself Superself is an Apache-2.0 CLI (npm install -g superself@0.6.1, Node 22.12+) that version-controls a project's state — goals, decisions, work units, reports — as an append-only event log in a git repository separate from the code. The state is derived on demand, so nothing in it is hand-maintained. This skill tells an agent how to read and write that state through the self CLI. It is mai"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When this skill applies — - The project's AGENTS.md or CLAUDE.md contains a block between <!-- superself:begin and <!-- superself:end --, or self setup prints the workspace, project, and store this directory resolves to. - Skip the skill when self --version fails: the project does not use Superself, and nothing below should be invented by hand. This skill is written against superself@0.6.1; a diff"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Session start — 1. Run self context and treat its output as current truth: the goal, active decisions and conventions, open work, recent reports. It is folded from the log, never written by hand. 2. Something missing from context was placed out of the rendered set on purpose; self search <query finds live records context left out, and self work show <id prints one unit's full brief and report hist"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "While working — - Substantive work attaches to a work unit. Create one with self work add \"<required outcome\" — the outcome is what must become true, not the task — then self work start <id. start reads the brief and records that this session picked the unit up; if another session holds it, the CLI says who and since when and does not refuse. Judge and proceed. - After committing, report progress:"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Closing — - self work done <id closes a unit only when a report carries a commit or an artifact, or the done itself states what verifiably happened: self work done <id --report \"<what verifiably happened\". A bare claim is refused, and declared criteria gate it until each is covered. - A record's text is immutable once confirmed. Correct it by restating: --supersedes <id on any add verb records the"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Rules that keep the state trustworthy — - Records — events, decisions, reports, conventions — are written in English so whoever opens them next can read them; answer the person in their own language. - A branch reaches main through a pull request: PR review and CI own merge control. Superself owns context and the work graph, not the merge gate. - Never hand-edit generated state files or anything u"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Going deeper — self --help lists every verb; self <command --help prints one command's flags without touching state. Topic guides ship with the CLI: - self help agents — how a session drives this CLI, start to finish - self help context — what self context renders, and why something is missing from it - self help records — one entity behind every record kind, and how a record is corrected - self h"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/superself/skills/superself/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when a project keeps its state in Superself (a `<!-- superself:begin` block in AGENTS.md or CLAUDE.md, or `self setup` resolves the directory to a registere"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
+ },
+ "tier": "imported"
+}

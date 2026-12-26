@@ -1,0 +1,1912 @@
+{
+ "id": "wshobson.devops",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · devops",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket devops: 13 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "docker",
+   "kubernetes",
+   "pipeline"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.deployment-pipeline-design",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Design multi-stage CI/CD pipelines with approval gates, security checks, and deployment orchestration. Use this skill when designing zero-downtime deployment pipelines, implementing canary rollout strategies, setting up multi-environment promotion workflows, or debugging failed deployment gates in C",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "deployment",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pipeline",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "multi",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "stage",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pipelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "approval",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "gates",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Design multi-stage CI/CD pipelines with approval gates, security checks, and deployment orchestration. Use this skill when designing zero-downtime deployment pi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Deployment Pipeline Design Architecture patterns for multi-stage CI/CD pipelines with approval gates, deployment strategies, and environment promotion workflows."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Design robust, secure deployment pipelines that balance speed with safety through proper stage organization, automated quality gates, and progressive delivery strategies. This skill covers both the structural design of pipeline architecture and the operational patterns for reliable production deployments."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Input / Output — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "What You Provide — - Application type: Language/runtime, containerized or bare-metal, monolith or microservices - Deployment target: Kubernetes, ECS, VMs, serverless, or platform-as-a-service - Environment topology: Number of environments (dev/staging/prod), region layout, air-gap requirements - Rollout requirements: Acceptable downtime, rollback SLA, traffic splitting needs, canary vs blue-green "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "What This Skill Produces — - Pipeline configuration: Stage definitions, job dependencies, parallelism, and caching strategy - Deployment strategy: Chosen rollout pattern with annotated configuration (canary weights, blue-green switchover, rolling parameters) - Health check setup: Shallow vs deep readiness probes, post-deployment smoke test scripts - Gate definitions: Automated metric thresholds an"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "When to Use — - Design CI/CD architecture for a new service or platform migration - Implement deployment gates between environments - Configure multi-environment pipelines with mandatory security scanning - Establish progressive delivery with canary or blue-green strategies - Debug pipelines where stages succeed but production behavior is wrong - Reduce mean time to recovery by automating rollback"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Troubleshooting — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Health check passes in pipeline but service is unhealthy in production — The pipeline health check is hitting a shallow /ping endpoint that returns 200 even when the database is unreachable. Use a deep readiness check that verifies actual dependencies (see Health Checks section above)."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Canary deployment never promotes to 100% — Argo Rollouts requires a valid AnalysisTemplate to auto-promote. If the Prometheus query returns no data (e.g., metric name changed), the analysis stays inconclusive and promotion stalls. Add inconclusiveLimit so the rollout fails fast rather than hanging: yaml spec: metrics: - name: error-rate failureCondition: \"result[0] 0.05\" inconclusiveLimit: 2 fail "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Staging deploy succeeds but production job never starts — Check that production environment protection rules are configured — a missing reviewer assignment means the approval gate waits indefinitely with no notification. In GitHub Actions, ensure Required reviewers is set to an existing user or team in Settings → Environments → production."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Docker layer cache busted on every run causing slow builds — If COPY . . appears before dependency installation, any source file change invalidates the dependency layer. Reorder to copy dependency manifests first: dockerfile Good: dependencies cached separately from source code COPY package.json ./ RUN npm ci COPY . . RUN npm run build"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Rollback leaves database migrations applied to old code — A service rollback without a migration rollback causes schema/code mismatch errors. Always make migrations backward-compatible (additive only) for at least one release cycle, and keep undo scripts versioned alongside the migration: bash migrations/V20240315addnullablecolumn.sql (forward) migrations/V20240315addnullablecolumn.undo.sql (backw"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Advanced Topics — For platform-specific pipeline configurations, multi-region promotion workflows, and advanced Argo Rollouts patterns, see: - [references/advanced-strategies.md](references/advanced-strategies.md) — Extended YAML examples, platform-specific configs (GitHub Actions, GitLab CI, Azure Pipelines), multi-region canary patterns, and database migration rollback strategies"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Related Skills — - github-actions-templates - For GitHub Actions implementation patterns and reusable workflows - gitlab-ci-patterns - For GitLab CI/CD pipeline implementation - secrets-management - For secrets handling in CI/CD pipelines"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/cicd-automation/skills/deployment-pipeline-design/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Design multi-stage CI/CD pipelines with approval gates, security checks, and deployment orchestration. Use this skill when designing zero-downtime deployment pi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.github-actions-templates",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Create production-ready GitHub Actions workflows for automated testing, building, and deploying applications. Use when setting up CI/CD with GitHub Actions, automating development workflows, or creating reusable workflow templates.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "actions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "templates",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ready",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "workflows",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automated",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Create production-ready GitHub Actions workflows for automated testing, building, and deploying applications. Use when setting up CI/CD with GitHub Actions, aut"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "GitHub Actions Templates Production-ready GitHub Actions workflow patterns for testing, building, and deploying applications."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Create efficient, secure GitHub Actions workflows for continuous integration and deployment across various tech stacks."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Automate testing and deployment - Build Docker images and push to registries - Deploy to Kubernetes clusters - Run security scans - Implement matrix builds for multiple environments"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Common Workflow Patterns — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Pattern 1: Test Workflow — yaml name: Test on: push: branches: [main, develop] pullrequest: branches: [main] jobs: test: runs-on: ubuntu-latest strategy: matrix: node-version: [18.x, 20.x] steps: - uses: actions/checkout@v4 - name: Use Node.js ${{ matrix.node-version }} uses: actions/setup-node@v4 with: node-version: ${{ matrix.node-version }} cache: \"npm\" - name: Install dependencies run: npm ci "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Pattern 2: Build and Push Docker Image — yaml name: Build and Push on: push: branches: [main] tags: [\"v\"] env: REGISTRY: ghcr.io IMAGENAME: ${{ github.repository }} jobs: build: runs-on: ubuntu-latest permissions: contents: read packages: write steps: - uses: actions/checkout@v4 - name: Log in to Container Registry uses: docker/login-action@v3 with: registry: ${{ env.REGISTRY }} username: ${{ gith"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Pattern 3: Deploy to Kubernetes — yaml name: Deploy to Kubernetes on: push: branches: [main] jobs: deploy: runs-on: ubuntu-latest steps: - uses: actions/checkout@v4 - name: Configure AWS credentials uses: aws-actions/configure-aws-credentials@v4 with: aws-access-key-id: ${{ secrets.AWSACCESSKEYID }} aws-secret-access-key: ${{ secrets.AWSSECRETACCESSKEY }} aws-region: us-west-2 - name: Update kubec"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Pattern 4: Matrix Build — yaml name: Matrix Build on: [push, pullrequest] jobs: build: runs-on: ${{ matrix.os }} strategy: matrix: os: [ubuntu-latest, macos-latest, windows-latest] python-version: [\"3.9\", \"3.10\", \"3.11\", \"3.12\"] steps: - uses: actions/checkout@v4 - name: Set up Python uses: actions/setup-python@v5 with: python-version: ${{ matrix.python-version }} - name: Install dependencies run:"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Workflow Best Practices — 1. Use specific action versions (@v4, not @latest) 2. Cache dependencies to speed up builds 3. Use secrets for sensitive data 4. Implement status checks on PRs 5. Use matrix builds for multi-version testing 6. Set appropriate permissions 7. Use reusable workflows for common patterns 8. Implement approval gates for production 9. Add notification steps for failures 10. Use "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Reusable Workflows — yaml .github/workflows/reusable-test.yml name: Reusable Test Workflow on: workflowcall: inputs: node-version: required: true type: string secrets: NPMTOKEN: required: true jobs: test: runs-on: ubuntu-latest steps: - uses: actions/checkout@v4 - uses: actions/setup-node@v4 with: node-version: ${{ inputs.node-version }} - run: npm ci - run: npm test Use reusable workflow: yaml jo"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Security Scanning — yaml name: Security Scan on: push: branches: [main] pullrequest: branches: [main] jobs: security: runs-on: ubuntu-latest steps: - uses: actions/checkout@v4 - name: Run Trivy vulnerability scanner uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 v0.36.0 with: scan-type: \"fs\" scan-ref: \".\" format: \"sarif\" output: \"trivy-results.sarif\" - name: Upload Trivy "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Deployment with Approvals — yaml name: Deploy to Production on: push: tags: [\"v\"] jobs: deploy: runs-on: ubuntu-latest environment: name: production url: https://app.example.com steps: - uses: actions/checkout@v4 - name: Deploy application run: | echo \"Deploying to production...\" Deployment commands here - name: Notify Slack if: success() uses: slackapi/slack-github-action@v1 with: webhook-url: ${"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Related Skills — - gitlab-ci-patterns - For GitLab CI workflows - deployment-pipeline-design - For pipeline architecture - secrets-management - For secrets handling"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/cicd-automation/skills/github-actions-templates/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Create production-ready GitHub Actions workflows for automated testing, building, and deploying applications. Use when setting up CI/CD with GitHub Actions, aut"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.gitlab-ci-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build GitLab CI/CD pipelines with multi-stage workflows, caching, and distributed runners for scalable automation. Use when implementing GitLab CI/CD, optimizing pipeline performance, or setting up automated testing and deployment.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "gitlab",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pipelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "multi",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "stage",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "workflows",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "caching",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build GitLab CI/CD pipelines with multi-stage workflows, caching, and distributed runners for scalable automation. Use when implementing GitLab CI/CD, optimizin"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "GitLab CI Patterns Comprehensive GitLab CI/CD pipeline patterns for automated testing, building, and deployment."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Create efficient GitLab CI pipelines with proper stage organization, caching, and deployment strategies."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Automate GitLab-based CI/CD - Implement multi-stage pipelines - Configure GitLab Runners - Deploy to Kubernetes from GitLab - Implement GitOps workflows"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Basic Pipeline Structure — yaml stages: - build - test - deploy variables: DOCKERDRIVER: overlay2 DOCKERTLSCERTDIR: \"/certs\" build: stage: build image: node:20 script: - npm ci - npm run build artifacts: paths: - dist/ expirein: 1 hour cache: key: ${CICOMMITREFSLUG} paths: - nodemodules/ test: stage: test image: node:20 script: - npm ci - npm run lint - npm test coverage: '/Lines\\s:\\s(\\d+\\.\\d+)%/'"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Docker Build and Push — yaml build-docker: stage: build image: docker:24 services: - docker:24-dind beforescript: - docker login -u $CIREGISTRYUSER -p $CIREGISTRYPASSWORD $CIREGISTRY script: - docker build -t $CIREGISTRYIMAGE:$CICOMMITSHA . - docker build -t $CIREGISTRYIMAGE:latest . - docker push $CIREGISTRYIMAGE:$CICOMMITSHA - docker push $CIREGISTRYIMAGE:latest only: - main - tags"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Multi-Environment Deployment — Set KUBECACERTFILE as a GitLab file variable containing the cluster CA certificate, and provide KUBETOKEN through a protected, masked CI variable. The file variable contains a path that kubectl uses to verify the API server certificate. Protect both develop and main so the deployment jobs can read the protected token. yaml .deploytemplate: &deploytemplate image: bitn"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Terraform Pipeline — yaml stages: - validate - plan - apply variables: TFROOT: ${CIPROJECTDIR}/terraform TFVERSION: \"1.6.0\" beforescript: - cd ${TFROOT} - terraform --version validate: stage: validate image: hashicorp/terraform:${TFVERSION} script: - terraform init -backend=false - terraform validate - terraform fmt -check plan: stage: plan image: hashicorp/terraform:${TFVERSION} script: - terrafo"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Security Scanning — yaml include: - template: Security/SAST.gitlab-ci.yml - template: Security/Dependency-Scanning.gitlab-ci.yml - template: Security/Container-Scanning.gitlab-ci.yml trivy-scan: stage: test image: aquasec/trivy:0.58.0 script: - trivy image --exit-code 1 --severity HIGH,CRITICAL $CIREGISTRYIMAGE:$CICOMMITSHA allowfailure: true"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Caching Strategies — yaml Cache nodemodules build: cache: key: ${CICOMMITREFSLUG} paths: - nodemodules/ policy: pull-push Global cache cache: key: ${CICOMMITREFSLUG} paths: - .cache/ - vendor/ Separate cache per job job1: cache: key: job1-cache paths: - build/ job2: cache: key: job2-cache paths: - dist/"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Dynamic Child Pipelines — yaml generate-pipeline: stage: build script: - python generatepipeline.py child-pipeline.yml artifacts: paths: - child-pipeline.yml trigger-child: stage: deploy trigger: include: - artifact: child-pipeline.yml job: generate-pipeline strategy: depend"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use specific image tags (node:20, not node:latest) 2. Cache dependencies appropriately 3. Use artifacts for build outputs 4. Implement manual gates for production 5. Use environments for deployment tracking 6. Enable merge request pipelines 7. Use pipeline schedules for recurring jobs 8. Implement security scanning 9. Use CI/CD variables for secrets 10. Monitor pipeline perform"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Related Skills — - github-actions-templates - For GitHub Actions - deployment-pipeline-design - For architecture - secrets-management - For secrets handling"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/cicd-automation/skills/gitlab-ci-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build GitLab CI/CD pipelines with multi-stage workflows, caching, and distributed runners for scalable automation. Use when implementing GitLab CI/CD, optimizin"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.turborepo-caching",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Configure Turborepo for efficient monorepo builds with local and remote caching. Use when setting up Turborepo, optimizing build pipelines, or implementing distributed caching.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "turborepo",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "caching",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "efficient",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "monorepo",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "builds",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "local",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "remote",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Configure Turborepo for efficient monorepo builds with local and remote caching. Use when setting up Turborepo, optimizing build pipelines, or implementing dist"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Turborepo Caching Production patterns for Turborepo build optimization."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Setting up new Turborepo projects - Configuring build pipelines - Implementing remote caching - Optimizing CI/CD performance - Migrating from other monorepo tools - Debugging cache misses"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Turborepo Architecture — Workspace Root/ ├── apps/ │ ├── web/ │ │ └── package.json │ └── docs/ │ └── package.json ├── packages/ │ ├── ui/ │ │ └── package.json │ └── config/ │ └── package.json ├── turbo.json └── package.json"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Pipeline Concepts — | Concept | Description | | -------------- | -------------------------------- | | dependsOn | Tasks that must complete first | | cache | Whether to cache outputs | | outputs | Files to cache | | inputs | Files that affect cache key | | persistent | Long-running tasks (dev servers) |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Templates — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Template 1: turbo.json Configuration — json { \"$schema\": \"https://turbo.build/schema.json\", \"globalDependencies\": [\".env\", \".env.local\"], \"globalEnv\": [\"NODEENV\", \"VERCELURL\"], \"pipeline\": { \"build\": { \"dependsOn\": [\"^build\"], \"outputs\": [\"dist/\", \".next/\", \"!.next/cache/\"], \"env\": [\"APIURL\", \"NEXTPUBLIC\"] }, \"test\": { \"dependsOn\": [\"build\"], \"outputs\": [\"coverage/\"], \"inputs\": [\"src//.tsx\", \"src/"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Template 2: Package-Specific Pipeline — json // apps/web/turbo.json { \"$schema\": \"https://turbo.build/schema.json\", \"extends\": [\"//\"], \"pipeline\": { \"build\": { \"outputs\": [\".next/\", \"!.next/cache/\"], \"env\": [\"NEXTPUBLICAPIURL\", \"NEXTPUBLICANALYTICSID\"] }, \"test\": { \"outputs\": [\"coverage/\"], \"inputs\": [\"src/\", \"tests/\", \"jest.config.js\"] } } }"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Template 3: Remote Caching with Vercel — bash Login to Vercel npx turbo login Link to Vercel project npx turbo link Run with remote cache turbo build --remote-only CI environment variables TURBOTOKEN=your-token TURBOTEAM=your-team yaml .github/workflows/ci.yml name: CI on: push: branches: [main] pullrequest: env: TURBOTOKEN: ${{ secrets.TURBOTOKEN }} TURBOTEAM: ${{ vars.TURBOTEAM }} jobs: build: r"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Template 4: Self-Hosted Remote Cache — typescript // Custom remote cache server (Express) import express from \"express\"; import { createReadStream, createWriteStream } from \"fs\"; import { mkdir } from \"fs/promises\"; import { join } from \"path\"; const app = express(); const CACHEDIR = \"./cache\"; // Get artifact app.get(\"/v8/artifacts/:hash\", async (req, res) = { const { hash } = req.params; const t"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Template 5: Filtering and Scoping — bash Build specific package turbo build --filter=@myorg/web Build package and its dependencies turbo build --filter=@myorg/web... Build package and its dependents turbo build --filter=...@myorg/ui Build changed packages since main turbo build --filter='...[origin/main]' Build packages in directory turbo build --filter='./apps/' Combine filters turbo build --filt"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Template 6: Advanced Pipeline Configuration — json { \"$schema\": \"https://turbo.build/schema.json\", \"pipeline\": { \"build\": { \"dependsOn\": [\"^build\"], \"outputs\": [\"dist/\"], \"inputs\": [\"$TURBODEFAULT$\", \"!/.md\", \"!/.test.\"] }, \"test\": { \"dependsOn\": [\"^build\"], \"outputs\": [\"coverage/\"], \"inputs\": [\"src/\", \"tests/\", \".config.\"], \"env\": [\"CI\", \"NODEENV\"] }, \"test:e2e\": { \"dependsOn\": [\"build\"], \"output"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Template 7: Root package.json Setup — json { \"name\": \"my-turborepo\", \"private\": true, \"workspaces\": [\"apps/\", \"packages/\"], \"scripts\": { \"build\": \"turbo build\", \"dev\": \"turbo dev\", \"lint\": \"turbo lint\", \"test\": \"turbo test\", \"clean\": \"turbo clean && rm -rf nodemodules\", \"format\": \"prettier --write \\\"/.{ts,tsx,md}\\\"\", \"changeset\": \"changeset\", \"version-packages\": \"changeset version\", \"release\": \"tu"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Debugging Cache — bash Dry run to see what would run turbo build --dry-run Verbose output with hashes turbo build --verbosity=2 Show task graph turbo build --graph Force no cache turbo build --force Show cache status turbo build --summarize Debug specific task TURBOLOGVERBOSITY=debug turbo build --filter=@myorg/web"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Do's — - Define explicit inputs - Avoid cache invalidation - Use workspace protocol - \"@myorg/ui\": \"workspace:\" - Enable remote caching - Share across CI and local - Filter in CI - Build only affected packages - Cache build outputs - Not source files"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Don'ts — - Don't cache dev servers - Use persistent: true - Don't include secrets in env - Use runtime env vars - Don't ignore dependsOn - Causes race conditions - Don't over-filter - May miss dependencies"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/developer-essentials/skills/turborepo-caching/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Configure Turborepo for efficient monorepo builds with local and remote caching. Use when setting up Turborepo, optimizing build pipelines, or implementing dist"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.gitops-workflow",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement GitOps workflows with ArgoCD and Flux for automated, declarative Kubernetes deployments with continuous reconciliation. Use when implementing GitOps practices, automating Kubernetes deployments, or setting up declarative infrastructure management.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "gitops",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "workflow",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "workflows",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "argocd",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "flux",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automated",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "declarative",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement GitOps workflows with ArgoCD and Flux for automated, declarative Kubernetes deployments with continuous reconciliation. Use when implementing GitOps p"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "GitOps Workflow Complete guide to implementing GitOps workflows with ArgoCD and Flux for automated Kubernetes deployments."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Implement declarative, Git-based continuous delivery for Kubernetes using ArgoCD or Flux CD, following OpenGitOps principles."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Set up GitOps for Kubernetes clusters - Automate application deployments from Git - Implement progressive delivery strategies - Manage multi-cluster deployments - Configure automated sync policies - Set up secret management in GitOps"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "OpenGitOps Principles — 1. Declarative - Entire system described declaratively 2. Versioned and Immutable - Desired state stored in Git 3. Pulled Automatically - Software agents pull desired state 4. Continuously Reconciled - Agents reconcile actual vs desired state"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "ArgoCD Setup — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "1. Installation — bash Create namespace kubectl create namespace argocd Install ArgoCD kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml Get admin password kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath=\"{.data.password}\" | base64 -d Reference: See references/argocd-setup.md for detailed setup"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "2. Repository Structure — gitops-repo/ ├── apps/ │ ├── production/ │ │ ├── app1/ │ │ │ ├── kustomization.yaml │ │ │ └── deployment.yaml │ │ └── app2/ │ └── staging/ ├── infrastructure/ │ ├── ingress-nginx/ │ ├── cert-manager/ │ └── monitoring/ └── argocd/ ├── applications/ └── projects/"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "3. Create Application — yaml argocd/applications/my-app.yaml apiVersion: argoproj.io/v1alpha1 kind: Application metadata: name: my-app namespace: argocd spec: project: default source: repoURL: https://github.com/org/gitops-repo targetRevision: main path: apps/production/my-app destination: server: https://kubernetes.default.svc namespace: production syncPolicy: automated: prune: true selfHeal: tru"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "4. App of Apps Pattern — yaml apiVersion: argoproj.io/v1alpha1 kind: Application metadata: name: applications namespace: argocd spec: project: default source: repoURL: https://github.com/org/gitops-repo targetRevision: main path: argocd/applications destination: server: https://kubernetes.default.svc namespace: argocd syncPolicy: automated: {}"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Flux CD Setup — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "1. Installation — The example uses Homebrew. For other systems, follow the [official Flux installation guide](https://fluxcd.io/flux/installation/). bash Install the Flux CLI with Homebrew brew install fluxcd/tap/flux flux check --pre Bootstrap Flux flux bootstrap github \\ --owner=org \\ --repository=gitops-repo \\ --branch=main \\ --path=clusters/production \\ --personal"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "2. Create GitRepository — yaml apiVersion: source.toolkit.fluxcd.io/v1 kind: GitRepository metadata: name: my-app namespace: flux-system spec: interval: 1m url: https://github.com/org/my-app ref: branch: main"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "3. Create Kustomization — yaml apiVersion: kustomize.toolkit.fluxcd.io/v1 kind: Kustomization metadata: name: my-app namespace: flux-system spec: interval: 5m path: ./deploy prune: true sourceRef: kind: GitRepository name: my-app"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Sync Policies — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Auto-Sync Configuration — ArgoCD: yaml syncPolicy: automated: prune: true Delete resources not in Git selfHeal: true Reconcile manual changes allowEmpty: false retry: limit: 5 backoff: duration: 5s factor: 2 maxDuration: 3m Flux: yaml spec: interval: 1m prune: true wait: true timeout: 5m Reference: See references/sync-policies.md"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Progressive Delivery — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Canary Deployment with ArgoCD Rollouts — yaml apiVersion: argoproj.io/v1alpha1 kind: Rollout metadata: name: my-app spec: replicas: 5 strategy: canary: steps: - setWeight: 20 - pause: { duration: 1m } - setWeight: 50 - pause: { duration: 2m } - setWeight: 100"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Blue-Green Deployment — yaml strategy: blueGreen: activeService: my-app previewService: my-app-preview autoPromotionEnabled: false"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Secret Management — "
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "External Secrets Operator — yaml apiVersion: external-secrets.io/v1beta1 kind: ExternalSecret metadata: name: db-credentials spec: refreshInterval: 1h secretStoreRef: name: aws-secrets-manager kind: SecretStore target: name: db-credentials data: - secretKey: password remoteRef: key: prod/db/password"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Sealed Secrets — bash Encrypt secret kubeseal --format yaml < secret.yaml sealed-secret.yaml Commit sealed-secret.yaml to Git"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use separate repos or branches for different environments 2. Implement RBAC for Git repositories 3. Enable notifications for sync failures 4. Use health checks for custom resources 5. Implement approval gates for production 6. Keep secrets out of Git (use External Secrets) 7. Use App of Apps pattern for organization 8. Tag releases for easy rollback 9. Monitor sync status with "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Troubleshooting — Sync failures: bash argocd app get my-app argocd app sync my-app --prune Out of sync status: bash argocd app diff my-app argocd app sync my-app --force"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Related Skills — - k8s-manifest-generator - For creating manifests - helm-chart-scaffolding - For packaging applications"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/kubernetes-operations/skills/gitops-workflow/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement GitOps workflows with ArgoCD and Flux for automated, declarative Kubernetes deployments with continuous reconciliation. Use when implementing GitOps p"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.helm-chart-scaffolding",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Design, organize, and manage Helm charts for templating and packaging Kubernetes applications with reusable configurations. Use when creating Helm charts, packaging Kubernetes applications, or implementing templated deployments.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "helm",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "chart",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "scaffolding",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "organize",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "manage",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "charts",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "templating",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Design, organize, and manage Helm charts for templating and packaging Kubernetes applications with reusable configurations. Use when creating Helm charts, packa"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Helm Chart Scaffolding Comprehensive guidance for creating, organizing, and managing Helm charts for packaging and deploying Kubernetes applications."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — This skill provides step-by-step instructions for building production-ready Helm charts, including chart structure, templating patterns, values management, and validation strategies."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use this skill when you need to: - Create new Helm charts from scratch - Package Kubernetes applications for distribution - Manage multi-environment deployments with Helm - Implement templating for reusable Kubernetes manifests - Set up Helm chart repositories - Follow Helm best practices and conventions"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use semantic versioning for chart and app versions 2. Document all values in values.yaml with comments 3. Use template helpers for repeated logic 4. Validate charts before packaging 5. Pin dependency versions explicitly 6. Use conditions for optional resources 7. Follow naming conventions (lowercase, hyphens) 8. Include NOTES.txt with usage instructions 9. Add labels consistent"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Troubleshooting — Template rendering errors: bash helm template my-app ./my-app --debug Dependency issues: bash helm dependency update helm dependency list Installation failures: bash helm install my-app ./my-app --dry-run --debug kubectl get events --sort-by='.lastTimestamp'"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Related Skills — - k8s-manifest-generator - For creating base Kubernetes manifests - gitops-workflow - For automated Helm chart deployments"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/kubernetes-operations/skills/helm-chart-scaffolding/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Design, organize, and manage Helm charts for templating and packaging Kubernetes applications with reusable configurations. Use when creating Helm charts, packa"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.k8s-manifest-generator",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Create production-ready Kubernetes manifests for Deployments, Services, ConfigMaps, and Secrets following best practices and security standards. Use when generating Kubernetes YAML manifests, creating K8s resources, or implementing production-grade Kubernetes configurations.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "k8s",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "manifest",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generator",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ready",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "kubernetes",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "manifests",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Create production-ready Kubernetes manifests for Deployments, Services, ConfigMaps, and Secrets following best practices and security standards. Use when genera"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Kubernetes Manifest Generator Step-by-step guidance for creating production-ready Kubernetes manifests including Deployments, Services, ConfigMaps, Secrets, and PersistentVolumeClaims."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — This skill provides comprehensive guidance for generating well-structured, secure, and production-ready Kubernetes manifests following cloud-native best practices and Kubernetes conventions."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use this skill when you need to: - Create new Kubernetes Deployment manifests - Define Service resources for network connectivity - Generate ConfigMap and Secret resources for configuration management - Create PersistentVolumeClaim manifests for stateful workloads - Follow Kubernetes best practices and naming conventions - Implement resource limits, health checks, and secu"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Best Practices Summary — 1. Always set resource requests and limits - Prevents resource starvation 2. Implement health checks - Ensures Kubernetes can manage your application 3. Use specific image tags - Avoid unpredictable deployments 4. Apply security contexts - Run as non-root, drop capabilities 5. Use ConfigMaps and Secrets - Separate config from code 6. Label everything - Enables filtering an"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Troubleshooting — Pods not starting: - Check image pull errors: kubectl describe pod <pod-name - Verify resource availability: kubectl get nodes - Check events: kubectl get events --sort-by='.lastTimestamp' Service not accessible: - Verify selector matches pod labels: kubectl get endpoints <service-name - Check service type and port configuration - Test from within cluster: kubectl run debug --rm "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Next Steps — After creating manifests: 1. Store in Git repository 2. Set up CI/CD pipeline for deployment 3. Consider using Helm or Kustomize for templating 4. Implement GitOps with ArgoCD or Flux 5. Add monitoring and observability"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Related Skills — - helm-chart-scaffolding - For templating and packaging - gitops-workflow - For automated deployments - k8s-security-policies - For advanced security configurations"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/kubernetes-operations/skills/k8s-manifest-generator/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Create production-ready Kubernetes manifests for Deployments, Services, ConfigMaps, and Secrets following best practices and security standards. Use when genera"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.k8s-security-policies",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement Kubernetes security policies including NetworkPolicy, Pod Security Standards, and RBAC for production-grade security. Use when securing Kubernetes clusters, implementing network isolation, or enforcing pod security standards.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "k8s",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "security",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "policies",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "kubernetes",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "networkpolicy",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pod",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement Kubernetes security policies including NetworkPolicy, Pod Security Standards, and RBAC for production-grade security. Use when securing Kubernetes clu"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Kubernetes Security Policies Comprehensive guide for implementing NetworkPolicy, RBAC, and Pod Security Standards in Kubernetes."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Implement defense-in-depth security for Kubernetes clusters using network policies, pod security standards, and RBAC."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Implement network segmentation - Configure pod security standards - Set up RBAC for least-privilege access - Create security policies for compliance - Implement admission control - Secure multi-tenant clusters"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Pod Security Standards — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Privileged (Unrestricted) — yaml apiVersion: v1 kind: Namespace metadata: name: privileged-ns labels: pod-security.kubernetes.io/enforce: privileged pod-security.kubernetes.io/audit: privileged pod-security.kubernetes.io/warn: privileged"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Baseline (Minimally restrictive) — yaml apiVersion: v1 kind: Namespace metadata: name: baseline-ns labels: pod-security.kubernetes.io/enforce: baseline pod-security.kubernetes.io/audit: baseline pod-security.kubernetes.io/warn: baseline"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Restricted (Most restrictive) — yaml apiVersion: v1 kind: Namespace metadata: name: restricted-ns labels: pod-security.kubernetes.io/enforce: restricted pod-security.kubernetes.io/audit: restricted pod-security.kubernetes.io/warn: restricted"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Network Policies — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Default Deny All — yaml apiVersion: networking.k8s.io/v1 kind: NetworkPolicy metadata: name: default-deny-all namespace: production spec: podSelector: {} policyTypes: - Ingress - Egress"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Allow Frontend to Backend — yaml apiVersion: networking.k8s.io/v1 kind: NetworkPolicy metadata: name: allow-frontend-to-backend namespace: production spec: podSelector: matchLabels: app: backend policyTypes: - Ingress ingress: - from: - podSelector: matchLabels: app: frontend ports: - protocol: TCP port: 8080"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Allow DNS — yaml apiVersion: networking.k8s.io/v1 kind: NetworkPolicy metadata: name: allow-dns namespace: production spec: podSelector: {} policyTypes: - Egress egress: - to: - namespaceSelector: matchLabels: kubernetes.io/metadata.name: kube-system ports: - protocol: UDP port: 53 - protocol: TCP port: 53 Reference: See assets/network-policy-template.yaml"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "RBAC Configuration — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Role (Namespace-scoped) — yaml apiVersion: rbac.authorization.k8s.io/v1 kind: Role metadata: name: pod-reader namespace: production rules: - apiGroups: [\"\"] resources: [\"pods\"] verbs: [\"get\", \"watch\", \"list\"]"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "ClusterRole (Cluster-wide) — yaml apiVersion: rbac.authorization.k8s.io/v1 kind: ClusterRole metadata: name: secret-reader rules: - apiGroups: [\"\"] resources: [\"secrets\"] verbs: [\"get\", \"watch\", \"list\"]"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "RoleBinding — yaml apiVersion: rbac.authorization.k8s.io/v1 kind: RoleBinding metadata: name: read-pods namespace: production subjects: - kind: User name: jane apiGroup: rbac.authorization.k8s.io - kind: ServiceAccount name: default namespace: production roleRef: kind: Role name: pod-reader apiGroup: rbac.authorization.k8s.io Reference: See references/rbac-patterns.md"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Pod Security Context — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Restricted Pod — yaml apiVersion: v1 kind: Pod metadata: name: secure-pod spec: securityContext: runAsNonRoot: true runAsUser: 1000 fsGroup: 1000 seccompProfile: type: RuntimeDefault containers: - name: app image: myapp:1.0 securityContext: allowPrivilegeEscalation: false readOnlyRootFilesystem: true capabilities: drop: - ALL"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Policy Enforcement with OPA Gatekeeper — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "ConstraintTemplate — yaml apiVersion: templates.gatekeeper.sh/v1 kind: ConstraintTemplate metadata: name: k8srequiredlabels spec: crd: spec: names: kind: K8sRequiredLabels validation: openAPIV3Schema: type: object properties: labels: type: array items: type: string targets: - target: admission.k8s.gatekeeper.sh rego: | package k8srequiredlabels violation[{\"msg\": msg, \"details\": {\"missinglabels\": m"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Constraint — yaml apiVersion: constraints.gatekeeper.sh/v1beta1 kind: K8sRequiredLabels metadata: name: require-app-label spec: match: kinds: - apiGroups: [\"apps\"] kinds: [\"Deployment\"] parameters: labels: [\"app\", \"environment\"]"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Service Mesh Security (Istio) — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "PeerAuthentication (mTLS) — yaml apiVersion: security.istio.io/v1beta1 kind: PeerAuthentication metadata: name: default namespace: production spec: mtls: mode: STRICT"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "AuthorizationPolicy — yaml apiVersion: security.istio.io/v1beta1 kind: AuthorizationPolicy metadata: name: allow-frontend namespace: production spec: selector: matchLabels: app: backend action: ALLOW rules: - from: - source: principals: [\"cluster.local/ns/production/sa/frontend\"]"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Best Practices — 1. Implement Pod Security Standards at namespace level 2. Use Network Policies for network segmentation 3. Apply least-privilege RBAC for all service accounts 4. Enable admission control (OPA Gatekeeper/Kyverno) 5. Run containers as non-root 6. Use read-only root filesystem 7. Drop all capabilities unless needed 8. Implement resource quotas and limit ranges 9. Enable audit logging"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Compliance Frameworks — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "CIS Kubernetes Benchmark — - Use RBAC authorization - Enable audit logging - Use Pod Security Standards - Configure network policies - Implement secrets encryption at rest - Enable node authentication"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "NIST Cybersecurity Framework — - Implement defense in depth - Use network segmentation - Configure security monitoring - Implement access controls - Enable logging and monitoring"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Troubleshooting — NetworkPolicy not working: bash Check if CNI supports NetworkPolicy kubectl get nodes -o wide kubectl describe networkpolicy <name RBAC permission denied: bash Check effective permissions kubectl auth can-i list pods --as system:serviceaccount:default:my-sa kubectl auth can-i '' '' --as system:serviceaccount:default:my-sa"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Related Skills — - k8s-manifest-generator - For creating secure manifests - gitops-workflow - For automated policy deployment"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/kubernetes-operations/skills/k8s-security-policies/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement Kubernetes security policies including NetworkPolicy, Pod Security Standards, and RBAC for production-grade security. Use when securing Kubernetes clu"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.shot-sheet-qc",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when producing a rendered video that has to match a plan — a narrated documentary, explainer, or demo built in Remotion or any MP4 pipeline. Lock the ingredients, write a timed shot sheet, then verify the finished render against the sheet with a contact-sheet check before delivery.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "shot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sheet",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "producing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "rendered",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "video",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "has",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "match",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plan",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when producing a rendered video that has to match a plan — a narrated documentary, explainer, or demo built in Remotion or any MP4 pipeline. Lock the ingred"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Shot sheet planning and render QC A render is not done when it exports. It is done when the exported file passes a check of sampled frames against the shot sheet it was planned on. This skill runs both halves: plan on paper first, then check the file, never the preview."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Step 1: Lock the ingredients — Before any shot is written, list every place, person, and document the video will show, one row each: - ID — L1, L2 for locations, P1 for people, D1 for documents and key objects. - Name — the subject as the narration names it. - Authority description — the reference the frame must match (a photo, an archive scan, a spec), and where that reference lives. - Locks — th"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Step 2: Lock one establishing plate per location — For each location, fix one wide establishing frame — composition, framing, time of day — and give it an ID (PLATE-L1). Every return to that location reuses the same plate. A location that looks different each time it appears fails the check in Step 5 even if each frame is attractive on its own."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 3: Write the shot sheet — Group shots into sequences of about 30 seconds. One row per shot, with exactly these fields: - Shot — <sequence-<shot, e.g. 02-03. - Start–End — mm:ss within the video. - Ingredients — IDs from Step 1 (a plate counts as its location). - Subject and action — one subject, one action. \"P1 opens the logbook,\" not \"P1 is at the harbour doing things.\" - Framing — shot size"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 4: Render pass 1 — Render the whole video to its delivery format (MP4). Do not fix shots mid-render based on previews: the check in Step 5 runs on the exported file, because the file is what ships."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 5: Run the contact-sheet check — Extract one still at the midpoint of every shot, plus one at each shot's first frame, and tile them into one contact sheet per sequence. For shots whose action unfolds over time (walks, opens, crosses), also extract one still per second between the first frame and the midpoint and scan them in order: the check's guarantee covers every sampled frame, and any sa"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 6: Fix, re-render, reassemble, re-check — Fix only what failed and re-render only the affected sequences. Then assemble the corrected delivery file from the replacement sequences and the untouched ones, and re-run Step 5 on the affected sequences against that assembled file — never against the stale pre-fix render. Repeat the file-level probe (duration and streams) on the assembled file befor"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Delivery gate — Two audio checks, kept deliberately brief (this skill plans and checks pictures; it is not an audio-engineering workflow): - Probe the file and confirm an audio stream exists whenever any row's audio line is narration or SFX. - Measure every sequence's window, whatever its audio lines say. FFmpeg reports digital silence as a meanvolume of −91.0 dB (or -inf): a window at or below −9"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Tools — - A renderer that exports MP4 — the workflow is written around Remotion compositions, but the check half works on any exported MP4. - ffmpeg and ffprobe — still extraction, tiling fallback, stream and duration probes. - ImageMagick (magick montage) — contact-sheet tiling. No paid requirements: every tool above is free and open source, except that Remotion itself is free for individuals and"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/motion-design/skills/shot-sheet-qc/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when producing a rendered video that has to match a plan — a narrated documentary, explainer, or demo built in Remotion or any MP4 pipeline. Lock the ingred"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.bash-defensive-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master defensive Bash programming techniques for production-grade scripts. Use when writing robust shell scripts, CI/CD pipelines, or system utilities requiring fault tolerance and safety.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "bash",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "defensive",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "programming",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "techniques",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "grade",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master defensive Bash programming techniques for production-grade scripts. Use when writing robust shell scripts, CI/CD pipelines, or system utilities requiring"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Bash Defensive Patterns Comprehensive guidance for writing production-ready Bash scripts using defensive programming techniques, error handling, and safety best practices to prevent common pitfalls and ensure reliability."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Writing production automation scripts - Building CI/CD pipeline scripts - Creating system administration utilities - Developing error-resilient deployment automation - Writing scripts that must handle edge cases safely - Building maintainable shell script libraries - Implementing comprehensive logging and monitoring - Creating scripts that must work across different plat"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Best Practices Summary — 1. Always use strict mode - set -Eeuo pipefail 2. Quote all variables - \"$variable\" prevents word splitting 3. Use [[]] conditionals - More robust than [ ] 4. Implement error trapping - Catch and handle errors gracefully 5. Validate all inputs - Check file existence, permissions, formats 6. Use functions for reusability - Prefix with meaningful names 7. Implement structure"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/shell-scripting/skills/bash-defensive-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master defensive Bash programming techniques for production-grade scripts. Use when writing robust shell scripts, CI/CD pipelines, or system utilities requiring"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.bats-testing-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master Bash Automated Testing System (Bats) for comprehensive shell script testing. Use when writing tests for shell scripts, CI/CD pipelines, or requiring test-driven development of shell utilities.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "bats",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "testing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "bash",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automated",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "system",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master Bash Automated Testing System (Bats) for comprehensive shell script testing. Use when writing tests for shell scripts, CI/CD pipelines, or requiring test"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Bats Testing Patterns Comprehensive guidance for writing comprehensive unit tests for shell scripts using Bats (Bash Automated Testing System), including test patterns, fixtures, and best practices for production-grade shell testing."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Writing unit tests for shell scripts - Implementing test-driven development (TDD) for scripts - Setting up automated testing in CI/CD pipelines - Testing edge cases and error conditions - Validating behavior across different shell environments - Building maintainable test suites for scripts - Creating fixtures for complex test scenarios - Testing multiple shell dialects "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Testing Error Conditions — bash !/usr/bin/env bats @test \"Function fails with missing file\" { run myfunction \"/nonexistent/file.txt\" [ \"$status\" -ne 0 ] [[ \"$output\" == \"not found\" ]] } @test \"Function fails with invalid input\" { run myfunction \"\" [ \"$status\" -ne 0 ] } @test \"Function fails with permission denied\" { touch \"$TMPDIR/readonly.txt\" chmod 000 \"$TMPDIR/readonly.txt\" run myfunction \"$TMP"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Testing with Dependencies — bash !/usr/bin/env bats setup() { Check for required tools if ! command -v jq &/dev/null; then skip \"jq is not installed\" fi export SCRIPT=\"${BATSTESTDIRNAME}/../bin/script.sh\" } @test \"JSON parsing works\" { skipif ! command -v jq &/dev/null run myjsonparser '{\"key\": \"value\"}' [ \"$status\" -eq 0 ] }"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Testing Shell Compatibility — bash !/usr/bin/env bats @test \"Script works in bash\" { bash \"${BATSTESTDIRNAME}/../bin/script.sh\" arg1 } @test \"Script works in sh (POSIX)\" { sh \"${BATSTESTDIRNAME}/../bin/script.sh\" arg1 } @test \"Script works in dash\" { if command -v dash &/dev/null; then dash \"${BATSTESTDIRNAME}/../bin/script.sh\" arg1 else skip \"dash not installed\" fi }"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Parallel Execution — bash !/usr/bin/env bats @test \"Multiple independent operations\" { run bash -c 'for i in {1..10}; do myoperation \"$i\" & done wait' [ \"$status\" -eq 0 ] } @test \"Concurrent file operations\" { for i in {1..5}; do myfunction \"$TMPDIR/file$i\" & done wait [ -f \"$TMPDIR/file1\" ] [ -f \"$TMPDIR/file5\" ] }"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Test Helper Pattern — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "test_helper.sh — bash !/usr/bin/env bash Source script under test export SCRIPTDIR=\"${BATSTESTDIRNAME%/}/bin\" Common test utilities assertfileexists() { if [ ! -f \"$1\" ]; then echo \"Expected file to exist: $1\" return 1 fi } assertfileequals() { local file=\"$1\" local expected=\"$2\" if [ ! -f \"$file\" ]; then echo \"File does not exist: $file\" return 1 fi local actual=$(cat \"$file\") if [ \"$actual\" != \""
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Integration with CI/CD — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "GitHub Actions Workflow — yaml name: Tests on: [push, pullrequest] jobs: test: runs-on: ubuntu-latest steps: - uses: actions/checkout@v3 - name: Install Bats run: | npm install --global bats - name: Run Tests run: | bats tests/.bats - name: Run Tests with Tap Reporter run: | bats tests/.bats --tap | tee testoutput.tap"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Makefile Integration — makefile .PHONY: test test-verbose test-tap test: bats tests/.bats test-verbose: bats tests/.bats --verbose test-tap: bats tests/.bats --tap test-parallel: bats tests/.bats --parallel 4 coverage: test Optional: Generate coverage reports"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Best Practices — 1. Test one thing per test - Single responsibility principle 2. Use descriptive test names - Clearly states what is being tested 3. Clean up after tests - Always remove temporary files in teardown 4. Test both success and failure paths - Don't just test happy path 5. Mock external dependencies - Isolate unit under test 6. Use fixtures for complex data - Makes tests more readable 7"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master Bash Automated Testing System (Bats) for comprehensive shell script testing. Use when writing tests for shell scripts, CI/CD pipelines, or requiring test"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.shellcheck-configuration",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master ShellCheck static analysis configuration and usage for shell script quality. Use when setting up linting infrastructure, fixing code issues, or ensuring script portability.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "shellcheck",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configuration",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "static",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "analysis",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "usage",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "shell",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "script",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master ShellCheck static analysis configuration and usage for shell script quality. Use when setting up linting infrastructure, fixing code issues, or ensuring "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "ShellCheck Configuration and Static Analysis Comprehensive guidance for configuring and using ShellCheck to improve shell script quality, catch common pitfalls, and enforce best practices through static code analysis."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Setting up linting for shell scripts in CI/CD pipelines - Analyzing existing shell scripts for issues - Understanding ShellCheck error codes and warnings - Configuring ShellCheck for specific project requirements - Integrating ShellCheck into development workflows - Suppressing false positives and configuring rule sets - Enforcing consistent code quality standards - Migr"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Best Practices — 1. Run ShellCheck in CI/CD - Catch issues before merging 2. Configure for your target shell - Don't analyze bash as sh 3. Document exclusions - Explain why violations are suppressed 4. Address violations - Don't just disable warnings 5. Enable strict mode - Use --enable=all with careful exclusions 6. Update regularly - Keep ShellCheck current for new checks 7. Use pre-commit hooks"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/shell-scripting/skills/shellcheck-configuration/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master ShellCheck static analysis configuration and usage for shell script quality. Use when setting up linting infrastructure, fixing code issues, or ensuring "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.signed-audit-trails-recipe",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Step-by-step cookbook for setting up cryptographically signed audit trails on Claude Code tool calls. Use when explaining, evaluating, or demonstrating the pattern before committing to the protect-mcp runtime hooks. Covers Cedar policy, Ed25519 receipts, offline verification, tamper detection, CI/CD",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "signed",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "audit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "trails",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "recipe",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "step",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cookbook",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "setting",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cryptographically",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Step-by-step cookbook for setting up cryptographically signed audit trails on Claude Code tool calls. Use when explaining, evaluating, or demonstrating the patt"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Signed Audit Trails for Claude Code Tool Calls Cookbook-style walkthrough for cryptographically signed receipts on every Claude Code tool call. This is the teaching skill. For the runtime implementation, install the [protect-mcp](../../../protect-mcp/) plugin."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "What this gives you — Every tool call (Bash, Edit, Write, WebFetch) is: 1. Evaluated against a Cedar policy before execution. If the policy denies the call, the tool does not run. 2. Signed as an Ed25519 receipt after execution. Receipts are JCS-canonical and verifiable offline by anyone with the public key. An auditor, regulator, or counterparty can verify every receipt later (Step 5). No network"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to use the pattern — - Regulated environments (finance, healthcare, critical infrastructure) where you need tamper-evident evidence of agent behavior - CI/CD pipelines where you want to prove that a policy gate held for every automated build step - Multi-party collaboration where a counterparty wants to verify your agent's behavior without trusting your operator - Compliance contexts (EU AI A"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 1: Install the hook configuration — Install the protect-mcp plugin with /plugin install protect-mcp. Its hooks run evaluate.sh before each tool call and sign.sh after it. Both scripts read the hook event from stdin, because Claude Code sets no TOOLNAME or TOOLINPUT variables. See [references/hook-wiring.md](references/hook-wiring.md) for the hook configuration and what each script passes to p"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 2: Write a Cedar policy — Create ./protect.cedar from the example in [references/cedar-policy.md](references/cedar-policy.md). It allows read-only tools and a short list of Bash commands, denies shell chaining and destructive commands, and limits writes to the project's src folder with .. segments denied. It also denies direct reads of the signing key and direct changes to the policy and .cla"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 3: Use Claude Code normally — Start Claude Code. Every tool call goes through both hooks: You: Please read the README and summarize it. Claude: I will read README.md. [PreToolUse: Read ./README.md - allow] [Tool: Read executes] [PostToolUse: receipt rcpt-a8f3c9d2 signed to ./receipts/] ... summary of README ... A session of 20 tool calls appends 20 receipts to ./receipts/receipts.jsonl."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 4: Inspect a receipt — protect-mcp 0.32.4 appends each receipt as one line of ./receipts/receipts.jsonl. Print the newest one: bash tail -n 1 ./receipts/receipts.jsonl | python3 -m json.tool The receipt has a signed payload and an object signature. It names the tool and carries a signed public key; verify against an independently trusted key. See [references/receipt-format.md](references/rece"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Step 5: Verify the receipts — Pass the publicKey value from ./protect-mcp.key to the verifier: bash PUB=$(node -p 'JSON.parse(require(\"fs\").readFileSync(\"./protect-mcp.key\")).publicKey') npx runs programs from nodemodules in the current folder and its parents first. Start it in /, because the agent can write in the project and in /tmp. (cd / && npx @veritasacta/verify@0.11.1 --replay-chain \"$OLDPW"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Step 6: Demonstrate tamper detection — Change the newest receipt's decision from allow to deny: bash python3 -c \" import json path = './receipts/receipts.jsonl' lines = open(path).read().splitlines() r = json.loads(lines[-1]) r['payload']['decision'] = 'deny' lines[-1] = json.dumps(r) open(path, 'w').write('\\n'.join(lines) + '\\n') \" (cd / && npx @veritasacta/verify@0.11.1 --replay-chain \"$OLDPWD/r"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "How the cryptography works — Two invariants make receipts verifiable offline across any conformant implementation: 1. JCS canonicalization (RFC 8785) before signing. Keys sorted by UTF-16 code units, whitespace minimized, strings not normalized. Two independent implementations produce byte-identical signing payloads for the same receipt content. 2. Ed25519 signatures (RFC 8032) over the canonical "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Cross-implementation interop — The receipt format has four independent implementations today: | Implementation | Language | Use case | |----------------|----------|----------| | [protect-mcp](https://www.npmjs.com/package/protect-mcp) | TypeScript | Claude Code, Cursor, MCP hosts | | [protect-mcp-adk](https://pypi.org/project/protect-mcp-adk/) | Python | Google Agent Development Kit | | [sb-runtim"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "CI/CD integration — Verify receipts in CI so a tampered receipt fails the build. [references/ci-cd.md](references/ci-cd.md) has a GitHub Actions workflow that runs on pushes to the default branch. It installs the signing key from a branch-limited environment, runs the agent, verifies the receipts, and uploads them. It does not run on pull requests, because that would hand the key to unreviewed cod"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Composition with SLSA provenance for agent-built software — When Claude Code builds and releases software (running npm install, npm build, npm publish as tool calls), the receipt chain is the per-step build log. SLSA Provenance v1 has an extension point for this: the byproducts field can reference the receipt chain alongside the build attestation. The [agent-commit build type](https://refs.arewm.c"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Common pitfalls — Private key in version control. The generated ./protect-mcp.key must not be committed. The examples above add it to .gitignore. If a key is accidentally committed, rotate it immediately. Move the key and ./receipts/receipts.jsonl to an archive, then run the Step 1 command again. Verify the archived receipts with the old public key. Hook payload on stdin. Claude Code sets no $TOOL"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Related in this marketplace — - [protect-mcp](../../../protect-mcp/) — the runtime hook implementation (use this plugin in production) - [review-agent-governance](../../../review-agent-governance/) — require human approval before review-surface actions; composes with protect-mcp"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "References — - [draft-farley-acta-signed-receipts](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/) — IETF draft, receipt wire format - [RFC 8032](https://datatracker.ietf.org/doc/html/rfc8032) — Ed25519 - [RFC 8785](https://datatracker.ietf.org/doc/html/rfc8785) — JCS - [Cedar policy language](https://docs.cedarpolicy.com/) - [protect-mcp on npm](https://www.npmjs.com/package/"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/signed-audit-trails/skills/signed-audit-trails-recipe/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Step-by-step cookbook for setting up cryptographically signed audit trails on Claude Code tool calls. Use when explaining, evaluating, or demonstrating the patt"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
+ },
+ "tier": "imported"
+}

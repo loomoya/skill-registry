@@ -1,0 +1,665 @@
+{
+ "id": "wshobson.mobile",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · mobile",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket mobile: 5 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "android",
+   "ios",
+   "mobile"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.screen-reader-testing",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Test web applications with screen readers including VoiceOver, NVDA, and JAWS. Use when validating screen reader compatibility, debugging accessibility issues, or ensuring assistive technology support.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "screen",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "reader",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "testing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "test",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "readers",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Test web applications with screen readers including VoiceOver, NVDA, and JAWS. Use when validating screen reader compatibility, debugging accessibility issues, "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Screen Reader Testing Practical guide to testing web applications with screen readers for comprehensive accessibility validation."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Validating screen reader compatibility - Testing ARIA implementations - Debugging assistive technology issues - Verifying form accessibility - Testing dynamic content announcements - Ensuring navigation accessibility"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Major Screen Readers — | Screen Reader | Platform | Browser | Usage | | ------------- | --------- | -------------- | ----- | | VoiceOver | macOS/iOS | Safari | ~15% | | NVDA | Windows | Firefox/Chrome | ~31% | | JAWS | Windows | Chrome/IE | ~40% | | TalkBack | Android | Chrome | ~10% | | Narrator | Windows | Edge | ~4% |"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Testing Priority — Minimum Coverage: 1. NVDA + Firefox (Windows) 2. VoiceOver + Safari (macOS) 3. VoiceOver + Safari (iOS) Comprehensive Coverage: + JAWS + Chrome (Windows) + TalkBack + Chrome (Android) + Narrator + Edge (Windows)"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Screen Reader Modes — | Mode | Purpose | When Used | | ------------------ | ---------------------- | ----------------- | | Browse/Virtual | Read content | Default reading | | Focus/Forms | Interact with controls | Filling forms | | Application | Custom widgets | ARIA applications | Before testing on macOS, read [VoiceOver setup, commands, and checklists](references/voiceover.md). For the requir"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Common Test Scenarios — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "1. Modal Dialog — Use the keyboard to open the dialog. Check that focus lands on the heading and the screen reader announces the dialog name. The heading accepts focus on open but stays out of the Tab order. html <button id=\"open-dialog\" type=\"button\"Delete item</button <dialog id=\"confirm-delete\" aria-labelledby=\"dialog-title\" aria-describedby=\"dialog-desc\" <h2 id=\"dialog-title\" tabindex=\"-1\" aut"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "2. Live Regions — html <!-- Status messages (polite) -- <div role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" <!-- Content updates will be announced after current speech -- </div <!-- Alerts (assertive) -- <div role=\"alert\" aria-live=\"assertive\" <!-- Content updates interrupt current speech -- </div <!-- Progress updates -- <div role=\"progressbar\" aria-valuenow=\"75\" aria-valuemin=\"0\" aria-value"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "3. Tab Interface — html <div role=\"tablist\" aria-label=\"Product information\" <button role=\"tab\" id=\"tab-1\" aria-selected=\"true\" aria-controls=\"panel-1\" Description </button <button role=\"tab\" id=\"tab-2\" aria-selected=\"false\" aria-controls=\"panel-2\" tabindex=\"-1\" Reviews </button </div <div role=\"tabpanel\" id=\"panel-1\" aria-labelledby=\"tab-1\" Product description content... </div <div role=\"tabpanel"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Debugging Tips — javascript // Log what screen reader sees function logAccessibleName(element) { const computed = window.getComputedStyle(element); console.log({ role: element.getAttribute(\"role\") || element.tagName, name: element.getAttribute(\"aria-label\") || element.getAttribute(\"aria-labelledby\") || element.textContent, state: { expanded: element.getAttribute(\"aria-expanded\"), selected: element"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Do's — - Test with actual screen readers - Not just simulators - Use semantic HTML first - ARIA is supplemental - Test in browse and focus modes - Different experiences - Verify focus management - Especially for SPAs - Test keyboard only first - Foundation for SR testing"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Don'ts — - Don't assume one SR is enough - Test multiple - Don't ignore mobile - Growing user base - Don't test only happy path - Test error states - Don't skip dynamic content - Most common issues - Don't rely on visual testing - Different experience"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Test web applications with screen readers including VoiceOver, NVDA, and JAWS. Use when validating screen reader compatibility, debugging accessibility issues, "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.accessibility-compliance",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement WCAG 2.2 compliant interfaces with mobile accessibility, inclusive design patterns, and assistive technology support. Use when auditing accessibility, implementing ARIA patterns, building for screen readers, or ensuring inclusive user experiences.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "accessibility",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "compliance",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "wcag",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "2.2",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "compliant",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "interfaces",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mobile",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement WCAG 2.2 compliant interfaces with mobile accessibility, inclusive design patterns, and assistive technology support. Use when auditing accessibility,"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Accessibility Compliance Master accessibility implementation to create inclusive experiences that work for everyone, including users with disabilities."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Implementing WCAG 2.2 Level AA or AAA compliance - Building screen reader accessible interfaces - Adding keyboard navigation to interactive components - Implementing focus management and focus trapping - Creating accessible forms with proper labeling - Supporting reduced motion and high contrast preferences - Building mobile accessibility features (iOS VoiceOver, Android"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use Semantic HTML: Prefer native elements over ARIA when possible 2. Test with Real Users: Include people with disabilities in user testing 3. Keyboard First: Design interactions to work without a mouse 4. Don't Disable Focus Styles: Style them, don't remove them 5. Provide Text Alternatives: All non-text content needs descriptions 6. Support Zoom: Content should work at 200% z"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Common Issues — - Missing alt text: Images without descriptions - Poor color contrast: Text hard to read against background - Keyboard traps: Focus stuck in component - Missing labels: Form inputs without associated labels - Auto-playing media: Content that plays without user initiation - Inaccessible custom controls: Recreating native functionality poorly - Missing skip links: No way to bypass re"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Testing Tools — - Automated: axe DevTools, WAVE, Lighthouse - Manual: VoiceOver (macOS/iOS), NVDA/JAWS (Windows), TalkBack (Android) - Simulators: NoCoffee (vision), Silktide (various disabilities)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/accessibility-compliance/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement WCAG 2.2 compliant interfaces with mobile accessibility, inclusive design patterns, and assistive technology support. Use when auditing accessibility,"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.design-system-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build scalable design systems with design tokens, theming infrastructure, and component architecture patterns. Use when creating design tokens, implementing theme switching, building component libraries, or establishing design system foundations.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "system",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "scalable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "systems",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tokens",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "theming",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build scalable design systems with design tokens, theming infrastructure, and component architecture patterns. Use when creating design tokens, implementing the"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Design System Patterns Master design system architecture to create consistent, maintainable, and scalable UI foundations across web and mobile applications."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Creating design tokens for colors, typography, spacing, and shadows - Implementing light/dark theme switching with CSS custom properties - Building multi-brand theming systems - Architecting component libraries with consistent APIs - Establishing design-to-code workflows with Figma tokens - Creating semantic token hierarchies (primitive, semantic, component) - Setting up"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Capabilities — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Design Tokens — - Primitive tokens (raw values: colors, sizes, fonts) - Semantic tokens (contextual meaning: text-primary, surface-elevated) - Component tokens (specific usage: button-bg, card-border) - Token naming conventions and organization - Multi-platform token generation (CSS, iOS, Android)"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Theming Infrastructure — - CSS custom properties architecture - Theme context providers in React - Dynamic theme switching - System preference detection (prefers-color-scheme) - Persistent theme storage - Reduced motion and high contrast modes"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Component Architecture — - Compound component patterns - Polymorphic components (as prop) - Variant and size systems - Slot-based composition - Headless UI patterns - Style props and responsive variants"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Token Pipeline — - Figma to code synchronization - Style Dictionary configuration - Token transformation and formatting - CI/CD integration for token updates"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — typescript // Design tokens with CSS custom properties const tokens = { colors: { // Primitive tokens gray: { 50: \"fafafa\", 100: \"f5f5f5\", 900: \"171717\", }, blue: { 500: \"3b82f6\", 600: \"2563eb\", }, }, // Semantic tokens (reference primitives) semantic: { light: { \"text-primary\": \"var(--color-gray-900)\", \"text-secondary\": \"var(--color-gray-600)\", \"surface-default\": \"var(--color-white)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Best Practices — 1. Name Tokens by Purpose: Use semantic names (text-primary) not visual descriptions (dark-gray) 2. Maintain Token Hierarchy: Primitives Semantic Component tokens 3. Document Token Usage: Include usage guidelines with token definitions 4. Version Tokens: Treat token changes as API changes with semver 5. Test Theme Combinations: Verify all themes work with all components 6. Automat"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Common Issues — - Token Sprawl: Too many tokens without clear hierarchy - Inconsistent Naming: Mixed conventions (camelCase vs kebab-case) - Missing Dark Mode: Tokens that don't adapt to theme changes - Hardcoded Values: Using raw values instead of tokens - Circular References: Tokens referencing each other in loops - Platform Gaps: Tokens missing for some platforms (web but not mobile)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/design-system-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build scalable design systems with design tokens, theming infrastructure, and component architecture patterns. Use when creating design tokens, implementing the"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.mobile-android-design",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master Material Design 3 and Jetpack Compose patterns for building native Android apps. Use when designing Android interfaces, implementing Compose UI, or following Google's Material Design guidelines.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "mobile",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "android",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "material",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jetpack",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "compose",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master Material Design 3 and Jetpack Compose patterns for building native Android apps. Use when designing Android interfaces, implementing Compose UI, or follo"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Android Mobile Design Master Material Design 3 (Material You) and Jetpack Compose to build modern, adaptive Android applications that integrate seamlessly with the Android ecosystem."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Designing Android app interfaces following Material Design 3 - Building Jetpack Compose UI and layouts - Implementing Android navigation patterns (Navigation Compose) - Creating adaptive layouts for phones, tablets, and foldables - Using Material 3 theming with dynamic colors - Building accessible Android interfaces - Implementing Android-specific gestures and interactio"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed section: Core Concepts — Originally a 9201-byte section in this SKILL.md. Moved to references/details.md to fit Codex's 8 KB skill body cap."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Quick Start Component — kotlin @Composable fun ItemListCard( item: Item, onItemClick: () - Unit, modifier: Modifier = Modifier ) { Card( onClick = onItemClick, modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp) ) { Row( modifier = Modifier .padding(16.dp) .fillMaxWidth(), verticalAlignment = Alignment.CenterVertically ) { Box( modifier = Modifier .size(48.dp) .clip(CircleShape) "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use Material Theme: Access colors via MaterialTheme.colorScheme for automatic dark mode support 2. Support Dynamic Color: Enable dynamic color on Android 12+ for personalization 3. Adaptive Layouts: Use WindowSizeClass for responsive designs 4. Content Descriptions: Add contentDescription to all interactive elements 5. Touch Targets: Minimum 48dp touch targets for accessibility"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Common Issues — - Recomposition Issues: Avoid passing unstable lambdas; use remember - State Loss: Use rememberSaveable for configuration changes - Performance: Use LazyColumn instead of Column for long lists - Theme Leaks: Ensure MaterialTheme wraps all composables - Navigation Crashes: Handle back press and deep links properly - Memory Leaks: Cancel coroutines in DisposableEffect"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/mobile-android-design/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master Material Design 3 and Jetpack Compose patterns for building native Android apps. Use when designing Android interfaces, implementing Compose UI, or follo"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.mobile-ios-design",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master iOS Human Interface Guidelines and SwiftUI patterns for building native iOS apps. Use when designing iOS interfaces, implementing SwiftUI views, or ensuring apps follow Apple's design principles.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "mobile",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "ios",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "human",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "interface",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "swiftui",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master iOS Human Interface Guidelines and SwiftUI patterns for building native iOS apps. Use when designing iOS interfaces, implementing SwiftUI views, or ensur"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "iOS Mobile Design Master iOS Human Interface Guidelines (HIG) and SwiftUI patterns to build polished, native iOS applications that feel at home on Apple platforms."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Designing iOS app interfaces following Apple HIG - Building SwiftUI views and layouts - Implementing iOS navigation patterns (NavigationStack, TabView, sheets) - Creating adaptive layouts for iPhone and iPad - Using SF Symbols and system typography - Building accessible iOS interfaces - Implementing iOS-specific gestures and interactions - Designing for Dynamic Type and "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Human Interface Guidelines Principles — Clarity: Content is legible, icons are precise, adornments are subtle Deference: UI helps users understand content without competing with it Depth: Visual layers and motion convey hierarchy and enable navigation Platform Considerations: - iOS: Touch-first, compact displays, portrait orientation - iPadOS: Larger canvas, multitasking, pointer support - visi"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. SwiftUI Layout System — Stack-Based Layouts: swift // Vertical stack with alignment VStack(alignment: .leading, spacing: 12) { Text(\"Title\") .font(.headline) Text(\"Subtitle\") .font(.subheadline) .foregroundStyle(.secondary) } // Horizontal stack with flexible spacing HStack { Image(systemName: \"star.fill\") Text(\"Featured\") Spacer() Text(\"View All\") .foregroundStyle(.blue) } Grid Layouts: swift "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Navigation Patterns — NavigationStack (iOS 16+): swift struct ContentView: View { @State private var path = NavigationPath() var body: some View { NavigationStack(path: $path) { List(items) { item in NavigationLink(value: item) { ItemRow(item: item) } } .navigationTitle(\"Items\") .navigationDestination(for: Item.self) { item in ItemDetailView(item: item) } } } } TabView (iOS 18+): swift struct M"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. System Integration — SF Symbols: swift // Basic symbol Image(systemName: \"heart.fill\") .foregroundStyle(.red) // Symbol with rendering mode Image(systemName: \"cloud.sun.fill\") .symbolRenderingMode(.multicolor) // Variable symbol (iOS 16+) Image(systemName: \"speaker.wave.3.fill\", variableValue: volume) // Symbol effect (iOS 17+) Image(systemName: \"bell.fill\") .symbolEffect(.bounce, value: notifi"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "5. Visual Design — Colors and Materials: swift // Semantic colors that adapt to light/dark mode Text(\"Primary\") .foregroundStyle(.primary) Text(\"Secondary\") .foregroundStyle(.secondary) // System materials for blur effects Rectangle() .fill(.ultraThinMaterial) .frame(height: 100) // Vibrant materials for overlays Text(\"Overlay\") .padding() .background(.regularMaterial, in: RoundedRectangle(cornerR"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Quick Start Component — swift import SwiftUI struct FeatureCard: View { let title: String let description: String let systemImage: String var body: some View { HStack(spacing: 16) { Image(systemName: systemImage) .font(.title) .foregroundStyle(.blue) .frame(width: 44, height: 44) .background(.blue.opacity(0.1), in: Circle()) VStack(alignment: .leading, spacing: 4) { Text(title) .font(.headline) Te"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use Semantic Colors: Always use .primary, .secondary, .background for automatic light/dark mode support 2. Embrace SF Symbols: Use system symbols for consistency and automatic accessibility 3. Support Dynamic Type: Use semantic fonts (.body, .headline) instead of fixed sizes 4. Add Accessibility: Include .accessibilityLabel() and .accessibilityHint() modifiers 5. Use Safe Areas"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Common Issues — - Layout Breaking: Use .fixedSize() sparingly; prefer flexible layouts - Performance Issues: Use LazyVStack/LazyHStack for long scrolling lists - Navigation Bugs: Ensure NavigationLink values are Hashable - Dark Mode Problems: Avoid hardcoded colors; use semantic or asset catalog colors - Accessibility Failures: Test with VoiceOver enabled - Memory Leaks: Watch for strong reference"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/mobile-ios-design/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master iOS Human Interface Guidelines and SwiftUI patterns for building native iOS apps. Use when designing iOS interfaces, implementing SwiftUI views, or ensur"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
+ },
+ "tier": "imported"
+}

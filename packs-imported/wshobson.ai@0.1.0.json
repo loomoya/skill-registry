@@ -1,0 +1,3038 @@
+{
+ "id": "wshobson.ai",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · ai",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket ai: 22 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "llm",
+   "rag",
+   "prompt"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.parallel-feature-development",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Coordinate parallel feature development with file ownership strategies, conflict avoidance rules, and integration patterns for multi-agent implementation. Use this skill when decomposing a large feature into independent work streams, when two or more agents need to implement different layers of the ",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "parallel",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "feature",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "coordinate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ownership",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "strategies",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "conflict",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Coordinate parallel feature development with file ownership strategies, conflict avoidance rules, and integration patterns for multi-agent implementation. Use t"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Parallel Feature Development Strategies for decomposing features into parallel work streams, establishing file ownership boundaries, avoiding conflicts, and integrating results from multiple implementer agents."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Decomposing a feature for parallel implementation - Establishing file ownership boundaries between agents - Designing interface contracts between parallel work streams - Choosing integration strategies (vertical slice vs horizontal layer) - Managing branch and merge workflows for parallel development"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "File Ownership Strategies — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "By Directory — Assign each implementer ownership of specific directories: implementer-1: src/components/auth/ implementer-2: src/api/auth/ implementer-3: tests/auth/ Best for: Well-organized codebases with clear directory boundaries."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "By Module — Assign ownership of logical modules (which may span directories): implementer-1: Authentication module (login, register, logout) implementer-2: Authorization module (roles, permissions, guards) Best for: Feature-oriented architectures, domain-driven design."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "By Layer — Assign ownership of architectural layers: implementer-1: UI layer (components, styles, layouts) implementer-2: Business logic layer (services, validators) implementer-3: Data layer (models, repositories, migrations) Best for: Traditional MVC/layered architectures."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Conflict Avoidance Rules — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "The Cardinal Rule — One owner per file. No file should be assigned to multiple implementers."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "When Files Must Be Shared — If a file genuinely needs changes from multiple implementers: 1. Designate a single owner — One implementer owns the file 2. Other implementers request changes — Message the owner with specific change requests 3. Owner applies changes sequentially — Prevents merge conflicts 4. Alternative: Extract interfaces — Create a separate interface file that the non-owner can impo"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Interface Contracts — When implementers need to coordinate at boundaries: typescript // src/types/auth-contract.ts (owned by team-lead, read-only for implementers) export interface AuthResponse { token: string; user: UserProfile; expiresAt: number; } export interface AuthService { login(email: string, password: string): Promise<AuthResponse; register(data: RegisterData): Promise<AuthResponse; } Bo"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Integration Patterns — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Vertical Slice — Each implementer builds a complete feature slice (UI + API + tests): implementer-1: Login feature (login form + login API + login tests) implementer-2: Register feature (register form + register API + register tests) Pros: Each slice is independently testable, minimal integration needed. Cons: May duplicate shared utilities, harder with tightly coupled features."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Horizontal Layer — Each implementer builds one layer across all features: implementer-1: All UI components (login form, register form, profile page) implementer-2: All API endpoints (login, register, profile) implementer-3: All tests (unit, integration, e2e) Pros: Consistent patterns within each layer, natural specialization. Cons: More integration points, layer 3 depends on layers 1 and 2."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Hybrid — Mix vertical and horizontal based on coupling: implementer-1: Login feature (vertical slice — UI + API + tests) implementer-2: Shared auth infrastructure (horizontal — middleware, JWT utils, types) Best for: Most real-world features with some shared infrastructure."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Branch Management — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Single Branch Strategy — All implementers work on the same feature branch: - Simple setup, no merge overhead - Requires strict file ownership to avoid conflicts - Best for: small teams (2-3), well-defined boundaries"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Multi-Branch Strategy — Each implementer works on a sub-branch: feature/auth ├── feature/auth-login (implementer-1) ├── feature/auth-register (implementer-2) └── feature/auth-tests (implementer-3) - More isolation, explicit merge points - Higher overhead, merge conflicts still possible in shared files - Best for: larger teams (4+), complex features"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Troubleshooting — Implementers are blocking each other waiting for shared code. Extract the shared piece into its own interface contract file owned by the team-lead and have implementers import from it. Neither implementer modifies the contract — they only implement against it. Merge conflicts appear even with clear ownership rules. A file was assigned to two agents, or a config/index file (e.g., "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Related Skills — - [team-composition-patterns](../team-composition-patterns/SKILL.md) — Choose the right team size and agent types before decomposing work - [team-communication-protocols](../team-communication-protocols/SKILL.md) — Coordinate integration handoffs and plan approvals between implementers"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/agent-teams/skills/parallel-feature-development/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Coordinate parallel feature development with file ownership strategies, conflict avoidance rules, and integration patterns for multi-agent implementation. Use t"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.before-you-build",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Pre-build product and feature risk review for founders, product managers, and AI-assisted builders. Use this skill when the user is about to build a landing page, MVP, SaaS product, internal tool, agent workflow, or major feature and needs to check demand, positioning, monetization, retention, trust",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "before",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pre",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "product",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "feature",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "risk",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "review",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Pre-build product and feature risk review for founders, product managers, and AI-assisted builders. Use this skill when the user is about to build a landing pag"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Before You Build Run a compact pre-mortem before implementation. The goal is not to block building; it is to identify the highest-risk assumption, the smallest validation step, and the build scope that should be delayed until evidence improves."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When To Use — Use this skill when a user asks to build or ship: - A new product, MVP, prototype, landing page, SaaS app, marketplace, content site, agent workflow, or internal tool - A major feature with unclear adoption, revenue, retention, trust, or distribution impact - A public launch asset where weak positioning could waste development or promotion effort Skip this skill when the task is a na"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Risk Checklist — Review the idea across these risks: - Demand: Is there evidence that a specific buyer or user urgently wants this? - Positioning: Can the target user understand what it is and why it matters in one sentence? - Monetization: Is there a credible path to payment, budget, or strategic value? - Retention: Is there a reason users would return after the first try? - Trust: Does the produ"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Output Format — Keep the response short and decision-oriented: 1. Risk verdict: Low, medium, or high risk, with one sentence explaining why. 2. Main assumption: The single assumption most likely to break the project. 3. Evidence to find first: The smallest useful signal before building more. 4. Do next: One concrete validation step or reduced build scope. 5. Delay: What not to build yet."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Guidance — - Be direct about weak evidence, but avoid dismissing the user's idea. - Prefer smaller validation steps over large research plans. - Separate product risk from engineering difficulty. - If the idea is already validated, say what evidence makes it lower risk and suggest the smallest implementation slice. - If facts are missing, name the missing evidence instead of inventing market claim"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/before-you-build/skills/before-you-build/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Pre-build product and feature risk review for founders, product managers, and AI-assisted builders. Use this skill when the user is about to build a landing pag"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.grounded-vault",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when maintaining a durable Markdown knowledge store that agents compile from sources, when every number or quote in a wiki page must trace back to an immutable source, or when compiled pages need cheap drift detection against the code they describe. Teaches the raw/wiki/archive layout, per-claim",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "grounded",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "vault",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "maintaining",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "durable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "markdown",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "knowledge",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "store",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agents",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when maintaining a durable Markdown knowledge store that agents compile from sources, when every number or quote in a wiki page must trace back to an immuta"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Grounded Vault A grounded vault is a three-layer Markdown store in which every compiled claim can be traced back to an immutable source and every page can be checked for staleness with one git diff. It needs a git repository and nothing else. The convention comes from the llm-wiki-loop project, which is a reference implementation rather than a dependency; this skill teaches the pattern so it works"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use — - An agent compiles notes, papers, transcripts, logs, or code into wiki pages that later sessions rely on. - A page cites numbers, dates, or quotes, and a reader must be able to verify each one against its source. - Pages describe code, and rereading the codebase every session to check whether they still hold is too expensive. - Knowledge must be corrected without losing history: sup"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "The three layers — | Layer | Contents | Who writes it | Rule | |---|---|---|---| | raw/ | source material: notes, papers, transcripts, logs, exported data | people and ingestion only | immutable once added; agents never edit a raw file | | wiki/ | compiled pages built from raw/ and from code | agents and people | every number, date, and quote links to its source | | archive/ | pages that drifted o"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Page header contract — Every wiki/ page opens with a header block: markdown Authentication architecture Raw: [raw/notes/auth-v1.md](../raw/notes/auth-v1.md), [raw/adr/0007-jwt.md](../raw/adr/0007-jwt.md) Fingerprint: git:5b237fa Monitored: src/auth/jwt.ts, src/auth/session.ts, package.json Status: Current - Raw: lists every source the page was compiled from. Inline claims link to their specific so"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Grounding rule — A compiled page states only what a source supports, and every number, date, or quotation appears verbatim in the linked source. A synthesis says it is one and links its inputs. A gap in the sources is written into the page as a gap rather than filled by guessing. Check it mechanically: for each linked claim, search the linked raw file for the exact figure or quoted phrase. A miss "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Drift detection — Compare the fingerprint with the current tree instead of rereading monitored code: bash git diff --stat 5b237fa..HEAD -- src/auth/jwt.ts src/auth/session.ts package.json Empty output means the page still describes the code it was compiled against. Any output means recompile: reread only the changed files, update the page, and stamp the new fingerprint. The check runs in milliseco"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Workflow — 1. Ingest. Put new material in raw/ under a dated or sourced filename. Never rewrite an existing raw file; add a new one beside it. 2. Compile. Write or update the wiki/ page with the header block, a source link on every claim, and the fingerprint of the commit the code was read at. 3. Check. Run the grounding check and the drift check before committing. Fix misses at the source; do not"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Commit gate — Run both checks from a pre-commit hook or a CI step so a page cannot land with an unverifiable number or a stale fingerprint: bash python3 scripts/checkvault.py --strict exits 1 on any grounding miss or drifted page"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Going deeper — references/details.md covers: the vault check script, batching the drift check across pages, templates for index.md and log.md, renamed or deleted monitored files, sources that are binary or live at external URLs, and the reference implementation."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/documentation-standards/skills/grounded-vault/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when maintaining a durable Markdown knowledge store that agents compile from sources, when every number or quote in a wiki page must trace back to an immuta"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.hermes-tweet",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Install and operate Hermes Tweet, a Hermes Agent plugin for X/Twitter research, timeline reading, tweet analysis, and approval-gated private or state-changing operations. Use this skill when installing Hermes Tweet, researching X/Twitter accounts, monitoring launch signals, investigating mentions, a",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "hermes",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "tweet",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "install",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "operate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plugin",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "twitter",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "research",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Install and operate Hermes Tweet, a Hermes Agent plugin for X/Twitter research, timeline reading, tweet analysis, and approval-gated private or state-changing o"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Hermes Tweet Hermes Tweet adds an X/Twitter toolset to Hermes Agent. It is useful for social listening, account research, launch monitoring, support triage, giveaway audits, and controlled workflows where private or state-changing operations stay explicit."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use this skill when the user wants to: - Install Hermes Tweet into a Hermes Agent runtime - Discover available X/Twitter read and action routes - Read X/Twitter account, tweet, trend, monitor, or search data - Summarize public signal before drafting responses or campaigns - Keep private and state-changing operations gated behind explicit operator intent"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Setup — Install and enable the plugin through Hermes: bash hermes plugins install Xquik-dev/hermes-tweet --enable Hermes scans plugins during installation and updates. Review each warning. A dangerous verdict blocks installation or disables an update. Set the API key on the Hermes runtime host: bash export XQUIKAPIKEY=\"<your-key\" export HERMESTWEETENABLEACTIONS=\"false\" Keep HERMESTWEETENABLEACTION"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Inputs — Ask for these inputs before selecting routes: - Objective: research, monitoring, support triage, giveaway audit, or action prep - Target: account handle, tweet URL, keyword, list, monitor, or trend - Time window and freshness needs - Whether any private or state-changing operation is in scope - Confirmation that the Hermes runtime has XQUIKAPIKEY"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Workflow — 1. Search the bundled endpoint catalog with tweetexplore to find matching routes. 2. Read public X/Twitter data through tweetread after selecting a catalog route. 3. Use tweetaction for private or state-changing routes only after explicit approval. 4. Keep API keys in environment variables or the Hermes runtime env file. 5. Do not paste credentials into prompts, issues, PR comments, or "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Tool Model — | Tool | Purpose | | --- | --- | | tweetexplore | Search the bundled endpoint catalog without using the API key. | | tweetread | Call catalog-listed public read-only endpoints when XQUIKAPIKEY is set. | | tweetaction | Call private reads, writes, monitors, webhooks, extractions, draws, and media operations only when action gating is enabled. |"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Output Format — Return concise operational output: text Summary: - What was checked and why Read routes: - Catalog path, input, and result summary Action plan: - Proposed private or state-changing operations, each awaiting explicit approval Next check: - Follow-up route or monitoring cadence when useful"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Usage Examples — Research an account before drafting a reply: text Use Hermes Tweet to inspect recent public context for @example before drafting a reply. Keep actions disabled. Monitor a launch keyword: text Track X/Twitter mentions for \"Example Launch\" today. Summarize themes and notable accounts. Do not post. Prepare a guarded post: text Draft a launch tweet and list the exact tweetaction call "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Troubleshooting — - If only tweetexplore appears, configure XQUIKAPIKEY on the Hermes runtime host and reload or restart the active Hermes session. - If action routes are unavailable, keep public reads separate. Set HERMESTWEETENABLEACTIONS=true only for an approved private or state-changing operation. - If a route does not match, use tweetexplore again and choose a catalog-listed path instead of "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Best Practices — - Treat Hermes Tweet as the Hermes-native X/Twitter layer, not a generic API wrapper. - Keep research read-only by default. Require approval before creating or changing monitors. - Use Desktop or gateway operator review before private or state-changing calls. - Validate the exact catalog path before calling tweetread or tweetaction. - Restart gateway, cron, or long-running Hermes "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "See Also — The social-publishing plugin complements Hermes Tweet for broad multi-platform publishing. Hermes Tweet is focused on the Hermes Agent X/Twitter toolset and its read-first, approval-gated operating model. See [the endpoint and approval contract](references/endpoint-contract.md) when a route boundary is unclear. See the official guide at https://github.com/Xquik-dev/hermes-tweetreadme."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/hermes-tweet/skills/hermes-tweet/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Install and operate Hermes Tweet, a Hermes Agent plugin for X/Twitter research, timeline reading, tweet analysis, and approval-gated private or state-changing o"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.embedding-strategies",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Select and optimize embedding models for semantic search and RAG applications. Use when choosing embedding models, implementing chunking strategies, or optimizing embedding quality for specific domains.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "embedding",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "strategies",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "select",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "optimize",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "models",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "semantic",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "search",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "rag",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Select and optimize embedding models for semantic search and RAG applications. Use when choosing embedding models, implementing chunking strategies, or optimizi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Embedding Strategies Guide to selecting and optimizing embedding models for vector search applications."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Choosing embedding models for RAG - Optimizing chunking strategies - Fine-tuning embeddings for domains - Comparing embedding model performance - Reducing embedding dimensions - Handling multilingual content"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Embedding Model Comparison (2026) — | Model | Dimensions | Max Tokens | Best For | | -------------------------- | ---------- | ---------- | ----------------------------------- | | voyage-3-large | 1024 | 32000 | Claude apps (Anthropic recommended) | | voyage-3 | 1024 | 32000 | Claude apps, cost-effective | | voyage-code-3 | 1024 | 32000 | Code search | | voyage-finance-2 | 1024 | 32000 | Financ"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Embedding Pipeline — Document → Chunking → Preprocessing → Embedding Model → Vector ↓ [Overlap, Size] [Clean, Normalize] [API/Local]"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Templates and detailed worked examples — Full template library and detailed worked examples live in references/details.md. Read that file when you need the concrete templates."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Do's — - Match model to use case: Code vs prose vs multilingual - Chunk thoughtfully: Preserve semantic boundaries - Normalize embeddings: For cosine similarity search - Batch requests: More efficient than one-by-one - Cache embeddings: Avoid recomputing for static content - Use Voyage AI for Claude apps: Recommended by Anthropic"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Don'ts — - Don't ignore token limits: Truncation loses information - Don't mix embedding models: Incompatible vector spaces - Don't skip preprocessing: Garbage in, garbage out - Don't over-chunk: Lose important context - Don't forget metadata: Essential for filtering and debugging"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-application-dev/skills/embedding-strategies/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Select and optimize embedding models for semantic search and RAG applications. Use when choosing embedding models, implementing chunking strategies, or optimizi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.hybrid-search-implementation",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Combine vector and keyword search for improved retrieval. Use when implementing RAG systems, building search engines, or when neither approach alone provides sufficient recall.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "hybrid",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "search",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implementation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "combine",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "vector",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "keyword",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "improved",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "retrieval.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Combine vector and keyword search for improved retrieval. Use when implementing RAG systems, building search engines, or when neither approach alone provides su"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Hybrid Search Implementation Patterns for combining vector similarity and keyword-based search."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building RAG systems with improved recall - Combining semantic understanding with exact matching - Handling queries with specific terms (names, codes) - Improving search for domain-specific vocabulary - When pure vector search misses keyword matches"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Hybrid Search Architecture — Query → ┬─► Vector Search ──► Candidates ─┐ │ │ └─► Keyword Search ─► Candidates ─┴─► Fusion ─► Results"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Fusion Methods — | Method | Description | Best For | | ----------------- | ------------------------ | --------------- | | RRF | Reciprocal Rank Fusion | General purpose | | Linear | Weighted sum of scores | Tunable balance | | Cross-encoder | Rerank with neural model | Highest quality | | Cascade | Filter then rerank | Efficiency |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Templates and detailed worked examples — Full template library and detailed worked examples live in references/details.md. Read that file when you need the concrete templates."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Do's — - Tune weights empirically - Test on your data - Use RRF for simplicity - Works well without tuning - Fuse at a consistent ID level - Use chunk IDs to rank chunks, or document IDs to rank whole documents. - Add reranking - Significant quality improvement - Log both scores - Helps with debugging - A/B test - Measure real user impact"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Don'ts — - Don't assume one size fits all - Different queries need different weights - Don't skip keyword search - Handles exact matches better - Don't over-fetch - Balance recall vs latency - Don't ignore edge cases - Empty results, single word queries"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-application-dev/skills/hybrid-search-implementation/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Combine vector and keyword search for improved retrieval. Use when implementing RAG systems, building search engines, or when neither approach alone provides su"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.langchain-architecture",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Design LLM applications using LangChain 1.x and LangGraph for agents, memory, and tool integration. Use when building LangChain applications, implementing AI agents, or creating complex LLM workflows.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "langchain",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "architecture",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "llm",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "1.x",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "langgraph",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agents",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Design LLM applications using LangChain 1.x and LangGraph for agents, memory, and tool integration. Use when building LangChain applications, implementing AI ag"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "LangChain & LangGraph Architecture Master modern LangChain 1.x and LangGraph for building sophisticated LLM applications with agents, state management, memory, and tool integration."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building autonomous AI agents with tool access - Implementing complex multi-step LLM workflows - Managing conversation memory and state - Integrating LLMs with external data sources and APIs - Creating modular, reusable LLM application components - Implementing document processing pipelines - Building production-grade LLM applications"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Package Structure (LangChain 1.x) — langchain (1.2.x) High-level orchestration langchain-core (1.2.x) Core abstractions (messages, prompts, tools) langchain-community Third-party integrations langgraph Agent orchestration and state management langchain-openai OpenAI integrations langchain-anthropic Anthropic/Claude integrations langchain-voyageai Voyage AI embeddings langchain-pinecone Pinecone ve"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. LangGraph Agents — LangGraph is the standard for building agents in 2026. It provides: Key Features: - StateGraph: Explicit state management with typed state - Durable Execution: Agents persist through failures - Human-in-the-Loop: Inspect and modify state at any point - Memory: Short-term and long-term memory across sessions - Checkpointing: Save and resume agent state Agent Patterns: - ReAct:"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. State Management — LangGraph uses TypedDict for explicit state: python from typing import Annotated, TypedDict from langgraph.graph import MessagesState Simple message-based state class AgentState(MessagesState): \"\"\"Extends MessagesState with custom fields.\"\"\" context: Annotated[list, \"retrieved documents\"] Custom state for complex agents class CustomState(TypedDict): messages: Annotated[list, "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Memory Systems — Modern memory implementations: - ConversationBufferMemory: Stores all messages (short conversations) - ConversationSummaryMemory: Summarizes older messages (long conversations) - ConversationTokenBufferMemory: Token-based windowing - VectorStoreRetrieverMemory: Semantic similarity retrieval - LangGraph Checkpointers: Persistent state across sessions"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. Document Processing — Loading, transforming, and storing documents: Components: - Document Loaders: Load from various sources - Text Splitters: Chunk documents intelligently - Vector Stores: Store and retrieve embeddings - Retrievers: Fetch relevant documents"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "5. Callbacks & Tracing — LangSmith is the standard for observability: - Request/response logging - Token usage tracking - Latency monitoring - Error tracking - Trace visualization"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Modern ReAct Agent with LangGraph — python from langgraph.prebuilt import createreactagent from langgraph.checkpoint.memory import MemorySaver from langchainanthropic import ChatAnthropic from langchaincore.tools import tool import ast import operator Initialize LLM (Claude Sonnet 5.6 recommended) llm = ChatAnthropic(model=\"claude-sonnet-5-6\") Define tools with Pydantic schemas @tool def searchdat"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Testing Strategies — python import pytest from unittest.mock import AsyncMock, patch @pytest.mark.asyncio async def testagenttoolselection(): \"\"\"Test agent selects correct tool.\"\"\" with patch.object(llm, 'ainvoke') as mockllm: mockllm.returnvalue = AsyncMock(content=\"Using searchdatabase\") result = await agent.ainvoke({ \"messages\": [(\"user\", \"search for documents\")] }) Verify tool was called asser"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Performance Optimization — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "1. Caching with Redis — python from langchaincommunity.cache import RedisCache from langchaincore.globals import setllmcache import redis redisclient = redis.Redis.fromurl(\"redis://localhost:6379\") setllmcache(RedisCache(redisclient))"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "2. Async Batch Processing — python import asyncio from langchaincore.documents import Document async def processdocuments(documents: list[Document]) - list: \"\"\"Process documents in parallel.\"\"\" tasks = [processsingle(doc) for doc in documents] return await asyncio.gather(tasks) async def processsingle(doc: Document) - dict: \"\"\"Process a single document.\"\"\" chunks = textsplitter.splitdocuments([doc"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "3. Connection Pooling — python from langchainpinecone import PineconeVectorStore from pinecone import Pinecone Reuse Pinecone client pc = Pinecone(apikey=os.environ[\"PINECONEAPIKEY\"]) index = pc.Index(\"my-index\") Create vector store with existing index vectorstore = PineconeVectorStore(index=index, embedding=embeddings)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-application-dev/skills/langchain-architecture/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Design LLM applications using LangChain 1.x and LangGraph for agents, memory, and tool integration. Use when building LangChain applications, implementing AI ag"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.llm-evaluation",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement comprehensive evaluation strategies for LLM applications using automated metrics, human feedback, and benchmarking. Use when testing LLM performance, measuring AI application quality, or establishing evaluation frameworks.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "llm",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "evaluation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "strategies",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automated",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "metrics",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement comprehensive evaluation strategies for LLM applications using automated metrics, human feedback, and benchmarking. Use when testing LLM performance, "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "LLM Evaluation Master comprehensive evaluation strategies for LLM applications, from automated metrics to human evaluation and A/B testing."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Measuring LLM application performance systematically - Comparing different models or prompts - Detecting performance regressions before deployment - Validating improvements from prompt changes - Building confidence in production systems - Establishing baselines and tracking progress over time - Debugging unexpected model behavior"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Evaluation Types — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Automated Metrics — Fast, repeatable, scalable evaluation using computed scores. Text Generation: - BLEU: N-gram overlap (translation) - ROUGE: Recall-oriented (summarization) - METEOR: Semantic similarity - BERTScore: Embedding-based similarity - Perplexity: Language model confidence Classification: - Accuracy: Percentage correct - Precision/Recall/F1: Class-specific performance - Confusion Ma"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Human Evaluation — Manual assessment for quality aspects difficult to automate. Dimensions: - Accuracy: Factual correctness - Coherence: Logical flow - Relevance: Answers the question - Fluency: Natural language quality - Safety: No harmful content - Helpfulness: Useful to the user"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. LLM-as-Judge — Use stronger LLMs to evaluate weaker model outputs. Approaches: - Pointwise: Score individual responses - Pairwise: Compare two responses - Reference-based: Compare to gold standard - Reference-free: Judge without ground truth"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Quick Start — python from dataclasses import dataclass from typing import Callable import numpy as np @dataclass class Metric: name: str fn: Callable @staticmethod def accuracy(): return Metric(\"accuracy\", calculateaccuracy) @staticmethod def bleu(): return Metric(\"bleu\", calculatebleu) @staticmethod def bertscore(): return Metric(\"bertscore\", calculatebertscore) @staticmethod def custom(name: str"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-application-dev/skills/llm-evaluation/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement comprehensive evaluation strategies for LLM applications using automated metrics, human feedback, and benchmarking. Use when testing LLM performance, "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.prompt-engineering-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "This skill should be used when the user asks to \"optimize a prompt\", \"improve prompt performance\", \"design a prompt template\", \"write better prompts\", \"debug prompt issues\", \"use chain-of-thought\", \"structured prompting\", \"few-shot prompting\", or wants to apply advanced prompt engineering patterns f",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "engineering",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "should",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "used",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "asks",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "This skill should be used when the user asks to \"optimize a prompt\", \"improve prompt performance\", \"design a prompt template\", \"write better prompts\", \"debug pr"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Prompt Engineering Patterns Master advanced prompt engineering techniques to maximize LLM performance, reliability, and controllability."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Designing complex prompts for production LLM applications - Optimizing prompt performance and consistency - Implementing structured reasoning patterns (chain-of-thought, tree-of-thought) - Building few-shot learning systems with dynamic example selection - Creating reusable prompt templates with variable interpolation - Debugging and refining prompts that produce inconsi"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Capabilities — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Few-Shot Learning — - Example selection strategies (semantic similarity, diversity sampling) - Balancing example count with context window constraints - Constructing effective demonstrations with input-output pairs - Dynamic example retrieval from knowledge bases - Handling edge cases through strategic example selection"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Chain-of-Thought Prompting — - Step-by-step reasoning elicitation - Zero-shot CoT with \"Let's think step by step\" - Few-shot CoT with reasoning traces - Self-consistency techniques (sampling multiple reasoning paths) - Verification and validation steps"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Structured Outputs — - JSON mode for reliable parsing - Pydantic schema enforcement - Type-safe response handling - Error handling for malformed outputs"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Prompt Optimization — - Iterative refinement workflows - A/B testing prompt variations - Measuring prompt performance metrics (accuracy, consistency, latency) - Reducing token usage while maintaining quality - Handling edge cases and failure modes"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "5. Template Systems — - Variable interpolation and formatting - Conditional prompt sections - Multi-turn conversation templates - Role-based prompt composition - Modular prompt components"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "6. System Prompt Design — - Setting model behavior and constraints - Defining output formats and structure - Establishing role and expertise - Safety guidelines and content policies - Context setting and background information"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Quick Start — python from langchainanthropic import ChatAnthropic from langchaincore.prompts import ChatPromptTemplate from pydantic import BaseModel, Field Define structured output schema class SQLQuery(BaseModel): query: str = Field(description=\"The SQL query\") explanation: str = Field(description=\"Brief explanation of what the query does\") tablesused: list[str] = Field(description=\"List of tabl"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Best Practices — 1. Be Specific: Vague prompts produce inconsistent results 2. Show, Don't Tell: Examples are more effective than descriptions 3. Use Structured Outputs: Enforce schemas with Pydantic for reliability 4. Test Extensively: Evaluate on diverse, representative inputs 5. Iterate Rapidly: Small changes can have large impacts 6. Monitor Performance: Track metrics in production 7. Version "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Common Pitfalls — - Over-engineering: Starting with complex prompts before trying simple ones - Example pollution: Using examples that don't match the target task - Context overflow: Exceeding token limits with excessive examples - Ambiguous instructions: Leaving room for multiple interpretations - Ignoring edge cases: Not testing on unusual or boundary inputs - No error handling: Assuming outputs"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Success Metrics — Track these KPIs for your prompts: - Accuracy: Correctness of outputs - Consistency: Reproducibility across similar inputs - Latency: Response time (P50, P95, P99) - Token Usage: Average tokens per request - Success Rate: Percentage of valid, parseable outputs - User Satisfaction: Ratings and feedback"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-application-dev/skills/prompt-engineering-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "This skill should be used when the user asks to \"optimize a prompt\", \"improve prompt performance\", \"design a prompt template\", \"write better prompts\", \"debug pr"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.rag-implementation",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build Retrieval-Augmented Generation (RAG) systems for LLM applications with vector databases and semantic search. Use when implementing knowledge-grounded AI, building document Q&A systems, or integrating LLMs with external knowledge bases.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "rag",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implementation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "retrieval",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "augmented",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "systems",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "llm",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build Retrieval-Augmented Generation (RAG) systems for LLM applications with vector databases and semantic search. Use when implementing knowledge-grounded AI, "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "RAG Implementation Master Retrieval-Augmented Generation (RAG) to build LLM applications that provide accurate, grounded responses using external knowledge sources."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building Q&A systems over proprietary documents - Creating chatbots with current, factual information - Implementing semantic search with natural language queries - Reducing hallucinations with grounded responses - Enabling LLMs to access domain-specific knowledge - Building documentation assistants - Creating research tools with source citation"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Components — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Vector Databases — Purpose: Store and retrieve document embeddings efficiently Options: - Pinecone: Managed, scalable, serverless - Weaviate: Open-source, hybrid search, GraphQL - Milvus: Local persistence with Lite, or self-hosted server deployments - Chroma: Lightweight, easy to use, local development - Qdrant: Fast, filtered search, Rust-based - pgvector: PostgreSQL extension, SQL integratio"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Embeddings — Purpose: Convert text to numerical vectors for similarity search Models (2026): | Model | Dimensions | Best For | |-------|------------|----------| | voyage-3-large | 1024 | Claude apps (Anthropic recommended) | | voyage-code-3 | 1024 | Code search | | text-embedding-3-large | 3072 | OpenAI apps, high accuracy | | text-embedding-3-small | 1536 | OpenAI apps, cost-effective | | bge-"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Retrieval Strategies — Approaches: - Dense Retrieval: Semantic similarity via embeddings - Sparse Retrieval: Keyword matching (BM25, TF-IDF) - Hybrid Search: Combine dense + sparse with weighted fusion - Multi-Query: Generate multiple query variations - HyDE: Generate hypothetical documents for better retrieval"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Reranking — Purpose: Improve retrieval quality by reordering results Methods: - Cross-Encoders: BERT-based reranking (ms-marco-MiniLM) - Cohere Rerank: API-based reranking - Maximal Marginal Relevance (MMR): Diversity + relevance - LLM-based: Use LLM to score relevance"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "5. Document Ingestion — Purpose: Convert web documentation into Markdown Document objects before chunking Options: - Static pages: Fetch with httpx and convert cleaned HTML to Markdown with markdownify - JavaScript-rendered pages: Render with Playwright before converting to Markdown"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Quick Start with LangGraph — python from langgraph.graph import StateGraph, START, END from langchainanthropic import ChatAnthropic from langchainvoyageai import VoyageAIEmbeddings from langchainpinecone import PineconeVectorStore from langchaincore.documents import Document from langchaincore.prompts import ChatPromptTemplate from langchaintextsplitters import RecursiveCharacterTextSplitter from "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-application-dev/skills/rag-implementation/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build Retrieval-Augmented Generation (RAG) systems for LLM applications with vector databases and semantic search. Use when implementing knowledge-grounded AI, "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.similarity-search-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement efficient similarity search with vector databases. Use when building semantic search, implementing nearest neighbor queries, or optimizing retrieval performance.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "similarity",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "search",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "efficient",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "vector",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "databases.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement efficient similarity search with vector databases. Use when building semantic search, implementing nearest neighbor queries, or optimizing retrieval p"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Similarity Search Patterns Patterns for implementing efficient similarity search in production systems."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building semantic search systems - Implementing RAG retrieval - Creating recommendation engines - Optimizing search latency - Scaling to millions of vectors - Combining semantic and keyword search"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Distance Metrics — | Metric | Formula | Best For | | ------------------ | ------------------ | --------------------- | --- | -------------- | | Cosine | 1 - (A·B)/(‖A‖‖B‖) | Normalized embeddings | | Euclidean (L2) | √Σ(a-b)² | Raw embeddings | | Dot Product | A·B | Magnitude matters | | Manhattan (L1) | Σ | a-b | | Sparse vectors |"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Index Types — ┌─────────────────────────────────────────────────┐ │ Index Types │ ├─────────────┬───────────────┬───────────────────┤ │ Flat │ HNSW │ IVF+PQ │ │ (Exact) │ (Graph-based) │ (Quantized) │ ├─────────────┼───────────────┼───────────────────┤ │ O(n) search │ O(log n) │ O(√n) │ │ 100% recall │ ~95-99% │ ~90-95% │ │ Small data │ Medium-Large │ Very Large │ └─────────────┴───────────────"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Templates and detailed worked examples — Full template library and detailed worked examples live in references/details.md. Read that file when you need the concrete templates."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Do's — - Use appropriate index - HNSW for most cases - Tune parameters - efsearch, nprobe for recall/speed - Implement hybrid search - Combine with keyword search - Monitor recall - Measure search quality - Pre-filter when possible - Reduce search space"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Don'ts — - Don't skip evaluation - Measure before optimizing - Don't over-index - Start with flat, scale up - Don't ignore latency - P99 matters for UX - Don't forget costs - Vector storage adds up"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-application-dev/skills/similarity-search-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement efficient similarity search with vector databases. Use when building semantic search, implementing nearest neighbor queries, or optimizing retrieval p"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.checkpoint-promotion",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Gate fine-tuned checkpoints with drift budgets, paired comparison, and forgetting checks before promotion. Use after a training run produces a checkpoint, when deciding whether a tuned model ships, or when a promoted model needs re-gating against updated goldens.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "checkpoint",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "promotion",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "gate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fine",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tuned",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "checkpoints",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "drift",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "budgets",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Gate fine-tuned checkpoints with drift budgets, paired comparison, and forgetting checks before promotion. Use after a training run produces a checkpoint, when "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Checkpoint Promotion The Phase 5 gate for the whole plugin: a checkpoint that trains cleanly and beats its task metric still doesn't ship without clearing all four stages below. eval-harness-first built the suite re-run here — this skill is where that suite's baseline decides something. Input: a trained checkpoint, eval/baseline-<model.json from eval-harness-first, and the frozen eval/drift-suite."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "The Four-Stage Gate — Each stage gates the next — a failure at stage 2 means stage 3 doesn't run. Stages 2 and 3 share one expensive inference pass, so running them concurrently and applying gate order at verdict time is licensed on a deterministic arena (nothing saved by serializing); a judge-based arena should still wait for stage 2 first — that's where the real savings are. 1. Data-quality gate"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Drift Budget — | Drift (pts) | Verdict | |---|---| | ≤1 | Noise — proceed | | 2–5 | Rerun with seed variation before deciding | | 5 | HARD FAIL — no exception for task gains | The 5pt row governs regardless of the others: a checkpoint that gained 8 points on the target task and lost 6 points of general capability still fails here — task improvement never buys back a drift-budget breach. Item count"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Catastrophic Forgetting — Unmanaged LoRA fine-tuning loses real general capability, and stage 2 is what catches it: - ~43% knowledge loss unmanaged — no replay, no regularization. - ~10% with basic management — some replay or a conservative LR. - ~3% with replay + EWC — the disciplined case. - 10–30% general-data replay mix is the standard mitigation — blend general- domain data into training rath"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "The Verdict — promotion-report.md covers all four stages as sections and must end with a terminal verdict: PROMOTE or REJECT, the evidence that produced it, and exactly one top remediation when the verdict is REJECT. Template: references/gate-templates.md. The terminal contract other skills parse:"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Verdict — REJECT Evidence: domain-adjacent drift suite dropped 6.2pt (threshold: 5pt hard fail) despite +8pt on the target task. Top remediation: swap the replay-mix fraction from 10% toward 20%, holding step count constant. - REJECT is a result, not an error. A checkpoint that fails stage 2's drift budget or stage 3's arena comparison did its job. Don't treat a REJECT as a failed run needing a re"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Related Skills — - eval-harness-first — owns the drift suite and baseline this skill re-runs and diffs against; no baseline-<model.json means nothing to gate against. - quantized-export — the only valid next step after a PROMOTE verdict. - preference-optimization and lora-qlora-recipes — own the LR and rank levers in the Catastrophic Forgetting escalation path; this skill diagnoses the breach, tho"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-finetuning/skills/checkpoint-promotion/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Gate fine-tuned checkpoints with drift budgets, paired comparison, and forgetting checks before promotion. Use after a training run produces a checkpoint, when "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.eval-harness-first",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build the evaluation harness that gates every fine-tuning run — golden sets, per-failure-mode graders, judge calibration, and base-model baselines. Use when starting a fine-tuning effort, when converting traces into an eval set, or when calibrating a judge against human labels.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "eval",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "harness",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "first",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "evaluation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "gates",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "every",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fine",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build the evaluation harness that gates every fine-tuning run — golden sets, per-failure-mode graders, judge calibration, and base-model baselines. Use when sta"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Eval Harness First The Phase 0 gate for the whole plugin: finetuning-method-selection and every downstream skill assume this harness exists before a training config gets written. The harness is not a run-end side artifact — it is the data-curation engine. The same labeled traces that build the goldens feed training data, minus an explicit holdout. Input: production/agent traces if they exist, or a"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "The Gate — No eval harness, no fine-tune. Skip to a training config and there is nothing to measure against, nothing to catch regressions, and no labeled data to train on. The flywheel: 1. Collect traces — production/agent spans, or synthetic tasks if none exist yet. 2. Error analysis — open coding on ≥100 traces, axial coding into 4–8 failure buckets. 3. One grader per bucket — deterministic firs"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Building Goldens — - From traces, when they exist: run error analysis — open coding on ≥100 real traces (read them, tag failures in your own words, no fixed taxonomy yet), then axial coding to collapse those tags into 4–8 named failure buckets. Fewer than 4 means the coding pass was too shallow; more than 8 means buckets need merging. Exception: single-failure-surface tasks (e.g. strict-schema ext"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Graders — One grader per failure bucket from error analysis — not one for the whole eval set. A single blended score hides which bucket regressed. - Deterministic first. Regex, schema validation, or execution checks are cheaper, reproducible, and need no calibration. - LLM-judge only for genuinely subjective criteria — tone, faithfulness, \"which response is better\" — where no deterministic check c"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Judge Calibration Is a Prerequisite — Any bucket routed to an LLM-judge needs calibration before its verdicts count for anything beyond exploration — a hard prerequisite, not a nice-to-have. N/A when no bucket routes to a judge — an all-deterministic harness has nothing to calibrate; state that rather than leaving this section unaddressed. - Label ≥100 items, split train/dev/sealed test (report on"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "The Baseline — Before Phase 1 (method selection) starts, run the full harness — goldens plus the capability-drift suite — against the unmodified base model. This is the number every later checkpoint gets compared against. eval/baseline-<model.json is the gate token. No baseline file, no comparison basis for checkpoint-promotion — a checkpoint that \"looks better\" against nothing measured isn't a fi"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Directory Contract — eval/ ├── goldens.jsonl labeled traces + synthetic goldens, versioned ├── graders/ one module per failure bucket │ ├── schemacompliance.py │ ├── exactmatch.py │ └── rubricjudge.py ├── drift-suite.yaml frozen benchmarks + 200-500 domain-adjacent items └── baseline-<model.json gate token: harness + drift suite vs the base model runs/ └── <run-id/ └── results.json per-run harness"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Phase 0 Exit Checklist — Before finetuning-method-selection, confirm: 1. ≥100 traces open-coded; 4–8 failure buckets (N/A floor for synthetic goldens on a single-failure- surface task — see the Building Goldens exception; bucket count then comes from post-baseline error analysis instead). 2. eval/goldens.jsonl committed and versioned. 3. One grader per bucket, deterministic first. 4. Judges calibr"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Related Skills — General-purpose evaluation guidance (dashboards, A/B testing, non-fine-tuning harnesses) lives in the llm-application-dev plugin's llm-evaluation skill — this skill covers only the fine-tuning coupling: goldens that double as training data, and the baseline that gates a checkpoint. - finetuning-method-selection — routes here first. - dataset-curation — formats these traces into tr"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "References — - references/grader-templates.md — runnable grader examples per shape, plus a drift-suite.yaml example and MMLU logprob-scoring note. - references/judge-calibration.md — the calibration protocol, including the all- deterministic N/A path."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-finetuning/skills/eval-harness-first/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build the evaluation harness that gates every fine-tuning run — golden sets, per-failure-mode graders, judge calibration, and base-model baselines. Use when sta"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.finetuning-method-selection",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Decide whether to fine-tune at all, and route to the right method (SFT, DPO/ORPO/KTO, GRPO/RLVR, continued pretraining) and base model. Use when starting any fine-tuning effort, when unsure whether RAG or prompting would suffice, or when choosing between preference-optimization and reinforcement met",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "finetuning",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "method",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "selection",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "decide",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "whether",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fine",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tune",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "all",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Decide whether to fine-tune at all, and route to the right method (SFT, DPO/ORPO/KTO, GRPO/RLVR, continued pretraining) and base model. Use when starting any fi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Fine-Tuning Method Selection This is the router skill for the fine-tuning lifecycle: it decides whether fine-tuning is the right tool at all, and if so, which method and which base-model size class. Every other skill in this plugin assumes this routing already happened — start here before opening lora-qlora-recipes, preference-optimization, or grpo-rlvr-training."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Starting any fine-tuning effort, before a framework or base model has been chosen. - Unsure whether RAG or prompt engineering would solve the problem more cheaply than training. - Choosing between preference optimization (DPO family) and a reinforcement method (GRPO/RLVR) for the same underlying task. - Sizing a candidate model/method combination before committing to a r"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Reference — | Situation | Route | |---|---| | Facts change often (prices, docs, news) | RAG, not fine-tuning | | Desired behavior still being figured out | Prompt engineering | | Stable domain knowledge, ≥500MB text | CPT then SFT — see Off-Ramps First | | Have input/output demonstrations | SFT — see lora-qlora-recipes | | Have preference pairs or thumbs-up/down | DPO/ORPO/KTO — see preferen"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Off-Ramps First — Most requests that sound like \"fine-tune this\" are served better and cheaper elsewhere. Check these off-ramps before opening a training run: - Knowledge-bound and volatile (the gap is facts that change — prices, docs, current events): route to RAG, not fine-tuning. A fine-tuned model bakes in a snapshot; volatile facts go stale immediately. - Behavior-bound and shifting (the desi"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Method Router — Once the off-ramps are ruled out, this is the full decision tree (verbatim from the research this plugin is built on): New FACTS? volatile → RAG | stable+dense → CPT (LR ~10% of pretrain) → SFT New BEHAVIOR? shifting → prompt-engineering | stable: demos → SFT (LoRA/QLoRA, all-linear, α=2r) preference pairs → DPO (SimPO if length-bias, ORPO if memory-bound) unpaired 👍/👎 → KTO veri"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Worked Routing Examples — - \"Users want the assistant to follow our support macros exactly.\" Behavior is stable and demonstrable from transcripts → demos → SFT. - \"We have pairs of good/bad responses from reviewer thumbs-up/down, unpaired.\" → unpaired signal → KTO, not DPO (DPO needs paired preferences). - \"The model can already solve some of these math problems and we can grade correctness automa"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Key Routing Facts — - Loss-function choice is low-leverage. A 240-H100-run study found method choice worth ~1 percentage point versus ~50 points for model scale, and zero of 20 DPO variants beat vanilla DPO. Don't spend a routing decision agonizing over DPO-variant selection — spend it on getting the data shape and scale right. - DPO is for taste, GRPO+RLVR is for reasoning. Preference pairs that "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Common Routing Mistakes — - Reaching for fine-tuning to fix facts that change weekly — that's a RAG problem, and fine-tuning will just go stale faster than the source data does. - Picking a DPO variant before checking whether the actual bottleneck is data quality or model scale — variant choice is the ~1pp lever, not the ~50pp one. - Starting an RL run on a model that fails every rollout — route t"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Model Selection — Base-model choice is size-class first, family second, and it goes stale fast — so it lives in exactly one place: references/model-catalog.md. That file is the only place in this plugin (and in the DGX Spark ops plugin) that names a base model family. Neither this skill nor references/memory-math.md names one; both describe models by size class only (for example, \"8B-class LoRA,\" "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Memory Feasibility — Before committing to a method, size it: total memory ≈ params × dtype bytes + optimizer state + gradients + activations. Work each term for the chosen dtype and method (full fine-tune, LoRA, or QLoRA) — worked worksheets and size-class examples live in references/memory-math.md. On DGX Spark specifically, unified-memory behavior breaks the naive estimate (transient load peaks,"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Related Skills — Once this skill has picked a method, hand off to the skill that executes it: - lora-qlora-recipes — SFT via LoRA/QLoRA - preference-optimization — DPO, ORPO, KTO - grpo-rlvr-training — GRPO with verifiable rewards No method is selected before the eval harness exists — see eval-harness-first."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-finetuning/skills/finetuning-method-selection/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Decide whether to fine-tune at all, and route to the right method (SFT, DPO/ORPO/KTO, GRPO/RLVR, continued pretraining) and base model. Use when starting any fi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.preference-optimization",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Align a fine-tuned model with preference data using DPO, ORPO, KTO, or SimPO. Use when preference pairs or thumbs-up/down feedback exist, when choosing between preference-optimization methods, or when a DPO run needs hyperparameters or debugging.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "preference",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "optimization",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "align",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fine",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tuned",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "data",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dpo",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Align a fine-tuned model with preference data using DPO, ORPO, KTO, or SimPO. Use when preference pairs or thumbs-up/down feedback exist, when choosing between "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Preference Optimization This skill assumes finetuning-method-selection already routed here because the data shape is preference pairs or unpaired thumbs-up/down feedback, not demonstrations (that's lora-qlora-recipes) or a verifiable reward signal (that's grpo-rlvr-training). What follows is method selection among the DPO family, the evidence for how much that selection actually matters, the produ"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Method Selection — | Data shape | Method | Key parameters | |---|---|---| | Preference pairs, default case | DPO | β=0.1, LR 5e-7–1e-6, 1–2 epochs | | Memory-bound or no SFT checkpoint | ORPO | reference-free, fused SFT+preference in one loss | | Unpaired thumbs-up/down | KTO | binary label per example, no pairing needed | | Length bias observed, sweep budget available | SimPO | reference-free; se"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Worked Examples — - \"We have an SFT checkpoint and clean paired preference data, no length-bias complaints yet.\" → default case → DPO at β=0.1. - \"Reviewers click thumbs-up/down per response; nothing is paired.\" → unpaired signal → KTO, not DPO — don't synthesize pairs to force DPO onto unpaired data. - \"GPU budget doesn't cover a separate SFT pass plus a DPO reference model.\" → memory-bound, no s"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "The Low-Leverage Truth — A 2026 240-H100-run study (arXiv 2603.19335) is the load-bearing evidence behind the table above: loss-function choice is worth roughly 1 percentage point of leverage, model scale is worth roughly 50. Zero of 20 DPO variants tested beat vanilla DPO. Rankings also invert with scale — a variant that wins in a small pilot can lose at deployment size. Two practical consequence"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Production Pattern: Iterative On-Policy DPO — A single offline DPO pass on a static preference dataset is a starting point, not the production pattern. The policy drifts away from the distribution the pairs were sampled from as training proceeds, and a static dataset goes stale against that drift. Production pipelines run DPO iteratively and on-policy instead: 1. Sample completions from the curren"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Pair Construction — Build DPO/ORPO pairs from same-task passing-vs-failing trajectories — two attempts at the same underlying task, not unrelated best-and-worst examples pulled from different tasks. Within that trajectory set, select the rejected member at μ−2σ of the reward distribution, never the minimum. Naive best-vs-worst pair construction (max reward vs. absolute minimum) degrades as scale i"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "References — Complete TRL config blocks per method — DPOConfig, ORPOConfig, KTOConfig, and the SimPO sweep grid — plus Unsloth wrappers and a catastrophic-forgetting note live in references/method-configs.md. Those configs use the same current-TRL API conventions established in lora-qlora-recipes's references/unsloth-trl-mapping.md (processingclass, not tokenizer=). references/method-configs.md al"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-finetuning/skills/preference-optimization/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Align a fine-tuned model with preference data using DPO, ORPO, KTO, or SimPO. Use when preference pairs or thumbs-up/down feedback exist, when choosing between "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.trace-to-training-data",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Convert evaluation traces and production logs into SFT examples and preference pairs. Use when graded traces or failure examples exist and need to become training data, when applying rejection sampling to model outputs, or when building DPO pairs from passing and failing runs.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "trace",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "training",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "data",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "convert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "evaluation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "traces",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "logs",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Convert evaluation traces and production logs into SFT examples and preference pairs. Use when graded traces or failure examples exist and need to become traini"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Trace To Training Data This skill assumes eval-harness-first already graded the traces being converted here — goldens, graders, and runs/<run-id/results.json all exist before conversion starts. This is the flywheel edge that skill names in its own flow: \"the same labeled traces become the training set.\" Conversion happens here; grading already happened upstream. Input: graded traces — eval/goldens"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "The Principle — The eval harness already did the labeling work: every trace in results.json carries a verdict, and often a reward, before this skill ever touches it. Converting a graded trace into a training row is mechanical — pick a shape from dataset-curation's table, map fields, write JSONL. Curation is the work that remains — which traces clear a quality bar, which pairs are informative, and "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "SFT From Traces — - Keep the top-reward fraction of successful trajectories, not every passing one. Rank passing traces by reward and take a fraction (the Agent-lightning pattern) rather than every trace that merely cleared the pass bar — a trace that barely passed is a weaker SFT signal than one that scored well above threshold. - Expert-corrected failures become gold SFT examples directly (the L"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Preference Pairs From Traces — - Build pairs from passing-vs-failing trajectories on the SAME task, never from unrelated best- and worst-scoring traces pulled across different tasks — cross-task pairs teach the model to prefer one task over another, not one response over another. - Select the rejected member at μ−2σ of the reward distribution for that task, never the absolute minimum. preference-o"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Hygiene — - Scan for secrets and PII before any row ships, and redact what's found. Traces sourced from production logs can carry credentials, API keys, tokens, or customer data — run a secret/PII scan over every SFT and DPO row and redact matches; conversion fails closed (the row is dropped, not shipped with the raw content) if sensitive fields remain after redaction. Never commit secrets. - Eval"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Related Skills — - eval-harness-first — produces the graded traces this skill converts; a trace with no verdict or reward isn't convertible yet, route it back there before conversion. - dataset-curation — owns the target formats and the dataset card this skill's provenance data feeds; converted rows must match its Format Selection table field names exactly, not an approximation of them. - preferen"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-finetuning/skills/trace-to-training-data/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Convert evaluation traces and production logs into SFT examples and preference pairs. Use when graded traces or failure examples exist and need to become traini"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.vision-sft",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Fine-tune vision-language models (VLMs) with supervised learning on image+text data. Use when adapting a VLM to a visual domain or task, configuring frozen-vision-tower LoRA, or debugging a VLM fine-tune that trains without learning.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "vision",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sft",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fine",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tune",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "language",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "models",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "vlms",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "supervised",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Fine-tune vision-language models (VLMs) with supervised learning on image+text data. Use when adapting a VLM to a visual domain or task, configuring frozen-visi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Vision-Language SFT This skill assumes finetuning-method-selection already routed here: the data shape is image+text demonstrations, not preference pairs or a verifiable reward signal, and the base is a vision-language model rather than a text-only one. lora-qlora-recipes covers the text-only LoRA/QLoRA recipe this skill specializes for the vision tower and projector; read that skill first if the "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Quick Reference — | Situation | Default | |---|---| | Adapting behavior on familiar images | Frozen tower+projector, LoRA r=8–16, α=16–32 | | Visual domain shift | Unfreeze last-6 ViT layers, vision LR 5–10x lower | | Doesn't fit in bf16 at target rank | QLoRA — frozen vision tower only | | fastinference=True | finetunevisionlayers=False | | Loss normal, eval not improving | Check the Two Silent K"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "The Consensus Recipe — Freeze the vision tower and the projector. Put LoRA on the LLM only, all-linear (the same attention + MLP target list as text-only SFT — see lora-qlora-recipes), at r=8–16, α=16–32. This is the settled default for adapting a VLM's behavior without disturbing how it sees. - The vision tower and projector stay frozen by default. They already encode a general visual representat"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "When to Unfreeze — Unfreezing vision layers is a deliberate escalation, not a default decision — reach for it only when the domain shift is visual, not textual. - Unfreeze only for visual domain shift. If the task is teaching new behavior on images the tower already understands (charts, everyday photos), the frozen-tower recipe above is sufficient. Unfreeze when the visual domain itself is unfamil"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "The Two Silent Killers — Both produce a run that trains without error and without learning: the loss curve looks normal, the model doesn't improve, and neither throws an exception — both need an explicit pre-training check, not just a clean training log. - Image-tag/count mismatch. Every image placeholder token in the templated text must map 1:1 to a media item actually passed to the collator. A m"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Unsloth Specifics — - UnslothVisionDataCollator is the collator Unsloth expects for VLM SFT — it handles the image-tag alignment and per-architecture processor contract described in references/collators-and-pitfalls.md. Don't substitute a text-only collator for VLM data. - finetunevisionlayers=False is required when fastinference=True. vLLM cannot serve LoRA adapters on vision layers, so a fast- i"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Model Choice — Base VLM choice is out of scope for this skill — it lives in one place, the model catalog at finetuning-method-selection's references/model-catalog.md. This skill and its references describe recipes by architecture family only, never by recommending one model over another. VLM reinforcement learning (VLM-GRPO) is reference-only in this plugin — the fragmented tooling and reward-hack"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Failure Modes — The recurring mistake across every section above is treating a clean loss curve as proof the run is healthy. A normal-looking curve is consistent with both a working run and either silent killer, since the model trains on something either way — just not the aligned image-text signal when a killer is present. A flat eval score next to a normal loss curve means re-run the checklist i"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "References — - references/collators-and-pitfalls.md — per- architecture collator table, dataset-format examples with image placeholders, a pre- training validation checklist, and the two- stage projector-alignment recipe as an advanced pattern. Related skills: finetuning-method-selection routes here; lora-qlora-recipes covers the text-only LoRA fundamentals this skill specializes; grpo-rlvr-traini"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-finetuning/skills/vision-sft/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Fine-tune vision-language models (VLMs) with supervised learning on image+text data. Use when adapting a VLM to a visual domain or task, configuring frozen-visi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.ml-pipeline-workflow",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build end-to-end MLOps pipelines from data preparation through model training, validation, and production deployment. Use when creating ML pipelines, implementing MLOps practices, or automating model training and deployment workflows.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "pipeline",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "workflow",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "end",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mlops",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pipelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "data",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "preparation",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build end-to-end MLOps pipelines from data preparation through model training, validation, and production deployment. Use when creating ML pipelines, implementi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "ML Pipeline Workflow Complete end-to-end MLOps pipeline orchestration from data preparation through model deployment."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — This skill provides comprehensive guidance for building production ML pipelines that handle the full lifecycle: data ingestion → preparation → training → validation → deployment → monitoring."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building new ML pipelines from scratch - Designing workflow orchestration for ML systems - Implementing data → model → deployment automation - Setting up reproducible training workflows - Creating DAG-based ML orchestration - Integrating ML components into production systems"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "What This Skill Provides — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Core Capabilities — 1. Pipeline Architecture - End-to-end workflow design - DAG orchestration patterns (Airflow, Dagster, Kubeflow) - Component dependencies and data flow - Error handling and retry strategies 2. Data Preparation - Data validation and quality checks - Feature engineering pipelines - Data versioning and lineage - Train/validation/test splitting strategies 3. Model Training - Trainin"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Reference Documentation — See the references/ directory for detailed guides: - data-preparation.md - Data cleaning, validation, and feature engineering - model-training.md - Training workflows and best practices - model-validation.md - Validation strategies and metrics - model-deployment.md - Deployment patterns and serving architectures"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Assets and Templates — The assets/ directory contains: - pipeline-dag.yaml.template - DAG template for workflow orchestration - training-config.yaml - Training configuration template - validation-checklist.md - Pre-deployment validation checklist"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Usage Patterns — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Basic Pipeline Setup — python 1. Define pipeline stages stages = [ \"dataingestion\", \"datavalidation\", \"featureengineering\", \"modeltraining\", \"modelvalidation\", \"modeldeployment\" ] 2. Configure dependencies See assets/pipeline-dag.yaml.template for full example"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Production Workflow — 1. Data Preparation Phase - Ingest raw data from sources - Run data quality checks - Apply feature transformations - Version processed datasets 2. Training Phase - Load versioned training data - Execute training jobs - Track experiments and metrics - Save trained models 3. Validation Phase - Run validation test suite - Compare against baseline - Generate performance reports -"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pipeline Design — - Modularity: Each stage should be independently testable - Idempotency: Re-running stages should be safe - Observability: Log metrics at every stage - Versioning: Track data, code, and model versions - Failure Handling: Implement retry logic and alerting"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Data Management — - Use data validation libraries (Great Expectations, TFX) - Version datasets with DVC or similar tools - Document feature engineering transformations - Maintain data lineage tracking"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Model Operations — - Separate training and serving infrastructure - Use model registries (MLflow, Weights & Biases) - Implement gradual rollouts for new models - Monitor model performance drift - Maintain rollback capabilities"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Deployment Strategies — - Start with shadow deployments - Use canary releases for validation - Implement A/B testing infrastructure - Set up automated rollback triggers - Monitor latency and throughput"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Integration Points — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Orchestration Tools — - Apache Airflow: DAG-based workflow orchestration - Dagster: Asset-based pipeline orchestration - Kubeflow Pipelines: Kubernetes-native ML workflows - Prefect: Modern dataflow automation"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Experiment Tracking — - MLflow for experiment tracking and model registry - Weights & Biases for visualization and collaboration - TensorBoard for training metrics"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Deployment Platforms — - AWS SageMaker for managed ML infrastructure - Google Vertex AI for GCP deployments - Azure ML for Azure cloud - OCI Data Science for Oracle Cloud Infrastructure deployments - Kubernetes + KServe for cloud-agnostic serving"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Progressive Disclosure — Start with the basics and gradually add complexity: 1. Level 1: Simple linear pipeline (data → train → deploy) 2. Level 2: Add validation and monitoring stages 3. Level 3: Implement hyperparameter tuning 4. Level 4: Add A/B testing and gradual rollouts 5. Level 5: Multi-model pipelines with ensemble strategies"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Common Patterns — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Batch Training Pipeline — yaml See assets/pipeline-dag.yaml.template stages: - name: datapreparation dependencies: [] - name: modeltraining dependencies: [datapreparation] - name: modelevaluation dependencies: [modeltraining] - name: modeldeployment dependencies: [modelevaluation]"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Real-time Feature Pipeline — python Stream processing for real-time features Combined with batch training See references/data-preparation.md"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Continuous Training — python Automated retraining on schedule Triggered by data drift detection See references/model-training.md"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Troubleshooting — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Common Issues — - Pipeline failures: Check dependencies and data availability - Training instability: Review hyperparameters and data quality - Deployment issues: Validate model artifacts and serving config - Performance degradation: Monitor data drift and model metrics"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Debugging Steps — 1. Check pipeline logs for each stage 2. Validate input/output data at boundaries 3. Test components in isolation 4. Review experiment tracking metrics 5. Inspect model artifacts and metadata"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Next Steps — After setting up your pipeline: 1. Explore hyperparameter-tuning skill for optimization 2. Learn experiment-tracking-setup for MLflow/W&B 3. Review model-deployment-patterns for serving strategies 4. Implement monitoring with observability tools"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Related Skills — - experiment-tracking-setup: MLflow and Weights & Biases integration - hyperparameter-tuning: Automated hyperparameter optimization - model-deployment-patterns: Advanced deployment strategies"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/machine-learning-ops/skills/ml-pipeline-workflow/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build end-to-end MLOps pipelines from data preparation through model training, validation, and production deployment. Use when creating ML pipelines, implementi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.recsys-pipeline-architect",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Design composable recommendation, ranking, and feed pipelines using the six-stage Source→Hydrator→Filter→Scorer→Selector→SideEffect framework popularized by xAI's open-sourced X For You algorithm. Use when building any system that picks \"the top K items for a (user, context)\" — content feeds, search",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "recsys",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pipeline",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "architect",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "composable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "recommendation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ranking",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "feed",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Design composable recommendation, ranking, and feed pipelines using the six-stage Source→Hydrator→Filter→Scorer→Selector→SideEffect framework popularized by xAI"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Recsys Pipeline Architect A spec-and-scaffold skill for building composable recommendation, ranking, and feed pipelines. Encodes the six-stage pattern popularized by xAI's open-sourced [For You algorithm](https://github.com/xai-org/x-algorithm) (Apache 2.0) and applies it to any \"top K for (user, context)\" problem."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Most \"recommendation systems\" in production aren't exotic ML — they're pipelines: fetch candidates from one or more sources, enrich them with metadata, drop the ineligible, score the rest, sort and pick the top K, then fire async side effects. The pattern is universal. The scoring function and the items change; the pipeline shape doesn't. This skill is an independent reimplementation of"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building any system that returns \"the top K items for a user/context\" - Designing or refactoring a personalized feed (content, search results, notifications) - Wrapping an LLM/ML scorer in proper pipeline plumbing (sources, hydration, filters, side effects) - Adding multi-action prediction with tunable weights (instead of a single relevance score) - Building a RAG retrie"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "The Six-Stage Framework — | | Stage | Job | Parallel? | |---|---|---|---| | 1 | Source | Fetch candidates from one or more origins | Yes — multiple sources run in parallel | | 2 | Hydrator | Enrich candidates with metadata needed for filtering and scoring | Yes — independent hydrators run in parallel | | 3 | Filter | Drop ineligible candidates (blocked, expired, duplicate, ineligible) | Sequential"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Why this exact order — - Sources before hydration: know what candidates exist before paying to enrich - Hydration before filtering: many filters need metadata the source didn't provide - Filtering before scoring: scoring is the expensive stage — drop the ineligible first - Scorer chain (not single scorer): real systems compose ML scoring + diversity reranking + business rules - Selector after scor"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Workflow When Invoked — Walk the user through eight steps: 1. Clarify the use case (one round, three questions only if missing): items being ranked, input context, language/runtime 2. Identify the candidate sources (usually in-network + out-of-network, but single-source also valid) 3. List required hydrations — for each filter and scorer, what data does it need that the source didn't provide? 4. L"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Key Trade-offs to Surface — Never default silently on these — they are product decisions disguised as technical ones."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "1. Single score vs multi-action prediction — - Single score: train one model to predict relevance. To change behavior → retrain. - Multi-action: predict P(action) for many actions (P(read), P(like), P(share), P(skip), P(report)), combine with weights at serving time. To change behavior → change weights. No retraining. The X For You algorithm uses multi-action with both positive and negative weight"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "2. Candidate isolation vs joint scoring — - Isolated: each candidate scored independently. Deterministic, cacheable. - Joint: candidates attend to each other during scoring (e.g., transformer over the whole batch). More expressive but non-deterministic across batches. Default to isolation. Joint only when there's a specific reason (e.g., explicit batch-aware diversity)."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "3. Online vs offline batch — - Request-time (online): pipeline runs on each request. Latency budget: 100–300ms. - Pre-computed (offline batch): pipeline runs periodically, results cached. Lower latency, lower freshness. - Hybrid: candidate retrieval offline, ranking online."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Hard Rules — 1. Do not invent benchmark numbers. \"How fast is this?\" → \"depends on workload, run it yourself.\" 2. Attribution discipline. Attribute the pattern as \"popularized by xAI's open-sourced For You algorithm\" / github.com/xai-org/x-algorithm (Apache 2.0). 3. No trademark use. Don't name the user's artifact \"X-like\" or use \"For You\" branding. Use neutral names: \"candidate pipeline\", \"feed p"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Anti-Patterns — - ❌ Scoring before filtering (wastes compute on candidates that will be dropped) - ❌ Synchronous side effects (cache writes / impression emits blocking the response) - ❌ A single \"relevance\" score when the product needs multi-objective tuning - ❌ Joint scoring as default (non-deterministic, uncacheable, doesn't compose with reranking) - ❌ Pseudocode \"for illustration\" — the scaffol"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Common Use Cases — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Content feed (Strapi v5 plugin, TypeScript) — User has a CMS with 50k articles, wants a personalized \"for you\" feed. Walk through 8 steps → generate a Strapi plugin scaffold with multi-action scoring, author diversity, standard filters, async side-effect lane."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "RAG retrieval reranker (Python async) — User's RAG returns top-50 chunks from a vector DB, wants to rerank with a more expensive scorer and return top-5. Single-source pipeline with a scorer chain (cheap retrieval + expensive rerank)."
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Task prioritizer (FastAPI service) — User has a queue of incoming task suggestions, wants to rank by \"what should this user work on next\" considering their past patterns. Items reversed (tasks instead of content), same shape applies."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Notification triage (offline-batch job) — User wants a daily digest that picks the top 10 from the last 24h queue. Offline-batch pipeline. Source = queue, filters = age/dedup/eligibility, scorer = urgency × user-affinity, selector = top 10, side effect = email send (still async)."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/machine-learning-ops/skills/recsys-pipeline-architect/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Design composable recommendation, ranking, and feed pipelines using the six-stage Source→Hydrator→Filter→Scorer→Selector→SideEffect framework popularized by xAI"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.evaluation-methodology",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "PluginEval quality methodology, covering dimensions, rubrics, and scoring formulas. Use this skill when understanding how plugin quality is measured, when interpreting a low score on a specific dimension, when deciding how to improve a skill's triggering accuracy or orchestration fitness, when setti",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "evaluation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "methodology",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "plugineval",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "quality",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "covering",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dimensions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "rubrics",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "scoring",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "PluginEval quality methodology, covering dimensions, rubrics, and scoring formulas. Use this skill when understanding how plugin quality is measured, when inter"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Evaluation methodology PluginEval scores a skill or a plugin from 0 to 100 by combining up to three layers. The static layer is a lint. It's fast and deterministic, and it's useful for checking structure. The LLM judge and Monte Carlo layers are experimental, not validated against human labels, so treat their numbers as rough signals. For the trace-based eval program, see evals/README.md at the re"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Evaluation depths — | Depth | Layers | Confidence label | |---|---|---| | quick | static | Estimated | | standard (default for score) | static and judge | Assessed | | deep (used by certify) | static, judge, and Monte Carlo with 50 runs | Certified | | thorough | static, judge, and Monte Carlo with 100 runs | Certified+ | The label names the depth that ran, not a check against human judgment. A pl"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Static layer (lint) — The static layer reads SKILL.md and makes no model calls. It computes seven sub-scores, and the first six feed composite dimensions: - frontmatterquality (feeds triggeringaccuracy) - orchestrationwiring (feeds orchestrationfitness) - progressivedisclosure, structuralcompleteness, tokenefficiency, ecosystemcoherence - harnessportability harnessportability maps to no dimension,"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "LLM judge layer (experimental) — The judge layer makes four model calls and returns four holistic scores from 0 to 1: - triggeringaccuracy: Haiku reads the description and writes 10 test prompts, 5 that should trigger and 5 that should not. It predicts the outcome for each prompt, and the score is the F1 of those predictions. Nothing checks them against real triggering. - orchestrationfitness and "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Monte Carlo layer (experimental) — Haiku writes 15 prompts that should trigger the skill, and the layer repeats them to reach 50 runs (100 at thorough). Each run sends the SKILL.md text and one prompt to the model, and the layer records four measures: - Activation rate is the share of runs with any non-empty reply, so it shows whether the model answered, not whether the skill should have fired. - "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Composite score — First, for each dimension, the engine blends the layer scores that exist, and it renormalizes the blend weights over those layers. Second, it sums the weighted dimension scores, and it renormalizes the dimension weights over the dimensions that have a score. Third, it multiplies the sum by 100 and by the anti-pattern penalty. | Dimension | Weight | Static | Judge | Monte Carlo | "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Badges and grades — Badges come from the composite score alone. Platinum needs at least 90, Gold at least 80, Silver at least 70, and Bronze at least 60. Badge.fromscores accepts an Elo rating, but no command computes one. Plugin-level badges, including the ones in the weekly CI report, come from the static layer alone. Skill-level badges at standard depth or deeper also include the experimental l"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Usage — bash plugin-eval score ./path/to/skill --depth quick static lint only plugin-eval score ./path/to/skill static and judge plugin-eval certify ./path/to/skill deep depth plugin-eval compare ./skill-a ./skill-b quick depth by default plugin-eval score ./path/to/skill --depth quick --output json --threshold 70 At standard depth or deeper, score, certify, and compare print a note on stderr that"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Examples — An abridged example of the JSON output follows. Scripts can read composite.score from it: json { \"layers\": [{\"layer\": \"static\", \"score\": 0.75, \"subscores\": {}, \"antipatterns\": []}], \"composite\": {\"score\": 76.9, \"cilower\": null, \"ciupper\": null, \"badge\": \"silver\", \"confidencelabel\": \"Estimated\", \"dimensions\": []}, \"elo\": null }"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Troubleshooting — - When a score drops after you add content, check layers[0].antipatterns in the JSON. - If triggeringaccuracy is low at quick depth, add a trigger phrase such as \"Use this skill when\" to the description, followed by several comma-separated contexts. - Judge scores change between runs, because the model writes new test prompts and tasks each time. Use the static layer for comparis"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Related — The eval-judge agent scores the four judge dimensions inside Claude Code, and the eval-orchestrator agent runs the CLI and merges the results."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/plugin-eval/skills/evaluation-methodology/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "PluginEval quality methodology, covering dimensions, rubrics, and scoring formulas. Use this skill when understanding how plugin quality is measured, when inter"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.review-agent-setup",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Configure human-in-the-loop gating for AI agent review actions in Claude Code. Use when setting up a project where an agent may post PR reviews, comments, merges, or edit CI configuration, and you want a cryptographically auditable approval trail with Cedar-enforced gates.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "review",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "setup",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "human",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "loop",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "gating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "actions",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Configure human-in-the-loop gating for AI agent review actions in Claude Code. Use when setting up a project where an agent may post PR reviews, comments, merge"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "review-agent-governance — Setup Gate AI agent review actions (PR reviews, comments, merges, CI edits) behind explicit human approval. Each tool call that runs produces an Ed25519-signed receipt; denied calls never reach the signing hook."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use this plugin — Install it in projects where a Claude Code agent: - Reviews, comments on, or merges pull requests (gh pr review, gh pr merge, or the GitHub MCP server) - Triages issues (gh issue comment, gh issue close) - Publishes releases (gh release create) - Modifies CI configuration (.github/workflows/, .gitlab-ci.yml) - Pushes to protected branches (main, master, release, productio"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "One-time setup — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Install the plugin — bash claude plugin install wshobson/agents/review-agent-governance"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Copy the default policy to your project — bash cp .claude/plugins/review-agent-governance/policies/review-agent-governance.cedar \\ ./review-governance.cedar You can edit this file to match your project's specific rules. See ../agents/review-policy-author.md for guidance on authoring review policies."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Create a receipts directory and sign key — bash mkdir -p ./review-receipts echo \"/review-receipts/\" .gitignore echo \"/review-governance.key\" .gitignore if [ ! -e ./review-governance.key ]; then d=$(mktemp -d) && (cd / && npx protect-mcp@0.32.5 init --dir \"$d\") && mv \"$d/keys/gateway.json\" ./review-governance.key fi chmod 600 ./review-governance.key protect-mcp 0.32.5 sign does not create the ke"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Per-session workflow — The Cedar policy denies review-surface actions unconditionally. To approve a specific action, open an approval window before it and close it after. The window lifts the shipped review rules and any rule annotated @approval(\"review\"); every other rule in the policy still applies."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Slash command (from within Claude Code) — /approve-review \"Reviewing PR 123 authored by contributor X\" Let Claude Code run the review / comment / merge /approve-review close The plugin's UserPromptExpansion hook runs when the user types the command, not for the agent's tool calls (a nested claude -p the agent starts from Bash is the exception; the PreToolUse hook denies it on a best-effort string "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Dry-run everything (force full policy evaluation) — If you want every tool call to go through Cedar with no approval bypass: bash export REVIEWAPPROVALFLAG=./.never-approve Any tool call matching a forbid rule will be denied; approved windows have no effect. Useful for CI or for a locked-down audit run."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Verifying the receipts — List all receipts: bash ls -la ./review-receipts/ Verify every receipt offline with the public key: bash PUB=$(node -p 'JSON.parse(require(\"fs\").readFileSync(\"./review-governance.key\")).publicKey') npx runs programs from nodemodules in the current folder and its parents first. Start it in /, because the agent can write in the project and in /tmp. (cd / && npx @veritasacta/"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Example: approving a PR review — bash 1. Human reviews the agent's proposed comment $ /list-pending Blocked in this session: - Bash \"gh pr review 42 --approve --body 'LGTM'\" - Bash \"gh pr comment 42 --body 'Looking good'\" 2. Human decides the first one is appropriate, approves it $ /approve-review \"Approving LGTM on PR 42 after visual inspection\" Review approval window opened 3. Agent retries the "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Composing with protect-mcp — If both plugins are installed, each plugin's hooks/hooks.json registers its own PreToolUse hook, and Claude Code runs both on every tool call: json { \"type\": \"command\", \"command\": \"\\\"${CLAUDEPLUGINROOT}\\\"/hooks/evaluate.sh\" } Each evaluate.sh reads toolname and toolinput from the hook payload on stdin (Claude Code sets no TOOLNAME variable) and evaluates its own policy"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Standards — - Ed25519 — RFC 8032 (digital signatures) - JCS — RFC 8785 (deterministic JSON canonicalization) - Cedar — AWS's open authorization policy language - IETF draft — [draft-farley-acta-signed-receipts](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/review-agent-governance/skills/review-agent-setup/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Configure human-in-the-loop gating for AI agent review actions in Claude Code. Use when setting up a project where an agent may post PR reviews, comments, merge"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.session-guard",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when working on complex multi-step tasks, when a session is getting long (40+ tool calls), when the agent starts ignoring rules it followed earlier, when conventions drift, when output quality seems to degrade, or after any context compaction event. Prevents long-session corruption AND context c",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "session",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guard",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "working",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "complex",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "multi",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "step",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tasks",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "getting",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when working on complex multi-step tasks, when a session is getting long (40+ tool calls), when the agent starts ignoring rules it followed earlier, when co"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Session Guard"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Long sessions corrupt silently. Context compaction drops instructions unannounced. Hooks don't fix it (confirmed by multiple developers on GitHub issues 19471, 9796, 64171). This skill prevents both through behavioral self-enforcement: monitor health, anchor critical rules through compaction, split before damage occurs. No packages, no databases - pure behavioral enforcement that works "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Session exceeds 40 tool calls - Agent contradicts earlier decisions - Style/naming conventions start drifting - After any context compaction event - Task scope growing unbounded"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Health Signals — | Signal | Threshold | Action | |--------|-----------|--------| | Tool call count | 40 | YELLOW: checkpoint + recite critical rules | | Tool call count | 60 | RED: split or compact with anchor | | Agent contradicts earlier decision | Any | VERIFY: re-read source of truth | | Style/naming drift | Any | RECITE: state the active rules aloud | | File read returns unexpected content | "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Protocol — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Green Zone (0-40 tool calls) — Normal operation. No intervention needed."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Yellow Zone (40-60 tool calls) — 1. CHECKPOINT - summarize progress in one paragraph 2. RECITE - state the 3-5 most critical active rules aloud: \"Active rules: [naming convention], [file structure], [error handling pattern], [testing requirement]\" 3. ASSESS - almost done? Push through. Not done? Prepare split. 4. REDUCE - no exploratory reads. Only targeted operations."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Red Zone (60+ tool calls OR drift signal) — 1. STOP - do not make more tool calls 2. VERIFY - re-read project rules (don't trust memory) 3. CHECKPOINT - write state to handoff document 4. SPLIT - create handoff, suggest fresh session"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Context Anchoring (anti-compaction) — When compaction has occurred (sudden loss of earlier context, or after /compact): 1. RE-READ the project's rules file immediately 2. RECITE the 3-5 critical rules aloud in your response 3. VERIFY your planned next action matches those rules before executing 4. If uncertain about ANY prior decision, RE-READ the source file - don't guess"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "What survives compaction: — - Most recent user messages (high priority) - Currently-invoked skill body (capped at 5K tokens, oldest dropped first) - Git status and project structure - File contents read AFTER compaction"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "What gets LOST in compaction: — - Decisions made early in conversation - Architectural rules stated only verbally (not in files) - Context from tool outputs (file reads, command outputs)"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Compaction-Safe Pattern — Keep critical instructions in FILES (CLAUDE.md, CONTEXT.md), NOT in conversation. If a rule matters, it must live in a file the agent can re-read - not in something agreed on earlier."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Common Mistakes — - Trusting that you remember the rules after 50+ tool calls (you don't - re-read) - Re-reading EVERYTHING to be safe (wastes tool calls - be targeted) - Feeling fine therefore assuming context is fine (compaction is SILENT) - Splitting AFTER noticing problems (split BEFORE - prevention, not recovery)"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Why This Matters — Context compaction is the 1 unsolved platform problem in 2026. Hooks don't fix it (confirmed: the agent ignores post-compaction injections because the compaction summary creates narrative momentum). This skill is the lightweight behavioral countermeasure: no infrastructure, no packages - disciplined self-monitoring that works in every harness."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/skill-forge-essentials/skills/session-guard/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when working on complex multi-step tasks, when a session is getting long (40+ tool calls), when the agent starts ignoring rules it followed earlier, when co"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
+ },
+ "tier": "imported"
+}

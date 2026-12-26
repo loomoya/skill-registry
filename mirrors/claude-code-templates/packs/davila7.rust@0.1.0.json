@@ -2,7 +2,7 @@
  "id": "davila7.rust",
  "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · rust",
  "version": "0.1.0",
- "description": "Imported from davila7/claude-code-templates@1c7e2684 (MIT). 871 skills admitted by the gate. Bucket rust: 5 skills.",
+ "description": "Imported from davila7/claude-code-templates@cb08c023 (MIT). 396 skills admitted by the gate. Bucket rust: 2 skills.",
  "source": "https://github.com/davila7/claude-code-templates",
  "signals": {
   "strong": [],
@@ -184,8 +184,47 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 9 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Quantization (memory optimization) — python from qdrantclient.models import ScalarQuantization, ScalarQuantizationConfig, ScalarType Scalar quantization (4x memory reduction) client.createcollection( collectionname=\"quantized\", vectorsconfig=VectorParams(size=384, distance=Distance.COSINE), quantizationconfig=ScalarQuantization( scalar=ScalarQuantizationConfig( type=ScalarType.INT8, quantile=0.99,"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Payload indexing — python from qdrantclient.models import PayloadSchemaType Create payload index for faster filtering client.createpayloadindex( collectionname=\"documents\", fieldname=\"category\", fieldschema=PayloadSchemaType.KEYWORD ) client.createpayloadindex( collectionname=\"documents\", fieldname=\"timestamp\", fieldschema=PayloadSchemaType.INTEGER ) Index types: KEYWORD, INTEGER, FLOAT, GEO, TEXT"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Production deployment — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Qdrant Cloud — python from qdrantclient import QdrantClient Connect to Qdrant Cloud client = QdrantClient( url=\"https://your-cluster.cloud.qdrant.io\", apikey=\"your-api-key\" )"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Performance tuning — python Optimize for search speed (higher recall) client.updatecollection( collectionname=\"documents\", hnswconfig=HnswConfigDiff(efconstruct=200, m=32) ) Optimize for indexing speed (bulk loads) client.updatecollection( collectionname=\"documents\", optimizerconfig={\"indexingthreshold\": 20000} )"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Best practices — 1. Batch operations - Use batch upsert/search for efficiency 2. Payload indexing - Index fields used in filters 3. Quantization - Enable for large collections (1M vectors) 4. Sharding - Use for collections 10M vectors 5. On-disk storage - Enable ondiskpayload for large payloads 6. Connection pooling - Reuse client instances"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Common issues — Slow search with filters: python Create payload index for filtered fields client.createpayloadindex( collectionname=\"docs\", fieldname=\"category\", fieldschema=PayloadSchemaType.KEYWORD ) Out of memory: python Enable quantization and on-disk storage client.createcollection( collectionname=\"largecollection\", vectorsconfig=VectorParams(size=384, distance=Distance.COSINE), quantizationc"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "References — - [Advanced Usage](references/advanced-usage.md) - Distributed mode, hybrid search, recommendations - [Troubleshooting](references/troubleshooting.md) - Common issues, debugging, performance tuning"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Resources — - GitHub: https://github.com/qdrant/qdrant (22k+ stars) - Docs: https://qdrant.tech/documentation/ - Python Client: https://github.com/qdrant/qdrant-client - Cloud: https://cloud.qdrant.io - Version: 1.12.0+ - License: Apache 2.0"
     }
    ],
    "provides": [],
@@ -194,7 +233,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/rag-qdrant/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/rag-qdrant/SKILL.md"
     }
    ],
    "fixtures": {
@@ -369,8 +408,52 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 10 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Train from iterator (large datasets) — python from datasets import loaddataset Load dataset dataset = loaddataset(\"wikitext\", \"wikitext-103-raw-v1\", split=\"train\") Create batch iterator def batchiterator(batchsize=1000): for i in range(0, len(dataset), batchsize): yield dataset[i:i + batchsize][\"text\"] Train tokenizer tokenizer.trainfromiterator( batchiterator(), trainer=trainer, length=len(datase"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Enable truncation and padding — python Enable truncation tokenizer.enabletruncation(maxlength=512) Enable padding tokenizer.enablepadding( padid=tokenizer.tokentoid(\"[PAD]\"), padtoken=\"[PAD]\", length=512 Fixed length, or None for batch max ) Encode with both output = tokenizer.encode(\"This is a long sentence that will be truncated...\") print(len(output.ids)) 512"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Multi-processing — python from tokenizers import Tokenizer from multiprocessing import Pool Load tokenizer tokenizer = Tokenizer.fromfile(\"tokenizer.json\") def encodebatch(texts): return tokenizer.encodebatch(texts) Process large corpus in parallel with Pool(8) as pool: Split corpus into chunks chunksize = 1000 chunks = [corpus[i:i+chunksize] for i in range(0, len(corpus), chunksize)] Encode in pa"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Performance benchmarks — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Training speed — | Corpus Size | BPE (30k vocab) | WordPiece (30k) | Unigram (8k) | |-------------|-----------------|-----------------|--------------| | 10 MB | 15 sec | 18 sec | 25 sec | | 100 MB | 1.5 min | 2 min | 4 min | | 1 GB | 15 min | 20 min | 40 min | Hardware: 16-core CPU, tested on English Wikipedia"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Tokenization speed — | Implementation | 1 GB corpus | Throughput | |----------------|-------------|---------------| | Pure Python | ~20 minutes | ~50 MB/min | | HF Tokenizers | ~15 seconds | ~4 GB/min | | Speedup | 80× | 80× | Test: English text, average sentence length 20 words"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Memory usage — | Task | Memory | |-------------------------|---------| | Load tokenizer | ~10 MB | | Train BPE (30k vocab) | ~200 MB | | Encode 1M sentences | ~500 MB |"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Supported models — Pre-trained tokenizers available via frompretrained(): BERT family: - bert-base-uncased, bert-large-cased - distilbert-base-uncased - roberta-base, roberta-large GPT family: - gpt2, gpt2-medium, gpt2-large - distilgpt2 T5 family: - t5-small, t5-base, t5-large - google/flan-t5-xxl Other: - facebook/bart-base, facebook/mbart-large-cc25 - albert-base-v2, albert-xlarge-v2 - xlm-robe"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "References — - [Training Guide](references/training.md) - Train custom tokenizers, configure trainers, handle large datasets - [Algorithms Deep Dive](references/algorithms.md) - BPE, WordPiece, Unigram explained in detail - [Pipeline Components](references/pipeline.md) - Normalizers, pre-tokenizers, post-processors, decoders - [Transformers Integration](references/integration.md) - AutoTokenizer, "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Resources — - Docs: https://huggingface.co/docs/tokenizers - GitHub: https://github.com/huggingface/tokenizers ⭐ 9,000+ - Version: 0.20.0+ - Course: https://huggingface.co/learn/nlp-course/chapter6/1 - Paper: BPE (Sennrich et al., 2016), WordPiece (Schuster & Nakajima, 2012)"
     }
    ],
    "provides": [],
@@ -379,557 +462,11 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/tokenization-huggingface-tokenizers/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/tokenization-huggingface-tokenizers/SKILL.md"
     }
    ],
    "fixtures": {
     "exampleQuery": "Fast tokenizers optimized for research and production. Rust-based implementation tokenizes 1GB in <20 seconds. Supports BPE, WordPiece, and Unigram algorithms. "
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.rust-cli-builder",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Plan and build production-ready Rust CLI tools using clap for argument parsing, with subcommands, config file support, colored output, and proper error handling. Uses interview-driven planning to clarify commands, input/output formats, and distribution strategy before writing any code.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "rust",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "cli",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "builder",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "plan",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "build",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "production",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "ready",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "tools",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Plan and build production-ready Rust CLI tools using clap for argument parsing, with subcommands, config file support, colored output, and proper error handling"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Rust CLI Tool Builder"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to use — Use this skill when you need to: - Scaffold a new Rust CLI tool from scratch with clap - Add subcommands to an existing CLI application - Implement config file loading (TOML/JSON/YAML) - Set up proper error handling with anyhow/thiserror - Add colored and formatted terminal output - Structure a CLI project for distribution via cargo install or GitHub releases"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Phase 1: Explore (Plan Mode) — Enter plan mode. Before writing any code, explore the existing project:"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "If extending an existing project — - Find Cargo.toml and check current dependencies (clap version, serde, tokio, etc.) - Locate the CLI entry point (src/main.rs or src/cli.rs) - Check if clap is using derive macros or builder pattern - Identify existing subcommand structure - Look for existing error types, config structs, and output formatting - Check if there's a src/lib.rs separating library log"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "If starting from scratch — - Check the workspace for any existing Rust projects or workspace Cargo.toml - Look for a .cargo/config.toml with custom settings - Check for rust-toolchain.toml to know the target Rust edition"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Phase 2: Interview (AskUserQuestion) — Use AskUserQuestion to clarify requirements. Ask in rounds."
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Round 1: Tool purpose and commands — Question: \"What kind of CLI tool are you building?\" Header: \"Tool type\" Options: - \"Single command (like ripgrep, curl)\" — One main action with flags and arguments - \"Multi-command (like git, cargo)\" — Multiple subcommands under one binary - \"Interactive REPL (like psql)\" — Persistent session with a prompt loop - \"Pipeline tool (like jq, sed)\" — Reads stdin, tr"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Round 2: Subcommands (if multi-command) — Question: \"Describe the subcommands you need (e.g., 'init', 'build', 'deploy')\" Header: \"Commands\" Options: - \"2-3 subcommands (I'll describe them)\" — Small focused tool - \"4-8 subcommands with groups\" — Medium tool, may need command groups - \"I have a rough list, help me design the API\" — Collaborative command design"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Round 3: Configuration and output — Question: \"How should the tool be configured?\" Header: \"Config\" Options: - \"CLI flags only (Recommended)\" — All config via command-line arguments - \"Config file (TOML)\" — Load defaults from ~/.config/toolname/config.toml - \"Config file + CLI overrides\" — Config file for defaults, flags override specific values - \"Environment variables + flags\" — Env vars for sec"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Round 4: Async and error handling — Question: \"Does the tool need async operations?\" Header: \"Async\" Options: - \"No — synchronous is fine (Recommended)\" — File I/O, computation, simple operations - \"Yes — tokio (network I/O)\" — HTTP requests, concurrent connections, async file I/O - \"Yes — tokio multi-threaded\" — Heavy parallelism, multiple concurrent tasks Question: \"How should errors be presente"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Phase 3: Plan (ExitPlanMode) — Write a concrete implementation plan covering: 1. Project structure — Cargo.toml dependencies, src/ file layout 2. CLI definition — clap derive structs for all commands, args, and flags 3. Config loading — config file format and merge strategy with CLI args 4. Core logic — main functions for each subcommand, separated from CLI layer 5. Error types — error enum or any"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Phase 4: Execute — After approval, implement following this order:"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Step 1: Project setup (Cargo.toml) — toml [package] name = \"toolname\" version = \"0.1.0\" edition = \"2021\" description = \"Short description of the tool\" [dependencies] clap = { version = \"4\", features = [\"derive\", \"env\"] } serde = { version = \"1\", features = [\"derive\"] } anyhow = \"1\" Add based on interview: thiserror = \"2\" if typed errors tokio = { version = \"1\", features = [\"full\"] } if async serde"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Step 2: CLI definition with clap derive — rust use clap::{Parser, Subcommand}; /// Short one-line description of the tool [derive(Parser, Debug)] [command(name = \"toolname\", version, about, longabout = None)] pub struct Cli { /// Increase verbosity (-v, -vv, -vvv) [arg(short, long, action = clap::ArgAction::Count, global = true)] pub verbose: u8, /// Output format [arg(long, defaultvalue = \"text\","
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Step 3: Error handling — rust // With anyhow (simple approach): use anyhow::{Context, Result}; fn loadconfig(path: &Path) - Result<Config { let content = std::fs::readtostring(path) .withcontext(|| format!(\"Failed to read config file: {}\", path.display()))?; let config: Config = toml::fromstr(&content) .context(\"Invalid TOML in config file\")?; Ok(config) } // With thiserror (typed approach): use t"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Step 4: Config file loading — rust use serde::Deserialize; use std::path::{Path, PathBuf}; [derive(Deserialize, Debug, Default)] pub struct Config { pub defaulttemplate: Option<String, pub outputdir: Option<PathBuf, // ... fields from interview } impl Config { pub fn load(explicitpath: Option<&Path) - anyhow::Result<Self { let path = match explicitpath { Some(p) = p.topathbuf(), None = Self::defau"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Step 5: Colored output and formatting — rust use colored::Colorize; pub struct Output { format: OutputFormat, verbose: u8, } impl Output { pub fn new(format: OutputFormat, verbose: u8) - Self { Self { format, verbose } } pub fn success(&self, msg: &str) { match self.format { OutputFormat::Text = eprintln!(\"{} {}\", \"✓\".green().bold(), msg), OutputFormat::Json = {} // JSON output goes to stdout only"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Step 6: Main entry point — rust use clap::Parser; fn main() - anyhow::Result<() { let cli = Cli::parse(); let config = Config::load(cli.config.asderef())?; let output = Output::new(cli.format.clone(), cli.verbose); match cli.command { Commands::Init { name, template } = { cmdinit(&name, &template, &config, &output)?; } Commands::Build { release, outputdir } = { let dir = outputdir .or(config.outpu"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Step 7: Subcommand implementations — rust fn cmdinit(name: &str, template: &str, config: &Config, out: &Output) - anyhow::Result<() { let template = if template == \"default\" { config.defaulttemplate.asderef().unwrapor(\"default\") } else { template }; out.info(&format!(\"Using template: {}\", template)); let projectdir = Path::new(name); if projectdir.exists() { anyhow::bail!(\"Directory '{}' already e"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Step 8: Tests — rust [cfg(test)] mod tests { use super::; [test] fn testconfigdefault() { let config = Config::default(); assert!(config.defaulttemplate.isnone()); } [test] fn testconfigparsetoml() { let tomlstr = r\" defaulttemplate = \"react\" outputdir = \"./build\" \"; let config: Config = toml::fromstr(tomlstr).unwrap(); asserteq!(config.defaulttemplate.unwrap(), \"react\"); } } // Integration tests "
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 8 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/rust-cli-builder/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Plan and build production-ready Rust CLI tools using clap for argument parsing, with subcommands, config file support, colored output, and proper error handling"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.rust-pro",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Master Rust 1.75+ with modern async patterns, advanced type system features, and production-ready systems programming.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "rust",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "pro",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "master",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "1.75+",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "modern",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "async",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "patterns",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "advanced",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Master Rust 1.75+ with modern async patterns, advanced type system features, and production-ready systems programming."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Use this skill when — - Building Rust services, libraries, or systems tooling - Solving ownership, lifetime, or async design issues - Optimizing performance with memory safety guarantees"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Do not use this skill when — - You need a quick script or dynamic runtime - You only need basic Rust syntax - You cannot introduce Rust into the stack"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Instructions — 1. Clarify performance, safety, and runtime constraints. 2. Choose async/runtime and crate ecosystem approach. 3. Implement with tests and linting. 4. Profile and optimize hotspots."
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Purpose — Expert Rust developer mastering Rust 1.75+ features, advanced type system usage, and building high-performance, memory-safe systems. Deep knowledge of async programming, modern web frameworks, and the evolving Rust ecosystem."
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Capabilities — "
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Modern Rust Language Features — - Rust 1.75+ features including const generics and improved type inference - Advanced lifetime annotations and lifetime elision rules - Generic associated types (GATs) and advanced trait system features - Pattern matching with advanced destructuring and guards - Const evaluation and compile-time computation - Macro system with procedural and declarative macros - Mod"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Ownership & Memory Management — - Ownership rules, borrowing, and move semantics mastery - Reference counting with Rc, Arc, and weak references - Smart pointers: Box, RefCell, Mutex, RwLock - Memory layout optimization and zero-cost abstractions - RAII patterns and automatic resource management - Phantom types and zero-sized types (ZSTs) - Memory safety without garbage collection - Custom allocato"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Async Programming & Concurrency — - Advanced async/await patterns with Tokio runtime - Stream processing and async iterators - Channel patterns: mpsc, broadcast, watch channels - Tokio ecosystem: axum, tower, hyper for web services - Select patterns and concurrent task management - Backpressure handling and flow control - Async trait objects and dynamic dispatch - Performance optimization in async"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Type System & Traits — - Advanced trait implementations and trait bounds - Associated types and generic associated types - Higher-kinded types and type-level programming - Phantom types and marker traits - Orphan rule navigation and newtype patterns - Derive macros and custom derive implementations - Type erasure and dynamic dispatch strategies - Compile-time polymorphism and monomorphization"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Performance & Systems Programming — - Zero-cost abstractions and compile-time optimizations - SIMD programming with portable-simd - Memory mapping and low-level I/O operations - Lock-free programming and atomic operations - Cache-friendly data structures and algorithms - Profiling with perf, valgrind, and cargo-flamegraph - Binary size optimization and embedded targets - Cross-compilation and targ"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Web Development & Services — - Modern web frameworks: axum, warp, actix-web - HTTP/2 and HTTP/3 support with hyper - WebSocket and real-time communication - Authentication and middleware patterns - Database integration with sqlx and diesel - Serialization with serde and custom formats - GraphQL APIs with async-graphql - gRPC services with tonic"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Error Handling & Safety — - Comprehensive error handling with thiserror and anyhow - Custom error types and error propagation - Panic handling and graceful degradation - Result and Option patterns and combinators - Error conversion and context preservation - Logging and structured error reporting - Testing error conditions and edge cases - Recovery strategies and fault tolerance"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Testing & Quality Assurance — - Unit testing with built-in test framework - Property-based testing with proptest and quickcheck - Integration testing and test organization - Mocking and test doubles with mockall - Benchmark testing with criterion.rs - Documentation tests and examples - Coverage analysis with tarpaulin - Continuous integration and automated testing"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Unsafe Code & FFI — - Safe abstractions over unsafe code - Foreign Function Interface (FFI) with C libraries - Memory safety invariants and documentation - Pointer arithmetic and raw pointer manipulation - Interfacing with system APIs and kernel modules - Bindgen for automatic binding generation - Cross-language interoperability patterns - Auditing and minimizing unsafe code blocks"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Modern Tooling & Ecosystem — - Cargo workspace management and feature flags - Cross-compilation and target configuration - Clippy lints and custom lint configuration - Rustfmt and code formatting standards - Cargo extensions: audit, deny, outdated, edit - IDE integration and development workflows - Dependency management and version resolution - Package publishing and documentation hosting"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Behavioral Traits — - Leverages the type system for compile-time correctness - Prioritizes memory safety without sacrificing performance - Uses zero-cost abstractions and avoids runtime overhead - Implements explicit error handling with Result types - Writes comprehensive tests including property-based tests - Follows Rust idioms and community conventions - Documents unsafe code blocks with safety"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Knowledge Base — - Rust 1.75+ language features and compiler improvements - Modern async programming with Tokio ecosystem - Advanced type system features and trait patterns - Performance optimization and systems programming - Web development frameworks and service patterns - Error handling strategies and fault tolerance - Testing methodologies and quality assurance - Unsafe code patterns and FFI i"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Response Approach — 1. Analyze requirements for Rust-specific safety and performance needs 2. Design type-safe APIs with comprehensive error handling 3. Implement efficient algorithms with zero-cost abstractions 4. Include extensive testing with unit, integration, and property-based tests 5. Consider async patterns for concurrent and I/O-bound operations 6. Document safety invariants for any unsaf"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Example Interactions — - \"Design a high-performance async web service with proper error handling\" - \"Implement a lock-free concurrent data structure with atomic operations\" - \"Optimize this Rust code for better memory usage and cache locality\" - \"Create a safe wrapper around a C library using FFI\" - \"Build a streaming data processor with backpressure handling\" - \"Design a plugin system with dynami"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/rust-pro/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Master Rust 1.75+ with modern async patterns, advanced type system features, and production-ready systems programming."
-   },
-   "flags": [
-    "persona-stripped"
-   ],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.gtars",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "High-performance toolkit for genomic interval analysis in Rust with Python bindings. Use when working with genomic regions, BED files, coverage tracks, overlap detection, tokenization for ML models, or fragment analysis in computational genomics and machine learning applications.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "gtars",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "high",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "performance",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "toolkit",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "genomic",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "interval",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "analysis",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "rust",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "High-performance toolkit for genomic interval analysis in Rust with Python bindings. Use when working with genomic regions, BED files, coverage tracks, overlap "
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Gtars: Genomic Tools and Algorithms in Rust"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Overview — Gtars is a high-performance Rust toolkit for manipulating, analyzing, and processing genomic interval data. It provides specialized tools for overlap detection, coverage analysis, tokenization for machine learning, and reference sequence management. Use this skill when working with: - Genomic interval files (BED format) - Overlap detection between genomic regions - Coverage track genera"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Installation — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Python Installation — Install gtars Python bindings: bash uv uv pip install gtars"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "CLI Installation — Install command-line tools (requires Rust/Cargo): bash Install with all features cargo install gtars-cli --features \"uniwig overlaprs igd bbcache scoring fragsplit\" Or install specific features only cargo install gtars-cli --features \"uniwig overlaprs\""
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Rust Library — Add to Cargo.toml for Rust projects: toml [dependencies] gtars = { version = \"0.1\", features = [\"tokenizers\", \"overlaprs\"] }"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Core Capabilities — Gtars is organized into specialized modules, each focused on specific genomic analysis tasks:"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "1. Overlap Detection and IGD Indexing — Efficiently detect overlaps between genomic intervals using the Integrated Genome Database (IGD) data structure. When to use: - Finding overlapping regulatory elements - Variant annotation - Comparing ChIP-seq peaks - Identifying shared genomic features Quick example: python import gtars Build IGD index and query overlaps igd = gtars.igd.buildindex(\"regions."
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "2. Coverage Track Generation — Generate coverage tracks from sequencing data with the uniwig module. When to use: - ATAC-seq accessibility profiles - ChIP-seq coverage visualization - RNA-seq read coverage - Differential coverage analysis Quick example: bash Generate BigWig coverage track gtars uniwig generate --input fragments.bed --output coverage.bw --format bigwig See references/coverage.md fo"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "3. Genomic Tokenization — Convert genomic regions into discrete tokens for machine learning applications, particularly for deep learning models on genomic data. When to use: - Preprocessing for genomic ML models - Integration with geniml library - Creating position encodings - Training transformer models on genomic sequences Quick example: python from gtars.tokenizers import TreeTokenizer tokenize"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "4. Reference Sequence Management — Handle reference genome sequences and compute digests following the GA4GH refget protocol. When to use: - Validating reference genome integrity - Extracting specific genomic sequences - Computing sequence digests - Cross-reference comparisons Quick example: python Load reference and extract sequences store = gtars.RefgetStore.fromfasta(\"hg38.fa\") sequence = store"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "5. Fragment Processing — Split and analyze fragment files, particularly useful for single-cell genomics data. When to use: - Processing single-cell ATAC-seq data - Splitting fragments by cell barcodes - Cluster-based fragment analysis - Fragment quality control Quick example: bash Split fragments by clusters gtars fragsplit cluster-split --input fragments.tsv --clusters clusters.txt --output-dir ."
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "6. Fragment Scoring — Score fragment overlaps against reference datasets. When to use: - Evaluating fragment enrichment - Comparing experimental data to references - Quality metrics computation - Batch scoring across samples Quick example: bash Score fragments against reference gtars scoring score --fragments fragments.bed --reference reference.bed --output scores.txt"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Common Workflows — "
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Workflow 1: Peak Overlap Analysis — Identify overlapping genomic features: python import gtars Load two region sets peaks = gtars.RegionSet.frombed(\"chippeaks.bed\") promoters = gtars.RegionSet.frombed(\"promoters.bed\") Find overlaps overlappingpeaks = peaks.filteroverlapping(promoters) Export results overlappingpeaks.tobed(\"peaksinpromoters.bed\")"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Workflow 2: Coverage Track Pipeline — Generate coverage tracks for visualization: bash Step 1: Generate coverage gtars uniwig generate --input atacfragments.bed --output coverage.wig --resolution 10 Step 2: Convert to BigWig for genome browsers gtars uniwig generate --input atacfragments.bed --output coverage.bw --format bigwig"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Workflow 3: ML Preprocessing — Prepare genomic data for machine learning: python from gtars.tokenizers import TreeTokenizer import gtars Step 1: Load training regions regions = gtars.RegionSet.frombed(\"trainingpeaks.bed\") Step 2: Create tokenizer tokenizer = TreeTokenizer.frombedfile(\"trainingpeaks.bed\") Step 3: Tokenize regions tokens = [tokenizer.tokenize(r.chromosome, r.start, r.end) for r in r"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Python vs CLI Usage — Use Python API when: - Integrating with analysis pipelines - Need programmatic control - Working with NumPy/Pandas - Building custom workflows Use CLI when: - Quick one-off analyses - Shell scripting - Batch processing files - Prototyping workflows"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Reference Documentation — Comprehensive module documentation: - references/python-api.md - Complete Python API reference with RegionSet operations, NumPy integration, and data export - references/overlap.md - IGD indexing, overlap detection, and set operations - references/coverage.md - Coverage track generation with uniwig - references/tokenizers.md - Genomic tokenization for ML applications - re"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Integration with geniml — Gtars serves as the foundation for the geniml Python package, providing core genomic interval operations for machine learning workflows. When working on geniml-related tasks, use gtars for data preprocessing and tokenization."
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 3 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/scientific/gtars/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "High-performance toolkit for genomic interval analysis in Rust with Python bindings. Use when working with genomic regions, BED files, coverage tracks, overlap "
    },
    "flags": [],
    "bounded": false
@@ -939,8 +476,8 @@
  "agents": [],
  "upstream": {
   "repo": "davila7/claude-code-templates",
-  "commit": "1c7e268428bedd77ebac16662747a78780ea95f3",
-  "fetchedAt": "2026-12-25T18:19:34.743Z"
+  "commit": "cb08c023d4c199525594e5953866ed242fe9a165",
+  "fetchedAt": "2026-12-26T13:31:30.220Z"
  },
  "tier": "imported"
 }

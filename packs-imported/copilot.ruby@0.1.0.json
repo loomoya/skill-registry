@@ -1,0 +1,418 @@
+{
+ "id": "copilot.ruby",
+ "name": "GitHub Copilot instructions and skills · ruby",
+ "version": "0.1.0",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket ruby: 2 skills.",
+ "source": "https://github.com/github/awesome-copilot",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "ruby",
+   "rails",
+   "rspec"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-ruby-mcp-server",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Best practices and patterns for building Model Context Protocol (MCP) servers in Ruby using the official MCP Ruby SDK gem.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "ruby",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.rb",
+     "glob": "**/*.rb"
+    },
+    {
+     "kind": "path",
+     "value": "**/Gemfile",
+     "glob": "**/Gemfile"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.gemspec",
+     "glob": "**/*.gemspec"
+    },
+    {
+     "kind": "path",
+     "value": "**/Rakefile",
+     "glob": "**/Rakefile"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Best practices and patterns for building Model Context Protocol (MCP) servers in Ruby using the official MCP Ruby SDK gem."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Ruby MCP Server Development Guidelines When building MCP servers in Ruby, follow these best practices and patterns using the official Ruby SDK."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Installation — Add the MCP gem to your Gemfile: ruby gem 'mcp' Then run: bash bundle install"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Server Setup — Create an MCP server instance: ruby require 'mcp' server = MCP::Server.new( name: 'myserver', version: '1.0.0' )"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Adding Tools — Define tools using classes or blocks:"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Tool as Class — ruby class GreetTool < MCP::Tool toolname 'greet' description 'Generate a greeting message' inputschema( properties: { name: { type: 'string', description: 'Name to greet' } }, required: ['name'] ) outputschema( properties: { message: { type: 'string' }, timestamp: { type: 'string', format: 'date-time' } }, required: ['message'] ) annotations( readonlyhint: true, idempotenthint: tr"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Tool with Block — ruby server.definetool( name: 'calculate', description: 'Perform mathematical calculations', inputschema: { properties: { operation: { type: 'string', enum: ['add', 'subtract', 'multiply', 'divide'] }, a: { type: 'number' }, b: { type: 'number' } }, required: ['operation', 'a', 'b'] }, annotations: { readonlyhint: true, idempotenthint: true } ) do |args, servercontext| operation "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Adding Resources — Define resources for data access: ruby Register resources resource = MCP::Resource.new( uri: 'resource://data/example', name: 'example-data', description: 'Example resource data', mimetype: 'application/json' ) server = MCP::Server.new( name: 'myserver', resources: [resource] ) Define read handler server.resourcesreadhandler do |params| case params[:uri] when 'resource://data/ex"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Adding Prompts — Define prompt templates:"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Prompt as Class — ruby class CodeReviewPrompt < MCP::Prompt promptname 'codereview' description 'Generate a code review prompt' arguments [ MCP::Prompt::Argument.new( name: 'language', description: 'Programming language', required: true ), MCP::Prompt::Argument.new( name: 'focus', description: 'Review focus area', required: false ) ] def self.template(args, servercontext:) language = args['languag"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Prompt with Block — ruby server.defineprompt( name: 'analyze', description: 'Analyze a topic', arguments: [ MCP::Prompt::Argument.new(name: 'topic', description: 'Topic to analyze', required: true), MCP::Prompt::Argument.new(name: 'depth', description: 'Analysis depth', required: false) ] ) do |args, servercontext:| topic = args['topic'] depth = args['depth'] || 'basic' MCP::Prompt::Result.new( de"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Transport Configuration — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Stdio Transport — For local command-line applications: ruby require 'mcp' server = MCP::Server.new( name: 'myserver', tools: [MyTool] ) transport = MCP::Server::Transports::StdioTransport.new(server) transport.open"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "HTTP Transport (Rails) — For Rails applications: ruby class McpController < ApplicationController def index server = MCP::Server.new( name: 'railsserver', version: '1.0.0', tools: [SomeTool], prompts: [MyPrompt], servercontext: { userid: currentuser.id } ) render json: server.handlejson(request.body.read) end end"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Streamable HTTP Transport — For Server-Sent Events: ruby server = MCP::Server.new(name: 'myserver') transport = MCP::Server::Transports::StreamableHTTPTransport.new(server) server.transport = transport When tools change, notify clients server.definetool(name: 'newtool') { |args| { result: 'ok' } } server.notifytoolslistchanged"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Server Context — Pass contextual information to tools and prompts: ruby server = MCP::Server.new( name: 'myserver', tools: [AuthenticatedTool], servercontext: { userid: currentuser.id, requestid: request.uuid, authtoken: session[:token] } ) class AuthenticatedTool < MCP::Tool def self.call(query:, servercontext:) userid = servercontext[:userid] Use userid for authorization MCP::Tool::Response.new("
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Configuration — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Exception Reporting — Configure exception reporting: ruby MCP.configure do |config| config.exceptionreporter = -(exception, servercontext) { Report to your error tracking service Bugsnag.notify(exception) do |report| report.addmetadata(:mcp, servercontext) end } end"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Instrumentation — Monitor MCP server performance: ruby MCP.configure do |config| config.instrumentationcallback = -(data) { Log instrumentation data Rails.logger.info(\"MCP: {data.inspect}\") Or send to metrics service StatsD.timing(\"mcp.{data[:method]}.duration\", data[:duration]) StatsD.increment(\"mcp.{data[:method]}.count\") } end The instrumentation data includes: - method: Protocol method called "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Protocol Version — Override the protocol version: ruby configuration = MCP::Configuration.new(protocolversion: '2025-06-18') server = MCP::Server.new(name: 'myserver', configuration: configuration)"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Tool Annotations — Provide metadata about tool behavior: ruby class DataTool < MCP::Tool annotations( readonlyhint: true, Tool only reads data destructivehint: false, Tool doesn't destroy data idempotenthint: true, Same input = same output openworldhint: false Tool operates in closed context ) def self.call(args, servercontext:) Implementation end end"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Tool Output Schemas — Define expected output structure: ruby class WeatherTool < MCP::Tool outputschema( properties: { temperature: { type: 'number' }, condition: { type: 'string' }, humidity: { type: 'integer' } }, required: ['temperature', 'condition'] ) def self.call(location:, servercontext:) weatherdata = { temperature: 72.5, condition: 'sunny', humidity: 45 } Validate against schema outputsc"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Structured Content in Responses — Return structured data with text: ruby class APITool < MCP::Tool def self.call(endpoint:, servercontext:) apidata = callapi(endpoint) MCP::Tool::Response.new( [{ type: 'text', text: apidata.tojson }], structuredcontent: apidata ) end end"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Custom Methods — Define custom JSON-RPC methods: ruby server = MCP::Server.new(name: 'myserver') Custom method with result server.definecustommethod(methodname: 'add') do |params| params[:a] + params[:b] end Custom notification (returns nil) server.definecustommethod(methodname: 'notify') do |params| puts \"Notification: {params[:message]}\" nil end"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Notifications — Send list change notifications: ruby server = MCP::Server.new(name: 'myserver') transport = MCP::Server::Transports::StreamableHTTPTransport.new(server) server.transport = transport Notify when tools change server.definetool(name: 'newtool') { |args| { result: 'ok' } } server.notifytoolslistchanged Notify when prompts change server.defineprompt(name: 'newprompt') { |args, | MCP::Pr"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Resource Templates — Define dynamic resources with URI templates: ruby resourcetemplate = MCP::ResourceTemplate.new( uritemplate: 'users://{userid}/profile', name: 'user-profile', description: 'User profile data', mimetype: 'application/json' ) server = MCP::Server.new( name: 'myserver', resourcetemplates: [resourcetemplate] )"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Error Handling — Handle errors properly in tools: ruby class RiskyTool < MCP::Tool def self.call(data:, servercontext:) begin result = riskyoperation(data) MCP::Tool::Response.new([{ type: 'text', text: result }]) rescue ValidationError = e MCP::Tool::Response.new( [{ type: 'text', text: \"Invalid input: {e.message}\" }], iserror: true ) rescue = e Will be caught and reported by exceptionreporter ra"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Testing — Write tests for your MCP server: ruby require 'minitest/autorun' require 'mcp' class MyToolTest < Minitest::Test def testgreettool response = GreetTool.call(name: 'Ruby', servercontext: {}) assertequal 1, response.content.length assertmatch(/Ruby/, response.content.first[:text]) refute response.iserror end def testinvalidinput response = CalculateTool.call(operation: 'divide', a: 10, b: "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Client Usage — Build MCP clients to connect to servers: ruby require 'mcp' require 'faraday' HTTP transport httptransport = MCP::Client::HTTP.new( url: 'https://api.example.com/mcp', headers: { 'Authorization' = \"Bearer {token}\" } ) client = MCP::Client.new(transport: httptransport) List tools tools = client.tools tools.each do |tool| puts \"Tool: {tool.name}\" puts \"Description: {tool.description}\""
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use classes for complex tools - Better organization and testability 2. Define input/output schemas - Ensure type safety and validation 3. Add annotations - Help clients understand tool behavior 4. Include structured content - Provide both text and structured data 5. Use servercontext - Pass authentication and request context 6. Configure exception reporting - Monitor errors in "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Common Patterns — "
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Authenticated Tool — ruby class AuthenticatedTool < MCP::Tool def self.call(args, servercontext:) userid = servercontext[:userid] raise 'Unauthorized' unless userid Process authenticated request MCP::Tool::Response.new([{ type: 'text', text: 'Success' }]) end end"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Paginated Resource — ruby server.resourcesreadhandler do |params| uri = params[:uri] page = params[:page] || 1 data = fetchpaginateddata(page) [{ uri: uri, mimeType: 'application/json', text: data.tojson }] end"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Dynamic Prompt — ruby class DynamicPrompt < MCP::Prompt def self.template(args, servercontext:) userid = servercontext[:userid] userdata = User.find(userid) MCP::Prompt::Result.new( description: \"Personalized prompt for {userdata.name}\", messages: generatemessagesfor(userdata) ) end end"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/ruby-mcp-server.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Best practices and patterns for building Model Context Protocol (MCP) servers in Ruby using the official MCP Ruby SDK gem."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-ruby-on-rails",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Ruby on Rails coding conventions and guidelines",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "ruby",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "rails",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "coding",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "conventions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "version",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "application",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.rb",
+     "glob": "**/*.rb"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Ruby on Rails coding conventions and guidelines"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Ruby on Rails"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Version and Application Context — - Read Gemfile.lock, config.loaddefaults, and environment configuration before choosing APIs or changing infrastructure. Preserve the application's supported Rails and Ruby versions. - New Rails 8 applications default to Propshaft and include production configuration for Solid Queue, Solid Cache, and Solid Cable. Existing apps may retain other asset, job, cache, o"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "General Guidelines — - Follow the RuboCop Style Guide and use tools like rubocop, standardrb, or rufo for consistent formatting. - Use snakecase for variables/methods and CamelCase for classes/modules. - Keep methods short and focused; use early returns, guard clauses, and private methods to reduce complexity. - Favor meaningful names over short or generic ones. - Comment only when necessary — avo"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "App Directory Structure — - Put service objects in app/services when needed; do not create extra application layers by default. - Use form objects located in app/forms to manage validation and submission logic. - Implement JSON serializers in the app/serializers directory to format API responses. - Define authorization policies in app/policies to control user access to resources. - Structure the G"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Commands — - Use rails generate to create new models, controllers, and migrations. - Use rails db:migrate to apply database migrations. - Use rails db:seed to populate the database with initial data. - Use rails db:rollback to revert the last migration. - Use rails console to interact with the Rails application in a REPL environment. - Use rails server to start the development server. - Use rails "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "API Development Best Practices — - Structure routes using Rails' resources to follow RESTful conventions. - Use namespaced routes (e.g., /api/v1/) for versioning and forward compatibility. - Serialize responses using ActiveModel::Serializer or fastjsonapi for consistent output. - Return proper HTTP status codes for each response (e.g., 200 OK, 201 Created, 422 Unprocessable Entity). - Use beforeac"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Frontend Development Best Practices — - Use the application's existing JavaScript setup under app/javascript. Modern Rails supports import maps or JavaScript bundling; follow the configured approach rather than introducing Webpacker. See [Working with JavaScript in Rails](https://guides.rubyonrails.org/workingwithjavascriptinrails.html). - Structure your JavaScript by components or domains, not by"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Testing Guidelines — - Write unit tests for models using test/models (Minitest) or spec/models (RSpec) to validate business logic. - Use fixtures (Minitest) or factories with FactoryBot (RSpec) to manage test data cleanly and consistently. - Organize controller specs under test/controllers or spec/requests to test RESTful API behavior. - Prefer before blocks in RSpec or setup in Minitest to initia"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/ruby-on-rails.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Ruby on Rails coding conventions and guidelines"
+   },
+   "flags": [],
+   "bounded": true
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
+ },
+ "tier": "imported"
+}
