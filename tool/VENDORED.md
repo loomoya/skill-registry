@@ -1,0 +1,25 @@
+# tool/ — vendored catalog toolchain
+
+`tool/scripts/` is a copy of the catalog toolchain from the private repo
+`wjzhb/loomoya-cli`, vendored so the `catalog-sync` workflow can run without
+access to that repo.
+
+- Upstream commit: `b484465` (loomoya-cli, 2026-12-26)
+- Files copied: `scripts/catalog-sync.mjs`, `scripts/build-shards.mjs`,
+  `scripts/publish-mirrors.mjs`, `scripts/lib/{admission,buckets,steps}.mjs`
+  plus their `.d.mts` declarations
+- Copy verbatim. Do not edit files here: fix them upstream, then re-copy.
+
+Why vendored: the workflow used to do
+`actions/checkout` with `repository: wjzhb/loomoya-cli`. That repo is private,
+and the job's `GITHUB_TOKEN` only reaches this repository, so every run failed
+during checkout with `Not Found - /repos/repos#get-a-repository`
+(runs 51771974567, 51932398092).
+
+Re-sync command (run from a loomoya-cli checkout):
+
+```sh
+cp scripts/{catalog-sync,build-shards,publish-mirrors}.mjs \
+   "$REGISTRY/tool/scripts/"
+cp scripts/lib/*.mjs scripts/lib/*.d.mts "$REGISTRY/tool/scripts/lib/"
+```

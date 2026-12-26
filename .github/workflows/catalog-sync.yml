@@ -7,6 +7,13 @@ name: catalog-sync
 #   trust: review -> everything lands in the report for human promote
 # This workflow never pushes to main: it opens a PR, so a human still sees the
 # diff of what third-party prose is about to enter the catalog.
+#
+# The gate and the publisher live in this repo under `tool/scripts/`. They used to
+# be checked out from the private `wjzhb/loomoya-cli` repo, which this job's token
+# cannot read: every scheduled run died at checkout with
+# `Not Found - /repos/repos#get-a-repository` (runs 51771974567 and 51932398092,
+# 2026-12-25 and 2026-12-26). Vendoring them here keeps the job self-contained;
+# `tool/VENDORED.md` records the upstream commit they came from.
 
 on:
   schedule:
@@ -29,21 +36,13 @@ jobs:
         with:
           path: registry
 
-      - uses: actions/checkout@v4
-        with:
-          repository: wjzhb/loomoya-cli
-          path: tool
-          sparse-checkout: |
-            scripts
-          sparse-checkout-cone-mode: false
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Run admission gate
         run: |
-          node tool/scripts/catalog-sync.mjs \
+          node registry/tool/scripts/catalog-sync.mjs \
             --sources registry/catalog-sources.json \
             --out registry/packs-imported \
             --report registry/packs-imported/report.json \
@@ -55,14 +54,14 @@ jobs:
       # 官方包（registry 根目录）的分片保持现有 .gz 结构：换格式会让每个包多一个
       # 新 URL，这一步只该在包内容变了的时候产生 diff。
       - name: Rebuild official shards
-        run: node tool/scripts/build-shards.mjs registry --format gz
+        run: node registry/tool/scripts/build-shards.mjs registry --format gz
 
       # 导入的包按源发布进各自的 mirror 目录：一个源一个 mirror、一个 index、一组分片。
       # 以前这里只跑了根目录的 build-shards，导入的包停在 packs-imported/ 里没人引用 ——
       # 上游更新了，用户永远拿不到。
       - name: Publish imported mirrors
         run: |
-          node tool/scripts/publish-mirrors.mjs \
+          node registry/tool/scripts/publish-mirrors.mjs \
             --out registry/packs-imported \
             --registry registry \
             --mirrors registry/catalog-mirrors.json \
