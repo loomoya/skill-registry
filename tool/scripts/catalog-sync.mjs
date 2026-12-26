@@ -11,7 +11,8 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, posix, relative } from 'node:path';
 import { MAX_BODY, admitSkill, classifyLicense, dedupeKey, isExcludedPath, stripPersona, summarise } from './lib/admission.mjs';
 import { DEFAULT_MAX_PER_PACK, splitSourcePacks } from './lib/buckets.mjs';
@@ -49,8 +50,25 @@ const sh = (cmd, argv, opts = {}) =>
 // 都是连接被中途掐断，必须 --retry-all-errors 才会自动重试。
 const CURL_NET = ['--http1.1', '--retry', '4', '--retry-delay', '2', '--retry-all-errors'];
 
+/**
+ * API 响应先落盘再解析。直接把 curl 的 stdout 当 JSON 用，配合 `--retry-all-errors`
+ * 会踩到一个很隐蔽的坑：传输中途断了，curl 已经把半截响应写进管道，重试成功后又写一遍，
+ * 拼起来就是 `Bad control character in string literal in JSON at position 447904`——
+ * 2026-12-26 的全量 sync 上 anthropic / davila7 / superpowers 三个源同时这么挂，
+ * 而 curl 自己的退出码是 0。写到文件里，重试只会覆盖同一个文件，最后读到的必是完整响应。
+ */
 function apiGet(url) {
-  return JSON.parse(sh('curl', ['-sSL', ...CURL_NET, '--max-time', '60', url]));
+  const tmp = join(tmpdir(), `loomoya-api-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.json`);
+  try {
+    sh('curl', ['-sSL', ...CURL_NET, '--max-time', '60', '-o', tmp, url]);
+    return JSON.parse(readFileSync(tmp, 'utf8'));
+  } finally {
+    try {
+      unlinkSync(tmp);
+    } catch {
+      // 临时文件已经被清掉/没建起来，都不影响结果
+    }
+  }
 }
 
 function walk(dir, out = []) {

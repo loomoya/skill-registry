@@ -9,8 +9,15 @@
  *
  * So: keep up to 20 sections at 400 characters each, and when sections are
  * dropped, say so in the payload instead of ending mid-procedure.
+ *
+ * 20 turned out to be the wrong ceiling for the long tail: of 2027 admitted
+ * skills, 590 (29%) have more than 20 sections — the p90 upstream document is
+ * 17.8 KB, and its procedure keeps going past section 20. The body cap is
+ * MAX_BODY = 16000 characters, and 40 sections × 400 characters is exactly that
+ * budget, so raising the ceiling to 40 does not cost a byte more than the body
+ * cap we already enforce; it just stops throwing away procedure that fits.
  */
-export const DEFAULT_MAX_SECTIONS = 20;
+export const DEFAULT_MAX_SECTIONS = 40;
 export const DEFAULT_MAX_CHARS = 400;
 
 export function humanSteps(body, options = {}) {

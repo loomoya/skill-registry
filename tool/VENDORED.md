@@ -4,7 +4,8 @@
 `wjzhb/loomoya-cli`, vendored so the `catalog-sync` workflow can run without
 access to that repo.
 
-- Upstream commit: `b484465` (loomoya-cli, 2026-12-26)
+- Upstream commit: `b484465` + the 0.3.26 fixes (`apiGet` writes to a file before parsing,
+  curl `--retry-all-errors`, 40-section step ceiling) — see loomoya-cli CHANGELOG `[Unreleased]`
 - Files copied: `scripts/catalog-sync.mjs`, `scripts/build-shards.mjs`,
   `scripts/publish-mirrors.mjs`, `scripts/lib/{admission,buckets,steps}.mjs`
   plus their `.d.mts` declarations
