@@ -24,9 +24,14 @@ on:
         description: 'Comma separated source ids (empty = all)'
         required: false
 
+# Org policy blocks `GITHUB_TOKEN` from creating pull requests
+# ("GitHub Actions is not permitted to create or approve pull requests", and the
+# repo-level switch is read-only because the org sets it). So the job pushes a
+# branch and opens/updates an issue instead: a human still reviews the diff, but
+# nothing depends on a permission we cannot get.
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
 
 jobs:
   sync:
@@ -85,13 +90,36 @@ jobs:
           name: admission-report
           path: registry/packs-imported/report.json
 
-      - uses: peter-evans/create-pull-request@v6
-        with:
-          path: registry
-          branch: catalog-sync
-          title: 'catalog: daily upstream sync'
-          commit-message: 'catalog: daily upstream sync through the admission gate'
-          body: |
-            Automated upstream ingestion. Review the admission summary in the job
-            output and the added pack files before merging.
-          delete-branch: true
+      - name: Push the sync branch
+        id: push
+        run: |
+          cd registry
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B catalog-sync
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no upstream changes — nothing to publish"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m 'catalog: daily upstream sync through the admission gate'
+          git push --force origin catalog-sync
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "pushed $(git rev-parse --short HEAD) to catalog-sync"
+
+      - name: Ask for review
+        if: steps.push.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          body="$(printf 'The nightly sync pushed new packs to the `catalog-sync` branch.\n\nReview the admission summary in the run log, then merge the branch (or open a PR from it) — nothing here is on `main` yet.\n\n- run: %s/%s/actions/runs/%s\n- branch head: `%s`\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(cd registry && git rev-parse --short HEAD)")"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title catalog-sync ready' --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title 'catalog-sync ready: upstream packs waiting for review' \
+              --body "$body"
+          fi
