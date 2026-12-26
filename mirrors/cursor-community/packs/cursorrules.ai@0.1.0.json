@@ -184,7 +184,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 26 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Loading Templates — - Use the start() method with template data to load existing templates: typescript // Load template from localStorage const selectedTemplate = JSON.parse(localStorage.getItem('currentEmailData')); if (selectedTemplate) { beefreeSDKInstance.start(selectedTemplate); console.log('Loaded template from localStorage'); } else { // Start with empty template beefreeSDKInstance.start();"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Template Storage — - Store templates in localStorage for persistence while testing: typescript // Save template data localStorage.setItem('currentEmailData', JSON.stringify(templateData)); localStorage.setItem('currentEmailName', emailName); // Load template data const emailData = localStorage.getItem('currentEmailData'); const emailName = localStorage.getItem('currentEmailName');"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Autosave Functionality — - Implement autosave to prevent data loss: typescript onAutoSave: function (jsonFile) { console.log(\"Auto-saving template...\"); localStorage.setItem(\"email.autosave\", jsonFile); }"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "HTML Import Guidelines — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "HTML Importer API — - Use the HTML Importer API to convert existing HTML templates to Beefree SDK format - API endpoint: https://api.getbee.io/v1/conversion/html-to-json - Reference: [HTML Importer API Documentation](https://docs.beefree.io/beefree-sdk/apis/html-importer-api/import-html)"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Import Process — - Convert HTML templates to Beefree SDK's native JSON format: javascript const response = await fetch('https://api.getbee.io/v1/conversion/html-to-json', { method: 'POST', headers: { \"Authorization\": \"Bearer Enter Dev Console API Key as Bearer token\", \"Content-Type\": \"text/html\" }, body: \"<!DOCTYPE html<html<body<h1Hello World</h1</body</html\" }); const data = await response.json("
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Loading Imported Templates — - Load imported templates into the Beefree SDK: typescript const importedTemplate = await importHtmlTemplate(htmlContent); beefreeSDK.start(importedTemplate);"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Error Handling Guidelines — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "onError Callback — - ALWAYS implement the onError callback to handle SDK errors: typescript onError: function (errorMessage) { console.error(\"Beefree SDK error:\", errorMessage); // Display user-friendly error message document.getElementById('beefree-sdk-container').innerHTML = '<div class=\"error\"Error loading Beefree SDK: ' + errorMessage.message + '</div'; }"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Authentication Error Handling — - Handle authentication failures gracefully: typescript function getBeeToken(callback) { fetch('/api/beefree/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: beeConfig.uid }) }) .then(response = { if (!response.ok) throw new Error('Auth failed: ' + response.status); return response.json(); }) .then(data = { callba"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Template Change Tracking Guidelines — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Track Message Changes — - Implement template change tracking to monitor changes made by end users - Reference: [Track Message Changes Documentation](https://docs.beefree.io/beefree-sdk/getting-started/tracking-message-changes)"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Change Detection — - Use the onChange callback to track template changes: typescript onChange: function (jsonFile, response) { console.log('json', jsonFile); console.log('response', response); },"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Customization Guidelines — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "UI Customization — Customize the Beefree SDK appearance with: - [Customized Themes](https://docs.beefree.io/beefree-sdk/other-customizations/appearance/themes) - [Custom CSS](https://docs.beefree.io/beefree-sdk/other-customizations/appearance/custom-css)"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Language Customization — - Set the language for internationalization: typescript const beeConfig = { container: 'beefree-sdk-container', language: 'en-US', // or 'es-ES', 'fr-FR', etc. };"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Merge Tags and Special Links — - Configure merge tags and special links for email personalization: typescript const beeConfig = { container: 'beefree-sdk-container', mergeTags: [ { name: \"First Name\", value: \"[firstname]\" }, { name: \"Last Name\", value: \"[lastname]\" }, { name: \"Email\", value: \"[email]\" }, { name: \"Company\", value: \"[company]\" } ], specialLinks: [ { type: \"unsubscribe\", label: \"Unsu"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Other Customizations — Reference the official [Beefree SDK technical documentation](https://docs.beefree.io/beefree-sdk) for a comprehnsive reference of possible customizations."
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Performance Optimization — - Initialize the Beefree SDK only when it is actually needed in your application. - Properly clean up SDK resources when they are no longer required (e.g., when navigating away or closing the editor). - Handle errors gracefully to prevent application crashes or unexpected behavior."
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -707,7 +807,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 26 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Estimation — Story Points: [Fibonacci number - 1, 2, 3, 5, 8, 13]"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Priority — [Critical/High/Medium/Low]"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Sprint — [Target sprint for implementation] // EXAMPLE TICKET (LIST FORMAT) Here's an example of a well-structured engineering ticket using the list format: Engineering Ticket: Implement Password Reset Functionality"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Description — Implement a secure password reset feature that allows users to reset their passwords via email verification. This feature should include a \"Forgot Password\" option on the login screen, email delivery of a secure token, and a password reset form."
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Technical Context — The authentication system currently uses JWT tokens for session management and bcrypt for password hashing. User email addresses are already verified during registration, so we can rely on them for secure communication."
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Implementation Details — 1. Create a new RESTful API endpoint for initiating password reset 2. Implement a token generation service with appropriate expiration (24 hours) 3. Integrate with the existing email service to send reset instructions 4. Create a password reset form component with validation 5. Update the authentication service to handle token verification and password updates 6. Add prope"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Acceptance Criteria — 1. Users can request a password reset from the login screen by providing their email address 2. System validates that the email exists in the database before sending reset instructions 3. A secure, time-limited token is generated and included in the reset link 4. Reset instructions are sent to the user's registered email address 5. Clicking the reset link opens a form allowin"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Testing Considerations — - Test with valid and invalid email addresses - Verify token expiration functions correctly - Test password validation rules - Verify email delivery and formatting - Test with various browsers and devices - Security testing for token tampering attempts"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Dependencies — - Email service API integration - User authentication service updates - Frontend login component modifications"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Resources — - [UI Design Mockups](https://design-system.example.com/password-reset) - [Authentication API Documentation](https://docs.example.com/api/auth) - [Security Guidelines](https://docs.example.com/security/user-authentication)"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Estimation — Story Points: 5"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Priority — High"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Sprint — Sprint 24 (July 10-24) // EXAMPLE TICKET (GIVEN-WHEN-THEN FORMAT) Here's an example of a well-structured engineering ticket using the BDD format: Engineering Ticket: Implement User Profile Image Upload Feature"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Description — Implement functionality allowing users to upload and update their profile images. The system should support common image formats, perform appropriate validation and optimization, and update the user's profile across the platform."
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Technical Context — The current user profile system stores user information in a PostgreSQL database with static assets stored in S3. The frontend uses React with a custom form component library. We need to extend the existing user profile API to support image uploads."
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Implementation Details — 1. Extend the user profile API to accept multipart form data 2. Implement server-side image validation, resizing, and optimization 3. Configure S3 storage for profile images with appropriate permissions 4. Create a drag-and-drop image upload component for the frontend 5. Implement image cropping/preview functionality before upload 6. Update the user profile UI to display t"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Acceptance Criteria — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Scenario 1: User uploads a valid profile image — Given the user is logged in and viewing their profile settings When they click on the \"Change Profile Picture\" option And they select or drag-drop a valid image file (JPG, PNG, WebP under 5MB) And they save the changes Then the system should upload, process, and store the image And display the new profile image in the user's profile And confirm the "
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Scenario 2: User attempts to upload an invalid file — Given the user is logged in and viewing their profile settings When they attempt to upload an invalid file (wrong format or over 5MB) Then the system should reject the upload And display an appropriate error message And maintain the current profile image"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Scenario 3: User cancels the image upload — Given the user has selected a new profile image When they click the \"Cancel\" button before saving Then the system should discard the selected image And maintain the current profile image"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -1809,8 +2009,22 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 4 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Motivation and Context — <!-- Why is this change required? What problem does it solve? --"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "How Has This Been Tested? — <!-- Describe the tests that you ran to verify your changes. -- - [ ] Test A - [ ] Test B"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Types of changes — <!-- What types of changes does your code introduce? -- - [ ] Bugfix (non-breaking change which fixes an issue) - [ ] New feature (non-breaking change which adds functionality) - [ ] Breaking change (fix or feature that would cause existing functionality to change)"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Checklist — - [ ] My code follows the project style guidelines - [ ] I have performed a self-review of my own code - [ ] I have commented my code, particularly in hard-to-understand areas - [ ] I have made corresponding changes to the documentation - [ ] My changes generate no new warnings - [ ] I have added tests that prove my fix is effective or that my feature works - [ ] New and existing unit "
     }
    ],
    "provides": [],
@@ -1994,8 +2208,67 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 13 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Business Value — - Increase enterprise adoption rate by meeting a key enterprise requirement - Reduce customer support tickets related to account management by 30% - Enable expansion into regulated industries with strict authentication requirements - Improve security posture and reduce risk of credential-based attacks"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Success Metrics — - Enterprise customer acquisition: 20% increase in Q3/Q4 - User adoption: 80% of enterprise users utilizing SSO within 60 days of availability - Support ticket reduction: 30% decrease in password reset and account access tickets - Implementation time for new customers: Average setup time under 1 hour"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Dependencies & Constraints — - Identity provider partnerships must be established - Security review and penetration testing must be completed before release - User data model changes required to support external identities - Backward compatibility with existing authentication systems must be maintained"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Epic-Level Acceptance Criteria — 1. Administrators can configure SSO through a self-service admin interface 2. Users can authenticate via SSO using SAML 2.0 and OAuth 2.0 3. Integration with at least 3 major identity providers (Okta, Azure AD, Google Workspace) is supported 4. Just-in-time user provisioning works correctly when a new user authenticates 5. User attribute mapping between identity pr"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Technical Considerations — - Will require changes to the authentication service and database schema - Need to implement secure token handling and validation - Certificate management for SAML must be addressed - Rate limiting and security measures must be implemented to prevent abuse - Consider multi-region deployment requirements for global customers"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Timeline & Priority — - Priority: Must-have - Target Release: Q3 Release (v2.5) - Estimated Epic Size: XL (8-10 sprints)"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Constituent User Stories — - [ ] As an enterprise administrator, I want to configure SSO settings through the admin interface - [ ] As an enterprise administrator, I want to map user attributes from my identity provider - [ ] As an enterprise administrator, I want to enable/disable SSO for specific user groups - [ ] As an end user, I want to log in using my organizational credentials via SSO - [ ]"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Story — As an enterprise administrator, I want to configure SSO settings through the admin interface, So that I can enable my organization's users to log in using our existing identity provider."
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Acceptance Criteria — 1. Admin can access SSO configuration section in the administration console 2. Admin can enable/disable SSO for the organization 3. Admin can select the SSO protocol (SAML 2.0 or OAuth 2.0) 4. For SAML, admin can upload IdP metadata XML or enter metadata URL 5. For SAML, admin can download SP metadata for configuration in their IdP 6. For OAuth, admin can configure authorizat"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Technical Considerations — - Must handle certificate validation for SAML metadata - Need secure storage for IdP credentials and certificates - Consider implementing configuration versioning for rollback capability - UI should adapt based on selected protocol (SAML vs OAuth)"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Definition of Done — - Feature passes all acceptance criteria - End-to-end testing completed with at least 3 major IdPs - Documentation updated with configuration instructions - Error handling and validation in place - Security review completed - Performance tested with load testing"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Dependencies — - User data model updates for external identity linking - Admin interface framework support - Authentication service API extensions"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Effort Estimate — 13 story points (2-3 week implementation) // BEST PRACTICES FOR EPICS AND USER STORIES Follow these best practices: 1. Keep user stories independent, negotiable, valuable, estimable, small, and testable (INVEST) 2. Ensure epics have clear business value and strategic alignment 3. Write user stories from the user's perspective, not the system's perspective 4. Include detailed acce"
     }
    ],
    "provides": [],
@@ -2987,7 +3260,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-25T18:19:25.064Z"
+  "fetchedAt": "2026-12-26T13:31:14.772Z"
  },
  "tier": "imported"
 }

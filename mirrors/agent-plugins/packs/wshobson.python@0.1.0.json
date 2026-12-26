@@ -1186,8 +1186,22 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 4 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "2. Blocking the Event Loop — python Wrong - blocks event loop import time async def bad(): time.sleep(1) Blocks! Correct async def good(): await asyncio.sleep(1) Non-blocking"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "3. Not Handling Cancellation — python async def cancelabletask(): \"\"\"Task that handles cancellation.\"\"\" try: while True: await asyncio.sleep(1) print(\"Working...\") except asyncio.CancelledError: print(\"Task cancelled, cleaning up...\") Perform cleanup raise Re-raise to propagate cancellation"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "4. Mixing Sync and Async Code — python Wrong - can't call async from sync directly def syncfunction(): result = await asyncfunction() SyntaxError! Correct def syncfunction(): result = asyncio.run(asyncfunction())"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Testing Async Code — python import asyncio import pytest Using pytest-asyncio @pytest.mark.asyncio async def testasyncfunction(): \"\"\"Test async function.\"\"\" result = await fetchdata(\"https://api.example.com\") assert result is not None @pytest.mark.asyncio async def testwithtimeout(): \"\"\"Test with timeout.\"\"\" with pytest.raises(asyncio.TimeoutError): await asyncio.waitfor(slowoperation(5), timeout="
     }
    ],
    "provides": [],
@@ -1371,8 +1385,22 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 4 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Only Testing Happy Paths — python BAD: Only tests success case def testcreateuser(): user = service.createuser(validdata) assert user.id is not None Fix: Test error conditions and edge cases. python GOOD def testcreateusersuccess(): user = service.createuser(validdata) assert user.id is not None def testcreateuserinvalidemail(): with pytest.raises(ValueError, match=\"Invalid email\"): service.create"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Over-Mocking — python BAD: Mocking everything def testuserservice(): mockrepo = Mock() mockcache = Mock() mocklogger = Mock() mockmetrics = Mock() Test doesn't verify real behavior Fix: Use integration tests for critical paths. Mock only external services."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Quick Review Checklist — Before finalizing code, verify: - [ ] No scattered timeout/retry logic (centralized) - [ ] No double retry (app + infrastructure) - [ ] No hard-coded configuration or secrets - [ ] No exposed internal types (ORM models, protobufs) - [ ] No mixed I/O and business logic - [ ] No bare except Exception: pass - [ ] No ignored partial failures in batches - [ ] No missing input v"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Common Fixes Summary — | Anti-Pattern | Fix | |-------------|-----| | Scattered retry logic | Centralized decorators | | Hard-coded config | Environment variables + pydantic-settings | | Exposed ORM models | DTO/response schemas | | Mixed I/O + logic | Repository pattern | | Bare except | Catch specific exceptions | | Batch stops on error | Return BatchResult with successes/failures | | No validat"
     }
    ],
    "provides": [],
@@ -2599,8 +2627,7 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 1 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Best Practices Summary — 1. Keep files focused - One concept per file, consider splitting at 300-500 lines (varies by complexity) 2. Define all explicitly - Make public interfaces clear 3. Prefer flat structures - Add depth only for genuine sub-domains 4. Use absolute imports - More reliable and clearer 5. Be consistent - Apply patterns uniformly across the project 6. Match names to content - File"
     }
    ],
    "provides": [],
@@ -3405,8 +3432,37 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 7 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Pattern 7: Locking Dependencies — bash Generate uv.lock file uv lock Update lock file uv lock --upgrade Lock without installing uv lock --no-install Lock specific package uv lock --upgrade-package requests"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Python Version Management — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Pattern 8: Installing Python Versions — bash Install Python version uv python install 3.12 Install multiple versions uv python install 3.11 3.12 3.13 Install latest version uv python install List installed versions uv python list Find available versions uv python list --all-versions"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Pattern 9: Setting Python Version — bash Set Python version for project uv python pin 3.12 This creates/updates .python-version file Use specific Python version for command uv --python 3.11 run python script.py Create venv with specific version uv venv --python 3.12"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Project Configuration — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Pattern 10: pyproject.toml with uv — toml [project] name = \"my-project\" version = \"0.1.0\" description = \"My awesome project\" readme = \"README.md\" requires-python = \"=3.8\" dependencies = [ \"requests=2.31.0\", \"pydantic=2.0.0\", \"click=8.1.0\", ] [project.optional-dependencies] dev = [ \"pytest=7.4.0\", \"pytest-cov=4.1.0\", \"black=23.0.0\", \"ruff=0.1.0\", \"mypy=1.5.0\", ] docs = [ \"sphinx=7.0.0\", \"sphinx-rtd"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Pattern 11: Using uv with Existing Projects — bash Migrate from requirements.txt uv add -r requirements.txt Migrate from poetry Already have pyproject.toml, just use: uv sync Export to requirements.txt uv pip freeze requirements.txt Export with hashes uv pip freeze --require-hashes requirements.txt For advanced workflows including Docker integration, lockfile management, performance optimization, "
     }
    ],
    "provides": [],
@@ -3590,8 +3646,7 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 1 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Step 5: Report — Print a summary: ✅ Scan complete ([FULL/DELTA]) project-doc.md → updated AGENTS.md → [generated / sections added / patched / unchanged] Changed files → [N files re-scanned / N/A for full scan] Coverage → [X%] Update state.json field checkpoints.scan = \"completed\"."
     }
    ],
    "provides": [],
@@ -3615,7 +3670,7 @@
  "upstream": {
   "repo": "wshobson/agents",
   "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
-  "fetchedAt": "2026-12-25T18:19:36.431Z"
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
  },
  "tier": "imported"
 }

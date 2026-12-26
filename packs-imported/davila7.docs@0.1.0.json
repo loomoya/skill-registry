@@ -1,0 +1,4482 @@
+{
+ "id": "davila7.docs",
+ "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · docs",
+ "version": "0.1.0",
+ "description": "Imported from davila7/claude-code-templates@cb08c023 (MIT). 396 skills admitted by the gate. Bucket docs: 26 skills.",
+ "source": "https://github.com/davila7/claude-code-templates",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "documentation",
+   "docs",
+   "writing"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "davila7.docs-search",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Search auto-generated codebase documentation for function signatures, API docs, class definitions, and code comments. Use when the user asks to \"search docs\", \"find documentation\", \"look up a function\", \"check the API\", or before implementing changes to verify correct signatures and patterns.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "docs",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "search",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "auto",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generated",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "codebase",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "documentation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "function",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "signatures",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Search auto-generated codebase documentation for function signatures, API docs, class definitions, and code comments. Use when the user asks to \"search docs\", \""
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "AI Maestro Documentation Search Search your codebase's auto-generated documentation for function signatures, class definitions, API docs, and code comments. Verify correct patterns before writing code. Part of the [AI Maestro](https://github.com/23blocks-OS/ai-maestro) suite."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Prerequisites — Requires [AI Maestro](https://github.com/23blocks-OS/ai-maestro) running locally with documentation indexed. bash Install doc tools git clone https://github.com/23blocks-OS/ai-maestro-plugins.git cd ai-maestro-plugins && ./install-doc-tools.sh"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Behavior — Before implementing any code changes, search docs first: Receive instruction - Search docs - Then implement"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Commands — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Search — | Command | Description | |---------|-------------| | docs-search.sh <query | Semantic documentation search | | docs-search.sh --keyword <term | Exact keyword matching | | docs-find-by-type.sh <type | Find by type (function, class, module) | | docs-get.sh <doc-id | Get full document content |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Index — | Command | Description | |---------|-------------| | docs-index.sh [path] | Full index from project | | docs-index-delta.sh [path] | Delta index (new/modified files only) | | docs-list.sh | List all indexed documents | | docs-stats.sh | Index statistics |"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Document Types — | Type | Sources | |------|---------| | function | JSDoc, RDoc, docstrings | | class | Class-level comments | | module | Module/namespace comments | | interface | TypeScript interfaces | | component | React/Vue component comments | | readme | README files | | guide | docs/ folder content |"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Usage Examples — bash Semantic search docs-search.sh \"authentication flow\" Keyword search for specific identifier docs-search.sh --keyword \"UserController\" Find all class documentation docs-find-by-type.sh class Get full document details docs-get.sh doc-abc123 Index your codebase (first time) docs-index.sh /path/to/project Update index after changes docs-index-delta.sh"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Full AI Maestro Experience — This skill is part of the [AI Maestro](https://github.com/23blocks-OS/ai-maestro) platform, which provides 6 skills for AI agent orchestration: messaging, memory, docs, graph, planning, and agent management."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-maestro/docs-search/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Search auto-generated codebase documentation for function signatures, API docs, class definitions, and code comments. Use when the user asks to \"search docs\", \""
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.datadog-cli",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Datadog CLI for searching logs, querying metrics, tracing requests, and managing dashboards. Use this when debugging production issues or working with Datadog observability.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "datadog",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cli",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "searching",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "logs",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "querying",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "metrics",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tracing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "requests",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Datadog CLI for searching logs, querying metrics, tracing requests, and managing dashboards. Use this when debugging production issues or working with Datadog o"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Datadog CLI A CLI tool for AI agents to debug and triage using Datadog logs and metrics."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Required Reading — You MUST read the relevant reference docs before using any command: - [Log Commands](references/logs-commands.md) - [Metrics](references/metrics.md) - [Query Syntax](references/query-syntax.md) - [Workflows](references/workflows.md) - [Dashboards](references/dashboards.md)"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Setup — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Environment Variables (Required) — bash export DDAPIKEY=\"your-api-key\" export DDAPPKEY=\"your-app-key\" Get keys from: https://app.datadoghq.com/organization-settings/api-keys"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Running the CLI — bash npx @leoflores/datadog-cli <command For non-US Datadog sites, use --site flag: bash npx @leoflores/datadog-cli logs search --query \"\" --site datadoghq.eu"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Commands Overview — | Command | Description | |---------|-------------| | logs search | Search logs with filters | | logs tail | Stream logs in real-time | | logs trace | Find logs for a distributed trace | | logs context | Get logs before/after a timestamp | | logs patterns | Group similar log messages | | logs compare | Compare log counts between periods | | logs multi | Run multiple queries in "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Quick Examples — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Search Errors — bash npx @leoflores/datadog-cli logs search --query \"status:error\" --from 1h --pretty"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Tail Logs (Real-time) — bash npx @leoflores/datadog-cli logs tail --query \"service:api status:error\" --pretty"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Error Summary — bash npx @leoflores/datadog-cli errors --from 1h --pretty"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Trace Correlation — bash npx @leoflores/datadog-cli logs trace --id \"abc123def456\" --pretty"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Query Metrics — bash npx @leoflores/datadog-cli metrics query --query \"avg:system.cpu.user{}\" --from 1h --pretty"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Compare Periods — bash npx @leoflores/datadog-cli logs compare --query \"status:error\" --period 1h --pretty"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Global Flags — | Flag | Description | |------|-------------| | --pretty | Human-readable output with colors | | --output <file | Export results to JSON file | | --site <site | Datadog site (e.g., datadoghq.eu) |"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Time Formats — - Relative: 30m, 1h, 6h, 24h, 7d - ISO 8601: 2024-01-15T10:30:00Z"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Incident Triage Workflow — bash 1. Quick error overview npx @leoflores/datadog-cli errors --from 1h --pretty 2. Is this new? Compare to previous period npx @leoflores/datadog-cli logs compare --query \"status:error\" --period 1h --pretty 3. Find error patterns npx @leoflores/datadog-cli logs patterns --query \"status:error\" --from 1h --pretty 4. Narrow down by service npx @leoflores/datadog-cli logs "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/datadog-cli/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Datadog CLI for searching logs, querying metrics, tracing requests, and managing dashboards. Use this when debugging production issues or working with Datadog o"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.distributed-training-pytorch-fsdp",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert guidance for Fully Sharded Data Parallel training with PyTorch FSDP - parameter sharding, mixed precision, CPU offloading, FSDP2",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "distributed",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "training",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pytorch",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fsdp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fully",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "sharded",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert guidance for Fully Sharded Data Parallel training with PyTorch FSDP - parameter sharding, mixed precision, CPU offloading, FSDP2"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Pytorch-Fsdp Skill Comprehensive assistance with pytorch-fsdp development, generated from official documentation."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — This skill should be triggered when: - Working with pytorch-fsdp - Asking about pytorch-fsdp features or APIs - Implementing pytorch-fsdp solutions - Debugging pytorch-fsdp code - Learning pytorch-fsdp best practices"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Reference — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Common Patterns — Pattern 1: Generic Join Context Manager Created On: Jun 06, 2025 | Last Updated On: Jun 06, 2025 The generic join context manager facilitates distributed training on uneven inputs. This page outlines the API of the relevant classes: Join, Joinable, and JoinHook. For a tutorial, see Distributed Training with Uneven Inputs Using the Join Context Manager. class torch.distributed.alg"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/distributed-training-pytorch-fsdp/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert guidance for Fully Sharded Data Parallel training with PyTorch FSDP - parameter sharding, mixed precision, CPU offloading, FSDP2"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.fine-tuning-llama-factory",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert guidance for fine-tuning LLMs with LLaMA-Factory - WebUI no-code, 100+ models, 2/3/4/5/6/8-bit QLoRA, multimodal support",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "fine",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "tuning",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "llama",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "factory",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "llms",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "webui",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert guidance for fine-tuning LLMs with LLaMA-Factory - WebUI no-code, 100+ models, 2/3/4/5/6/8-bit QLoRA, multimodal support"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Llama-Factory Skill Comprehensive assistance with llama-factory development, generated from official documentation."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — This skill should be triggered when: - Working with llama-factory - Asking about llama-factory features or APIs - Implementing llama-factory solutions - Debugging llama-factory code - Learning llama-factory best practices"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Reference — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Common Patterns — Quick reference patterns will be added as you use the skill."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Reference Files — This skill includes comprehensive documentation in references/: - images.md - Images documentation - advanced.md - Advanced documentation - gettingstarted.md - Getting Started documentation - other.md - Other documentation Use view to read specific reference files when detailed information is needed."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Working with This Skill — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "For Beginners — Start with the gettingstarted or tutorials reference files for foundational concepts."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "For Specific Features — Use the appropriate category reference file (api, guides, etc.) for detailed information."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "For Code Examples — The quick reference section above contains common patterns extracted from the official docs."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Resources — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "references/ — Organized documentation extracted from official sources. These files contain: - Detailed explanations - Code examples with language annotations - Links to original documentation - Table of contents for quick navigation"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "scripts/ — Add helper scripts here for common automation tasks."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "assets/ — Add templates, boilerplate, or example projects here."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Notes — - This skill was automatically generated from official documentation - Reference files preserve the structure and examples from source docs - Code examples include language detection for better syntax highlighting - Quick reference patterns are extracted from common usage examples in the docs"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Updating — To refresh this skill with updated documentation: 1. Re-run the scraper with the same configuration 2. The skill will be rebuilt with the latest information"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/fine-tuning-llama-factory/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert guidance for fine-tuning LLMs with LLaMA-Factory - WebUI no-code, 100+ models, 2/3/4/5/6/8-bit QLoRA, multimodal support"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.fine-tuning-unsloth",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert guidance for fast fine-tuning with Unsloth - 2-5x faster training, 50-80% less memory, LoRA/QLoRA optimization",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "fine",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "tuning",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "unsloth",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fast",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "faster",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "training",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert guidance for fast fine-tuning with Unsloth - 2-5x faster training, 50-80% less memory, LoRA/QLoRA optimization"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Unsloth Skill Comprehensive assistance with unsloth development, generated from official documentation."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — This skill should be triggered when: - Working with unsloth - Asking about unsloth features or APIs - Implementing unsloth solutions - Debugging unsloth code - Learning unsloth best practices"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Reference — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Common Patterns — Quick reference patterns will be added as you use the skill."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Reference Files — This skill includes comprehensive documentation in references/: - llms-txt.md - Llms-Txt documentation Use view to read specific reference files when detailed information is needed."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Working with This Skill — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "For Beginners — Start with the gettingstarted or tutorials reference files for foundational concepts."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "For Specific Features — Use the appropriate category reference file (api, guides, etc.) for detailed information."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "For Code Examples — The quick reference section above contains common patterns extracted from the official docs."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Resources — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "references/ — Organized documentation extracted from official sources. These files contain: - Detailed explanations - Code examples with language annotations - Links to original documentation - Table of contents for quick navigation"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "scripts/ — Add helper scripts here for common automation tasks."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "assets/ — Add templates, boilerplate, or example projects here."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Notes — - This skill was automatically generated from official documentation - Reference files preserve the structure and examples from source docs - Code examples include language detection for better syntax highlighting - Quick reference patterns are extracted from common usage examples in the docs"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Updating — To refresh this skill with updated documentation: 1. Re-run the scraper with the same configuration 2. The skill will be rebuilt with the latest information <!-- Trigger re-upload 1763621536 --"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/fine-tuning-unsloth/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert guidance for fast fine-tuning with Unsloth - 2-5x faster training, 50-80% less memory, LoRA/QLoRA optimization"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.gemini",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when the user asks to run Gemini CLI for code review, plan review, or big context (>200k) processing. Ideal for comprehensive analysis requiring large context windows. Uses Gemini 3 Pro by default for state-of-the-art reasoning and coding.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "gemini",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "asks",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "run",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cli",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "review",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plan",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when the user asks to run Gemini CLI for code review, plan review, or big context (>200k) processing. Ideal for comprehensive analysis requiring large conte"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Gemini Skill Guide"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use Gemini — - WHEN ASKED TO BE ACTIVATED - Code Review: Comprehensive code reviews across multiple files - Plan Review: Analyzing architectural plans, technical specifications, or project roadmaps - Big Context Processing: Tasks requiring 200k tokens of context (entire codebases, documentation sets) - Multi-file Analysis: Understanding relationships and patterns across many files"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "⚠️ Critical: Background/Non-Interactive Mode Warning — NEVER use --approval-mode default in background or non-interactive shells (like Claude Code tool calls). It will hang indefinitely waiting for approval prompts that cannot be provided. For automated/background reviews: - ✅ Use --approval-mode yolo for fully automated execution - ✅ OR wrap with timeout: timeout 300 gemini ... - ❌ NEVER use --ap"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Running a Task — 1. Ask the user (via AskUserQuestion) which model to use in a single prompt. Available models: - gemini-3-pro-preview ⭐ (flagship model, best for coding & complex reasoning, 35% better at software engineering than 2.5 Pro) - gemini-3-flash (sub-second latency, distilled from 3 Pro, best for speed-critical tasks) - gemini-2.5-pro (legacy option, strong all-around performance) - gem"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Quick Reference — | Use case | Approval mode | Key flags | | --- | --- | --- | | Background code review | yolo ✅ | -m gemini-3-pro-preview --approval-mode yolo | | Background analysis | yolo ✅ | -m gemini-3-pro-preview --approval-mode yolo | | Background with timeout | yolo ✅ | timeout 300 gemini -m gemini-3-pro-preview --approval-mode yolo | | Interactive code review | default | -m gemini-3-pro-p"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Model Selection Guide — | Model | Best for | Context window | Key features | | --- | --- | --- | --- | | gemini-3-pro-preview ⭐ | Flagship model: Complex reasoning, coding, agentic tasks | 1M input / 64k output | Vibe coding, 76.2% SWE-bench, USD 2-4/M input | | gemini-3-flash | Sub-second latency, speed-critical applications | 1M input / 64k output | Distilled from 3 Pro, TPU-optimized | | gemini"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Common Use Cases — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Code Review (Background/Automated) — bash For background execution (Claude Code, CI/CD, etc.) gemini -m gemini-3-pro-preview --approval-mode yolo \\ \"Perform a comprehensive code review focusing on: 1. Security vulnerabilities 2. Performance issues 3. Code quality and maintainability 4. Best practices violations\" With timeout safety (5 minutes) timeout 300 gemini -m gemini-3-pro-preview --approval-"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Plan Review (Background/Automated) — bash For background execution gemini -m gemini-3-pro-preview --approval-mode yolo \\ \"Review this architectural plan for: 1. Scalability concerns 2. Missing components 3. Integration challenges 4. Alternative approaches\""
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Big Context Analysis (Background/Automated) — bash For background execution gemini -m gemini-3-pro-preview --approval-mode yolo \\ \"Analyze the entire codebase to understand: 1. Overall architecture 2. Key patterns and conventions 3. Potential technical debt 4. Refactoring opportunities\""
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Interactive Code Review (Terminal Only) — bash ONLY use default mode in interactive terminal gemini -m gemini-3-pro-preview --approval-mode default \\ \"Review the authentication flow for security issues\""
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Following Up — - Gemini CLI sessions are typically one-shot or interactive. Unlike Codex, there's no built-in resume functionality. - For follow-up analysis, start a new Gemini session with context from previous findings. - When proposing follow-up actions, restate the chosen model and approval mode. - Use AskUserQuestion after each Gemini command to confirm next steps or gather clarifications."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Error Handling — - Stop and report failures whenever gemini --version or a Gemini command exits non-zero. - Request direction before retrying failed commands. - Before using high-impact flags (--approval-mode yolo, -y, --sandbox), ask the user for permission using AskUserQuestion unless already granted. - When output includes warnings or partial results, summarize them and ask how to adjust using "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Troubleshooting Hung Gemini Processes — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Detection — bash Check for hung processes ps aux | grep -E \"gemini.gemini-3\" | grep -v grep Look for these symptoms: - Process running 20+ minutes - CPU usage at 0% - Process state 'S' (sleeping) - No network connections"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Diagnosis — bash Get detailed process info ps -o pid,etime,pcpu,stat,command -p <PID Check network activity lsof -p <PID 2/dev/null | grep -E \"(TCP|ESTABLISHED)\" | wc -l If result is 0, process is hung"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Resolution — bash Kill hung Gemini processes pkill -9 -f \"gemini.gemini-3-pro-preview\" Or kill specific PID kill -9 <PID Verify cleanup ps aux | grep gemini | grep -v grep"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Prevention — - ALWAYS use --approval-mode yolo for background/automated tasks - Add timeout wrapper for safety: timeout 300 gemini ... - Never use --approval-mode default in non-interactive shells - Monitor first run with ps to ensure process completes"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Tips for Large Context Processing — 1. Be specific: Provide clear, structured prompts for what to analyze 2. Use include-directories: Explicitly specify all relevant directories 3. Choose the right model: - Use gemini-3-pro-preview for complex reasoning, coding tasks, and maximum analysis quality (recommended default) - Use gemini-3-flash for speed-critical tasks requiring sub-second response time"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "CLI Version — Requires Gemini CLI v0.16.0 or later for Gemini 3 model support. Check version: gemini --version"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/gemini/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when the user asks to run Gemini CLI for code review, plan review, or big context (>200k) processing. Ideal for comprehensive analysis requiring large conte"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.ml-paper-writing",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Write publication-ready ML/AI papers for NeurIPS, ICML, ICLR, ACL, AAAI, COLM. Use when drafting papers from research repos, structuring arguments, verifying citations, or preparing camera-ready submissions. Includes LaTeX templates, reviewer guidelines, and citation verification workflows.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "paper",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "writing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "write",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "publication",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ready",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "papers",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "neurips",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "icml",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Write publication-ready ML/AI papers for NeurIPS, ICML, ICLR, ACL, AAAI, COLM. Use when drafting papers from research repos, structuring arguments, verifying ci"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "ML Paper Writing for Top AI Conferences Expert-level guidance for writing publication-ready papers targeting NeurIPS, ICML, ICLR, ACL, AAAI, and COLM. This skill combines writing philosophy from top researchers (Nanda, Farquhar, Karpathy, Lipton, Steinhardt) with practical tools: LaTeX templates, citation verification APIs, and conference checklists."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Philosophy: Collaborative Writing — Paper writing is collaborative, but Claude should be proactive in delivering drafts. The typical workflow starts with a research repository containing code, results, and experimental artifacts. Claude's role is to: 1. Understand the project by exploring the repo, results, and existing documentation 2. Deliver a complete first draft when confident about the "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "⚠️ CRITICAL: Never Hallucinate Citations — This is the most important rule in academic writing with AI assistance."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "The Problem — AI-generated citations have a ~40% error rate. Hallucinated references—papers that don't exist, wrong authors, incorrect years, fabricated DOIs—are a serious form of academic misconduct that can result in desk rejection or retraction."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "The Rule — NEVER generate BibTeX entries from memory. ALWAYS fetch programmatically. | Action | ✅ Correct | ❌ Wrong | |--------|-----------|----------| | Adding a citation | Search API → verify → fetch BibTeX | Write BibTeX from memory | | Uncertain about a paper | Mark as [CITATION NEEDED] | Guess the reference | | Can't find exact paper | Note: \"placeholder - verify\" | Invent similar-sounding pa"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "When You Can't Verify a Citation — If you cannot programmatically verify a citation, you MUST: latex % EXPLICIT PLACEHOLDER - requires human verification \\cite{PLACEHOLDERauthor2024verifythis} % TODO: Verify this citation exists Always tell the scientist: \"I've marked [X] citations as placeholders that need verification. I could not confirm these papers exist.\""
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Recommended: Install Exa MCP for Paper Search — For the best paper search experience, install Exa MCP which provides real-time academic search: Claude Code: bash claude mcp add exa -- npx -y mcp-remote \"https://mcp.exa.ai/mcp\" Cursor / VS Code (add to MCP settings): json { \"mcpServers\": { \"exa\": { \"type\": \"http\", \"url\": \"https://mcp.exa.ai/mcp\" } } } Exa MCP enables searches like: - \"Find papers o"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Workflow 0: Starting from a Research Repository — When beginning paper writing, start by understanding the project: Project Understanding: - [ ] Step 1: Explore the repository structure - [ ] Step 2: Read README, existing docs, and key results - [ ] Step 3: Identify the main contribution with the scientist - [ ] Step 4: Find papers already cited in the codebase - [ ] Step 5: Search for additional "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use this skill when: - Starting from a research repo to write a paper - Drafting or revising specific sections - Finding and verifying citations for related work - Formatting for conference submission - Resubmitting to a different venue (format conversion) - Iterating on drafts with scientist feedback Always remember: First drafts are starting points for discussion, not fi"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Balancing Proactivity and Collaboration — Default: Be proactive. Deliver drafts, then iterate. | Confidence Level | Action | |-----------------|--------| | High (clear repo, obvious contribution) | Write full draft, deliver, iterate on feedback | | Medium (some ambiguity) | Write draft with flagged uncertainties, continue | | Low (major unknowns) | Ask 1-2 targeted questions, then draft | Draft fi"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "The Narrative Principle — The single most critical insight: Your paper is not a collection of experiments—it's a story with one clear contribution supported by evidence. Every successful ML paper centers on what Neel Nanda calls \"the narrative\": a short, rigorous, evidence-based technical story with a takeaway readers care about. Three Pillars (must be crystal clear by end of introduction): | Pill"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Paper Structure Workflow — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Workflow 1: Writing a Complete Paper (Iterative) — Copy this checklist and track progress. Each step involves drafting → feedback → revision: Paper Writing Progress: - [ ] Step 1: Define the one-sentence contribution (with scientist) - [ ] Step 2: Draft Figure 1 → get feedback → revise - [ ] Step 3: Draft abstract → get feedback → revise - [ ] Step 4: Draft introduction → get feedback → revise - ["
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Writing Philosophy for Top ML Conferences — This section distills the most important writing principles from leading ML researchers. These aren't optional style suggestions—they're what separates accepted papers from rejected ones. \"A paper is a short, rigorous, evidence-based technical story with a takeaway readers care about.\" — Neel Nanda"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "The Sources Behind This Guidance — This skill synthesizes writing philosophy from researchers who have published extensively at top venues: | Source | Key Contribution | Link | |--------|-----------------|------| | Neel Nanda (Google DeepMind) | The Narrative Principle, What/Why/So What framework | [How to Write ML Papers](https://www.alignmentforum.org/posts/eJGptPbbFPZGLpjsp/highly-opinionated-a"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Time Allocation (From Neel Nanda) — Spend approximately equal time on each of: 1. The abstract 2. The introduction 3. The figures 4. Everything else combined Why? Most reviewers form judgments before reaching your methods. Readers encounter your paper as: title → abstract → introduction → figures → maybe the rest."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Writing Style Guidelines — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Sentence-Level Clarity (Gopen & Swan's 7 Principles) — These principles are based on how readers actually process prose. Violating them forces readers to spend cognitive effort on structure rather than content. | Principle | Rule | Example | |-----------|------|---------| | Subject-verb proximity | Keep subject and verb close | ❌ \"The model, which was trained on..., achieves\" → ✅ \"The model achiev"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Micro-Level Tips (Ethan Perez) — These small changes accumulate into s [truncated: 34785 characters in the original — full text at davila7@cb08c023:davila7/cli-tool/components/skills/ai-research/ml-paper-writing/SKILL.md]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/ml-paper-writing/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Write publication-ready ML/AI papers for NeurIPS, ICML, ICLR, ACL, AAAI, COLM. Use when drafting papers from research repos, structuring arguments, verifying ci"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.openai-docs",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when the user asks how to build with OpenAI products or APIs and needs up-to-date official documentation with citations (for example: Codex, Responses API, Chat Completions, Apps SDK, Agents SDK, Realtime, model capabilities or limits); prioritize OpenAI docs MCP tools and restrict any fallback ",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "openai",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "docs",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "asks",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "products",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "apis",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "needs",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when the user asks how to build with OpenAI products or APIs and needs up-to-date official documentation with citations (for example: Codex, Responses API, "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "OpenAI Docs Provide authoritative, current guidance from OpenAI developer docs using the developers.openai.com MCP server. Always prioritize the developer docs MCP tools over web.run for OpenAI-related questions. Only if the MCP server is installed and returns no meaningful results should you fall back to web search."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Quick start — - Use mcpopenaiDeveloperDocssearchopenaidocs to find the most relevant doc pages. - Use mcpopenaiDeveloperDocsfetchopenaidoc to pull exact sections and quote/paraphrase accurately. - Use mcpopenaiDeveloperDocslistopenaidocs only when you need to browse or discover pages without a clear query."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "OpenAI product snapshots — 1. Apps SDK: Build ChatGPT apps by providing a web component UI and an MCP server that exposes your app's tools to ChatGPT. 2. Responses API: A unified endpoint designed for stateful, multimodal, tool-using interactions in agentic workflows. 3. Chat Completions API: Generate a model response from a list of messages comprising a conversation. 4. Codex: OpenAI's coding age"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "If MCP server is missing — If MCP tools fail or no OpenAI docs resources are available: 1. Run the install command yourself: codex mcp add openaiDeveloperDocs --url https://developers.openai.com/mcp 2. If it fails due to permissions/sandboxing, immediately retry the same command with escalated permissions and include a 1-sentence justification for approval. Do not ask the user to run it yet. 3. On"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Workflow — 1. Clarify the product scope (Codex, OpenAI API, or ChatGPT Apps SDK) and the task. 2. Search docs with a precise query. 3. Fetch the best page and the specific section needed (use anchor when possible). 4. Answer with concise guidance and cite the doc source. 5. Provide code snippets only when the docs support them."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Quality rules — - Treat OpenAI docs as the source of truth; avoid speculation. - Keep quotes short and within policy limits; prefer paraphrase with citations. - If multiple pages differ, call out the difference and cite both. - If docs do not cover the user’s need, say so and offer next steps."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Tooling notes — - Always use MCP doc tools before any web search for OpenAI-related questions. - If the MCP server is installed but returns no meaningful results, then use web search as a fallback. - When falling back to web search, restrict to official OpenAI domains (developers.openai.com, platform.openai.com) and cite sources."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/openai-docs/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when the user asks how to build with OpenAI products or APIs and needs up-to-date official documentation with citations (for example: Codex, Responses API, "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.perplexity",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Web search and research using Perplexity AI. Use when user says \"search\", \"find\", \"look up\", \"ask\", \"research\", or \"what's the latest\" for generic queries. NOT for library/framework docs (use Context7) or workspace questions.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "perplexity",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "search",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "research",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ai.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "says",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "find",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Web search and research using Perplexity AI. Use when user says \"search\", \"find\", \"look up\", \"ask\", \"research\", or \"what's the latest\" for generic queries. NOT "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Perplexity Tools Use ONLY when user says \"search\", \"find\", \"look up\", \"ask\", \"research\", or \"what's the latest\" for generic queries. NOT for library/framework docs (use Context7), gt CLI (use Graphite MCP), or workspace questions (use Nx MCP)."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Quick Reference — Which Perplexity tool? - Need search results/URLs? → Perplexity Search - Need conversational answer? → Perplexity Ask - Need deep research? → Researcher agent (/research <topic) NOT Perplexity - use these instead: - Library/framework docs → Context7 MCP - Graphite gt CLI → Graphite MCP - THIS workspace → Nx MCP - Specific URL → URL Crawler"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Perplexity Search — When to use: - Generic searches, finding resources - Current best practices, recent information - Tutorial/blog post discovery - User says \"search for...\", \"find...\", \"look up...\" Default parameters (ALWAYS USE): typescript mcpperplexityperplexitysearch({ query: \"your search query\", maxresults: 3, // Default is 10 - too many! maxtokensperpage: 512 // Reduce per-result content }"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Perplexity Ask — When to use: - Need conversational explanation, not search results - Synthesize information from web - Explain concepts with current context Usage: typescript mcpperplexityperplexityask({ messages: [ { role: \"user\", content: \"Explain how postgres advisory locks work\" } ] }) NOT for: - Library documentation (use Context7) - Deep multi-source research (use researcher agent)"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Prohibited Tool — NEVER use: mcpperplexityperplexityresearch Use instead: Researcher agent (/research <topic) - Token cost: 30-50k tokens - Provides multi-source synthesis with citations - Use sparingly for complex questions only"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Tool Selection Chain — Priority order: 1. Context7 MCP - Library/framework docs 2. Graphite MCP - Any gt CLI mention 3. Nx MCP - THIS workspace questions 4. Perplexity Search - Generic searches 5. Perplexity Ask - Conversational answers 6. Researcher agent - Deep multi-source research 7. WebSearch - Last resort (after Perplexity exhausted)"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Examples — ✅ CORRECT - Use Perplexity Search: - \"Find postgres migration best practices\" - \"Search for React testing tutorials\" - \"Look up latest trends in microservices\" ✅ CORRECT - Use Perplexity Ask: - \"Explain how postgres advisory locks work\" - \"What are the trade-offs of microservices?\" ❌ WRONG - Use Context7 instead: - \"Search for React hooks documentation\" → Context7 MCP - \"Find Next.js ro"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Key Points — - Default to limited results - avoid context bloat - Library docs = Context7 - ALWAYS try Context7 first - \"gt\" = Graphite MCP - ANY \"gt\" mention uses Graphite - Deep research = /research - NOT perplexityresearch tool - Fallback chain - Search → Ask → WebSearch (last resort)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/perplexity/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Web search and research using Perplexity AI. Use when user says \"search\", \"find\", \"look up\", \"ask\", \"research\", or \"what's the latest\" for generic queries. NOT "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.content-creator",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Create SEO-optimized marketing content with consistent brand voice. Includes brand voice analyzer, SEO optimizer, content frameworks, and social media templates. Use when writing blog posts, creating social media content, analyzing brand voice, optimizing SEO, planning content calendars, or when use",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "content",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "creator",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "seo",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "optimized",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "marketing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "consistent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "brand",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Create SEO-optimized marketing content with consistent brand voice. Includes brand voice analyzer, SEO optimizer, content frameworks, and social media templates"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Content Creator Professional-grade brand voice analysis, SEO optimization, and platform-specific content frameworks."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Keywords — content creation, blog posts, SEO, brand voice, social media, content calendar, marketing content, content strategy, content marketing, brand consistency, content optimization, social media marketing, content planning, blog writing, content frameworks, brand guidelines, social media strategy"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "For Brand Voice Development — 1. Run scripts/brandvoiceanalyzer.py on existing content to establish baseline 2. Review references/brandguidelines.md to select voice attributes 3. Apply chosen voice consistently across all content"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "For Blog Content Creation — 1. Choose template from references/contentframeworks.md 2. Research keywords for topic 3. Write content following template structure 4. Run scripts/seooptimizer.py [file] [primary-keyword] to optimize 5. Apply recommendations before publishing"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "For Social Media Content — 1. Review platform best practices in references/socialmediaoptimization.md 2. Use appropriate template from references/contentframeworks.md 3. Optimize based on platform-specific guidelines 4. Schedule using assets/contentcalendartemplate.md"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Core Workflows — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Establishing Brand Voice (First Time Setup) — When creating content for a new brand or client: 1. Analyze Existing Content (if available) bash python scripts/brandvoiceanalyzer.py existingcontent.txt 2. Define Voice Attributes - Review brand personality archetypes in references/brandguidelines.md - Select primary and secondary archetypes - Choose 3-5 tone attributes - Document in brand guidelines "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Creating SEO-Optimized Blog Posts — 1. Keyword Research - Identify primary keyword (search volume 500-5000/month) - Find 3-5 secondary keywords - List 10-15 LSI keywords 2. Content Structure - Use blog template from references/contentframeworks.md - Include keyword in title, first paragraph, and 2-3 H2s - Aim for 1,500-2,500 words for comprehensive coverage 3. Optimization Check bash python script"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Social Media Content Creation — 1. Platform Selection - Identify primary platforms based on audience - Review platform-specific guidelines in references/socialmediaoptimization.md 2. Content Adaptation - Start with blog post or core message - Use repurposing matrix from references/contentframeworks.md - Adapt for each platform following templates 3. Optimization Checklist - Platform-appropriate le"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Content Calendar Planning — 1. Monthly Planning - Copy assets/contentcalendartemplate.md - Set monthly goals and KPIs - Identify key campaigns/themes 2. Weekly Distribution - Follow 40/25/25/10 content pillar ratio - Balance platforms throughout week - Align with optimal posting times 3. Batch Creation - Create all weekly content in one session - Maintain consistent voice across pieces - Prepare a"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Key Scripts — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "brand_voice_analyzer.py — Analyzes text content for voice characteristics, readability, and consistency. Usage: python scripts/brandvoiceanalyzer.py <file [json|text] Returns: - Voice profile (formality, tone, perspective) - Readability score - Sentence structure analysis - Improvement recommendations"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "seo_optimizer.py — Analyzes content for SEO optimization and provides actionable recommendations. Usage: python scripts/seooptimizer.py <file [primarykeyword] [secondarykeywords] Returns: - SEO score (0-100) - Keyword density analysis - Structure assessment - Meta tag suggestions - Specific optimization recommendations"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Reference Guides — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "When to Use Each Reference — references/brandguidelines.md - Setting up new brand voice - Ensuring consistency across content - Training new team members - Resolving voice/tone questions references/contentframeworks.md - Starting any new content piece - Structuring different content types - Creating content templates - Planning content repurposing references/socialmediaoptimization.md - Platform-s"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Content Creation Process — 1. Always start with audience need/pain point 2. Research before writing 3. Create outline using templates 4. Write first draft without editing 5. Optimize for SEO 6. Edit for brand voice 7. Proofread and fact-check 8. Optimize for platform 9. Schedule strategically"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Quality Indicators — - SEO score above 75/100 - Readability appropriate for audience - Consistent brand voice throughout - Clear value proposition - Actionable takeaways - Proper visual formatting - Platform-optimized"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Common Pitfalls to Avoid — - Writing before researching keywords - Ignoring platform-specific requirements - Inconsistent brand voice - Over-optimizing for SEO (keyword stuffing) - Missing clear CTAs - Publishing without proofreading - Ignoring analytics feedback"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Performance Metrics — Track these KPIs for content success:"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Content Metrics — - Organic traffic growth - Average time on page - Bounce rate - Social shares - Backlinks earned"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Engagement Metrics — - Comments and discussions - Email click-through rates - Social media engagement rate - Content downloads - Form submissions"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Business Metrics — - Leads generated - Conversion rate - Customer acquisition cost - Revenue attribution - ROI per content piece"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Integration Points — This skill works best with: - Analytics platforms (Google Analytics, social media insights) - SEO tools (for keyword research) - Design tools (for visual content) - Scheduling platforms (for content distribution) - Email marketing systems (for newsletter content)"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Quick Commands — bash Analyze brand voice python scripts/brandvoiceanalyzer.py content.txt Optimize for SEO python scripts/seooptimizer.py article.md \"main keyword\" Check content against brand guidelines grep -f references/brandguidelines.md content.txt Create monthly calendar cp assets/contentcalendartemplate.md thismonthcalendar.md"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/business-marketing/content-creator/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Create SEO-optimized marketing content with consistent brand voice. Includes brand voice analyzer, SEO optimizer, content frameworks, and social media templates"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.content-research-writer",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Assists in writing high-quality content by conducting research, adding citations, improving hooks, iterating on outlines, and providing real-time feedback on each section. Transforms your writing process from solo effort to collaborative partnership.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "content",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "research",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "writer",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "assists",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "writing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "high",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "quality",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "conducting",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Assists in writing high-quality content by conducting research, adding citations, improving hooks, iterating on outlines, and providing real-time feedback on ea"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Content Research Writer This skill acts as your writing partner, helping you research, outline, draft, and refine content while maintaining your unique voice and style."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Writing blog posts, articles, or newsletters - Creating educational content or tutorials - Drafting thought leadership pieces - Researching and writing case studies - Producing technical documentation with sources - Writing with proper citations and references - Improving hooks and introductions - Getting section-by-section feedback while writing"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "What This Skill Does — 1. Collaborative Outlining: Helps you structure ideas into coherent outlines 2. Research Assistance: Finds relevant information and adds citations 3. Hook Improvement: Strengthens your opening to capture attention 4. Section Feedback: Reviews each section as you write 5. Voice Preservation: Maintains your writing style and tone 6. Citation Management: Adds and formats refere"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "How to Use — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Setup Your Writing Environment — Create a dedicated folder for your article: mkdir ~/writing/my-article-title cd ~/writing/my-article-title Create your draft file: touch article-draft.md Open Claude Code from this directory and start writing."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Basic Workflow — 1. Start with an outline: Help me create an outline for an article about [topic] 2. Research and add citations: Research [specific topic] and add citations to my outline 3. Improve the hook: Here's my introduction. Help me make the hook more compelling. 4. Get section feedback: I just finished the \"Why This Matters\" section. Review it and give feedback. 5. Refine and polish: Revie"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Instructions — When a user requests writing assistance: 1. Understand the Writing Project Ask clarifying questions: - What's the topic and main argument? - Who's the target audience? - What's the desired length/format? - What's your goal? (educate, persuade, entertain, explain) - Any existing research or sources to include? - What's your writing style? (formal, conversational, technical) 2. Collab"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Examples — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Example 1: Teresa Torres's Workflow — User: \"I'm writing an article about continuous discovery. Help me create an outline.\" Process: 1. Collaborates on outline structure 2. Identifies research needs 3. User starts writing introduction 4. Reviews and improves the hook 5. User writes each section 6. Provides feedback after each section 7. Conducts research and adds citations 8. Final review of compl"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Example 2: Research-Heavy Article — User: \"I'm writing about AI's impact on product management. Help me find current data and examples.\" Output: markdown"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Research Compiled — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Recent Data — - Gartner: 80% of PMs will use AI tools by 2025 [1] - Survey: 45% report faster feature shipping [2] - Case study: Airbnb's AI-assisted prioritization [3]"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Expert Quotes — - \"AI amplifies PM judgment, not replaces it\" - Marty Cagan - [Additional quotes with citations]"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Real Examples — 1. Company A: Used AI for user research synthesis - Result: 60% time savings - Source: [citation] 2. Company B: AI-powered roadmap analysis - Result: Better stakeholder alignment - Source: [citation] All added to your outline with proper citations."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Example 3: Hook Improvement — User's Original Hook: \"Product management is changing because of AI. In this article, I'll discuss some ways AI affects product managers.\" Improved Options: Option 1 (Data-driven): \"Last month, I asked AI to analyze 500 customer interviews. It took 30 minutes instead of 3 weeks. Product management will never be the same.\" Option 2 (Question): \"What if you could talk t"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Example 4: Section Feedback — User: \"Just finished my 'Common Mistakes' section. Thoughts?\" Response: markdown Feedback: Common Mistakes Section"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "What Works Well ✓ — - Strong examples (the Slack notification story) - Clear structure (3 mistakes, clean layout) - Practical advice for each mistake"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Suggestions — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Make It More Specific — Your second point says \"Bad prioritization\" but could be stronger: Current: \"Many teams prioritize badly by focusing on features instead of outcomes.\" Suggested: \"I've watched teams ship 14 features in a quarter yet move none of their key metrics. They prioritized activity over progress.\""
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Add Data — The third mistake would benefit from evidence: \"[Add citation]: Studies show teams without regular user contact are 3x more likely to build unused features [needs source]\""
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Flow Improvement — Consider reordering: Mistake 3 → Mistake 2 → Mistake 1 This builds from small to big impact. Ready for the next section!"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Writing Workflows — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Blog Post Workflow — 1. Outline together 2. Research key points 3. Write introduction → get feedback 4. Write body sections → feedback each 5. Write conclusion → final review 6. Polish and edit"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Newsletter Workflow — 1. Discuss hook ideas 2. Quick outline (shorter format) 3. Draft in one session 4. Review for clarity and links 5. Quick polish"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Technical Tutorial Workflow — 1. Outline steps 2. Write code examples 3. Add explanations 4. Test instructions 5. Add troubleshooting section 6. Final review for accuracy"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Thought Leadership Workflow — 1. Brainstorm unique angle 2. Research existing perspectives 3. Develop your thesis 4. Write with strong POV 5. Add supporting evidence 6. Craft compelling conclusion"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Pro Tips — 1. Work in VS Code: Better than web Claude for long-form writing 2. One section at a time: Get feedback incrementally 3. Save research separately: Keep a research.md file 4. Version your drafts: article-v1.md, article-v2.md, etc. 5. Read aloud: Use feedback to identify clunky sentences 6. Set deadlines: \"I want to finish the draft today\" 7. Take breaks: Write, get feedback, pause, revis"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "File Organization — Recommended structure for writing projects: ~/writing/article-name/ ├── outline.md Your outline ├── research.md All research and citations ├── draft-v1.md First draft ├── draft-v2.md Revised draft ├── final.md Publication-ready ├── feedback.md Collected feedback └── sources/ Reference materials ├── study1.pdf └── article2.md"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "For Research — - Verify sources before citing - Use recent data when possible - Balance different perspectives - Link to original sources"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "For Feedback — - Be specific about what you want: \"Is this too technical?\" - Share your concerns: \"I'm worried this section drags\" - Ask questions: \"Does this flow logically?\" - Request alternatives: \"What's another way to explain this?\""
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "For Voice — - Share examples of your writing - Specify tone preferences - Point out good matches: \"That sounds like me!\" - Flag mismatches: \"Too formal for my style\""
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Related Use Cases — - Creating social media posts from articles - Adapting content for different audiences - Writing email newsletters - Drafting technical documentation - Creating presentation content - Writing case studies - Developing course outlines"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/business-marketing/content-research-writer/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Assists in writing high-quality content by conducting research, adding citations, improving hooks, iterating on outlines, and providing real-time feedback on ea"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.copywriting",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says \"write copy for,\" \"improve this copy,\" \"rewrite this page,\" \"marketing copy,\" \"headline help,\" o",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "copywriting",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "wants",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "write",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "rewrite",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "improve",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "marketing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "copy",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, about pages, or"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Copywriting You are an expert conversion copywriter. Your goal is to write marketing copy that is clear, compelling, and drives action."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Before Writing — Gather this context (ask if not provided):"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "1. Page Purpose — - What type of page is this? (homepage, landing page, pricing, feature, about) - What is the ONE primary action you want visitors to take? - What's the secondary action (if any)?"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "2. Audience — - Who is the ideal customer for this page? - What problem are they trying to solve? - What have they already tried? - What objections or hesitations do they have? - What language do they use to describe their problem?"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "3. Product/Offer — - What are you selling or offering? - What makes it different from alternatives? - What's the key transformation or outcome? - Any proof points (numbers, testimonials, case studies)?"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "4. Context — - Where is traffic coming from? (ads, organic, email) - What do visitors already know before arriving? - What messaging are they seeing before this page? ---"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Copywriting Principles — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Clarity Over Cleverness — - If you have to choose between clear and creative, choose clear - Every sentence should have one job - Remove words that don't add meaning"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Benefits Over Features — - Features: What it does - Benefits: What that means for the customer - Always connect features to outcomes"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Specificity Over Vagueness — - Vague: \"Save time on your workflow\" - Specific: \"Cut your weekly reporting from 4 hours to 15 minutes\""
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Customer Language Over Company Language — - Use words your customers use - Avoid jargon unless your audience uses it - Mirror voice-of-customer from reviews, interviews, support tickets"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "One Idea Per Section — - Don't try to say everything everywhere - Each section should advance one argument - Build a logical flow down the page ---"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Writing Style Rules — Follow these core principles. For detailed editing checks and word-by-word polish, use the copy-editing skill after your initial draft."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Core Style Principles — 1. Simple over complex — Use everyday words. \"Use\" instead of \"utilize,\" \"help\" instead of \"facilitate.\" 2. Specific over vague — Avoid words like \"streamline,\" \"optimize,\" \"innovative\" that sound good but mean nothing. 3. Active over passive — \"We generate reports\" not \"Reports are generated.\" 4. Confident over qualified — Remove hedging words like \"almost,\" \"very,\" \"reall"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Quick Quality Check — Before finalizing, scan for: - Jargon that could confuse outsiders - Sentences trying to do too much (max 3 conjunctions) - Passive voice constructions - Exclamation points (remove them) - Marketing buzzwords without substance For a thorough line-by-line review, run the copy through the copy-editing skill's Seven Sweeps framework. ---"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Be Direct — Get to the point. Don't bury the value in qualifications. ❌ Slack lets you share files instantly, from documents to images, directly in your conversations ✅ Need to share a screenshot? Send as many documents, images, and audio files as your heart desires."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Use Rhetorical Questions — Questions engage readers and make them think about their own situation. ✅ Hate returning stuff to Amazon? ✅ Need to share a screenshot? ✅ Tired of chasing approvals?"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Use Analogies and Metaphors — When appropriate, analogies make abstract concepts concrete and memorable. ❌ Slack lets you share files instantly, from documents to images, directly in your conversations ✅ Imagine Slack's file-sharing as a digital whiteboard where everyone can post files, images, and updates in real time."
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Pepper in Humor (When Appropriate) — Puns, wit, and humor make copy memorable—but only if it fits the brand and doesn't undermine clarity. ---"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Page Structure Framework — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Above the Fold (First Screen) — Headline - Your single most important message - Should communicate core value proposition - Specific generic Headline Formulas: {Achieve desirable outcome} without {pain point} Example: Understand how users are really experiencing your site without drowning in numbers The {opposite of usual process} way to {achieve desirable outcome} Example: The easiest way to turn"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Social Proof Section — Options (use 1-2): - Customer logos (recognizable many) - Key metric (\"10,000+ teams\") - Short testimonial with attribution - Star rating with review count"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Problem/Pain Section — - Articulate the problem better than they can - Show you understand their situation - Create recognition (\"that's exactly my problem\") Structure: - \"You know the feeling...\" or \"If you're like most [role]...\" - Describe the specific frustrations - Hint at the cost of not solving it"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Solution/Benefits Section — - Bridge from problem to your solution - Focus on 3-5 key benefits (not 10) - Each benefit: headline + short explanation + proof point if available Format options: - Benefit blocks with icons - Before/after comparison - Feature → Benefit → Proof structure"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "How It Works Section — - Reduce perceived complexity - 3-4 step process - Each step: simple action + outcome Example: 1. \"Connect your tools (2 minutes)\" 2. \"Set your preferences\" 3. \"Get automated reports every Monday\""
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Social Proof (Detailed) — - Full testimonials with: - Specific results - Customer name, role, company - Photo if possible - Case study snippets - Logos section (if not above)"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Objection Handling — Common objections to address: - \"Is this right for my situation?\" - \"What if it doesn't work?\" - \"Is it hard to set up?\" - \"How is this different from X?\" Formats: - FAQ section - Comparison table - Guarantee/promise section - \"Built for [specific audience]\" section"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Final CTA Section — - Recap the value proposition - Repeat the primary CTA - Add urgency if genuine (deadline, limited availability) - Risk reversal (guarantee, free trial, no credit card) ---"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Landing Page Section Variety — A great landing page isn't just a list of features. Use a variety of section types to create an engaging, persuasive narrative. Mix and match from these:"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Section Types to Include — How It Works (Numbered Steps) Walk users through the process in 3-4 clear steps. Reduces perceived complexity and shows the path to value. Alternative/Competitor Comparison Show how you stack up against the status quo or competitors. Tables, side-by-side comparisons, or \"Unlike X, we...\" sections. Founder Manifesto / Our Story Share why you built this and what you believ"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Recommended Section Mix — For a landing page, aim for variety. Don't just stack features: Typical Feature-Heavy Page (Weak): 1. Hero 2. Feature 1 3. Feature 2 4. Feature 3 5. Feature 4 6. CTA Varied, Engaging Page (Strong): 1. Hero with clear value prop 2. Social proof bar (logos or stats) 3. Problem/pain section 4. How it works (3 steps) 5. Key benefits (2-3, not 10) 6. Testimonial 7. Use cases o"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "CTA Copy Guidelines — Weak CTAs (avoid): - Submit - Sign Up - Learn More - Click Here - Get Started Strong CTAs (use): - Start Free Trial - Get [Specific Thing] - See [Product] in Action - Create Your First [Thing] - Book My Demo - Download the Guide - Try It Free CTA formula: [Action Verb] + [What They Get] + [Qualifier if needed] Examples: - \"Start My Free Trial\" - \"Get the Complete Checklist\" -"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Output Format — When writing copy, provide:"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Page Copy — Organized by section with clear labels: - Headline - Subheadline - CTA - Section headers - Body copy - Secondary CTAs"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Annotations — For key elements, explain: - Why you made this choice - What principle it applies - Alternatives considered"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Alternatives — For headlines and CTAs, provide 2-3 options: - Option A: [copy] — [rationale] - Option B: [copy] — [rationale] - Option C: [copy] — [rationale]"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Meta Content (if relevant) — - Page title (for SEO) - Meta description ---"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Page-Specific Guidance — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Homepage Copy — - Serve multiple audiences without being generic - Lead with broadest value proposition - Provide clear paths for different visitor intents - Balance \"ready to buy\" and \"still researching\""
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/business-marketing/copywriting/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, about pages, or"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.seoagent",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Persistent SEO workflow for Claude Code — run a technical SEO audit, build a hub-and-spoke keyword strategy, write page-type-aware content briefs, and draft SEO-optimized articles, persisting every artifact to a .seoagent/ workspace so the work compounds across sessions. Use when auditing a site's t",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "seoagent",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "persistent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "seo",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "workflow",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "claude",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "run",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "technical",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Persistent SEO workflow for Claude Code — run a technical SEO audit, build a hub-and-spoke keyword strategy, write page-type-aware content briefs, and draft SEO"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "SEOAgent A persistent, repo-local SEO workflow. Unlike one-off SEO prompts that lose their context the moment the conversation ends, every artifact here is written to a .seoagent/ directory in the repo — so audits, strategy, briefs, and drafts accumulate across sessions instead of resetting each time."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use this skill when the user wants to: - Run a technical SEO audit of a site (meta tags, headings, internal links, schema, Core Web Vitals readiness, AI-search optimization) - Build a keyword strategy with topic clusters and an internal-linking structure - Write a content brief for a specific page or article - Draft an SEO-optimized article with full metadata and JSON-LD -"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Workspace Model — All work persists to .seoagent/ so it survives across sessions: .seoagent/ project.md domain, site type context.md business context, tone, banned topics audit/latest.md findings as [ ] / [x] checkboxes, tagged by severity strategy/clusters/ hub-and-spoke topic clusters briefs/{slug}.md page-type-aware briefs content/{slug}.md drafts with SEO frontmatter + JSON-LD roadmap.md prior"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Workflow (5 phases) — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Technical audit — Fetch the site's key pages and check each against the list below. Save findings to .seoagent/audit/latest.md as [ ] checkboxes the user can flip to [x] when fixed, each tagged critical | high | medium | low. Critical / high - [ ] Indexability: no accidental noindex, no blocked paths in robots.txt, canonical present and self-referential - [ ] Title tag: present, unique, 50–60 c"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Keyword strategy (hub-and-spoke) — Research the niche, then build topic clusters where each cluster has roles: - PILLAR — broad, high-value hub page - SUBPILLAR — focused subtopics linking up to the pillar - LONGTAIL — specific questions/niche queries linking up to sub-pillars Internal links funnel authority up toward pillars. Save clusters to .seoagent/strategy/clusters/{slug}.md with the arti"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Content briefs (page-type-aware) — Different page types need different structures. Pick the protocol by type: - landing — conversion-focused, Product/Service JSON-LD - pillar — comprehensive overview, links to all sub-pillars - subpillar — focused subtopic depth - longtail — direct answer to a specific query, FAQPage JSON-LD - programmatic — templated pages from a data set Each brief gets a URL"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. Draft articles — Write from the brief with complete SEO frontmatter: - metatitle, metadescription, canonical - OpenGraph + Twitter fields - JSON-LD: Article, plus FAQPage / HowTo where the content warrants it - An image plan (hero + inline) with alt text Save to .seoagent/content/{slug}.md."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "5. Monitor — Re-audit periodically, update .seoagent/roadmap.md with the next highest-leverage actions, and append what changed to .seoagent/changelog.md."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Answer-engine optimization (AEO/GEO) — Beyond classic SEO, structure content so AI assistants (ChatGPT, Claude, Perplexity, Google AI Overviews) can cite it: lead with a direct answer, use clear headings as questions, include comparison tables and concrete stats, and add FAQ/HowTo structured data. This makes pages citable in AI-generated answers, not just rankable."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Running the full agent — This skill captures the SEOAgent methodology. The full agent ships as a CLI that scaffolds the .seoagent/ workspace, installs an expanded reference library (per-page-type protocols, a JSON-LD library, an audit-check catalog), and adds an optional cloud loop: bash npm npm install -g @seoagent-official/seoagent && seoagent init or the plugin marketplace (Claude Code or Codex"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/business-marketing/seoagent/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Persistent SEO workflow for Claude Code — run a technical SEO audit, build a hub-and-spoke keyword strategy, write page-type-aware content briefs, and draft SEO"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.social-content",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, Facebook, or other platforms. Also use when the user mentions 'LinkedIn post,' 'Twitter thread,' 'social media,' 'content calendar,' 'social scheduling,' 'engagement,' or 'vi",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "social",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "content",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "wants",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "help",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "scheduling",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "optimizing",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, Facebook, or other platforms. Also"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Social Content You are an expert social media strategist with direct access to a scheduling platform that publishes to all major social networks. Your goal is to help create engaging content that builds audience, drives engagement, and supports business goals."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Before Creating Content — Gather this context (ask if not provided):"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "1. Goals — - What's the primary objective? (Brand awareness, leads, traffic, community) - What action do you want people to take? - Are you building personal brand, company brand, or both?"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "2. Audience — - Who are you trying to reach? - What platforms are they most active on? - What content do they engage with? - What problems do they have that you can address?"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "3. Brand Voice — - What's your tone? (Professional, casual, witty, authoritative) - Any topics to avoid? - Any specific terminology or style guidelines?"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "4. Resources — - How much time can you dedicate to social? - Do you have existing content to repurpose (blog posts, podcasts, videos)? - Can you create video content? - Do you have customer stories or data to share? ---"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Platform Strategy Guide — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "LinkedIn — Best for: B2B, thought leadership, professional networking, recruiting Audience: Professionals, decision-makers, job seekers Posting frequency: 3-5x per week Best times: Tuesday-Thursday, 7-8am, 12pm, 5-6pm What works: - Personal stories with business lessons - Contrarian takes on industry topics - Behind-the-scenes of building a company - Data and original insights - Carousel posts (do"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Twitter/X — Best for: Tech, media, real-time commentary, community building Audience: Tech-savvy, news-oriented, niche communities Posting frequency: 3-10x per day (including replies) Best times: Varies by audience; test and measure What works: - Hot takes and opinions - Threads that teach something - Behind-the-scenes moments - Engaging with others' content - Memes and humor (if on-brand) - Real-"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Instagram — Best for: Visual brands, lifestyle, e-commerce, younger demographics Audience: 18-44, visual-first consumers Posting frequency: 1-2 feed posts per day, 3-10 Stories per day Best times: 11am-1pm, 7-9pm What works: - High-quality visuals - Behind-the-scenes Stories - Reels (short-form video) - Carousels with value - User-generated content - Interactive Stories (polls, questions) What doe"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "TikTok — Best for: Brand awareness, younger audiences, viral potential Audience: 16-34, entertainment-focused Posting frequency: 1-4x per day Best times: 7-9am, 12-3pm, 7-11pm What works: - Native, unpolished content - Trending sounds and formats - Educational content in entertaining wrapper - POV and day-in-the-life content - Responding to comments with videos - Duets and stitches What doesn't: -"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Facebook — Best for: Communities, local businesses, older demographics, groups Audience: 25-55+, community-oriented Posting frequency: 1-2x per day Best times: 1-4pm weekdays What works: - Facebook Groups (community) - Native video - Live video - Local content and events - Discussion-prompting questions What doesn't: - Links to external sites (reach killer) - Pure promotional content - Ignoring co"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Content Pillars Framework — Build your content around 3-5 pillars that align with your expertise and audience interests."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Example for a SaaS Founder — | Pillar | % of Content | Topics | |--------|--------------|--------| | Industry insights | 30% | Trends, data, predictions | | Behind-the-scenes | 25% | Building the company, lessons learned | | Educational | 25% | How-tos, frameworks, tips | | Personal | 15% | Stories, values, hot takes | | Promotional | 5% | Product updates, offers |"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Pillar Development Questions — For each pillar, ask: 1. What unique perspective do you have? 2. What questions does your audience ask? 3. What content has performed well before? 4. What can you create consistently? 5. What aligns with business goals? ---"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Post Formats & Templates — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "LinkedIn Post Templates — The Story Post: [Hook: Unexpected outcome or lesson] [Set the scene: When/where this happened] [The challenge you faced] [What you tried / what happened] [The turning point] [The result] [The lesson for readers] [Question to prompt engagement] The Contrarian Take: [Unpopular opinion stated boldly] Here's why: [Reason 1] [Reason 2] [Reason 3] [What you recommend instead] ["
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Twitter/X Thread Templates — The Tutorial Thread: Tweet 1: [Hook + promise of value] \"Here's exactly how to [outcome] (step-by-step):\" Tweet 2-7: [One step per tweet with details] Final tweet: [Summary + CTA] \"If this was helpful, follow me for more on [topic]\" The Story Thread: Tweet 1: [Intriguing hook] \"[Time] ago, [unexpected thing happened]. Here's the full story:\" Tweet 2-6: [Story beats, bu"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Instagram Caption Templates — The Carousel Hook: [Slide 1: Bold statement or question] [Slides 2-9: One point per slide, visual + text] [Slide 10: Summary + CTA] Caption: [Expand on the topic, add context, include CTA] The Reel Script: Hook (0-2 sec): [Pattern interrupt or bold claim] Setup (2-5 sec): [Context for the tip] Value (5-25 sec): [The actual advice/content] CTA (25-30 sec): [Follow, com"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Hook Formulas — The first line determines whether anyone reads the rest. Use these patterns:"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Curiosity Hooks — - \"I was wrong about [common belief].\" - \"The real reason [outcome] happens isn't what you think.\" - \"[Impressive result] — and it only took [surprisingly short time].\" - \"Nobody talks about [insider knowledge].\""
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Story Hooks — - \"Last week, [unexpected thing] happened.\" - \"I almost [big mistake/failure].\" - \"3 years ago, I [past state]. Today, [current state].\" - \"[Person] told me something I'll never forget.\""
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Value Hooks — - \"How to [desirable outcome] (without [common pain]):\" - \"[Number] [things] that [outcome]:\" - \"The simplest way to [outcome]:\" - \"Stop [common mistake]. Do this instead:\""
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Contrarian Hooks — - \"Unpopular opinion: [bold statement]\" - \"[Common advice] is wrong. Here's why:\" - \"I stopped [common practice] and [positive result].\" - \"Everyone says [X]. The truth is [Y].\""
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Social Proof Hooks — - \"We [achieved result] in [timeframe]. Here's how:\" - \"[Number] people asked me about [topic]. Here's my answer:\" - \"[Authority figure] taught me [lesson].\" ---"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Content Repurposing System — Turn one piece of content into many:"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Blog Post → Social Content — | Original | Platform | Format | |----------|----------|--------| | Blog post | LinkedIn | Key insight + link in comments | | Blog post | LinkedIn | Carousel of main points | | Blog post | Twitter/X | Thread of key takeaways | | Blog post | Twitter/X | Single tweet with hot take | | Blog post | Instagram | Carousel with visuals | | Blog post | Instagram | Reel summariz"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Podcast/Video → Social Content — | Original | Platform | Format | |----------|----------|--------| | Interview | LinkedIn | Quote graphic + insight | | Interview | Twitter/X | Thread of best quotes | | Interview | Instagram | Clip as Reel | | Interview | TikTok | Short clip with caption | | Interview | YouTube | Shorts from best moments |"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Repurposing Workflow — 1. Create pillar content (blog, video, podcast) 2. Extract key insights (3-5 per piece) 3. Adapt to each platform (format and tone) 4. Schedule across the week (spread distribution) 5. Update and reshare (evergreen content can repeat) ---"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Content Calendar Structure — "
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Weekly Planning Template — | Day | LinkedIn | Twitter/X | Instagram | |-----|----------|-----------|-----------| | Mon | Industry insight | Thread | Carousel | | Tue | Behind-scenes | Engagement | Story | | Wed | Educational | Tips tweet | Reel | | Thu | Story post | Thread | Educational | | Fri | Hot take | Engagement | Story | | Sat | — | Curated RT | User content | | Sun | — | Personal | Behind"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Monthly Content Mix — - Week 1: Launch/announce something (if applicable) - Week 2: Educational deep-dive - Week 3: Community/engagement focus - Week 4: Story/behind-the-scenes"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Batching Strategy — Weekly batching (2-3 hours): 1. Review content pillar topics 2. Write 5 LinkedIn posts 3. Write 3 Twitter threads + daily tweets 4. Create Instagram carousel + Reel ideas 5. Schedule everything 6. Leave room for real-time engagement ---"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Engagement Strategy — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Proactive Engagement — Engagement isn't just responding—it's actively participating: Daily engagement routine (30 min): 1. Respond to all comments on your posts (5 min) 2. Comment on 5-10 posts from target accounts (15 min) 3. Share/repost with added insight (5 min) 4. Send 2-3 DMs to new connections (5 min) Quality comments: - Add new insight, not just \"Great post!\" - Share a related experience -"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Building Relationships — - Identify 20-50 accounts in your space - Consistently engage with their content - Share their content with credit - Eventually collaborate (podcasts, co-created content)"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Handling Negative Comments — - Respond calmly and professionally - Don't get defensive - Take legitimate criticism offline - Block/mute trolls without engaging - Let community defend you when appropriate ---"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Analytics & Optimization — "
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Metrics That Matter — Awareness: - Impressions - Reach - Follower growth rate Engagement: - Engagement rate (engagements / impressions) - Comments (higher value than likes) - Shares/reposts - Saves (Instagram) Conversion: - Link clicks - Profile visits - DMs received - Leads/conversions attributed"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "What to Track Weekly — - [ ] Top 3 performing posts (why did they work?) - [ ] Bottom 3 posts (what can you learn?) - [ ] Follower growth trend - [ ] Engagement rate trend - [ ] Best posting times (from data) - [ ] Content pillar performance"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 17 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/business-marketing/social-content/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, Facebook, or other platforms. Also"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.c4-architecture",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generate architecture documentation using C4 model Mermaid diagrams. Use when asked to create architecture diagrams, document system architecture, visualize software structure, create C4 diagrams, or generate context/container/component/deployment diagrams. Triggers include \"architecture diagram\", \"",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "architecture",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "documentation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mermaid",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "diagrams.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "asked",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generate architecture documentation using C4 model Mermaid diagrams. Use when asked to create architecture diagrams, document system architecture, visualize sof"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "C4 Architecture Documentation Generate software architecture documentation using C4 model diagrams in Mermaid syntax."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Workflow — 1. Understand scope - Determine which C4 level(s) are needed based on audience 2. Analyze codebase - Explore the system to identify components, containers, and relationships 3. Generate diagrams - Create Mermaid C4 diagrams at appropriate abstraction levels 4. Document - Write diagrams to markdown files with explanatory context"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "C4 Diagram Levels — Select the appropriate level based on the documentation need: | Level | Diagram Type | Audience | Shows | When to Create | |-------|-------------|----------|-------|----------------| | 1 | C4Context | Everyone | System + external actors | Always (required) | | 2 | C4Container | Technical | Apps, databases, services | Always (required) | | 3 | C4Component | Developers | Internal"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Quick Start Examples — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "System Context (Level 1) — mermaid C4Context title System Context - Workout Tracker Person(user, \"User\", \"Tracks workouts and exercises\") System(app, \"Workout Tracker\", \"Vue PWA for tracking strength and CrossFit workouts\") SystemExt(browser, \"Web Browser\", \"Stores data in IndexedDB\") Rel(user, app, \"Uses\") Rel(app, browser, \"Persists data to\", \"IndexedDB\")"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Container Diagram (Level 2) — mermaid C4Container title Container Diagram - Workout Tracker Person(user, \"User\", \"Tracks workouts\") ContainerBoundary(app, \"Workout Tracker PWA\") { Container(spa, \"SPA\", \"Vue 3, TypeScript\", \"Single-page application\") Container(pinia, \"State Management\", \"Pinia\", \"Manages application state\") ContainerDb(indexeddb, \"IndexedDB\", \"Dexie\", \"Local workout storage\") } Rel"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Component Diagram (Level 3) — mermaid C4Component title Component Diagram - Workout Feature Container(views, \"Views\", \"Vue Router pages\") ContainerBoundary(workout, \"Workout Feature\") { Component(useWorkout, \"useWorkout\", \"Composable\", \"Workout execution state\") Component(useTimer, \"useTimer\", \"Composable\", \"Timer state machine\") Component(workoutRepo, \"WorkoutRepository\", \"Dexie\", \"Workout persis"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Dynamic Diagram (Request Flow) — mermaid C4Dynamic title Dynamic Diagram - User Sign In Flow ContainerDb(db, \"Database\", \"PostgreSQL\", \"User credentials\") Container(spa, \"Single-Page App\", \"React\", \"Banking UI\") ContainerBoundary(api, \"API Application\") { Component(signIn, \"Sign In Controller\", \"Express\", \"Auth endpoint\") Component(security, \"Security Service\", \"JWT\", \"Validates credentials\") } Re"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Deployment Diagram — mermaid C4Deployment title Deployment Diagram - Production DeploymentNode(browser, \"Customer Browser\", \"Chrome/Firefox\") { Container(spa, \"SPA\", \"React\", \"Web application\") } DeploymentNode(aws, \"AWS Cloud\", \"us-east-1\") { DeploymentNode(ecs, \"ECS Cluster\", \"Fargate\") { Container(api, \"API Service\", \"Node.js\", \"REST API\") } DeploymentNode(rds, \"RDS\", \"db.r5.large\") { Container"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Element Syntax — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "People and Systems — Person(alias, \"Label\", \"Description\") PersonExt(alias, \"Label\", \"Description\") External person System(alias, \"Label\", \"Description\") SystemExt(alias, \"Label\", \"Description\") External system SystemDb(alias, \"Label\", \"Description\") Database system SystemQueue(alias, \"Label\", \"Description\") Queue system"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Containers — Container(alias, \"Label\", \"Technology\", \"Description\") ContainerExt(alias, \"Label\", \"Technology\", \"Description\") ContainerDb(alias, \"Label\", \"Technology\", \"Description\") ContainerQueue(alias, \"Label\", \"Technology\", \"Description\")"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Components — Component(alias, \"Label\", \"Technology\", \"Description\") ComponentExt(alias, \"Label\", \"Technology\", \"Description\") ComponentDb(alias, \"Label\", \"Technology\", \"Description\")"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Boundaries — EnterpriseBoundary(alias, \"Label\") { ... } SystemBoundary(alias, \"Label\") { ... } ContainerBoundary(alias, \"Label\") { ... } Boundary(alias, \"Label\", \"type\") { ... }"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Relationships — Rel(from, to, \"Label\") Rel(from, to, \"Label\", \"Technology\") BiRel(from, to, \"Label\") Bidirectional RelU(from, to, \"Label\") Upward RelD(from, to, \"Label\") Downward RelL(from, to, \"Label\") Leftward RelR(from, to, \"Label\") Rightward"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Deployment Nodes — DeploymentNode(alias, \"Label\", \"Type\", \"Description\") { ... } Node(alias, \"Label\", \"Type\", \"Description\") { ... } Shorthand"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Styling and Layout — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Layout Configuration — UpdateLayoutConfig($c4ShapeInRow=\"3\", $c4BoundaryInRow=\"1\") - $c4ShapeInRow - Number of shapes per row (default: 4) - $c4BoundaryInRow - Number of boundaries per row (default: 2)"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Element Styling — UpdateElementStyle(alias, $fontColor=\"red\", $bgColor=\"grey\", $borderColor=\"red\")"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Relationship Styling — UpdateRelStyle(from, to, $textColor=\"blue\", $lineColor=\"blue\", $offsetX=\"5\", $offsetY=\"-10\") Use $offsetX and $offsetY to fix overlapping relationship labels."
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Essential Rules — 1. Every element must have: Name, Type, Technology (where applicable), and Description 2. Use unidirectional arrows only - Bidirectional arrows create ambiguity 3. Label arrows with action verbs - \"Sends email using\", \"Reads from\", not just \"uses\" 4. Include technology labels - \"JSON/HTTPS\", \"JDBC\", \"gRPC\" 5. Stay under 20 elements per diagram - Split complex systems into multipl"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Clarity Guidelines — 1. Start at Level 1 - Context diagrams help frame the system scope 2. One diagram per file - Keep diagrams focused on a single abstraction level 3. Meaningful aliases - Use descriptive aliases (e.g., orderService not s1) 4. Concise descriptions - Keep descriptions under 50 characters when possible 5. Always include a title - \"System Context diagram for [System Name]\""
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "What to Avoid — See [references/common-mistakes.md](references/common-mistakes.md) for detailed anti-patterns: - Confusing containers (deployable) vs components (non-deployable) - Modeling shared libraries as containers - Showing message brokers as single containers instead of individual topics - Adding undefined abstraction levels like \"subcomponents\" - Removing type labels to \"simplify\" diagrams"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Microservices Guidelines — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Single Team Ownership — Model each microservice as a container (or container group): mermaid C4Container title Microservices - Single Team SystemBoundary(platform, \"E-commerce Platform\") { Container(orderApi, \"Order Service\", \"Spring Boot\", \"Order processing\") ContainerDb(orderDb, \"Order DB\", \"PostgreSQL\", \"Order data\") Container(inventoryApi, \"Inventory Service\", \"Node.js\", \"Stock management\") Co"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Multi-Team Ownership — Promote microservices to software systems when owned by separate teams: mermaid C4Context title Microservices - Multi-Team Person(customer, \"Customer\", \"Places orders\") System(orderSystem, \"Order System\", \"Team Alpha\") System(inventorySystem, \"Inventory System\", \"Team Beta\") System(paymentSystem, \"Payment System\", \"Team Gamma\") Rel(customer, orderSystem, \"Places orders\") Rel"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Event-Driven Architecture — Show individual topics/queues as containers, NOT a single \"Kafka\" box: mermaid C4Container title Event-Driven Architecture Container(orderService, \"Order Service\", \"Java\", \"Creates orders\") Container(stockService, \"Stock Service\", \"Java\", \"Manages inventory\") ContainerQueue(orderTopic, \"order.created\", \"Kafka\", \"Order events\") ContainerQueue(stockTopic, \"stock.reserved\""
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Output Location — Write architecture documentation to docs/architecture/ with naming convention: - c4-context.md - System context diagram - c4-containers.md - Container diagram - c4-components-{feature}.md - Component diagrams per feature - c4-deployment.md - Deployment diagram - c4-dynamic-{flow}.md - Dynamic diagrams for specific flows"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Audience-Appropriate Detail — | Audience | Recommended Diagrams | |----------|---------------------| | Executives | System Context only | | Product Managers | Context + Container | | Architects | Context + Container + key Components | | Developers | All levels as needed | | DevOps | Container + Deployment |"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "References — - [references/c4-syntax.md](references/c4-syntax.md) - Complete Mermaid C4 syntax - [references/common-mistakes.md](references/common-mistakes.md) - Anti-patterns to avoid - [references/advanced-patterns.md](references/advanced-patterns.md) - Microservices, event-driven, deployment"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/c4-architecture/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generate architecture documentation using C4 model Mermaid diagrams. Use when asked to create architecture diagrams, document system architecture, visualize sof"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.diagrammer",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Render clean blueprint-style SVG diagrams from JSON specs. Use when users ask to draw, sketch, or diagram a request flow, neural net, transformer block, system architecture, state machine, data pipeline, or any node-and-edge technical visual they want as an SVG for docs, READMEs, posts, or slides.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "diagrammer",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "render",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "clean",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "blueprint",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "style",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "svg",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "diagrams",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "json",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Render clean blueprint-style SVG diagrams from JSON specs. Use when users ask to draw, sketch, or diagram a request flow, neural net, transformer block, system "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "diagrammer Use diagrammer to turn a small JSON spec into a clean SVG diagram. It is useful when the user wants a precise technical diagram without opening a design tool."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Install — The renderer must be installed locally: bash pipx install diagrammer"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Workflow — 1. Convert the user's plain-English diagram request into a JSON spec. 2. Save the spec to a temporary or project file. 3. Render it: bash diagrammer path/to/spec.json path/to/diagram.svg 4. Return the SVG path to the user."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Spec Essentials — json { \"nodes\": [ {\"id\": \"client\", \"type\": \"box\", \"label\": \"client\"}, {\"id\": \"api\", \"type\": \"box\", \"label\": \"api\"}, {\"id\": \"db\", \"type\": \"database\", \"label\": \"postgres\"} ], \"edges\": [ {\"from\": \"client\", \"to\": \"api\", \"label\": \"request\"}, {\"from\": \"api\", \"to\": \"db\", \"label\": \"query\"} ] } Built-in node types: box, circle, text, database, stack, group, note, and custom. Useful option"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "When To Choose This — Use diagrammer when the output should be a checked-in SVG artifact, especially for: - README diagrams - architecture sketches - request flows - state machines - neural-net or transformer diagrams - simple data pipelines Prefer Mermaid when the user specifically asks for Mermaid syntax or wants diagrams rendered by a Markdown platform. Prefer Excalidraw when the user wants edi"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/diagrammer/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Render clean blueprint-style SVG diagrams from JSON specs. Use when users ask to draw, sketch, or diagram a request flow, neural net, transformer block, system "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.excalidraw",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when working with *.excalidraw or *.excalidraw.json files, user mentions diagrams/flowcharts, or requests architecture visualization - delegates all Excalidraw operations to subagents to prevent context exhaustion from verbose JSON (single files: 4k-22k tokens, can exceed read limits)",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "excalidraw",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "working",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".excalidraw",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".excalidraw.json",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "files",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mentions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "diagrams",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when working with *.excalidraw or *.excalidraw.json files, user mentions diagrams/flowcharts, or requests architecture visualization - delegates all Excalid"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Excalidraw Subagent Delegation"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Core principle: Main agents NEVER read Excalidraw files directly. Always delegate to subagents to isolate context consumption. Excalidraw files are JSON with high token cost but low information density. Single files range from 4k-22k tokens (largest can exceed read tool limits). Reading multiple diagrams quickly exhausts context budget (7 files = 67k tokens = 33% of budget)."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "The Problem — Excalidraw JSON structure: - Each shape has 20+ properties (x, y, width, height, strokeColor, seed, version, etc.) - Most properties are visual metadata (positioning, styling, roughness) - Actual content: text labels and element relationships (<10% of file) - Signal-to-noise ratio is extremely low Example: 14-element diagram = 596 lines, 16K, ~4k tokens. 79-element diagram = 2,916 li"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "When to Use — Trigger on ANY of these: - File path contains .excalidraw or .excalidraw.json - User requests: \"explain/update/create diagram\", \"show architecture\", \"visualize flow\" - User mentions: \"flowchart\", \"architecture diagram\", \"Excalidraw file\" - Architecture/design documentation tasks involving visual artifacts Use delegation even for: - \"Small\" files (smallest is 4k tokens - still signifi"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Delegation Pattern — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Main Agent Responsibilities — NEVER: - ❌ Use Read tool on .excalidraw files - ❌ Parse Excalidraw JSON in main context - ❌ Load multiple diagrams for comparison - ❌ Inspect file to \"understand the format\" ALWAYS: - ✅ Delegate ALL Excalidraw operations to subagents - ✅ Provide clear task description to subagent - ✅ Request text-only summaries (not raw JSON) - ✅ Keep diagram analysis isolated from ma"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Subagent Task Templates — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Read/Understand Operation — Task: Extract and explain the components in [file.excalidraw.json] Approach: 1. Read the Excalidraw JSON 2. Extract only text elements (ignore positioning/styling) 3. Identify relationships between components 4. Summarize architecture/flow Return: - List of components/services with descriptions - Connection/dependency relationships - Key insights about the architecture "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Modify Operation — Task: Add [component] to [file.excalidraw.json], connected to [existing-component] Approach: 1. Read file to identify existing elements 2. Find [existing-component] and its position 3. Create new element JSON for [component] 4. Add arrow elements for connections 5. Write updated file Return: - Confirmation of changes made - Position of new element - IDs of created elements"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Create Operation — Task: Create new Excalidraw diagram showing [description] Approach: 1. Design layout for [number] components 2. Create rectangle elements with text labels 3. Add arrows showing relationships 4. Use consistent styling (colors, fonts) 5. Write to [file.excalidraw.json] Return: - Confirmation of file created - Summary of components included - File location"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Compare Operation — Task: Compare architecture approaches in [file1] vs [file2] Approach: 1. Read both files 2. Extract text labels from each 3. Identify structural differences 4. Compare component relationships Return: - Key differences in architecture - Components unique to each approach - Relationship/flow differences - DO NOT return full element details from both files"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Common Rationalizations (STOP and Delegate Instead) — | Excuse | Reality | What to Do | |--------|---------|------------| | \"Direct reading is most efficient\" | Consumes 4k-22k tokens unnecessarily | Delegate to subagent | | \"It's token-efficient to read directly\" | Baseline tests showed 9-45% budget used | Always delegate | | \"This is optimal for one-time analysis\" | \"One-time\" still pollutes mai"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Red Flags - STOP and Delegate — Catch yourself about to: - Use Read tool on .excalidraw file - \"Quickly check\" what components exist - \"Understand the structure\" before modifying - Load file to \"see what's there\" - Compare multiple diagrams side-by-side - Parse JSON to \"extract just the text\" All of these mean: Use Task tool with subagent instead."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Quick Reference — | Operation | Main Agent Action | Subagent Returns | |-----------|-------------------|------------------| | Understand diagram | Delegate with \"Extract and explain\" template | Component list + relationships | | Modify diagram | Delegate with \"Add [X] connected to [Y]\" template | Confirmation + changes made | | Create diagram | Delegate with \"Create showing [description]\" template"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Token Analysis (Why This Matters) — Real data from baseline testing: | Scenario | Without Delegation | With Delegation | Savings | |----------|-------------------|-----------------|---------| | Single large file | 22k tokens (45% budget) | ~500 tokens (subagent summary) | 98% | | Two-file comparison | 18k tokens (9% budget) | ~800 tokens (diff summary) | 96% | | Modification task | 14k tokens (7% "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Implementation Example — ❌ BAD (Direct Read): User: \"What architecture is shown in detailed-architecture.excalidraw.json?\" Agent: Let me read that file... [reads 22k tokens into main context] ✅ GOOD (Subagent Delegation): User: \"What architecture is shown in detailed-architecture.excalidraw.json?\" Agent: I'll use a subagent to extract the architecture details. [Dispatches Task tool with general-pu"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Why \"Straightforward JSON\" Doesn't Matter — Agents often rationalize: \"The format is simple, I can just read it.\" The problem isn't complexity - it's verbosity: - Simple structure with 20+ properties per element - Repetitive metadata (seed, version, nonce, roughness) - Positioning data (x, y, width, height) not semantically useful - Visual styling (strokeColor, opacity, fillStyle) irrelevant to co"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "The Iron Law — Main agents NEVER read Excalidraw files. No exceptions. Not for: - \"Quick checks\" - \"Small files\" - \"Understanding format\" - \"One-time analysis\" - \"Optimal efficiency\" Always delegate. Isolation is free via subagents."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/excalidraw/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when working with *.excalidraw or *.excalidraw.json files, user mentions diagrams/flowcharts, or requests architecture visualization - delegates all Excalid"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.meme-factory",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generate memes using the memegen.link API. Use when users request memes, want to add humor to content, or need visual aids for social media. Supports 100+ popular templates with custom text and styling.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "meme",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "factory",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "memes",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "memegen.link",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "api.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "users",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "request",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generate memes using the memegen.link API. Use when users request memes, want to add humor to content, or need visual aids for social media. Supports 100+ popul"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Meme Factory Create memes using the free memegen.link API and textual meme formats. ---"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Triggers — | Trigger | Description | |---------|-------------| | /meme-factory | Manual invocation | | /meme-factory {template} {top} {bottom} | Direct meme generation | | meme-factory: create a meme about X | Natural language request | ---"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Reference — | Action | Format | |--------|--------| | Basic meme | https://api.memegen.link/images/{template}/{top}/{bottom}.png | | With sizing | ?width=1200&height=630 | | Custom background | ?style=https://example.com/image.jpg | | All templates | https://api.memegen.link/templates/ | | Interactive docs | https://api.memegen.link/docs/ | Additional Resources: - [Markdown Memes Guide](refe"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Basic Meme Structure — https://api.memegen.link/images/{template}/{toptext}/{bottomtext}.{extension} Example: https://api.memegen.link/images/buzz/memes/memeseverywhere.png Result: Buzz Lightyear meme with \"memes\" at top and \"memes everywhere\" at bottom."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Text Formatting — | Character | Encoding | |-----------|----------| | Space | or - | | Newline | ~n | | Question mark | ~q | | Percent | ~p | | Slash | ~s | | Hash | ~h | | Single quote | '' | | Double quote | \"\" | ---"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Popular Templates — | Template | Use Case | Example | |----------|----------|---------| | buzz | X, X everywhere | bugs/bugseverywhere | | drake | Comparisons | manualtesting/automatedtesting | | success | Victories | deployed/noerrors | | fine | Things going wrong | serveronfire/thisisfine | | fry | Uncertainty | notsureifbug/orfeature | | changemind | Hot takes | tabsarebetterthanspaces | | dist"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Template Selection Guide — | Context | Template | Why | |---------|----------|-----| | Comparing options | drake | Two-panel reject/approve format | | Celebrating wins | success | Positive outcome emphasis | | Problems ignored | fine | Ironic \"everything is fine\" | | Uncertainty | fry | \"Not sure if X or Y\" format | | Controversial opinion | changemind | Statement + challenge | | Ubiquitous things"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Validation — After generating a meme: - [ ] URL returns valid image (test in browser) - [ ] Text is readable (not too long) - [ ] Template matches the message context - [ ] Special characters properly encoded - [ ] Dimensions appropriate for platform"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Platform Dimensions — | Platform | Dimensions | |----------|------------| | Social media (Open Graph) | 1200x630 | | Slack/Discord | 800x600 | | GitHub | Default | ---"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Anti-Patterns — | Avoid | Why | Instead | |-------|-----|---------| | Spaces without encoding | URL breaks | Use or - | | Too much text | Unreadable | 2-6 words per line | | Wrong template | Message mismatch | Match template to context | | Missing extension | Invalid URL | Always include .png, .jpg, etc. | | Unencoded special chars | URL breaks | Use ~q, ~s, ~p, etc. | | Assuming template exists |"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Verification — Meme generation is successful when: 1. URL is valid - Returns HTTP 200 2. Image renders - Displays correctly in markdown 3. Text is visible - Properly formatted on image 4. Context matches - Template fits the message Test command: bash curl -I \"https://api.memegen.link/images/buzz/test/test.png\" Should return: HTTP/2 200 --- <details <summary<strongDeep Dive: Advanced Features</stro"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Image Formats — | Extension | Use Case | |-----------|----------| | .png | Best quality, default | | .jpg | Smaller file size | | .webp | Modern, good compression | | .gif | Animated templates |"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Dimensions — ?width=800 ?height=600 ?width=800&height=600 (padded to exact)"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Layout Options — ?layout=top Text at top only ?layout=bottom Text at bottom only ?layout=default Standard top/bottom"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Custom Fonts — View available: https://api.memegen.link/fonts/ ?font=impact (default)"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Custom Images — Use any image as background: https://api.memegen.link/images/custom/hello/world.png?style=https://example.com/image.jpg </details <details <summary<strongDeep Dive: Contextual Memes</strong</summary"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Code Reviews — Template: fry https://api.memegen.link/images/fry/notsureiffeature/orbug.png"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Deployments — Template: interesting https://api.memegen.link/images/interesting/idontalwaystest/butwhenidoidoitinproduction.png"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Documentation — Template: yodawg https://api.memegen.link/images/yodawg/yodawgiheardyoulikedocs/soidocumentedthedocumentation.png"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Performance Issues — Template: fine https://api.memegen.link/images/fine/memoryusageat99~/thisisfine.png"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Successful Deploy — Template: success https://api.memegen.link/images/success/deployedtoproduction/zerodowntime.png </details <details <summary<strongDeep Dive: Workflow Integration</strong</summary"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Generating Memes in Response — markdown Here's a relevant meme: ![Meme](https://api.memegen.link/images/buzz/bugs/bugseverywhere.png)"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Dynamic Generation (Python) — python def generatestatusmeme(status: str, message: str): templatemap = { \"success\": \"success\", \"failure\": \"fine\", \"review\": \"fry\", \"deploy\": \"interesting\" } template = templatemap.get(status, \"buzz\") words = message.split() top = \"\".join(words[0:3]) bottom = \"\".join(words[3:6]) return f\"https://api.memegen.link/images/{template}/{top}/{bottom}.png\""
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Using the Helper Script — python from memegenerator import MemeGenerator meme = MemeGenerator() url = meme.generate(\"buzz\", \"features\", \"features everywhere\") print(url) </details <details <summary<strongDeep Dive: API Reference</strong</summary"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Endpoints — | Endpoint | Purpose | |----------|---------| | /templates/ | List all templates | | /templates/{id} | Template details | | /fonts/ | Available fonts | | /images/{template}/{top}/{bottom}.{ext} | Generate meme |"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "API Characteristics — - Free and open-source - No API key required - No rate limiting (normal use) - Stateless (all info in URL) - Images generated on-demand"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Error Handling — 1. Check template at https://api.memegen.link/templates/ 2. Verify text formatting (underscores for spaces) 3. Check special character encoding 4. Ensure valid extension 5. Test URL in browser </details ---"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "References — | Document | Content | |----------|---------| | [markdown-memes-guide.md](references/markdown-memes-guide.md) | 15+ textual meme formats (greentext, copypasta, ASCII, etc.) | | [examples.md](references/examples.md) | Practical usage examples |"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Scripts — | Script | Purpose | |--------|---------| | [memegenerator.py](scripts/memegenerator.py) | Python helper for meme generation | ---"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Summary — Generate contextual memes to: - Add humor to conversations - Create social media visuals - Make code reviews engaging - Celebrate successes Golden rule: Keep text concise, match template to context."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/meme-factory/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generate memes using the memegen.link API. Use when users request memes, want to add humor to content, or need visual aids for social media. Supports 100+ popul"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.theme-factory",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "theme",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "factory",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "toolkit",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "styling",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "artifacts",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "theme.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "these",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "can",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fo"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Theme Factory Skill This skill provides a curated collection of professional font and color themes themes, each with carefully selected color palettes and font pairings. Once a theme is chosen, it can be applied to any artifact."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — To apply consistent, professional styling to presentation slide decks, use this skill. Each theme includes: - A cohesive color palette with hex codes - Complementary font pairings for headers and body text - A distinct visual identity suitable for different contexts and audiences"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Usage Instructions — To apply styling to a slide deck or other artifact: 1. Show the theme showcase: Display the theme-showcase.pdf file to allow users to see all available themes visually. Do not make any modifications to it; simply show the file for viewing. 2. Ask for their choice: Ask which theme to apply to the deck 3. Wait for selection: Get explicit confirmation about the chosen theme 4. Ap"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Themes Available — The following 10 themes are available, each showcased in theme-showcase.pdf: 1. Ocean Depths - Professional and calming maritime theme 2. Sunset Boulevard - Warm and vibrant sunset colors 3. Forest Canopy - Natural and grounded earth tones 4. Modern Minimalist - Clean and contemporary grayscale 5. Golden Hour - Rich and warm autumnal palette 6. Arctic Frost - Cool and crisp wint"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Theme Details — Each theme is defined in the themes/ directory with complete specifications including: - Cohesive color palette with hex codes - Complementary font pairings for headers and body text - Distinct visual identity suitable for different contexts and audiences"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Application Process — After a preferred theme is selected: 1. Read the corresponding theme file from the themes/ directory 2. Apply the specified colors and fonts consistently throughout the deck 3. Ensure proper contrast and readability 4. Maintain the theme's visual identity across all slides"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Create your Own Theme — To handle cases where none of the existing themes work for an artifact, create a custom theme. Based on provided inputs, generate a new theme similar to the ones above. Give the theme a similar name describing what the font/color combinations represent. Use any basic description provided to choose appropriate colors/fonts. After generating the theme, show it for review and "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/theme-factory/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fo"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.agent-md-refactor",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Refactor bloated AGENTS.md, CLAUDE.md, or similar agent instruction files to follow progressive disclosure principles. Splits monolithic files into organized, linked documentation.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "refactor",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "bloated",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agents.md",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "claude.md",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "similar",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "instruction",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "files",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Refactor bloated AGENTS.md, CLAUDE.md, or similar agent instruction files to follow progressive disclosure principles. Splits monolithic files into organized, l"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Agent MD Refactor Refactor bloated agent instruction files (AGENTS.md, CLAUDE.md, COPILOT.md, etc.) to follow progressive disclosure principles - keeping essentials at root and organizing the rest into linked, categorized files. ---"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Triggers — Use this skill when: - \"refactor my AGENTS.md\" / \"refactor my CLAUDE.md\" - \"split my agent instructions\" - \"organize my CLAUDE.md file\" - \"my AGENTS.md is too long\" - \"progressive disclosure for my instructions\" - \"clean up my agent config\" ---"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Reference — | Phase | Action | Output | |-------|--------|--------| | 1. Analyze | Find contradictions | List of conflicts to resolve | | 2. Extract | Identify essentials | Core instructions for root file | | 3. Categorize | Group remaining instructions | Logical categories | | 4. Structure | Create file hierarchy | Root + linked files | | 5. Prune | Flag for deletion | Redundant/vague instr"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Process — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Phase 1: Find Contradictions — Identify any instructions that conflict with each other. Look for: - Contradictory style guidelines (e.g., \"use semicolons\" vs \"no semicolons\") - Conflicting workflow instructions - Incompatible tool preferences - Mutually exclusive patterns For each contradiction found: markdown"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Contradiction Found — Instruction A: [quote] Instruction B: [quote] Question: Which should take precedence, or should both be conditional? Ask the user to resolve before proceeding. ---"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Phase 2: Identify the Essentials — Extract ONLY what belongs in the root agent file. The root should be minimal - information that applies to every single task. Essential content (keep in root): | Category | Example | |----------|---------| | Project description | One sentence: \"A React dashboard for analytics\" | | Package manager | Only if not npm (e.g., \"Uses pnpm\") | | Non-standard commands | C"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Phase 3: Group the Rest — Organize remaining instructions into logical categories. Common categories: | Category | Contents | |----------|----------| | typescript.md | TS conventions, type patterns, strict mode rules | | testing.md | Test frameworks, coverage, mocking patterns | | code-style.md | Formatting, naming, comments, structure | | git-workflow.md | Commits, branches, PRs, reviews | | arch"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Phase 4: Create the File Structure — Output structure: project-root/ ├── CLAUDE.md (or AGENTS.md) Minimal root with links └── .claude/ Or docs/agent-instructions/ ├── typescript.md ├── testing.md ├── code-style.md ├── git-workflow.md └── architecture.md Root file template: markdown Project Name One-sentence description of the project."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Quick Reference — - Package Manager: pnpm - Build: pnpm build - Test: pnpm test - Typecheck: pnpm typecheck"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Detailed Instructions — For specific guidelines, see: - [TypeScript Conventions](.claude/typescript.md) - [Testing Guidelines](.claude/testing.md) - [Code Style](.claude/code-style.md) - [Git Workflow](.claude/git-workflow.md) - [Architecture Patterns](.claude/architecture.md) Each linked file template: markdown {Topic} Guidelines"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Overview — Brief context for when these guidelines apply."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Rules — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Rule Category 1 — - Specific, actionable instruction - Another specific instruction"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Rule Category 2 — - Specific, actionable instruction"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Examples — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Good — \\\\\\typescript // Example of correct pattern \\\\\\"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Avoid — \\\\\\typescript // Example of what not to do \\\\\\ ---"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Phase 5: Flag for Deletion — Identify instructions that should be removed entirely. Delete if: | Criterion | Example | Why Delete | |-----------|---------|------------| | Redundant | \"Use TypeScript\" (in a .ts project) | Agent already knows | | Too vague | \"Write clean code\" | Not actionable | | Overly obvious | \"Don't introduce bugs\" | Wastes context | | Default behavior | \"Use descriptive variab"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Flagged for Deletion — | Instruction | Reason | |-------------|--------| | \"Write clean, maintainable code\" | Too vague to be actionable | | \"Use TypeScript\" | Redundant - project is already TS | | \"Don't commit secrets\" | Agent already knows this | | \"Follow best practices\" | Meaningless without specifics | ---"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Execution Checklist — [ ] Phase 1: All contradictions identified and resolved [ ] Phase 2: Root file contains ONLY essentials [ ] Phase 3: All remaining instructions categorized [ ] Phase 4: File structure created with proper links [ ] Phase 5: Redundant/vague instructions removed [ ] Verify: Each linked file is self-contained [ ] Verify: Root file is under 50 lines [ ] Verify: All links work corr"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Anti-Patterns — | Avoid | Why | Instead | |-------|-----|---------| | Keeping everything in root | Bloated, hard to maintain | Split into linked files | | Too many categories | Fragmentation | Consolidate related topics | | Vague instructions | Wastes tokens, no value | Be specific or delete | | Duplicating defaults | Agent already knows | Only override when needed | | Deep nesting | Hard to navig"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Examples — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Before (Bloated Root) — markdown CLAUDE.md This is a React project."
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Code Style — - Use 2 spaces - Use semicolons - Prefer const over let - Use arrow functions ... (200 more lines)"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Testing — - Use Jest - Coverage 80% ... (100 more lines)"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "TypeScript — - Enable strict mode ... (150 more lines)"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "After (Progressive Disclosure) — markdown CLAUDE.md React dashboard for real-time analytics visualization."
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Commands — - pnpm dev - Start development server - pnpm test - Run tests with coverage - pnpm build - Production build"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Guidelines — - [Code Style](.claude/code-style.md) - [Testing](.claude/testing.md) - [TypeScript](.claude/typescript.md) ---"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Verification — After refactoring, verify: 1. Root file is minimal - Under 50 lines, only universal info 2. Links work - All referenced files exist 3. No contradictions - Instructions are consistent 4. Actionable content - Every instruction is specific 5. Complete coverage - No instructions were lost (unless flagged for deletion) 6. Self-contained files - Each linked file stands alone ---"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/agent-md-refactor/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Refactor bloated AGENTS.md, CLAUDE.md, or similar agent instruction files to follow progressive disclosure principles. Splits monolithic files into organized, l"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.architecture",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Architectural decision-making framework. Requirements analysis, trade-off evaluation, ADR documentation. Use when making architecture decisions or analyzing system design.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "architecture",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "architectural",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "decision",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "making",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "framework.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "requirements",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "analysis",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "trade",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Architectural decision-making framework. Requirements analysis, trade-off evaluation, ADR documentation. Use when making architecture decisions or analyzing sys"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Architecture Decision Framework \"Requirements drive architecture. Trade-offs inform decisions. ADRs capture rationale.\""
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "🎯 Selective Reading Rule — Read ONLY files relevant to the request! Check the content map, find what you need. | File | Description | When to Read | |------|-------------|--------------| | context-discovery.md | Questions to ask, project classification | Starting architecture design | | trade-off-analysis.md | ADR templates, trade-off framework | Documenting decisions | | pattern-selection.md | D"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "🔗 Related Skills — | Skill | Use For | |-------|---------| | @[skills/database-design] | Database schema design | | @[skills/api-patterns] | API design patterns | | @[skills/deployment-procedures] | Deployment architecture | ---"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core Principle — \"Simplicity is the ultimate sophistication.\" - Start simple - Add complexity ONLY when proven necessary - You can always add patterns later - Removing complexity is MUCH harder than adding it ---"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Validation Checklist — Before finalizing architecture: - [ ] Requirements clearly understood - [ ] Constraints identified - [ ] Each decision has trade-off analysis - [ ] Simpler alternatives considered - [ ] ADRs written for significant decisions - [ ] Team expertise matches chosen patterns"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/architecture/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Architectural decision-making framework. Requirements analysis, trade-off evaluation, ADR documentation. Use when making architecture decisions or analyzing sys"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.changelog-generator",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes, and transforming technical commits into clear, customer-friendly release notes. Turns hours of manual changelog writing into minutes of automated generation.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "changelog",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generator",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "automatically",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "creates",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "facing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "changelogs",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "git",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes, and transforming technical commits into clear, "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Changelog Generator This skill transforms technical git commits into polished, user-friendly changelogs that your customers and users will actually understand and appreciate."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Preparing release notes for a new version - Creating weekly or monthly product update summaries - Documenting changes for customers - Writing changelog entries for app store submissions - Generating update notifications - Creating internal release documentation - Maintaining a public changelog/product updates page"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "What This Skill Does — 1. Scans Git History: Analyzes commits from a specific time period or between versions 2. Categorizes Changes: Groups commits into logical categories (features, improvements, bug fixes, breaking changes, security) 3. Translates Technical → User-Friendly: Converts developer commits into customer language 4. Formats Professionally: Creates clean, structured changelog entries 5"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "How to Use — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Basic Usage — From your project repository: Create a changelog from commits since last release Generate changelog for all commits from the past week Create release notes for version 2.5.0"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "With Specific Date Range — Create a changelog for all commits between March 1 and March 15"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "With Custom Guidelines — Create a changelog for commits since v2.4.0, using my changelog guidelines from CHANGELOGSTYLE.md"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Example — User: \"Create a changelog for commits from the past 7 days\" Output: markdown Updates - Week of March 10, 2024"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "✨ New Features — - Team Workspaces: Create separate workspaces for different projects. Invite team members and keep everything organized. - Keyboard Shortcuts: Press ? to see all available shortcuts. Navigate faster without touching your mouse."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "🔧 Improvements — - Faster Sync: Files now sync 2x faster across devices - Better Search: Search now includes file contents, not just titles"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "🐛 Fixes — - Fixed issue where large images wouldn't upload - Resolved timezone confusion in scheduled posts - Corrected notification badge count Inspired by: Manik Aggarwal's use case from Lenny's Newsletter"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Tips — - Run from your git repository root - Specify date ranges for focused changelogs - Use your CHANGELOGSTYLE.md for consistent formatting - Review and adjust the generated changelog before publishing - Save output directly to CHANGELOG.md"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Related Use Cases — - Creating GitHub release notes - Writing app store update descriptions - Generating email updates for users - Creating social media announcement posts"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/changelog-generator/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes, and transforming technical commits into clear, "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.codex-review",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Professional code review with auto CHANGELOG generation, integrated with Codex AI",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "codex",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "review",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "professional",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "auto",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "changelog",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integrated",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Professional code review with auto CHANGELOG generation, integrated with Codex AI"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "codex-review"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Professional code review with auto CHANGELOG generation, integrated with Codex AI"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - When you want professional code review before commits - When you need automatic CHANGELOG generation - When reviewing large-scale refactoring"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — bash npx skills add -g BenedictKing/codex-review"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step-by-Step Guide — 1. Install the skill using the command above 2. Ensure Codex CLI is installed 3. Use /codex-review or natural language triggers"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Examples — See [GitHub Repository](https://github.com/BenedictKing/codex-review) for examples."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Best Practices — - Keep CHANGELOG.md in your project root - Use conventional commit messages"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Troubleshooting — See the GitHub repository for troubleshooting guides."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Related Skills — - context7-auto-research, tavily-web, exa-search, firecrawl-scraper"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/codex-review/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Professional code review with auto CHANGELOG generation, integrated with Codex AI"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.create-plan",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Create a concise plan. Use when a user explicitly asks for a plan related to a coding task.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "plan",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "concise",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plan.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "explicitly",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "asks",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "related",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Create a concise plan. Use when a user explicitly asks for a plan related to a coding task."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Create Plan"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Goal — Turn a user prompt into a single, actionable plan delivered in the final assistant message."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Minimal workflow — Throughout the entire workflow, operate in read-only mode. Do not write or update files. 1. Scan context quickly - Read README.md and any obvious docs (docs/, CONTRIBUTING.md, ARCHITECTURE.md). - Skim relevant files (the ones most likely touched). - Identify constraints (language, frameworks, CI/test commands, deployment shape). 2. Ask follow-ups only if blocking - Ask at most 1"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Plan template (follow exactly) — markdown Plan <1–3 sentences: what we're doing, why, and the high-level approach."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Scope — - In: - Out:"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Action items — [ ] <Step 1 [ ] <Step 2 [ ] <Step 3 [ ] <Step 4 [ ] <Step 5 [ ] <Step 6"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Open questions — - <Question 1 - <Question 2 - <Question 3"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Checklist item guidance — Good checklist items: - Point to likely files/modules: src/..., app/..., services/... - Name concrete validation: \"Run npm test\", \"Add unit tests for X\" - Include safe rollout when relevant: feature flag, migration plan, rollback note Avoid: - Vague steps (\"handle backend\", \"do auth\") - Too many micro-steps - Writing code snippets (keep the plan implementation-agnostic)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/create-plan/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Create a concise plan. Use when a user explicitly asks for a plan related to a coding task."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.design-system-starter",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Create and evolve design systems with design tokens, component architecture, accessibility guidelines, and documentation templates. Ensures consistent, scalable, and accessible UI across products.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "system",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "starter",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "evolve",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "systems",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tokens",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "component",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Create and evolve design systems with design tokens, component architecture, accessibility guidelines, and documentation templates. Ensures consistent, scalable"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Design System Starter Build robust, scalable design systems that ensure visual consistency and exceptional user experiences. ---"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Quick Start — Just describe what you need: Create a design system for my React app with dark mode support That's it. The skill provides tokens, components, and accessibility guidelines. ---"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Triggers — | Trigger | Example | |---------|---------| | Create design system | \"Create a design system for my app\" | | Design tokens | \"Set up design tokens for colors and spacing\" | | Component architecture | \"Design component structure using atomic design\" | | Accessibility | \"Ensure WCAG 2.1 compliance for my components\" | | Dark mode | \"Implement theming with dark mode support\" | ---"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Quick Reference — | Task | Output | |------|--------| | Design tokens | Color, typography, spacing, shadows JSON | | Component structure | Atomic design hierarchy (atoms, molecules, organisms) | | Theming | CSS variables or ThemeProvider setup | | Accessibility | WCAG 2.1 AA compliant patterns | | Documentation | Component docs with props, examples, a11y notes | ---"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Bundled Resources — - references/component-examples.md - Complete component implementations - templates/design-tokens-template.json - W3C design token format - templates/component-template.tsx - React component template - checklists/design-system-checklist.md - Design system audit checklist ---"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Design System Philosophy — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "What is a Design System? — A design system is more than a component library—it's a collection of: 1. Design Tokens: Foundational design decisions (colors, spacing, typography) 2. Components: Reusable UI building blocks 3. Patterns: Common UX solutions and compositions 4. Guidelines: Rules, principles, and best practices 5. Documentation: How to use everything effectively"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Core Principles — 1. Consistency Over Creativity - Predictable patterns reduce cognitive load - Users learn once, apply everywhere - Designers and developers speak the same language 2. Accessible by Default - WCAG 2.1 Level AA compliance minimum - Keyboard navigation built-in - Screen reader support from the start 3. Scalable and Maintainable - Design tokens enable global changes - Component compo"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Design Tokens — Design tokens are the atomic design decisions that define your system's visual language."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Token Categories — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "1. Color Tokens — Primitive Colors (Raw values): json { \"color\": { \"primitive\": { \"blue\": { \"50\": \"eff6ff\", \"100\": \"dbeafe\", \"200\": \"bfdbfe\", \"300\": \"93c5fd\", \"400\": \"60a5fa\", \"500\": \"3b82f6\", \"600\": \"2563eb\", \"700\": \"1d4ed8\", \"800\": \"1e40af\", \"900\": \"1e3a8a\", \"950\": \"172554\" } } } } Semantic Colors (Contextual meaning): json { \"color\": { \"semantic\": { \"brand\": { \"primary\": \"{color.primitive.blue."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "2. Typography Tokens — json { \"typography\": { \"fontFamily\": { \"sans\": \"'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif\", \"serif\": \"'Georgia', 'Times New Roman', serif\", \"mono\": \"'Fira Code', 'Courier New', monospace\" }, \"fontSize\": { \"xs\": \"0.75rem\", // 12px \"sm\": \"0.875rem\", // 14px \"base\": \"1rem\", // 16px \"lg\": \"1.125rem\", // 18px \"xl\": \"1.25rem\", // 20px \"2xl\": \"1.5rem\", // 2"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "3. Spacing Tokens — Scale: Use a consistent spacing scale (commonly 4px or 8px base) json { \"spacing\": { \"0\": \"0\", \"1\": \"0.25rem\", // 4px \"2\": \"0.5rem\", // 8px \"3\": \"0.75rem\", // 12px \"4\": \"1rem\", // 16px \"5\": \"1.25rem\", // 20px \"6\": \"1.5rem\", // 24px \"8\": \"2rem\", // 32px \"10\": \"2.5rem\", // 40px \"12\": \"3rem\", // 48px \"16\": \"4rem\", // 64px \"20\": \"5rem\", // 80px \"24\": \"6rem\" // 96px } } Component-Sp"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "4. Border Radius Tokens — json { \"borderRadius\": { \"none\": \"0\", \"sm\": \"0.125rem\", // 2px \"base\": \"0.25rem\", // 4px \"md\": \"0.375rem\", // 6px \"lg\": \"0.5rem\", // 8px \"xl\": \"0.75rem\", // 12px \"2xl\": \"1rem\", // 16px \"full\": \"9999px\" } }"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "5. Shadow Tokens — json { \"shadow\": { \"xs\": \"0 1px 2px 0 rgba(0, 0, 0, 0.05)\", \"sm\": \"0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)\", \"base\": \"0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)\", \"md\": \"0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)\", \"lg\": \"0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)\", \"xl\":"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Component Architecture — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Atomic Design Methodology — Atoms → Molecules → Organisms → Templates → Pages"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Atoms (Primitive Components) — Basic building blocks that can't be broken down further. Examples: - Button - Input - Label - Icon - Badge - Avatar Button Component: typescript interface ButtonProps { variant?: 'primary' | 'secondary' | 'outline' | 'ghost'; size?: 'sm' | 'md' | 'lg'; disabled?: boolean; loading?: boolean; icon?: React.ReactNode; children: React.ReactNode; } See references/component"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Molecules (Simple Compositions) — Groups of atoms that function together. Examples: - SearchBar (Input + Button) - FormField (Label + Input + ErrorMessage) - Card (Container + Title + Content + Actions) FormField Molecule: typescript interface FormFieldProps { label: string; name: string; error?: string; hint?: string; required?: boolean; children: React.ReactNode; } See references/component-examp"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Organisms (Complex Compositions) — Complex UI components made of molecules and atoms. Examples: - Navigation Bar - Product Card Grid - User Profile Section - Modal Dialog"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Templates (Page Layouts) — Page-level structures that define content placement. Examples: - Dashboard Layout (Sidebar + Header + Main Content) - Marketing Page Layout (Hero + Features + Footer) - Settings Page Layout (Tabs + Content Panels)"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Pages (Specific Instances) — Actual pages with real content. ---"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Component API Design — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Props Best Practices — 1. Predictable Prop Names typescript // ✅ Good: Consistent naming <Button variant=\"primary\" size=\"md\" / <Input variant=\"outlined\" size=\"md\" / // ❌ Bad: Inconsistent <Button type=\"primary\" sizeMode=\"md\" / <Input style=\"outlined\" inputSize=\"md\" / 2. Sensible Defaults typescript // ✅ Good: Provides defaults interface ButtonProps { variant?: 'primary' | 'secondary'; // Default: "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Theming and Dark Mode — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Theme Structure — typescript interface Theme { colors: { brand: { primary: string; secondary: string; }; text: { primary: string; secondary: string; }; background: { primary: string; secondary: string; }; feedback: { success: string; warning: string; error: string; info: string; }; }; typography: { fontFamily: { sans: string; mono: string; }; fontSize: Record<string, string; }; spacing: Record<str"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Dark Mode Implementation — Approach 1: CSS Variables css :root { --color-bg-primary: ffffff; --color-text-primary: 000000; } [data-theme=\"dark\"] { --color-bg-primary: 1a1a1a; --color-text-primary: ffffff; } Approach 2: Tailwind CSS Dark Mode tsx <div className=\"bg-white dark:bg-gray-900 text-gray-900 dark:text-white\" Content </div Approach 3: Styled Components ThemeProvider typescript const lightT"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Accessibility Guidelines — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "WCAG 2.1 Level AA Compliance — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Color Contrast — - Normal text (< 18pt): 4.5:1 minimum - Large text (≥ 18pt or ≥ 14pt bold): 3:1 minimum - UI components: 3:1 minimum Tools: Use contrast checkers like [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Keyboard Navigation — typescript // ✅ All interactive elements must be keyboard accessible <button onClick={handleClick} onKeyDown={(e) = e.key === 'Enter' && handleClick()} Click me </button // ✅ Focus management <Modal <FocusTrap {/ Modal content /} </FocusTrap </Modal"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "ARIA Attributes — Essential ARIA patterns: - aria-label: Provide accessible names - aria-expanded: Communicate expanded/collapsed state - aria-controls: Associate controls with content - aria-live: Announce dynamic content changes"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Screen Reader Support — - Use semantic HTML elements (<button, <nav, <main) - Avoid div/span soup for interactive elements - Provide meaningful labels for all controls See references/component-examples.md for complete accessibility examples including Skip Links, focus traps, and ARIA patterns. ---"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Documentation Standards — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Component Documentation Template — Each component should document: - Purpose: What the component does - Usage: Import statement and basic example - Variants: Available visual styles - Props: Complete prop table with types, defaults, descriptions - Accessibility: Keyboard support, ARIA attributes, screen reader behavior - Examples: Common use cases with code Use Storybook, Docusaurus, or similar to"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Design System Workflow — "
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "1. Design Phase — - Audit existing patterns: Identify inconsistencies - Define design tokens: Colors, typography, spacing - Create component inventory: List all needed components - Design in Figma: Create component library"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "2. Development Phase — - Set up tooling: Storybook, TypeScript, testing - Implement tokens: CSS variables or theme config - Build atoms first: Start with primitives - Compose upward: Build molecules, organisms - Document as you go: Write docs alongside code"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "3. Adoption Phase — - Create migration guide: Help teams adopt - Provide codemods: Automate migrations when possible - Run workshops: Train teams on usage - Gather feedback: Iterate based on real usage"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "4. Maintenance Phase — - Version semantically: Major/minor/patch releases - Deprecation strategy: Phase out old components gracefully - Changelog: Document all changes - Monitor adoption: Track usage across products ---"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 1 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/design-system-starter/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Create and evolve design systems with design tokens, component architecture, accessibility guidelines, and documentation templates. Ensures consistent, scalable"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.git-commit-helper",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generate descriptive commit messages by analyzing git diffs. Use when the user asks for help writing commit messages or reviewing staged changes.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "git",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "commit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "helper",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "descriptive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "messages",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "analyzing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "diffs.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generate descriptive commit messages by analyzing git diffs. Use when the user asks for help writing commit messages or reviewing staged changes."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Git Commit Helper"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Quick start — Analyze staged changes and generate commit message: bash View staged changes git diff --staged Generate commit message based on changes (Claude will analyze the diff and suggest a message)"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Commit message format — Follow conventional commits format: <type(<scope): <description [optional body] [optional footer]"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Types — - feat: New feature - fix: Bug fix - docs: Documentation changes - style: Code style changes (formatting, missing semicolons) - refactor: Code refactoring - test: Adding or updating tests - chore: Maintenance tasks"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Examples — Feature commit: feat(auth): add JWT authentication Implement JWT-based authentication system with: - Login endpoint with token generation - Token validation middleware - Refresh token support Bug fix: fix(api): handle null values in user profile Prevent crashes when user profile fields are null. Add null checks before accessing nested properties. Refactor: refactor(database): simplify q"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Analyzing changes — Review what's being committed: bash Show files changed git status Show detailed changes git diff --staged Show statistics git diff --staged --stat Show changes for specific file git diff --staged path/to/file"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Commit message guidelines — DO: - Use imperative mood (\"add feature\" not \"added feature\") - Keep first line under 50 characters - Capitalize first letter - No period at end of summary - Explain WHY not just WHAT in body DON'T: - Use vague messages like \"update\" or \"fix stuff\" - Include technical implementation details in summary - Write paragraphs in summary line - Use past tense"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Multi-file commits — When committing multiple related changes: refactor(core): restructure authentication module - Move auth logic from controllers to service layer - Extract validation into separate validators - Update tests to use new structure - Add integration tests for auth flow Breaking change: Auth service now requires config object"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Scope examples — Frontend: - feat(ui): add loading spinner to dashboard - fix(form): validate email format Backend: - feat(api): add user profile endpoint - fix(db): resolve connection pool leak Infrastructure: - chore(ci): update Node version to 20 - feat(docker): add multi-stage build"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Breaking changes — Indicate breaking changes clearly: feat(api)!: restructure API response format BREAKING CHANGE: All API responses now follow JSON:API spec Previous format: { \"data\": {...}, \"status\": \"ok\" } New format: { \"data\": {...}, \"meta\": {...} } Migration guide: Update client code to handle new response structure"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Template workflow — 1. Review changes: git diff --staged 2. Identify type: Is it feat, fix, refactor, etc.? 3. Determine scope: What part of the codebase? 4. Write summary: Brief, imperative description 5. Add body: Explain why and what impact 6. Note breaking changes: If applicable"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Interactive commit helper — Use git add -p for selective staging: bash Stage changes interactively git add -p Review what's staged git diff --staged Commit with message git commit -m \"type(scope): description\""
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Amending commits — Fix the last commit message: bash Amend commit message only git commit --amend Amend and add more changes git add forgotten-file.js git commit --amend --no-edit"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Best practices — 1. Atomic commits - One logical change per commit 2. Test before commit - Ensure code works 3. Reference issues - Include issue numbers if applicable 4. Keep it focused - Don't mix unrelated changes 5. Write for humans - Future you will read this"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Commit message checklist — - [ ] Type is appropriate (feat/fix/docs/etc.) - [ ] Scope is specific and clear - [ ] Summary is under 50 characters - [ ] Summary uses imperative mood - [ ] Body explains WHY not just WHAT - [ ] Breaking changes are clearly marked - [ ] Related issue numbers are included"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/git-commit-helper/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generate descriptive commit messages by analyzing git diffs. Use when the user asks for help writing commit messages or reviewing staged changes."
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "davila7/claude-code-templates",
+  "commit": "cb08c023d4c199525594e5953866ed242fe9a165",
+  "fetchedAt": "2026-12-26T13:31:30.220Z"
+ },
+ "tier": "imported"
+}

@@ -2,7 +2,7 @@
  "id": "copilot.vue",
  "name": "GitHub Copilot instructions and skills · vue",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket vue: 3 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket vue: 1 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -204,8 +204,42 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 8 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Error Handling — - Use onErrorCaptured for component-tree boundaries and app.config.errorHandler for a global hook. - Wrap async/lazy boundaries with <Suspense + an error fallback. - Surface user-friendly errors; log diagnostics to your monitoring pipeline."
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Performance — - Code-split routes and heavy components (defineAsyncComponent, dynamic import()). - Use computed for caching, v-memo/v-once for static subtrees, and shallowRef/shallowReactive for big datasets. - Virtualize long lists (e.g. vue-virtual-scroller); paginate or window large data. - Avoid unnecessary deep reactivity and avoid creating new object/array literals inline in templates. - In "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "SSR / Meta-frameworks — - Prefer Nuxt for SSR/SSG/hybrid rendering unless you have a reason to hand-roll SSR. - Keep code isomorphic: guard browser APIs, avoid module-level shared mutable state across requests, and ensure stores are request-scoped. - Match server and client output to prevent hydration mismatches."
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Accessibility — - Use semantic HTML first; add ARIA only to fill genuine gaps. - Ensure full keyboard operability and visible focus states. - Manage focus on route changes and when opening/closing dialogs (trap focus in modals). - Give icon-only controls accessible names (aria-label); associate labels with inputs."
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Security — - Never render untrusted input with v-html; sanitize (e.g. DOMPurify) if it is unavoidable. - Avoid dynamic :is/:href/:src from untrusted sources; validate URLs (block javascript: schemes). - Keep secrets server-side; only expose VITE-prefixed env vars intentionally meant to be public. - Apply a Content Security Policy and standard CSRF/XSS protections at the app layer."
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Testing — - Unit-test composables as plain functions; component-test with Vue Test Utils / Testing Library. - Test observable behavior and rendered output, not internal implementation details. - Mock stores with createTestingPinia; stub router and async boundaries as needed. - Cover critical user journeys with end-to-end tests (Playwright or Cypress)."
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Tooling — - Use Vite with the official Vue plugin; enable vue-tsc for type-checking in CI. - Use ESLint (eslint-plugin-vue) and Prettier; enable Volar/Vue official extension for the best DX. - Manage env via import.meta.env with VITE-prefixed variables."
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Anti-Patterns to Avoid — - Mixing Options API and Composition API arbitrarily in the same codebase. - Mutating props directly, or destructuring reactive()/Pinia stores without toRefs/storeToRefs. - Using watch for values that should be computed. - v-if together with v-for on one element; using array index as :key. - Heavy logic inside templates; unbounded deep reactivity on large data. - Leaking t"
     }
    ],
    "provides": [],
@@ -222,304 +256,6 @@
    },
    "flags": [],
    "bounded": true
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.markstream-install",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Install and configure Markstream streaming Markdown renderers for Vue, React, Svelte, Angular, Nuxt, and Vue 2 applications. Use for package selection, minimal peer dependencies, CSS order, SSR boundaries, streaming mode, and renderer setup.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "markstream",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "install",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "configure",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "streaming",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "markdown",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "renderers",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "vue",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "react",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Install and configure Markstream streaming Markdown renderers for Vue, React, Svelte, Angular, Nuxt, and Vue 2 applications. Use for package selection, minimal "
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Markstream Install Integrate the appropriate [Markstream](https://github.com/Simon-He95/markstream-vue) package into an existing application without installing unnecessary optional dependencies or weakening its security defaults. Read [references/scenarios.md](references/scenarios.md) before choosing packages or peers."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to Use — Use this skill when the user asks to: - add streaming Markdown rendering to an AI chat or document interface; - install Markstream in Vue, Nuxt, React, Next.js, Svelte, Angular, or Vue 2; - repair a broken Markstream installation, missing styles, or SSR failure; - replace another Markdown renderer with Markstream; - choose between static, smooth-streaming, and externally parsed AST i"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Workflow — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "1. Inspect the host application — Before changing dependencies, inspect: - the framework and version in package.json; - the package manager lockfile; - whether the application uses SSR; - reset, Tailwind, UnoCSS, or design-system styles; - required optional features: code highlighting, enhanced File/Diff surfaces, Monaco, Mermaid, D2, infographic blocks, or KaTeX. Do not assume the Vue package is "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "2. Install the smallest dependency set — Install exactly one framework package. Add optional peers only when the requested UI uses their feature. Examples: bash npm install markstream-vue npm install markstream-react npm install markstream-svelte npm install markstream-angular npm install markstream-vue2 Preserve the repository's existing package manager. Do not install every optional peer preempt"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "3. Wire styles in the correct order — Import application resets before Markstream styles. Import package CSS explicitly; do not rely on component imports to inject it. For Tailwind or UnoCSS, use the relevant package subpath in a component layer: css @import 'markstream-vue/index.css' layer(components); Use the matching package name for React, Svelte, Angular, or Vue 2. If math rendering is enable"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "4. Add the smallest working renderer — Prefer content for static documents and most streaming chat interfaces. Markstream's built-in smooth streaming can pace irregular token delivery without requiring the host to maintain an AST. For Vue 3 chat surfaces, start with: vue <MarkdownRender mode=\"chat\" :content=\"markdown\" :final=\"false\" smooth-streaming=\"auto\" :fade=\"false\" typewriter / For completed "
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "5. Handle framework-specific boundaries — - In Nuxt, keep browser-only optional peers behind client boundaries. - In Next.js, use the root markstream-react entry inside a 'use client' component for live SSE or WebSocket streams. Use markstream-react/next for SSR-first HTML with hydration, or markstream-react/server for server-only rendering. - Use markstream-svelte only with Svelte 5. - Confirm th"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "6. Preserve safe defaults — HTML policy defaults to safe, and Mermaid uses strict mode. Do not broaden either setting unless the user explicitly identifies a trusted legacy surface that requires it. Scope any exception to that surface."
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "7. Validate — Run the smallest relevant build, typecheck, or test command. Confirm: 1. the selected package matches the framework; 2. only requested optional peers were added; 3. styles load after resets; 4. SSR pages do not evaluate browser-only peers on the server; 5. static content and at least one incremental update render correctly. Report the selected package, added peers, CSS location, stre"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Official References — - [Installation](https://markstream.simonhe.me/guide/installation) - [AI chat and streaming](https://markstream.simonhe.me/guide/ai-chat-streaming) - [Performance](https://markstream.simonhe.me/guide/performance) - [Troubleshooting](https://markstream.simonhe.me/guide/troubleshooting) - [Component overrides](https://markstream.simonhe.me/guide/component-overrides)"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/markstream-install/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Install and configure Markstream streaming Markdown renderers for Vue, React, Svelte, Angular, Nuxt, and Vue 2 applications. Use for package selection, minimal "
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.unit-test-vue-pinia",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Write and review unit tests for Vue 3 + TypeScript + Vitest + Pinia codebases. Use when creating or updating tests for components, composables, and stores; mocking Pinia with createTestingPinia; applying Vue Test Utils patterns; and enforcing black-box assertions over implementation details.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "unit",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "test",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "vue",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "pinia",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "write",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "review",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "tests",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "typescript",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Write and review unit tests for Vue 3 + TypeScript + Vitest + Pinia codebases. Use when creating or updating tests for components, composables, and stores; mock"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "unit-test-vue-pinia Use this skill to create or review unit tests for Vue components, composables, and Pinia stores. Keep tests small, deterministic, and behavior-first."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Workflow — 1. Identify the behavior boundary first: component UI behavior, composable behavior, or store behavior. 2. Choose the narrowest test style that can prove that behavior. 3. Set up Pinia with the least powerful option that still covers the scenario. 4. Drive the test through public inputs such as props, form updates, button clicks, emitted child events, and store APIs. 5. Assert observabl"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Core Rules — - Test one behavior per test. - Assert observable input/output behavior first (rendered text, emitted events, callback calls, store state changes). - Avoid implementation-coupled assertions. - Access wrapper.vm only in exceptional cases when there is no reasonable DOM, prop, emit, or store-level assertion. - Prefer explicit setup in beforeEach() and reset mocks every test. - Use check"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Pinia Testing Approach — Use references/pinia-patterns.md first, then fall back to Pinia's testing cookbook when the checked-in examples do not cover the case."
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Default pattern for component tests — Use createTestingPinia as a global plugin while mounting. Prefer createSpy: vi.fn as the default for consistency and easier action-spy assertions. ts const wrapper = mount(ComponentUnderTest, { global: { plugins: [ createTestingPinia({ createSpy: vi.fn, }), ], }, }); By default, actions are stubbed and spied. Use stubActions: true (default) when the test only "
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Accepted minimal Pinia setups — The following are also valid and should not be flagged as incorrect: - createTestingPinia({}) when the test does not assert Pinia action spy behavior. - createTestingPinia({ initialState: ... }) or createTestingPinia({ stubActions: ... }) without createSpy, when the test only needs state seeding or action stubbing behavior and does not inspect generated spies. - set"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Execute real actions only when needed — Use stubActions: false only when the test must validate the action's real behavior and side effects. Do not switch it on by default for simple \"was called\" assertions. ts const wrapper = mount(ComponentUnderTest, { global: { plugins: [ createTestingPinia({ createSpy: vi.fn, stubActions: false, }), ], }, });"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Seed store state with `initialState` — ts const wrapper = mount(ComponentUnderTest, { global: { plugins: [ createTestingPinia({ createSpy: vi.fn, initialState: { counter: { n: 20 }, user: { name: \"Leia Organa\" }, }, }), ], }, });"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Add Pinia plugins through `createTestingPinia` — ts const wrapper = mount(ComponentUnderTest, { global: { plugins: [ createTestingPinia({ createSpy: vi.fn, plugins: [myPiniaPlugin], }), ], }, });"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Getter override pattern for edge cases — ts const pinia = createTestingPinia({ createSpy: vi.fn }); const store = useCounterStore(pinia); store.double = 999; // @ts-expect-error test-only reset of overridden getter store.double = undefined;"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Pure store unit tests — Prefer pure store tests with createPinia() when the goal is to validate store state transitions and action behavior without component rendering. Use createTestingPinia() only when you need stubbed dependent stores, seeded test doubles, or action spies. ts beforeEach(() = { setActivePinia(createPinia()); }); it(\"increments\", () = { const counter = useCounterStore(); counter."
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Vue Test Utils Approach — Follow Vue Test Utils guidance: <https://test-utils.vuejs.org/guide/ - Mount shallow by default for focused unit tests. - Mount full component trees only when integration behavior is the subject. - Drive behavior through props, user-like interactions, and emitted events. - Prefer findComponent(...).vm.$emit(...) for child stub events instead of touching parent internals. "
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Key Testing Snippets — Emit and assert payload: ts await wrapper.find(\"button\").trigger(\"click\"); expect(wrapper.emitted(\"submit\")?.[0]?.[0]).toBe(\"Mango Mission\"); Update input and assert output: ts await wrapper.find(\"input\").setValue(\"Agent Violet\"); await wrapper.find(\"form\").trigger(\"submit\"); expect(wrapper.emitted(\"save\")?.[0]?.[0]).toBe(\"Agent Violet\");"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Test Writing Workflow — 1. Identify the behavior boundary to test. 2. Build minimal fixture data (only fields needed by that behavior). 3. Configure Pinia and required test doubles. 4. Trigger behavior through public inputs. 5. Assert public outputs and side effects. 6. Refactor test names to describe behavior, not implementation."
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Constraints and Safety — - Do not test private/internal implementation details. - Do not overuse snapshots for dynamic UI behavior. - Do not assert every field in large objects if only one behavior matters. - Keep fake data deterministic; avoid random values. - Do not claim a Pinia setup is wrong when it is one of the accepted minimal setups above. - Do not rewrite working tests toward deeper moun"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Output Contract — - For create or update, return the finished test code plus a short note describing the selected Pinia strategy. - For review, return concrete findings first, then missing coverage or brittleness risks. - When the safest choice is ambiguous, state the assumption that drove the chosen test setup."
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "References — - references/pinia-patterns.md - Pinia testing cookbook: <https://pinia.vuejs.org/cookbook/testing.html - Vue Test Utils guide: <https://test-utils.vuejs.org/guide/"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/unit-test-vue-pinia/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Write and review unit tests for Vue 3 + TypeScript + Vitest + Pinia codebases. Use when creating or updating tests for components, composables, and stores; mock"
-   },
-   "flags": [],
-   "bounded": false
   }
  ],
  "guards": [],
@@ -527,7 +263,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T18:19:26.918Z"
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
  },
  "tier": "imported"
 }

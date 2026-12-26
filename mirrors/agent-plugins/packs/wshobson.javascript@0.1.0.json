@@ -328,8 +328,42 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 8 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Automated Dependency Updates — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Renovate Configuration — json // renovate.json { \"extends\": [\"config:base\"], \"packageRules\": [ { \"matchUpdateTypes\": [\"minor\", \"patch\"], \"automerge\": true }, { \"matchUpdateTypes\": [\"major\"], \"automerge\": false, \"labels\": [\"major-update\"] } ], \"schedule\": [\"before 3am on Monday\"], \"timezone\": \"America/NewYork\" }"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Dependabot Configuration — yaml .github/dependabot.yml version: 2 updates: - package-ecosystem: \"npm\" directory: \"/\" schedule: interval: \"weekly\" open-pull-requests-limit: 5 reviewers: - \"team-leads\" commit-message: prefix: \"chore\" include: \"scope\""
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Rollback Plan — javascript // rollback.sh !/bin/bash Save current state git stash git checkout -b upgrade-branch Attempt upgrade npm install package@latest Run tests if npm run test; then echo \"Upgrade successful\" git add package.json package-lock.json git commit -m \"chore: upgrade package\" else echo \"Upgrade failed, rolling back\" git checkout main git branch -D upgrade-branch npm install Restore "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Common Upgrade Patterns — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Lock File Management — bash npm npm install --package-lock-only Update lock file only npm ci Clean install from lock file yarn yarn install --frozen-lockfile CI mode yarn upgrade-interactive Interactive upgrades"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Peer Dependency Resolution — bash npm 7+: strict peer dependencies npm install --legacy-peer-deps Ignore peer deps npm 8+: override peer dependencies npm install --force"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Workspace Upgrades — bash Update all workspace packages npm install --workspaces Update specific workspace npm install package@latest --workspace=packages/app"
     }
    ],
    "provides": [],
@@ -730,7 +764,7 @@
  "upstream": {
   "repo": "wshobson/agents",
   "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
-  "fetchedAt": "2026-12-25T18:19:36.431Z"
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
  },
  "tier": "imported"
 }

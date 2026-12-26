@@ -333,8 +333,92 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 18 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Technique Skills (how-to guides) — Examples: condition-based-waiting, root-cause-tracing, defensive-programming Test with: - Application scenarios: Can they apply the technique correctly? - Variation scenarios: Do they handle edge cases? - Missing information tests: Do instructions have gaps? Success criteria: Agent successfully applies technique to new scenario"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Pattern Skills (mental models) — Examples: reducing-complexity, information-hiding concepts Test with: - Recognition scenarios: Do they recognize when pattern applies? - Application scenarios: Can they use the mental model? - Counter-examples: Do they know when NOT to apply? Success criteria: Agent correctly identifies when/how to apply pattern"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Reference Skills (documentation/APIs) — Examples: API documentation, command references, library guides Test with: - Retrieval scenarios: Can they find the right information? - Application scenarios: Can they use what they found correctly? - Gap testing: Are common use cases covered? Success criteria: Agent finds and correctly applies reference information"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Common Rationalizations for Skipping Testing — | Excuse | Reality | |--------|---------| | \"Skill is obviously clear\" | Clear to you ≠ clear to other agents. Test it. | | \"It's just a reference\" | References can have gaps, unclear sections. Test retrieval. | | \"Testing is overkill\" | Untested skills have issues. Always. 15 min testing saves hours. | | \"I'll test if problems emerge\" | Problems = ag"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Match the Form to the Failure — Before writing guidance, classify the baseline failure. The form that bulletproofs one failure type measurably backfires on another. | Baseline failure | Right form | Wrong form | |---|---|---| | Skips/violates a rule under pressure (knows better, does it anyway) | Prohibition + rationalization table + red flags (see references/bulletproofing.md) | Soft guidance (\"p"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Bulletproofing Against Rationalization — When the baseline failure is a discipline failure, read [references/bulletproofing.md](references/bulletproofing.md) before you write the guidance: closing loopholes, the spirit-vs-letter line, the rationalization table, and the red-flags list."
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "RED-GREEN-REFACTOR for Skills — Follow the TDD cycle:"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "RED: Write Failing Test (Baseline) — Run pressure scenario with subagent WITHOUT the skill. Document exact behavior: - What choices did they make? - What rationalizations did they use (verbatim)? - Which pressures triggered violations? This is \"watch the test fail\" - you must see what agents naturally do before writing the skill."
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "GREEN: Write Minimal Skill — Write skill that addresses those specific rationalizations. Don't add extra content for hypothetical cases. Run same scenarios WITH skill. Agent should now comply."
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "REFACTOR: Close Loopholes — Agent found new rationalization? Add explicit counter. Re-test until bulletproof."
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Micro-Test Wording Before Full Scenarios — Full pressure-scenario runs are the final gate, but they are slow and expensive per iteration. Verify the wording itself first with micro-tests: 1. One fresh-context sample per call — a raw API call, or a single-shot subagent if you don't have API access. System prompt = the realistic context the guidance will live in (the full skill or prompt template, n"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Anti-Patterns — "
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "❌ Narrative Example — \"In session 2025-10-03, we found empty projectDir caused...\" Why bad: Too specific, not reusable"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "❌ Multi-Language Dilution — example-js.js, example-py.py, example-go.go Why bad: Mediocre quality, maintenance burden"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "❌ Code in Flowcharts — dot step1 [label=\"import fs\"]; step2 [label=\"read file\"]; Why bad: Can't copy-paste, hard to read"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "❌ Generic Labels — helper1, helper2, step3, pattern4 Why bad: Labels should have semantic meaning"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "STOP: Before Moving to Next Skill — After writing ANY skill, you MUST STOP and complete the deployment process. Do NOT: - Create multiple skills in batch without testing each - Move to next skill before current one is verified - Skip testing because \"batching is more efficient\" The deployment checklist below is MANDATORY for EACH skill. Deploying untested skills = deploying untested code. It's a v"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Skill Creation Checklist (TDD Adapted) — IMPORTANT: Create a todo for EACH checklist item below. RED Phase - Write Failing Test: - [ ] Create pressure scenarios (3+ combined pressures for discipline skills) - [ ] Run scenarios WITHOUT skill - document baseline behavior verbatim - [ ] Identify patterns in rationalizations/failures GREEN Phase - Write Minimal Skill: - [ ] name uses only lowercase le"
     }
    ],
    "provides": [],
@@ -358,7 +442,7 @@
  "upstream": {
   "repo": "obra/superpowers",
   "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-  "fetchedAt": "2026-12-25T18:19:38.965Z"
+  "fetchedAt": "2026-12-26T13:31:31.579Z"
  },
  "tier": "imported"
 }

@@ -1,0 +1,514 @@
+{
+ "id": "copilot.php",
+ "name": "GitHub Copilot instructions and skills · php",
+ "version": "0.1.0",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket php: 2 skills.",
+ "source": "https://github.com/github/awesome-copilot",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "php",
+   "laravel",
+   "symfony"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-php-mcp-server",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Best practices for building Model Context Protocol servers in PHP using the official PHP SDK with attribute-based discovery and multiple transport options",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "php",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "protocol",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.php",
+     "glob": "**/*.php"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Best practices for building Model Context Protocol servers in PHP using the official PHP SDK with attribute-based discovery and multiple transport options"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "PHP MCP Server Development Best Practices This guide provides best practices for building Model Context Protocol (MCP) servers using the official PHP SDK maintained in collaboration with The PHP Foundation."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Installation and Setup — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Install via Composer — bash composer require mcp/sdk"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Project Structure — Organize your PHP MCP server project: my-mcp-server/ ├── composer.json ├── src/ │ ├── Tools/ │ │ ├── Calculator.php │ │ └── FileManager.php │ ├── Resources/ │ │ ├── ConfigProvider.php │ │ └── DataProvider.php │ ├── Prompts/ │ │ └── PromptGenerator.php │ └── Server.php ├── server.php Server entry point └── tests/ └── ToolsTest.php"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Composer Configuration — json { \"name\": \"your-org/mcp-server\", \"description\": \"MCP Server for...\", \"type\": \"project\", \"require\": { \"php\": \"^8.2\", \"mcp/sdk\": \"^0.1\" }, \"require-dev\": { \"phpunit/phpunit\": \"^10.0\" }, \"autoload\": { \"psr-4\": { \"App\\\\\": \"src/\" } } }"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Server Implementation — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Basic Server with Attribute Discovery — Create your server entry point: php !/usr/bin/env php <?php declare(stricttypes=1); requireonce DIR . '/vendor/autoload.php'; use Mcp\\Server; use Mcp\\Server\\Transport\\StdioTransport; $server = Server::builder() -setServerInfo('My MCP Server', '1.0.0') -setDiscovery(DIR, ['.']) -build(); $transport = new StdioTransport(); $server-run($transport);"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Server with Caching — Use PSR-16 cache for better performance: php use Symfony\\Component\\Cache\\Adapter\\FilesystemAdapter; use Symfony\\Component\\Cache\\Psr16Cache; $cache = new Psr16Cache(new FilesystemAdapter('mcp-discovery')); $server = Server::builder() -setServerInfo('My MCP Server', '1.0.0') -setDiscovery( basePath: DIR, scanDirs: ['.', 'src'], excludeDirs: ['vendor', 'tests'], cache: $cache ) "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Manual Registration — Register capabilities programmatically: php use App\\Tools\\Calculator; use App\\Resources\\Config; $server = Server::builder() -setServerInfo('My MCP Server', '1.0.0') -addTool([Calculator::class, 'add'], 'add') -addTool([Calculator::class, 'multiply'], 'multiply') -addResource([Config::class, 'getSettings'], 'config://app/settings') -build();"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Tool Development — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Simple Tool with Attribute — php <?php namespace App\\Tools; use Mcp\\Capability\\Attribute\\McpTool; class Calculator { / Adds two numbers together. @param int $a The first number @param int $b The second number @return int The sum of the two numbers / [McpTool] public function add(int $a, int $b): int { return $a + $b; } }"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Tool with Custom Name — php use Mcp\\Capability\\Attribute\\McpTool; class FileManager { / Reads file content from the filesystem. / [McpTool(name: 'readfile')] public function readFileContent(string $path): string { if (!fileexists($path)) { throw new \\InvalidArgumentException(\"File not found: {$path}\"); } return filegetcontents($path); } }"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Tool with Validation and Schema — php use Mcp\\Capability\\Attribute\\{McpTool, Schema}; class UserManager { [McpTool(name: 'createuser')] public function createUser( [Schema(format: 'email')] string $email, [Schema(minimum: 18, maximum: 120)] int $age, [Schema( pattern: '^[A-Z][a-z]+$', description: 'Capitalized first name' )] string $firstName ): array { return [ 'id' = uniqid(), 'email' = $email, "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Tool with Complex Return Types — php use Mcp\\Schema\\Content\\{TextContent, ImageContent}; class ReportGenerator { [McpTool] public function generateReport(string $type): array { return [ new TextContent('Report generated:'), TextContent::code($this-generateCode($type), 'php'), new TextContent('Summary: All checks passed.') ]; } [McpTool] public function getChart(string $chartType): ImageContent { $"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Tool with Match Expression — php [McpTool(name: 'calculate')] public function performCalculation(float $a, float $b, string $operation): float { return match($operation) { 'add' = $a + $b, 'subtract' = $a - $b, 'multiply' = $a $b, 'divide' = $b != 0 ? $a / $b : throw new \\InvalidArgumentException('Division by zero'), default = throw new \\InvalidArgumentException('Invalid operation') }; }"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Resource Implementation — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Static Resource — php <?php namespace App\\Resources; use Mcp\\Capability\\Attribute\\McpResource; class ConfigProvider { / Provides the current application configuration. / [McpResource( uri: 'config://app/settings', name: 'appsettings', mimeType: 'application/json' )] public function getSettings(): array { return [ 'version' = '1.0.0', 'debug' = false, 'features' = ['auth', 'logging'] ]; } }"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Resource Template with Variables — php use Mcp\\Capability\\Attribute\\McpResourceTemplate; class UserProvider { / Retrieves user profile information by ID and section. / [McpResourceTemplate( uriTemplate: 'user://{userId}/profile/{section}', name: 'userprofile', description: 'User profile data by section', mimeType: 'application/json' )] public function getUserProfile(string $userId, string $section"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Resource with File Content — php use Mcp\\Schema\\Content\\{TextResourceContents, BlobResourceContents}; class FileProvider { [McpResource(uri: 'file://readme.txt', mimeType: 'text/plain')] public function getReadme(): TextResourceContents { return new TextResourceContents( uri: 'file://readme.txt', mimeType: 'text/plain', text: filegetcontents(DIR . '/README.txt') ); } [McpResource(uri: 'file://imag"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Prompt Implementation — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Basic Prompt — php <?php namespace App\\Prompts; use Mcp\\Capability\\Attribute\\McpPrompt; class PromptGenerator { / Generates a code review request prompt. / [McpPrompt(name: 'codereview')] public function reviewCode(string $language, string $code, string $focus = 'general'): array { return [ ['role' = 'assistant', 'content' = 'You are an expert code reviewer.'], ['role' = 'user', 'content' = \"Revie"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Prompt with Mixed Content — php use Mcp\\Schema\\Content\\{TextContent, ImageContent}; use Mcp\\Schema\\PromptMessage; use Mcp\\Schema\\Enum\\Role; [McpPrompt] public function analyzeImage(string $imageUrl, string $question): array { $imageData = filegetcontents($imageUrl); return [ new PromptMessage(Role::Assistant, [ new TextContent('You are an image analysis expert.') ]), new PromptMessage(Role::User, "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Completion Providers — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Value List Completion — php use Mcp\\Capability\\Attribute\\{McpPrompt, CompletionProvider}; [McpPrompt] public function generateContent( [CompletionProvider(values: ['blog', 'article', 'tutorial', 'guide'])] string $contentType, [CompletionProvider(values: ['beginner', 'intermediate', 'advanced'])] string $difficulty ): array { return [ ['role' = 'user', 'content' = \"Create a {$difficulty} level {$c"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Enum Completion — php enum Priority: string { case LOW = 'low'; case MEDIUM = 'medium'; case HIGH = 'high'; } enum Status { case DRAFT; case PUBLISHED; case ARCHIVED; } [McpResourceTemplate(uriTemplate: 'tasks/{taskId}')] public function getTask( string $taskId, [CompletionProvider(enum: Priority::class)] string $priority, [CompletionProvider(enum: Status::class)] string $status ): array { return "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Custom Completion Provider — php use Mcp\\Capability\\Prompt\\Completion\\ProviderInterface; class UserIdCompletionProvider implements ProviderInterface { public function construct( private DatabaseService $db ) {} public function getCompletions(string $currentValue): array { return $this-db-searchUserIds($currentValue); } } [McpResourceTemplate(uriTemplate: 'user://{userId}/profile')] public function"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Transport Options — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Stdio Transport — For command-line integration (default): php use Mcp\\Server\\Transport\\StdioTransport; $transport = new StdioTransport(); $server-run($transport);"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "HTTP Transport — For web-based integration: php use Mcp\\Server\\Transport\\StreamableHttpTransport; use Nyholm\\Psr7\\Factory\\Psr17Factory; $psr17Factory = new Psr17Factory(); $request = $psr17Factory-createServerRequestFromGlobals(); $transport = new StreamableHttpTransport( $request, $psr17Factory, // Response factory $psr17Factory // Stream factory ); $response = $server-run($transport); // Send re"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Session Management — "
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "In-Memory Sessions (Default) — php $server = Server::builder() -setServerInfo('My Server', '1.0.0') -setSession(ttl: 7200) // 2 hours -build();"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "File-Based Sessions — php use Mcp\\Server\\Session\\FileSessionStore; $server = Server::builder() -setServerInfo('My Server', '1.0.0') -setSession(new FileSessionStore(DIR . '/sessions')) -build();"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Custom Session Store — php use Mcp\\Server\\Session\\InMemorySessionStore; $server = Server::builder() -setServerInfo('My Server', '1.0.0') -setSession(new InMemorySessionStore(3600)) -build();"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Exception Handling in Tools — php [McpTool] public function divideNumbers(float $a, float $b): float { if ($b === 0.0) { throw new \\InvalidArgumentException('Division by zero is not allowed'); } return $a / $b; } [McpTool] public function processFile(string $filename): string { if (!fileexists($filename)) { throw new \\InvalidArgumentException(\"File not found: {$filename}\"); } if (!isreadable($file"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Custom Error Responses — The SDK automatically converts exceptions into JSON-RPC error responses that MCP clients understand."
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Testing — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "PHPUnit Tests for Tools — php <?php namespace Tests; use PHPUnit\\Framework\\TestCase; use App\\Tools\\Calculator; class CalculatorTest extends TestCase { private Calculator $calculator; protected function setUp(): void { $this-calculator = new Calculator(); } public function testAdd(): void { $result = $this-calculator-add(5, 3); $this-assertSame(8, $result); } public function testDivideByZero(): voi"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Testing Server Discovery — php public function testServerDiscoversTools(): void { $server = Server::builder() -setServerInfo('Test Server', '1.0.0') -setDiscovery(DIR . '/../src', ['.']) -build(); $capabilities = $server-getCapabilities(); $this-assertArrayHasKey('tools', $capabilities); $this-assertNotEmpty($capabilities['tools']); }"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Performance Best Practices — "
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 9 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/php-mcp-server.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Best practices for building Model Context Protocol servers in PHP using the official PHP SDK with attribute-based discovery and multiple transport options"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-php-symfony",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Symfony development standards aligned with official Symfony Best Practices",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "symfony",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "standards",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "aligned",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "official",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "developing",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.php",
+     "glob": "**/*.php"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.yaml",
+     "glob": "**/*.yaml"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.yml",
+     "glob": "**/*.yml"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.xml",
+     "glob": "**/*.xml"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Symfony development standards aligned with official Symfony Best Practices"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Symfony Development Instructions Instructions for developing Symfony applications following the official Symfony Best Practices and core framework philosophy."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Project Context — - Symfony (latest stable or LTS) - Default Symfony directory structure - Autowiring and autoconfiguration enabled - Doctrine ORM when persistence is needed - Twig for templating - Symfony Forms, Validator, Security, Messenger as needed - PHPUnit for testing - Attribute-based configuration where supported"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Project Structure — - Use the default Symfony directory structure - Do not create bundles for application code - Organize application code using PHP namespaces - Keep configuration in config/, application code in src/, templates in templates/"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Configuration — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Environment Configuration — - Use environment variables for infrastructure-related configuration - Use .env files to define environment-specific values - Do not use environment variables to control application behavior"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Sensitive Configuration — - Store secrets (API keys, credentials) using Symfony Secrets - Never commit secrets to the repository"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Application Configuration — - Use parameters in config/services.yaml for application behavior configuration - Override parameters per environment only when needed - Prefix parameters with app. to avoid collisions - Use short, descriptive parameter names - Use PHP constants for configuration values that rarely change"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Services & Dependency Injection — - Use dependency injection exclusively - Prefer constructor injection - Use autowiring and autoconfiguration by default - Keep services private whenever possible - Avoid accessing services via $container-get() - Use YAML as the preferred format for service configuration - Use interfaces where it improves decoupling or clarity"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Controllers — - Extend AbstractController - Keep controllers thin and focused on glue code - Do not place business logic in controllers - Use attributes to configure routing, caching, and security - Use dependency injection for services - Use Entity Value Resolvers when convenient and appropriate - Perform complex queries explicitly via repositories when needed"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Doctrine & Persistence — - Use Doctrine entities as plain PHP objects - Define Doctrine mapping using PHP attributes - Use repositories for querying data - Avoid putting business logic in repositories - Use migrations for all schema changes"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Templates (Twig) — - Use snakecase for template names, directories, and variables - Prefix template fragments with an underscore - Keep templates focused on presentation - Avoid business logic in Twig templates - Escape output by default - Avoid using |raw unless content is trusted and sanitized"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Forms — - Define forms as PHP classes - Do not build forms directly in controllers - Add form buttons in templates, not in form classes - Define validation constraints on the underlying object - Use a single controller action to render and process each form - Define submit buttons in controllers only when multiple submits are required"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Validation — - Use Symfony Validator constraints - Validate data at application boundaries - Prefer object-level validation over form-only validation when reuse is needed"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Internationalization — - Use XLIFF for translation files - Use translation keys instead of literal content strings - Use descriptive keys that express purpose, not location"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Security — - Prefer a single firewall unless multiple systems are required - Use the auto password hasher - Use voters for complex authorization logic - Avoid complex security expressions in attributes"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Web Assets — - Use AssetMapper to manage web assets - Avoid unnecessary frontend build complexity unless required"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Asynchronous Processing — - Use Symfony Messenger for async and background tasks - Keep message handlers small and focused - Configure failure transports for failed messages"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Testing — - Write functional tests using WebTestCase - Add smoke tests to ensure all public URLs respond successfully - Hard-code URLs in functional tests instead of generating routes - Use unit tests where appropriate for isolated logic - Add more specific tests incrementally as the application evolves"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "General Guidelines — - Prefer clarity over abstraction - Follow Symfony conventions before introducing custom patterns - Keep configuration explicit and readable - Avoid premature optimization - Use Symfony Demo as a reference implementation"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/php-symfony.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Symfony development standards aligned with official Symfony Best Practices"
+   },
+   "flags": [],
+   "bounded": true
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
+ },
+ "tier": "imported"
+}

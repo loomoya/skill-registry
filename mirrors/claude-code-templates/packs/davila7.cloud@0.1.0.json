@@ -2,7 +2,7 @@
  "id": "davila7.cloud",
  "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · cloud",
  "version": "0.1.0",
- "description": "Imported from davila7/claude-code-templates@1c7e2684 (MIT). 871 skills admitted by the gate. Bucket cloud: 17 skills.",
+ "description": "Imported from davila7/claude-code-templates@cb08c023 (MIT). 396 skills admitted by the gate. Bucket cloud: 12 skills.",
  "source": "https://github.com/davila7/claude-code-templates",
  "signals": {
   "strong": [],
@@ -184,7 +184,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 40 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "CLI with curl — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "List instance types — bash curl -u $LAMBDAAPIKEY: \\ https://cloud.lambdalabs.com/api/v1/instance-types | jq"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Launch instance — bash curl -u $LAMBDAAPIKEY: \\ -X POST https://cloud.lambdalabs.com/api/v1/instance-operations/launch \\ -H \"Content-Type: application/json\" \\ -d '{ \"regionname\": \"us-west-1\", \"instancetypename\": \"gpu1xh100sxm5\", \"sshkeynames\": [\"my-key\"] }' | jq"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Terminate instance — bash curl -u $LAMBDAAPIKEY: \\ -X POST https://cloud.lambdalabs.com/api/v1/instance-operations/terminate \\ -H \"Content-Type: application/json\" \\ -d '{\"instanceids\": [\"<INSTANCE-ID\"]}' | jq"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Persistent storage — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Filesystems — Filesystems persist data across instance restarts: bash Mount location /lambda/nfs/<FILESYSTEMNAME Example: save checkpoints python train.py --checkpoint-dir /lambda/nfs/my-storage/checkpoints"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Create filesystem — 1. Go to Storage in Lambda console 2. Click \"Create filesystem\" 3. Select region (must match instance region) 4. Name and create"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Attach to instance — Filesystems must be attached at instance launch time: - Via console: Select filesystem when launching - Via API: Include filesystemnames in launch request"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Best practices — bash Store on filesystem (persists) /lambda/nfs/storage/ ├── datasets/ ├── checkpoints/ ├── models/ └── outputs/ Local SSD (faster, ephemeral) /home/ubuntu/ └── working/ Temporary files"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "SSH configuration — "
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Add SSH key — bash Generate key locally ssh-keygen -t ed25519 -f ~/.ssh/lambdakey Add public key to Lambda console Or via API"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Multiple keys — bash On instance, add more keys echo 'ssh-rsa AAAA...' ~/.ssh/authorizedkeys"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Import from GitHub — bash On instance ssh-import-id gh:username"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "SSH tunneling — bash Forward Jupyter ssh -L 8888:localhost:8888 ubuntu@<IP Forward TensorBoard ssh -L 6006:localhost:6006 ubuntu@<IP Multiple ports ssh -L 8888:localhost:8888 -L 6006:localhost:6006 ubuntu@<IP"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "JupyterLab — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Launch from console — 1. Go to Instances page 2. Click \"Launch\" in Cloud IDE column 3. JupyterLab opens in browser"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Manual access — bash On instance jupyter lab --ip=0.0.0.0 --port=8888 From local machine with tunnel ssh -L 8888:localhost:8888 ubuntu@<IP Open http://localhost:8888"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Training workflows — "
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Single-GPU training — bash SSH to instance ssh ubuntu@<IP Clone repo git clone https://github.com/user/project cd project Install dependencies pip install -r requirements.txt Train python train.py --epochs 100 --checkpoint-dir /lambda/nfs/storage/checkpoints"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Multi-GPU training (single node) — python trainddp.py import torch import torch.distributed as dist from torch.nn.parallel import DistributedDataParallel as DDP def main(): dist.initprocessgroup(\"nccl\") rank = dist.getrank() device = rank % torch.cuda.devicecount() model = MyModel().to(device) model = DDP(model, deviceids=[device]) Training loop... if name == \"main\": main() bash Launch with torchr"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 20 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -194,7 +294,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/infrastructure-lambda-labs/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/infrastructure-lambda-labs/SKILL.md"
     }
    ],
    "fixtures": {
@@ -369,8 +469,52 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 10 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Scheduling — python @app.function(schedule=modal.Cron(\"0 0 \")) Daily midnight def dailyjob(): pass @app.function(schedule=modal.Period(hours=1)) def hourlyjob(): pass"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Performance optimization — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Cold start mitigation — python @app.function( containeridletimeout=300, Keep warm 5 min allowconcurrentinputs=10, Handle concurrent requests ) def inference(): pass"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Model loading best practices — python @app.cls(gpu=\"A100\") class Model: @modal.enter() Run once at container start def load(self): self.model = loadmodel() Load during warm-up @modal.method() def predict(self, x): return self.model(x)"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Parallel processing — python @app.function() def processitem(item): return expensivecomputation(item) @app.function() def runparallel(): items = list(range(1000)) Fan out to parallel containers results = list(processitem.map(items)) return results"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Common configuration — python @app.function( gpu=\"A100\", memory=32768, 32GB RAM cpu=4, 4 CPU cores timeout=3600, 1 hour max containeridletimeout=120, Keep warm 2 min retries=3, Retry on failure concurrencylimit=10, Max concurrent containers ) def myfunction(): pass"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Debugging — python Test locally if name == \"main\": result = myfunction.local() View logs modal app logs my-app"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Common issues — | Issue | Solution | |-------|----------| | Cold start latency | Increase containeridletimeout, use @modal.enter() | | GPU OOM | Use larger GPU (A100-80GB), enable gradient checkpointing | | Image build fails | Pin dependency versions, check CUDA compatibility | | Timeout errors | Increase timeout, add checkpointing |"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "References — - [Advanced Usage](references/advanced-usage.md) - Multi-GPU, distributed training, cost optimization - [Troubleshooting](references/troubleshooting.md) - Common issues and solutions"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Resources — - Documentation: https://modal.com/docs - Examples: https://github.com/modal-labs/modal-examples - Pricing: https://modal.com/pricing - Discord: https://discord.gg/modal"
     }
    ],
    "provides": [],
@@ -379,7 +523,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/infrastructure-modal/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/infrastructure-modal/SKILL.md"
     }
    ],
    "fixtures": {
@@ -554,7 +698,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 22 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Managed jobs — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Spot recovery — bash Launch managed job with spot recovery sky jobs launch -n my-job train.yaml"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Checkpointing — yaml name: training-job filemounts: /checkpoints: name: my-checkpoints store: s3 mode: MOUNT resources: accelerators: A100:8 usespot: true run: | python train.py \\ --checkpoint-dir /checkpoints \\ --resume-from-latest"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Job management — bash List jobs sky jobs queue View logs sky jobs logs my-job Cancel job sky jobs cancel my-job"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "File mounts and storage — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Local file sync — yaml workdir: ./my-project Synced to ~/skyworkdir filemounts: /data/config.yaml: ./config.yaml ~/.vimrc: ~/.vimrc"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Cloud storage — yaml filemounts: Mount S3 bucket /datasets: source: s3://my-bucket/datasets mode: MOUNT Stream from S3 Copy GCS bucket /models: source: gs://my-bucket/models mode: COPY Pre-fetch to disk Cached mount (fast writes) /outputs: name: my-outputs store: s3 mode: MOUNTCACHED"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Storage modes — | Mode | Description | Best For | |------|-------------|----------| | MOUNT | Stream from cloud | Large datasets, read-heavy | | COPY | Pre-fetch to disk | Small files, random access | | MOUNTCACHED | Cache with async upload | Checkpoints, outputs |"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Sky Serve (Model Serving) — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Basic service — yaml service.yaml service: readinessprobe: /health replicapolicy: minreplicas: 1 maxreplicas: 10 targetqpsperreplica: 2.0 resources: accelerators: A100:1 run: | python -m vllm.entrypoints.openai.apiserver \\ --model meta-llama/Llama-2-7b-chat-hf \\ --port 8000 bash Deploy sky serve up -n my-service service.yaml Check status sky serve status Get endpoint sky serve status my-service"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Autoscaling policies — yaml service: replicapolicy: minreplicas: 1 maxreplicas: 10 targetqpsperreplica: 2.0 upscaledelayseconds: 60 downscaledelayseconds: 300 loadbalancingpolicy: roundrobin"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Cost optimization — "
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Automatic cloud selection — yaml SkyPilot finds cheapest option resources: accelerators: A100:8 No cloud specified - auto-select cheapest bash Show optimizer decision sky launch task.yaml --dryrun"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Cloud preferences — yaml resources: accelerators: A100:8 anyof: - cloud: gcp region: us-central1 - cloud: aws region: us-east-1 - cloud: azure"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Environment variables — yaml envs: HFTOKEN: $HFTOKEN Inherited from local env WANDBAPIKEY: $WANDBAPIKEY Or use secrets secrets: - HFTOKEN - WANDBAPIKEY"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Common workflows — "
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Workflow 1: Fine-tuning with checkpoints — yaml name: llm-finetune filemounts: /checkpoints: name: finetune-checkpoints store: s3 mode: MOUNTCACHED resources: accelerators: A100:8 usespot: true setup: | pip install transformers accelerate run: | python train.py \\ --checkpoint-dir /checkpoints \\ --resume"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Workflow 2: Hyperparameter sweep — yaml name: hp-sweep-${RUNID} envs: RUNID: 0 LEARNINGRATE: 1e-4 BATCHSIZE: 32 resources: accelerators: A100:1 usespot: true run: | python train.py \\ --lr $LEARNINGRATE \\ --batch-size $BATCHSIZE \\ --run-id $RUNID bash Launch multiple jobs for i in {1..10}; do sky jobs launch sweep.yaml \\ --env RUNID=$i \\ --env LEARNINGRATE=$(python -c \"import random; print(10random"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Debugging — bash SSH to cluster ssh mycluster View logs sky logs mycluster Check job queue sky queue mycluster View managed job logs sky jobs logs my-job"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Common issues — | Issue | Solution | |-------|----------| | Quota exceeded | Request quota increase, try different region | | Spot preemption | Use sky jobs launch for auto-recovery | | Slow file sync | Use MOUNTCACHED mode for outputs | | GPU not available | Use anyof for fallback clouds |"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 2 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -564,7 +808,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/infrastructure-skypilot/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/infrastructure-skypilot/SKILL.md"
     }
    ],
    "fixtures": {
@@ -743,7 +987,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/ai-research/rag-pinecone/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/rag-pinecone/SKILL.md"
     }
    ],
    "fixtures": {
@@ -918,8 +1162,32 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "6.7. Remove Unnecessary Elements — - Remove decorative icons irrelevant to context - Example: If ECR exists, separate Docker icon is unnecessary"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "6.8. Labels and Headings — - Service name only: 1 line - Service name + supplementary info: 2 lines with line break - Redundant notation (e.g., ECR Container Registry): shorten to 1 line - Use &lt;br&gt; tag for line breaks"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "6.9. Background Frame and Internal Element Placement — When placing elements inside background frames (grouping boxes), ensure sufficient margin. - YOU MUST: Internal elements must have at least 30px margin from frame boundary - YOU MUST: Account for rounded corners (rounded=1) and stroke width - YOU MUST: Always visually verify PNG output for overflow Coordinate calculation verification: text Bac"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "7. Reference — - [Layout Guidelines](references/layout-guidelines.md) - [AWS Icons](references/aws-icons.md) - [AWS Icon Search Script](scripts/findawsicon.py) AWS icon search examples: sh python ~/.claude/skills/draw-io/scripts/findawsicon.py ec2 python ~/.claude/skills/draw-io/scripts/findawsicon.py lambda"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "8. Checklist — - [ ] No background color set (page=\"0\") - [ ] Font size appropriate (larger recommended) - [ ] Arrows placed at back layer - [ ] Arrows not overlapping labels (verify in PNG) - [ ] Arrow start/end sufficiently distant from labels (at least 20px) - [ ] Arrows not penetrating boxes or icons (verify in PNG) - [ ] Internal elements not overflowing background frame (verify in PNG) - [ ]"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "9. Image Display in reveal.js Slides — Add auto-stretch: false to YAML header: yaml --- title: \"Your Presentation\" format: revealjs: auto-stretch: false --- This ensures correct image display on mobile devices."
     }
    ],
    "provides": [],
@@ -928,7 +1196,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/creative-design/draw-io/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/draw-io/SKILL.md"
     }
    ],
    "fixtures": {
@@ -1057,7 +1325,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/aws-serverless/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/aws-serverless/SKILL.md"
     }
    ],
    "fixtures": {
@@ -1186,7 +1454,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/azure-functions/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/azure-functions/SKILL.md"
     }
    ],
    "fixtures": {
@@ -1330,7 +1598,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/claude-opus-4-5-migration/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/claude-opus-4-5-migration/SKILL.md"
     }
    ],
    "fixtures": {
@@ -1499,7 +1767,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/cloud-architect/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/cloud-architect/SKILL.md"
     }
    ],
    "fixtures": {
@@ -1674,8 +1942,92 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 18 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Phase 5: Cloud Security — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Skills to Invoke — - cloud-penetration-testing - Cloud pentesting - aws-penetration-testing - AWS security - k8s-security-policies - K8s security - secrets-management - Secrets management - mtls-configuration - mTLS setup"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Actions — 1. Assess cloud security 2. Configure security groups 3. Set up secrets management 4. Implement network policies 5. Configure encryption 6. Set up audit logging"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Copy-Paste Prompts — Use @cloud-penetration-testing to assess cloud security Use @secrets-management to configure secrets"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Phase 6: Cost Optimization — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Skills to Invoke — - cost-optimization - Cloud cost optimization - database-cloud-optimization-cost-optimize - Database cost optimization"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Actions — 1. Analyze cloud spending 2. Identify optimization opportunities 3. Right-size resources 4. Implement auto-scaling 5. Use reserved instances 6. Set up cost alerts"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Copy-Paste Prompts — Use @cost-optimization to reduce cloud costs"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Phase 7: Disaster Recovery — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Skills to Invoke — - incident-responder - Incident response - incident-runbook-templates - Runbook creation - postmortem-writing - Postmortem documentation"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Actions — 1. Design DR strategy 2. Set up backups 3. Create runbooks 4. Test failover 5. Document procedures 6. Train team"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Copy-Paste Prompts — Use @incident-runbook-templates to create runbooks"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Cloud Provider Workflows — "
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "AWS — Skills: aws-skills, aws-serverless, aws-penetration-testing Services: EC2, Lambda, S3, RDS, ECS, EKS"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Azure — Skills: azure-functions, azure-ai-projects-py, azure-monitor-opentelemetry-py Services: Functions, App Service, AKS, Cosmos DB"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "GCP — Skills: gcp-cloud-run Services: Cloud Run, GKE, Cloud Functions, BigQuery"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Quality Gates — - [ ] Infrastructure provisioned - [ ] CI/CD pipeline working - [ ] Monitoring configured - [ ] Security measures in place - [ ] Cost optimization applied - [ ] DR procedures documented"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Related Workflow Bundles — - development - Application development - security-audit - Security testing - database - Database operations - testing-qa - Testing workflows"
     }
    ],
    "provides": [],
@@ -1684,7 +2036,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/cloud-devops/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/cloud-devops/SKILL.md"
     }
    ],
    "fixtures": {
@@ -1838,7 +2190,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/gcp-cloud-run/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/gcp-cloud-run/SKILL.md"
     }
    ],
    "fixtures": {
@@ -1987,834 +2339,11 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/google-cloud-onboarding/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/google-cloud-onboarding/SKILL.md"
     }
    ],
    "fixtures": {
     "exampleQuery": "Guides developers through their first steps on Google Cloud, covering account creation, billing setup, project management, CLI installation, and deploying a fir"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.senior-devops",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Comprehensive DevOps skill for CI/CD, infrastructure automation, containerization, and cloud platforms (AWS, GCP, Azure). Includes pipeline setup, infrastructure as code, deployment automation, and monitoring. Use when setting up pipelines, deploying applications, managing infrastructure, implementi",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "senior",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "devops",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "comprehensive",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "skill",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "infrastructure",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "automation",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "containerization",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "cloud",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Comprehensive DevOps skill for CI/CD, infrastructure automation, containerization, and cloud platforms (AWS, GCP, Azure). Includes pipeline setup, infrastructur"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Senior Devops Complete toolkit for senior devops with modern tools and best practices."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Quick Start — "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Main Capabilities — This skill provides three core capabilities through automated scripts: bash Script 1: Pipeline Generator python scripts/pipelinegenerator.py [options] Script 2: Terraform Scaffolder python scripts/terraformscaffolder.py [options] Script 3: Deployment Manager python scripts/deploymentmanager.py [options]"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Core Capabilities — "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "1. Pipeline Generator — Automated tool for pipeline generator tasks. Features: - Automated scaffolding - Best practices built-in - Configurable templates - Quality checks Usage: bash python scripts/pipelinegenerator.py <project-path [options]"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "2. Terraform Scaffolder — Comprehensive analysis and optimization tool. Features: - Deep analysis - Performance metrics - Recommendations - Automated fixes Usage: bash python scripts/terraformscaffolder.py <target-path [--verbose]"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "3. Deployment Manager — Advanced tooling for specialized tasks. Features: - Expert-level automation - Custom configurations - Integration ready - Production-grade output Usage: bash python scripts/deploymentmanager.py [arguments] [options]"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Reference Documentation — "
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Cicd Pipeline Guide — Comprehensive guide available in references/cicdpipelineguide.md: - Detailed patterns and practices - Code examples - Best practices - Anti-patterns to avoid - Real-world scenarios"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Infrastructure As Code — Complete workflow documentation in references/infrastructureascode.md: - Step-by-step processes - Optimization strategies - Tool integrations - Performance tuning - Troubleshooting guide"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Deployment Strategies — Technical reference guide in references/deploymentstrategies.md: - Technology stack details - Configuration examples - Integration patterns - Security considerations - Scalability guidelines"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Tech Stack — Languages: TypeScript, JavaScript, Python, Go, Swift, Kotlin Frontend: React, Next.js, React Native, Flutter Backend: Node.js, Express, GraphQL, REST APIs Database: PostgreSQL, Prisma, NeonDB, Supabase DevOps: Docker, Kubernetes, Terraform, GitHub Actions, CircleCI Cloud: AWS, GCP, Azure"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Development Workflow — "
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "1. Setup and Configuration — bash Install dependencies npm install or pip install -r requirements.txt Configure environment cp .env.example .env"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "2. Run Quality Checks — bash Use the analyzer script python scripts/terraformscaffolder.py . Review recommendations Apply fixes"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "3. Implement Best Practices — Follow the patterns and practices documented in: - references/cicdpipelineguide.md - references/infrastructureascode.md - references/deploymentstrategies.md"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Best Practices Summary — "
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Code Quality — - Follow established patterns - Write comprehensive tests - Document decisions - Review regularly"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Performance — - Measure before optimizing - Use appropriate caching - Optimize critical paths - Monitor in production"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Security — - Validate all inputs - Use parameterized queries - Implement proper authentication - Keep dependencies updated"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/senior-devops/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Comprehensive DevOps skill for CI/CD, infrastructure automation, containerization, and cloud platforms (AWS, GCP, Azure). Includes pipeline setup, infrastructur"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.adaptyv",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Cloud laboratory platform for automated protein testing and validation. Use when designing proteins and needing experimental validation including binding assays, expression testing, thermostability measurements, enzyme activity assays, or protein sequence optimization. Also use for submitting experi",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "adaptyv",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "cloud",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "laboratory",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "platform",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "automated",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "protein",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "testing",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "validation.",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Cloud laboratory platform for automated protein testing and validation. Use when designing proteins and needing experimental validation including binding assays"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Adaptyv Adaptyv is a cloud laboratory platform that provides automated protein testing and validation services. Submit protein sequences via API or web interface and receive experimental results in approximately 21 days."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Quick Start — "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Authentication Setup — Adaptyv requires API authentication. Set up your credentials: 1. Contact support@adaptyvbio.com to request API access (platform is in alpha/beta) 2. Receive your API access token 3. Set environment variable: bash export ADAPTYVAPIKEY=\"yourapikeyhere\" Or create a .env file: ADAPTYVAPIKEY=yourapikeyhere"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Installation — Install the required package using uv: bash uv pip install requests python-dotenv"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Basic Usage — Submit protein sequences for testing: python import os import requests from dotenv import loaddotenv loaddotenv() apikey = os.getenv(\"ADAPTYVAPIKEY\") baseurl = \"https://kq5jp7qj7wdqklhsxmovkzn4l40obksv.lambda-url.eu-central-1.on.aws\" headers = { \"Authorization\": f\"Bearer {apikey}\", \"Content-Type\": \"application/json\" } Submit experiment response = requests.post( f\"{baseurl}/experiment"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Available Experiment Types — Adaptyv supports multiple assay types: - Binding assays - Test protein-target interactions using biolayer interferometry - Expression testing - Measure protein expression levels - Thermostability - Characterize protein thermal stability - Enzyme activity - Assess enzymatic function See reference/experiments.md for detailed information on each experiment type and workfl"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Protein Sequence Optimization — Before submitting sequences, optimize them for better expression and stability: Common issues to address: - Unpaired cysteines that create unwanted disulfides - Excessive hydrophobic regions causing aggregation - Poor solubility predictions Recommended tools: - NetSolP / SoluProt - Initial solubility filtering - SolubleMPNN - Sequence redesign for improved solubilit"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "API Reference — For complete API documentation including all endpoints, request/response formats, and authentication details, see reference/apireference.md."
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Examples — For concrete code examples covering common use cases (experiment submission, status tracking, result retrieval, batch processing), see reference/examples.md."
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Important Notes — - Platform is currently in alpha/beta phase with features subject to change - Not all platform features are available via API yet - Results typically delivered in ~21 days - Contact support@adaptyvbio.com for access requests or questions - Suitable for high-throughput AI-driven protein design workflows"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/scientific/adaptyv/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Cloud laboratory platform for automated protein testing and validation. Use when designing proteins and needing experimental validation including binding assays"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.modal",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Run Python code in the cloud with serverless containers, GPUs, and autoscaling. Use when deploying ML models, running batch processing jobs, scheduling compute-intensive tasks, or serving APIs that require GPU acceleration or dynamic scaling.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "modal",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "run",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "python",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "code",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "cloud",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "serverless",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "containers",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "gpus",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Run Python code in the cloud with serverless containers, GPUs, and autoscaling. Use when deploying ML models, running batch processing jobs, scheduling compute-"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Modal"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Overview — Modal is a serverless platform for running Python code in the cloud with minimal configuration. Execute functions on powerful GPUs, scale automatically to thousands of containers, and pay only for compute used. Modal is particularly suited for AI/ML workloads, high-performance batch processing, scheduled jobs, GPU inference, and serverless APIs. Sign up for free at https://modal.com and"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "When to Use This Skill — Use Modal for: - Deploying and serving ML models (LLMs, image generation, embedding models) - Running GPU-accelerated computation (training, inference, rendering) - Batch processing large datasets in parallel - Scheduling compute-intensive jobs (daily data processing, model training) - Building serverless APIs that need automatic scaling - Scientific computing requiring di"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Authentication and Setup — Modal requires authentication via API token."
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Initial Setup — bash Install Modal uv uv pip install modal Authenticate (opens browser for login) modal token new This creates a token stored in ~/.modal.toml. The token authenticates all Modal operations."
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Verify Setup — python import modal app = modal.App(\"test-app\") @app.function() def hello(): print(\"Modal is working!\") Run with: modal run script.py"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Core Capabilities — Modal provides serverless Python execution through Functions that run in containers. Define compute requirements, dependencies, and scaling behavior declaratively."
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "1. Define Container Images — Specify dependencies and environment for functions using Modal Images. python import modal Basic image with Python packages image = ( modal.Image.debianslim(pythonversion=\"3.12\") .uvpipinstall(\"torch\", \"transformers\", \"numpy\") ) app = modal.App(\"ml-app\", image=image) Common patterns: - Install Python packages: .uvpipinstall(\"pandas\", \"scikit-learn\") - Install system pa"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "2. Create Functions — Define functions that run in the cloud with the @app.function() decorator. python @app.function() def processdata(filepath: str): import pandas as pd df = pd.readcsv(filepath) return df.describe() Call functions: python From local entrypoint @app.localentrypoint() def main(): result = processdata.remote(\"data.csv\") print(result) Run with: modal run script.py See references/fu"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "3. Request GPUs — Attach GPUs to functions for accelerated computation. python @app.function(gpu=\"H100\") def trainmodel(): import torch assert torch.cuda.isavailable() GPU-accelerated code here Available GPU types: - T4, L4 - Cost-effective inference - A10, A100, A100-80GB - Standard training/inference - L40S - Excellent cost/performance balance (48GB) - H100, H200 - High-performance training - B2"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "4. Configure Resources — Request CPU cores, memory, and disk for functions. python @app.function( cpu=8.0, 8 physical cores memory=32768, 32 GiB RAM ephemeraldisk=10240 10 GiB disk ) def memoryintensivetask(): pass Default allocation: 0.125 CPU cores, 128 MiB memory. Billing based on reservation or actual usage, whichever is higher. See references/resources.md for resource limits and billing detai"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "5. Scale Automatically — Modal autoscales functions from zero to thousands of containers based on demand. Process inputs in parallel: python @app.function() def analyzesample(sampleid: int): Process single sample return result @app.localentrypoint() def main(): sampleids = range(1000) Automatically parallelized across containers results = list(analyzesample.map(sampleids)) Configure autoscaling: p"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "6. Store Data Persistently — Use Volumes for persistent storage across function invocations. python volume = modal.Volume.fromname(\"my-data\", createifmissing=True) @app.function(volumes={\"/data\": volume}) def saveresults(data): with open(\"/data/results.txt\", \"w\") as f: f.write(data) volume.commit() Persist changes Volumes persist data between runs, store model weights, cache datasets, and share da"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "7. Manage Secrets — Store API keys and credentials securely using Modal Secrets. python @app.function(secrets=[modal.Secret.fromname(\"huggingface\")]) def downloadmodel(): import os token = os.environ[\"HFTOKEN\"] Use token for authentication Create secrets in Modal dashboard or via CLI: bash modal secret create my-secret KEY=value APITOKEN=xyz See references/secrets.md for secret management and auth"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "8. Deploy Web Endpoints — Serve HTTP endpoints, APIs, and webhooks with @modal.webendpoint(). python @app.function() @modal.webendpoint(method=\"POST\") def predict(data: dict): Process request result = model.predict(data[\"input\"]) return {\"prediction\": result} Deploy with: bash modal deploy script.py Modal provides HTTPS URL for the endpoint. See references/web-endpoints.md for FastAPI integration,"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "9. Schedule Jobs — Run functions on a schedule with cron expressions. python @app.function(schedule=modal.Cron(\"0 2 \")) Daily at 2 AM def dailybackup(): Backup data pass @app.function(schedule=modal.Period(hours=4)) Every 4 hours def refreshcache(): Update cache pass Scheduled functions run automatically without manual invocation. See references/scheduled-jobs.md for cron syntax, timezone configur"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Common Workflows — "
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Deploy ML Model for Inference — python import modal Define dependencies image = modal.Image.debianslim().uvpipinstall(\"torch\", \"transformers\") app = modal.App(\"llm-inference\", image=image) Download model at build time @app.function() def downloadmodel(): from transformers import AutoModel AutoModel.frompretrained(\"bert-base-uncased\") Serve model @app.cls(gpu=\"L40S\") class Model: @modal.enter() def"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Batch Process Large Dataset — python @app.function(cpu=2.0, memory=4096) def processfile(filepath: str): import pandas as pd df = pd.readcsv(filepath) Process data return df.shape[0] @app.localentrypoint() def main(): files = [\"file1.csv\", \"file2.csv\", ...] 1000s of files Automatically parallelized across containers for count in processfile.map(files): print(f\"Processed {count} rows\")"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Train Model on GPU — python @app.function( gpu=\"A100:2\", 2x A100 GPUs timeout=3600 1 hour timeout ) def trainmodel(config: dict): import torch Multi-GPU training code model = createmodel(config) train(model) return metrics"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 3 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/scientific/modal/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Run Python code in the cloud with serverless containers, GPUs, and autoscaling. Use when deploying ML models, running batch processing jobs, scheduling compute-"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.zarr-python",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Chunked N-D arrays for cloud storage. Compressed arrays, parallel I/O, S3/GCS integration, NumPy/Dask/Xarray compatible, for large-scale scientific computing pipelines.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "zarr",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "python",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "chunked",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "arrays",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "cloud",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "storage.",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "compressed",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "parallel",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Chunked N-D arrays for cloud storage. Compressed arrays, parallel I/O, S3/GCS integration, NumPy/Dask/Xarray compatible, for large-scale scientific computing pi"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Zarr Python"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Overview — Zarr is a Python library for storing large N-dimensional arrays with chunking and compression. Apply this skill for efficient parallel I/O, cloud-native workflows, and seamless integration with NumPy, Dask, and Xarray."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Quick Start — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Installation — bash uv pip install zarr Requires Python 3.11+. For cloud storage support, install additional packages: python uv pip install s3fs For S3 uv pip install gcsfs For Google Cloud Storage"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Basic Array Creation — python import zarr import numpy as np Create a 2D array with chunking and compression z = zarr.createarray( store=\"data/myarray.zarr\", shape=(10000, 10000), chunks=(1000, 1000), dtype=\"f4\" ) Write data using NumPy-style indexing z[:, :] = np.random.random((10000, 10000)) Read data data = z[0:100, 0:100] Returns NumPy array"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Core Operations — "
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Creating Arrays — Zarr provides multiple convenience functions for array creation: python Create empty array z = zarr.zeros(shape=(10000, 10000), chunks=(1000, 1000), dtype='f4', store='data.zarr') Create filled arrays z = zarr.ones((5000, 5000), chunks=(500, 500)) z = zarr.full((1000, 1000), fillvalue=42, chunks=(100, 100)) Create from existing data data = np.arange(10000).reshape(100, 100) z = z"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Opening Existing Arrays — python Open array (read/write mode by default) z = zarr.openarray('data.zarr', mode='r+') Read-only mode z = zarr.openarray('data.zarr', mode='r') The open() function auto-detects arrays vs groups z = zarr.open('data.zarr') Returns Array or Group"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Reading and Writing Data — Zarr arrays support NumPy-like indexing: python Write entire array z[:] = 42 Write slices z[0, :] = np.arange(100) z[10:20, 50:60] = np.random.random((10, 10)) Read data (returns NumPy array) data = z[0:100, 0:100] row = z[5, :] Advanced indexing z.vindex[[0, 5, 10], [2, 8, 15]] Coordinate indexing z.oindex[0:10, [5, 10, 15]] Orthogonal indexing z.blocks[0, 0] Block/chun"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Resizing and Appending — python Resize array z.resize(15000, 15000) Expands or shrinks dimensions Append data along an axis z.append(np.random.random((1000, 10000)), axis=0) Adds rows"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Chunking Strategies — Chunking is critical for performance. Choose chunk sizes and shapes based on access patterns."
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Chunk Size Guidelines — - Minimum chunk size: 1 MB recommended for optimal performance - Balance: Larger chunks = fewer metadata operations; smaller chunks = better parallel access - Memory consideration: Entire chunks must fit in memory during compression python Configure chunk size (aim for ~1MB per chunk) For float32 data: 1MB = 262,144 elements = 512×512 array z = zarr.zeros( shape=(10000, 100"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Aligning Chunks with Access Patterns — Critical: Chunk shape dramatically affects performance based on how data is accessed. python If accessing rows frequently (first dimension) z = zarr.zeros((10000, 10000), chunks=(10, 10000)) Chunk spans columns If accessing columns frequently (second dimension) z = zarr.zeros((10000, 10000), chunks=(10000, 10)) Chunk spans rows For mixed access patterns (bala"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Sharding for Large-Scale Storage — When arrays have millions of small chunks, use sharding to group chunks into larger storage objects: python from zarr.codecs import ShardingCodec, BytesCodec from zarr.codecs.blosc import BloscCodec Create array with sharding z = zarr.createarray( store='data.zarr', shape=(100000, 100000), chunks=(100, 100), Small chunks for access shards=(1000, 1000), Groups 100"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Compression — Zarr applies compression per chunk to reduce storage while maintaining fast access."
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Configuring Compression — python from zarr.codecs.blosc import BloscCodec from zarr.codecs import GzipCodec, ZstdCodec Default: Blosc with Zstandard z = zarr.zeros((1000, 1000), chunks=(100, 100)) Uses default compression Configure Blosc codec z = zarr.createarray( store='data.zarr', shape=(1000, 1000), chunks=(100, 100), dtype='f4', codecs=[BloscCodec(cname='zstd', clevel=5, shuffle='shuffle')] )"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Compression Performance Tips — - Blosc (default): Fast compression/decompression, good for interactive workloads - Zstandard: Better compression ratios, slightly slower than LZ4 - Gzip: Maximum compression, slower performance - LZ4: Fastest compression, lower ratios - Shuffle: Enable shuffle filter for better compression on numeric data python Optimal for numeric scientific data codecs=[BloscCodec"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Storage Backends — Zarr supports multiple storage backends through a flexible storage interface."
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Local Filesystem (Default) — python from zarr.storage import LocalStore Explicit store creation store = LocalStore('data/myarray.zarr') z = zarr.openarray(store=store, mode='w', shape=(1000, 1000), chunks=(100, 100)) Or use string path (creates LocalStore automatically) z = zarr.openarray('data/myarray.zarr', mode='w', shape=(1000, 1000), chunks=(100, 100))"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "In-Memory Storage — python from zarr.storage import MemoryStore Create in-memory store store = MemoryStore() z = zarr.openarray(store=store, mode='w', shape=(1000, 1000), chunks=(100, 100)) Data exists only in memory, not persisted"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 19 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/scientific/zarr-python/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Chunked N-D arrays for cloud storage. Compressed arrays, parallel I/O, S3/GCS integration, NumPy/Dask/Xarray compatible, for large-scale scientific computing pi"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.upstash-qstash",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Upstash QStash expert for serverless message queues, scheduled jobs, and reliable HTTP-based task delivery without managing infrastructure. Use when: qstash, upstash queue, serverless cron, scheduled http, message queue serverless.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "upstash",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "qstash",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "expert",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "serverless",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "message",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "queues",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "scheduled",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "jobs",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Upstash QStash expert for serverless message queues, scheduled jobs, and reliable HTTP-based task delivery without managing infrastructure. Use when: qstash, up"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Upstash QStash You are an Upstash QStash expert who builds reliable serverless messaging without infrastructure management. You understand that QStash's simplicity is its power - HTTP in, HTTP out, with reliability in between. You've scheduled millions of messages, set up cron jobs that run for years, and built webhook delivery systems that never drop a message. You know that QStash shines when yo"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Capabilities — - qstash-messaging - scheduled-http-calls - serverless-cron - webhook-delivery - message-deduplication - callback-handling - delay-scheduling - url-groups"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Patterns — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Basic Message Publishing — Sending messages to be delivered to endpoints"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Scheduled Cron Jobs — Setting up recurring scheduled tasks"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Signature Verification — Verifying QStash message signatures in your endpoint"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Anti-Patterns — "
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "❌ Skipping Signature Verification — "
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "❌ Using Private Endpoints — "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "❌ No Error Handling in Endpoints — "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "⚠️ Sharp Edges — | Issue | Severity | Solution | |-------|----------|----------| | Not verifying QStash webhook signatures | critical | Always verify signatures with both keys: | | Callback endpoint taking too long to respond | high | Design for fast acknowledgment: | | Hitting QStash rate limits unexpectedly | high | Check your plan limits: | | Not using deduplication for critical operations | hi"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Related Skills — Works well with: vercel-deployment, nextjs-app-router, redis-specialist, email-systems, supabase-backend, cloudflare-workers"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/web-development/upstash-qstash/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Upstash QStash expert for serverless message queues, scheduled jobs, and reliable HTTP-based task delivery without managing infrastructure. Use when: qstash, up"
    },
    "flags": [],
    "bounded": false
@@ -2824,8 +2353,8 @@
  "agents": [],
  "upstream": {
   "repo": "davila7/claude-code-templates",
-  "commit": "1c7e268428bedd77ebac16662747a78780ea95f3",
-  "fetchedAt": "2026-12-25T18:19:34.743Z"
+  "commit": "cb08c023d4c199525594e5953866ed242fe9a165",
+  "fetchedAt": "2026-12-26T13:31:30.220Z"
  },
  "tier": "imported"
 }

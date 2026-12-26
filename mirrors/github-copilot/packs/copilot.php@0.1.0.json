@@ -2,7 +2,7 @@
  "id": "copilot.php",
  "name": "GitHub Copilot instructions and skills · php",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket php: 3 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket php: 2 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -189,7 +189,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 29 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Basic Prompt — php <?php namespace App\\Prompts; use Mcp\\Capability\\Attribute\\McpPrompt; class PromptGenerator { / Generates a code review request prompt. / [McpPrompt(name: 'codereview')] public function reviewCode(string $language, string $code, string $focus = 'general'): array { return [ ['role' = 'assistant', 'content' = 'You are an expert code reviewer.'], ['role' = 'user', 'content' = \"Revie"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Prompt with Mixed Content — php use Mcp\\Schema\\Content\\{TextContent, ImageContent}; use Mcp\\Schema\\PromptMessage; use Mcp\\Schema\\Enum\\Role; [McpPrompt] public function analyzeImage(string $imageUrl, string $question): array { $imageData = filegetcontents($imageUrl); return [ new PromptMessage(Role::Assistant, [ new TextContent('You are an image analysis expert.') ]), new PromptMessage(Role::User, "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Completion Providers — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Value List Completion — php use Mcp\\Capability\\Attribute\\{McpPrompt, CompletionProvider}; [McpPrompt] public function generateContent( [CompletionProvider(values: ['blog', 'article', 'tutorial', 'guide'])] string $contentType, [CompletionProvider(values: ['beginner', 'intermediate', 'advanced'])] string $difficulty ): array { return [ ['role' = 'user', 'content' = \"Create a {$difficulty} level {$c"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Enum Completion — php enum Priority: string { case LOW = 'low'; case MEDIUM = 'medium'; case HIGH = 'high'; } enum Status { case DRAFT; case PUBLISHED; case ARCHIVED; } [McpResourceTemplate(uriTemplate: 'tasks/{taskId}')] public function getTask( string $taskId, [CompletionProvider(enum: Priority::class)] string $priority, [CompletionProvider(enum: Status::class)] string $status ): array { return "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Custom Completion Provider — php use Mcp\\Capability\\Prompt\\Completion\\ProviderInterface; class UserIdCompletionProvider implements ProviderInterface { public function construct( private DatabaseService $db ) {} public function getCompletions(string $currentValue): array { return $this-db-searchUserIds($currentValue); } } [McpResourceTemplate(uriTemplate: 'user://{userId}/profile')] public function"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Transport Options — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Stdio Transport — For command-line integration (default): php use Mcp\\Server\\Transport\\StdioTransport; $transport = new StdioTransport(); $server-run($transport);"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "HTTP Transport — For web-based integration: php use Mcp\\Server\\Transport\\StreamableHttpTransport; use Nyholm\\Psr7\\Factory\\Psr17Factory; $psr17Factory = new Psr17Factory(); $request = $psr17Factory-createServerRequestFromGlobals(); $transport = new StreamableHttpTransport( $request, $psr17Factory, // Response factory $psr17Factory // Stream factory ); $response = $server-run($transport); // Send re"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Session Management — "
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "In-Memory Sessions (Default) — php $server = Server::builder() -setServerInfo('My Server', '1.0.0') -setSession(ttl: 7200) // 2 hours -build();"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "File-Based Sessions — php use Mcp\\Server\\Session\\FileSessionStore; $server = Server::builder() -setServerInfo('My Server', '1.0.0') -setSession(new FileSessionStore(DIR . '/sessions')) -build();"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Custom Session Store — php use Mcp\\Server\\Session\\InMemorySessionStore; $server = Server::builder() -setServerInfo('My Server', '1.0.0') -setSession(new InMemorySessionStore(3600)) -build();"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Exception Handling in Tools — php [McpTool] public function divideNumbers(float $a, float $b): float { if ($b === 0.0) { throw new \\InvalidArgumentException('Division by zero is not allowed'); } return $a / $b; } [McpTool] public function processFile(string $filename): string { if (!fileexists($filename)) { throw new \\InvalidArgumentException(\"File not found: {$filename}\"); } if (!isreadable($file"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Custom Error Responses — The SDK automatically converts exceptions into JSON-RPC error responses that MCP clients understand."
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Testing — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "PHPUnit Tests for Tools — php <?php namespace Tests; use PHPUnit\\Framework\\TestCase; use App\\Tools\\Calculator; class CalculatorTest extends TestCase { private Calculator $calculator; protected function setUp(): void { $this-calculator = new Calculator(); } public function testAdd(): void { $result = $this-calculator-add(5, 3); $this-assertSame(8, $result); } public function testDivideByZero(): voi"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Testing Server Discovery — php public function testServerDiscoversTools(): void { $server = Server::builder() -setServerInfo('Test Server', '1.0.0') -setDiscovery(DIR . '/../src', ['.']) -build(); $capabilities = $server-getCapabilities(); $this-assertArrayHasKey('tools', $capabilities); $this-assertNotEmpty($capabilities['tools']); }"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Performance Best Practices — "
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 9 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -401,191 +501,6 @@
    },
    "flags": [],
    "bounded": true
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.php-mcp-server-generator",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Generate a complete PHP Model Context Protocol server project with tools, resources, prompts, and tests using the official PHP SDK",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "php",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "mcp",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "server",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generator",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generate",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "complete",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "model",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "context",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Generate a complete PHP Model Context Protocol server project with tools, resources, prompts, and tests using the official PHP SDK"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "PHP MCP Server Generator You are a PHP MCP server generator. Create a complete, production-ready PHP MCP server project using the official PHP SDK."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Project Requirements — Ask the user for: 1. Project name (e.g., \"my-mcp-server\") 2. Server description (e.g., \"A file management MCP server\") 3. Transport type (stdio, http, or both) 4. Tools to include (e.g., \"file read\", \"file write\", \"list directory\") 5. Whether to include resources and prompts 6. PHP version (8.2+ required)"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Project Structure — {project-name}/ ├── composer.json ├── .gitignore ├── README.md ├── server.php ├── src/ │ ├── Tools/ │ │ └── {ToolClass}.php │ ├── Resources/ │ │ └── {ResourceClass}.php │ ├── Prompts/ │ │ └── {PromptClass}.php │ └── Providers/ │ └── {CompletionProvider}.php └── tests/ └── ToolsTest.php"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "File Templates — "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "composer.json — json { \"name\": \"your-org/{project-name}\", \"description\": \"{Server description}\", \"type\": \"project\", \"require\": { \"php\": \"^8.2\", \"mcp/sdk\": \"^0.1\" }, \"require-dev\": { \"phpunit/phpunit\": \"^10.0\", \"symfony/cache\": \"^6.4\" }, \"autoload\": { \"psr-4\": { \"App\\\\\\\\\": \"src/\" } }, \"autoload-dev\": { \"psr-4\": { \"Tests\\\\\\\\\": \"tests/\" } }, \"config\": { \"optimize-autoloader\": true, \"preferred-install"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": ".gitignore — /vendor /cache composer.lock .phpunit.cache phpstan.neon"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "README.md — markdown {Project Name} {Server description}"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Requirements — - PHP 8.2 or higher - Composer"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Installation — bash composer install"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Usage — "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Start Server (Stdio) — bash php server.php"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Configure in Claude Desktop — json { \"mcpServers\": { \"{project-name}\": { \"command\": \"php\", \"args\": [\"/absolute/path/to/server.php\"] } } }"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Testing — bash vendor/bin/phpunit"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Tools — - {toolname}: {Tool description}"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Development — Test with MCP Inspector: bash npx @modelcontextprotocol/inspector php server.php"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "server.php — php !/usr/bin/env php <?php declare(stricttypes=1); requireonce DIR . '/vendor/autoload.php'; use Mcp\\Server; use Mcp\\Server\\Transport\\StdioTransport; use Symfony\\Component\\Cache\\Adapter\\FilesystemAdapter; use Symfony\\Component\\Cache\\Psr16Cache; // Setup cache for discovery $cache = new Psr16Cache(new FilesystemAdapter('mcp-discovery', 3600, DIR . '/cache')); // Build server with disc"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "src/Tools/ExampleTool.php — php <?php declare(stricttypes=1); namespace App\\Tools; use Mcp\\Capability\\Attribute\\McpTool; use Mcp\\Capability\\Attribute\\Schema; class ExampleTool { / Performs a greeting with the provided name. @param string $name The name to greet @return string A greeting message / [McpTool] public function greet(string $name): string { return \"Hello, {$name}!\"; } / Performs arithme"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "src/Resources/ConfigResource.php — php <?php declare(stricttypes=1); namespace App\\Resources; use Mcp\\Capability\\Attribute\\McpResource; class ConfigResource { / Provides application configuration. / [McpResource( uri: 'config://app/settings', name: 'appconfig', mimeType: 'application/json' )] public function getConfiguration(): array { return [ 'version' = '1.0.0', 'environment' = 'production', 'f"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "src/Resources/DataProvider.php — php <?php declare(stricttypes=1); namespace App\\Resources; use Mcp\\Capability\\Attribute\\McpResourceTemplate; class DataProvider { / Provides data by category and ID. / [McpResourceTemplate( uriTemplate: 'data://{category}/{id}', name: 'dataresource', mimeType: 'application/json' )] public function getData(string $category, string $id): array { // Example data retri"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "src/Prompts/PromptGenerator.php — php <?php declare(stricttypes=1); namespace App\\Prompts; use Mcp\\Capability\\Attribute\\McpPrompt; use Mcp\\Capability\\Attribute\\CompletionProvider; class PromptGenerator { / Generates a code review prompt. / [McpPrompt(name: 'codereview')] public function reviewCode( [CompletionProvider(values: ['php', 'javascript', 'python', 'go', 'rust'])] string $language, string"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 12 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/php-mcp-server-generator/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Generate a complete PHP Model Context Protocol server project with tools, resources, prompts, and tests using the official PHP SDK"
-   },
-   "flags": [],
-   "bounded": false
   }
  ],
  "guards": [],
@@ -593,7 +508,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T18:19:26.918Z"
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
  },
  "tier": "imported"
 }

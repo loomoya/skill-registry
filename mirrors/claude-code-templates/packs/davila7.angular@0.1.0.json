@@ -2,7 +2,7 @@
  "id": "davila7.angular",
  "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · angular",
  "version": "0.1.0",
- "description": "Imported from davila7/claude-code-templates@1c7e2684 (MIT). 871 skills admitted by the gate. Bucket angular: 1 skills.",
+ "description": "Imported from davila7/claude-code-templates@cb08c023 (MIT). 396 skills admitted by the gate. Bucket angular: 1 skills.",
  "source": "https://github.com/davila7/claude-code-templates",
  "signals": {
   "strong": [],
@@ -184,7 +184,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 23 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "SSR Setup with Angular CLI — bash ng add @angular/ssr"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Hydration Configuration — typescript // app.config.ts import { ApplicationConfig } from \"@angular/core\"; import { provideClientHydration, withEventReplay, } from \"@angular/platform-browser\"; export const appConfig: ApplicationConfig = { providers: [provideClientHydration(withEventReplay())], };"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Incremental Hydration (v20+) — typescript import { Component } from \"@angular/core\"; @Component({ selector: \"app-page\", standalone: true, template: <app-hero / @defer (hydrate on viewport) { <app-comments / } @defer (hydrate on interaction) { <app-chat-widget / } , }) export class PageComponent {}"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Hydration Triggers — | Trigger | When to Use | | ---------------- | --------------------------------------- | | on idle | Low-priority, hydrate when browser idle | | on viewport | Hydrate when element enters viewport | | on interaction | Hydrate on first user interaction | | on hover | Hydrate when user hovers | | on timer(ms) | Hydrate after specified delay | ---"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "5. Modern Routing Patterns — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Functional Route Guards — typescript // auth.guard.ts import { inject } from \"@angular/core\"; import { Router, CanActivateFn } from \"@angular/router\"; import { AuthService } from \"./auth.service\"; export const authGuard: CanActivateFn = (route, state) = { const auth = inject(AuthService); const router = inject(Router); if (auth.isAuthenticated()) { return true; } return router.createUrlTree([\"/log"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Route-Level Data Resolvers — typescript import { inject } from '@angular/core'; import { ResolveFn } from '@angular/router'; import { UserService } from './user.service'; import { User } from './user.model'; export const userResolver: ResolveFn<User = (route) = { const userService = inject(UserService); return userService.getUser(route.paramMap.get('id')!); }; // In routes { path: 'user/:id', load"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "6. Dependency Injection Patterns — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Modern inject() Function — typescript import { Component, inject } from '@angular/core'; import { HttpClient } from '@angular/common/http'; import { UserService } from './user.service'; @Component({...}) export class UserComponent { // Modern inject() - no constructor needed private http = inject(HttpClient); private userService = inject(UserService); // Works in any injection context users = toSi"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Injection Tokens for Configuration — typescript import { InjectionToken, inject } from \"@angular/core\"; // Define token export const APIBASEURL = new InjectionToken<string(\"APIBASEURL\"); // Provide in config bootstrapApplication(AppComponent, { providers: [{ provide: APIBASEURL, useValue: \"https://api.example.com\" }], }); // Inject in service @Injectable({ providedIn: \"root\" }) export class ApiSer"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "7. Component Composition & Reusability — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Content Projection (Slots) — typescript @Component({ selector: 'app-card', template: <div class=\"card\" <div class=\"header\" <!-- Select by attribute -- <ng-content select=\"[card-header]\"</ng-content </div <div class=\"body\" <!-- Default slot -- <ng-content</ng-content </div </div }) export class CardComponent {} // Usage <app-card <h3 card-headerTitle</h3 <pBody content</p </app-card"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Host Directives (Composition) — typescript // Reusable behaviors without inheritance @Directive({ standalone: true, selector: '[appTooltip]', inputs: ['tooltip'] // Signal input alias }) export class TooltipDirective { ... } @Component({ selector: 'app-button', standalone: true, hostDirectives: [ { directive: TooltipDirective, inputs: ['tooltip: title'] // Map input } ], template: <ng-content / })"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "8. State Management Patterns — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Signal-Based State Service — typescript import { Injectable, signal, computed } from \"@angular/core\"; interface AppState { user: User | null; theme: \"light\" | \"dark\"; notifications: Notification[]; } @Injectable({ providedIn: \"root\" }) export class StateService { // Private writable signals private user = signal<User | null(null); private theme = signal<\"light\" | \"dark\"(\"light\"); private notificat"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Component Store Pattern with Signals — typescript import { Injectable, signal, computed, inject } from \"@angular/core\"; import { HttpClient } from \"@angular/common/http\"; import { toSignal } from \"@angular/core/rxjs-interop\"; @Injectable() export class ProductStore { private http = inject(HttpClient); // State private products = signal<Product[]([]); private loading = signal(false); private filter"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "9. Forms with Signals (Coming in v22+) — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Current Reactive Forms — typescript import { Component, inject } from \"@angular/core\"; import { FormBuilder, Validators, ReactiveFormsModule } from \"@angular/forms\"; @Component({ selector: \"app-user-form\", standalone: true, imports: [ReactiveFormsModule], template: <form [formGroup]=\"form\" (ngSubmit)=\"onSubmit()\" <input formControlName=\"name\" placeholder=\"Name\" / <input formControlName=\"email\" typ"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Signal-Aware Form Patterns (Preview) — typescript // Future Signal Forms API (experimental) import { Component, signal } from '@angular/core'; @Component({...}) export class SignalFormComponent { name = signal(''); email = signal(''); // Computed validation isValid = computed(() = this.name().length 0 && this.email().includes('@') ); submit() { if (this.isValid()) { console.log({ name: this.name()"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "10. Performance Optimization — "
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 3 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -194,7 +294,7 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/1c7e268428bedd77ebac16662747a78780ea95f3/cli-tool/components/skills/development/angular/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/angular/SKILL.md"
     }
    ],
    "fixtures": {
@@ -208,8 +308,8 @@
  "agents": [],
  "upstream": {
   "repo": "davila7/claude-code-templates",
-  "commit": "1c7e268428bedd77ebac16662747a78780ea95f3",
-  "fetchedAt": "2026-12-25T18:19:34.743Z"
+  "commit": "cb08c023d4c199525594e5953866ed242fe9a165",
+  "fetchedAt": "2026-12-26T13:31:30.220Z"
  },
  "tier": "imported"
 }

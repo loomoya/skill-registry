@@ -184,8 +184,42 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 8 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "1. Model Layer — Keep models simple and focused on data representation. swift struct User: Codable, Equatable { let id: Int let name: String let email: String let avatar: URL? } struct APIResponse<T: Codable: Codable { let data: T let success: Bool let message: String? } enum LoadingState { case idle case loading case loaded case error(Error) }"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "2. ViewModel Pattern — Use Input/Output pattern for clear separation of concerns. swift protocol ViewModelType { associatedtype Input associatedtype Output func transform(input: Input) - Output } final class UserListViewModel: ViewModelType { private let userRepository: UserRepositoryProtocol private let disposeBag = DisposeBag() struct Input { let viewDidLoad: Observable<Void let refresh: Observa"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "3. View Controller Implementation — Keep view controllers focused on UI binding and user interaction. swift final class UserListViewController: UIViewController { @IBOutlet private weak var tableView: UITableView! @IBOutlet private weak var refreshButton: UIButton! private let viewModel: UserListViewModel private let disposeBag = DisposeBag() init(viewModel: UserListViewModel) { self.viewModel = v"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "4. Repository Pattern — Abstract data sources and provide reactive interfaces. swift protocol UserRepositoryProtocol { func fetchUsers() - Observable<[User] func fetchUser(id: Int) - Observable<User func updateUser( user: User) - Observable<User } final class UserRepository: UserRepositoryProtocol { private let networkService: NetworkServiceProtocol private let localService: LocalDataServiceProtoc"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "RxSwift Best Practices — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "1. Memory Management — swift // Always dispose subscriptions .disposed(by: disposeBag) // Use weak self in closures .subscribe(onNext: { [weak self] value in self?.handleValue(value) }) // Use unowned when certain reference exists .flatMap { [unowned self] in self.processData() }"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "2. UI Binding — swift // Use Driver for UI binding (main thread, no errors) viewModel.data.asDriver() .drive(tableView.rx.items) .disposed(by: disposeBag) // Use Signal for one-time events viewModel.showAlert.asSignal() .emit(onNext: { message in // Show alert }) .disposed(by: disposeBag)"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "3. Error Handling — swift // Centralized error tracking class ErrorTracker: SharedSequenceConvertibleType { typealias SharingStrategy = DriverSharingStrategy private let subject = PublishSubject<Error() func trackError<O: ObservableConvertibleType(from source: O) - Observable<O.Element { return source.asObservab [truncated: 23308 characters in the original — full text at cursorrules@b044f956:curso"
     }
    ],
    "provides": [],
@@ -323,7 +357,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-25T18:19:25.064Z"
+  "fetchedAt": "2026-12-26T13:31:14.772Z"
  },
  "tier": "imported"
 }

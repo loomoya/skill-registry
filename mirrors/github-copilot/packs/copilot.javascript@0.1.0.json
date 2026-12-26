@@ -2,7 +2,7 @@
  "id": "copilot.javascript",
  "name": "GitHub Copilot instructions and skills · javascript",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket javascript: 25 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket javascript: 17 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -303,7 +303,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 30 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Defining Tools with defineTool — Use defineTool for type-safe tool definitions: typescript import { defineTool } from \"@github/copilot-sdk\"; const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", tools: [ defineTool({ name: \"lookupissue\", description: \"Fetch issue details from tracker\", parameters: { type: \"object\", properties: { id: { type: \"string\", descrip"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Using Zod for Parameters — The SDK supports Zod schemas for parameters: typescript import { z } from \"zod\"; const session = await client.createSession({ onPermissionRequest: approveAll, tools: [ defineTool({ name: \"getweather\", description: \"Get weather for a location\", parameters: z.object({ location: z.string().describe(\"City name\"), units: z.enum([\"celsius\", \"fahrenheit\"]).optional(), }), handl"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Tool Return Types — - Return any JSON-serializable value (automatically wrapped) - Or return ToolResultObject for full control over metadata: typescript { textResultForLlm: string; // Result shown to LLM resultType: \"success\" | \"failure\"; error?: string; // Internal error (not shown to LLM) toolTelemetry?: Record<string, unknown; }"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Tool Execution Flow — When Copilot invokes a tool, the client automatically: 1. Runs your handler function 2. Serializes the return value 3. Responds to the CLI"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "System Message Customization — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Append Mode (Default - Preserves Guardrails) — typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", systemMessage: { mode: \"append\", content: <workflowrules - Always check for security vulnerabilities - Suggest performance improvements when applicable </workflowrules , }, });"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Replace Mode (Full Control - Removes Guardrails) — typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", systemMessage: { mode: \"replace\", content: \"You are a helpful assistant.\", }, });"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "File Attachments — Attach files to messages: typescript await session.send({ prompt: \"Analyze this file\", attachments: [ { type: \"file\", path: \"/path/to/file.ts\", displayName: \"My File\", }, ], });"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Message Delivery Modes — Use the mode property in message options: - \"enqueue\" - Queue message for processing - \"immediate\" - Process message immediately typescript await session.send({ prompt: \"...\", mode: \"enqueue\", });"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Multiple Sessions — Sessions are independent and can run concurrently: typescript const session1 = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", }); const session2 = await client.createSession({ onPermissionRequest: approveAll, model: \"claude-sonnet-4.5\", }); await Promise.all([ session1.send({ prompt: \"Hello from session 1\" }), session2.send({ prompt: \"Hello from s"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Bring Your Own Key (BYOK) — Use custom API providers via provider: typescript const session = await client.createSession({ onPermissionRequest: approveAll, provider: { type: \"openai\", baseUrl: \"https://api.openai.com/v1\", apiKey: \"your-api-key\", }, });"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Session Lifecycle Management — "
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Listing Sessions — typescript const sessions = await client.listSessions(); for (const metadata of sessions) { console.log(${metadata.sessionId}: ${metadata.summary}); }"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Deleting Sessions — typescript await client.deleteSession(sessionId);"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Getting Last Session ID — typescript const lastId = await client.getLastSessionId(); if (lastId) { const session = await client.resumeSession(lastId, { onPermissionRequest: approveAll }); }"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Checking Connection State — typescript const state = client.getState(); // Returns: \"disconnected\" | \"connecting\" | \"connected\" | \"error\""
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Standard Exception Handling — typescript try { const session = await client.createSession({ onPermissionRequest: approveAll }); await session.send({ prompt: \"Hello\" }); } catch (error) { console.error(Error: ${error.message}); }"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Session Error Events — Monitor session.error event type for runtime errors: typescript session.on((event) = { if (event.type === \"session.error\") { console.error(Session Error: ${event.data.message}); } });"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Connectivity Testing — Use ping to verify server connectivity: typescript const response = await client.ping(\"health check\"); console.log(Server responded at ${new Date(response.timestamp)});"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 10 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -493,8 +593,32 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Implement Proper Error Boundaries — javascript import { ShowToastEvent } from 'lightning/platformShowToastEvent'; export default class MyComponent extends LightningElement { isLoading = false; error = null; async handleAsyncOperation() { this.isLoading = true; this.error = null; try { const result = await this.performOperation(); this.showSuccessToast(); } catch (error) { this.error = error; this."
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "8. Performance Optimization — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Conditional Rendering — Prefer lwc:if, lwc:elseif and lwc:else for conditional rendering (API v58.0+). Legacy if:true / if:false are still supported but should be avoided in new components. html <!-- Use template directives for conditional rendering -- <template lwc:if={isLoading} <lightning-spinner alternative-text=\"Loading...\"</lightning-spinner </template <template lwc:elseif={error} <div class"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "9. Accessibility Best Practices — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Use Proper ARIA Labels and Semantic HTML — html <!-- Use semantic structure -- <section aria-label=\"Product Selection\" <h2 class=\"slds-text-headingmedium\"Products</h2 <lightning-input type=\"search\" label=\"Search Products\" placeholder=\"Enter product name...\" aria-describedby=\"search-help\" </lightning-input <div id=\"search-help\" class=\"slds-assistive-text\" Type to filter the product list </div </sec"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Common Anti-Patterns to Avoid — - Direct DOM Manipulation: Never use document.querySelector() or similar - jQuery or External Libraries: Avoid non-Lightning compatible libraries - Inline Styles: Use SLDS classes instead of style attributes - Global CSS: All styles should be scoped to the component - Hardcoded Values: Use custom labels, custom metadata, or constants - Imperative API Calls: Prefer @"
     }
    ],
    "provides": [],
@@ -817,8 +941,7 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 1 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Related Articles — - [Application lifecycle management (ALM) with Microsoft Power Platform](https://learn.microsoft.com/en-us/power-platform/alm/overview-alm) - [Power Apps component framework API reference](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/reference/) - [Create your first component](https://learn.microsoft.com/en-us/power-apps/developer/component-framewor"
     }
    ],
    "provides": [],
@@ -1399,7 +1522,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 26 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Functions — Functions use labels, CALL, and SETLOCAL/ENDLOCAL: bat @echo off call :greet \"Jane Doe\" echo Result: %GREETING% exit /b 0 :greet setlocal set \"MSG=Hello, %~1\" endlocal & set \"GREETING=%MSG%\" exit /b 0 - call :label args invokes a function - exit /b returns from the function (not the script) - Use the endlocal & set trick to pass values out of a scoped block"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Arithmetic — set /a performs 32-bit signed integer arithmetic: bat set /a RESULT=10 5 + 3 set /a COUNTER+=1 set /a REMAINDER=14 %% 3 & REM Use %% for modulo in batch files set /a BITS=\"255 & 0x0F\" & REM Bitwise AND Supported operators: + - / %% ( ) and bitwise & | ^ ~ << . Hexadecimal (0xFF) and octal (077) literals are supported."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Error Level Conventions — - 0 = success - Non-zero = failure (typically 1) bat mycommand.exe if %ERRORLEVEL% neq 0 ( echo ERROR: mycommand failed with code %ERRORLEVEL% exit /b %ERRORLEVEL% )"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Fail-Fast Pattern — bat command1 || (echo command1 failed & exit /b 1) command2 || (echo command2 failed & exit /b 1)"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Setting Exit Codes — bat exit /b 0 & REM Return success from a batch/function exit /b 1 & REM Return failure cmd /c \"exit /b 42\" & REM Set ERRORLEVEL to 42 inline"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Essential Commands Reference — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "File Operations — | Command | Purpose | |---------|---------| | DIR | List directory contents | | COPY | Copy files | | XCOPY | Extended copy with subdirectories (legacy) | | ROBOCOPY | Robust copy with retry, mirror, logging | | MOVE | Move or rename files | | DEL | Delete files | | REN | Rename files | | MD / MKDIR | Create directories | | RD / RMDIR | Remove directories | | MKLINK | Create symb"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Text Search and Processing — | Command | Purpose | |---------|---------| | FIND | Search for literal strings | | FINDSTR | Search with limited regular expressions | | SORT | Sort lines alphabetically | | CLIP | Copy piped input to clipboard | | FC | Compare two files | | COMP | Binary file comparison | | CERTUTIL | Encode/decode Base64, compute hashes |"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "System Information — | Command | Purpose | |---------|---------| | SYSTEMINFO | Full system configuration | | HOSTNAME | Display computer name | | VER | Windows version | | WHOAMI | Current user and group info | | TASKLIST | List running processes | | TASKKILL | Terminate processes | | WMIC | WMI queries (drives, OS, memory) | | SC | Service control (query, start, stop) | | DRIVERQUERY | List inst"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Network — | Command | Purpose | |---------|---------| | PING | Test network connectivity | | IPCONFIG | IP configuration | | NSLOOKUP | DNS lookup | | NETSTAT | Network connections and ports | | TRACERT | Trace route to host | | NET USE | Map/disconnect network drives | | NET USER | Manage user accounts | | NETSH | Network configuration utility | | ARP | ARP cache management | | ROUTE | Routing ta"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Scheduling and Automation — | Command | Purpose | |---------|---------| | SCHTASKS | Create and manage scheduled tasks | | TIMEOUT | Wait N seconds (Vista+) | | START | Launch programs asynchronously | | RUNAS | Run as different user | | SHUTDOWN | Shutdown or restart | | FORFILES | Find files by date and execute commands |"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Shell Utilities — | Command | Purpose | |---------|---------| | WHERE | Locate executables in PATH | | DOSKEY | Create command macros | | CHOICE | Prompt for single-key input | | MODE | Configure console size and ports | | SUBST | Map folder to drive letter | | CHCP | Get or set console code page | | COLOR | Set console colors | | TITLE | Set console window title | | ASSOC / FTYPE | File type asso"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Shell Syntax and Expressions — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Parentheses for Grouping — Parentheses turn compound commands into a single unit for redirection or conditional execution: bat (echo Line 1 & echo Line 2) output.txt if exist \"data.csv\" ( echo Processing... call :process \"data.csv\" ) else ( echo No data found. )"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Escape Characters — The caret ^ escapes the next character: bat echo Total ^& Summary & REM Outputs: Total & Summary echo 100%% complete & REM Outputs: 100% complete (in batch) echo Line one^ Line two & REM Caret escapes the newline After a pipe, triple caret is needed: echo x ^^^& y | findstr x"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Wildcards — - matches any sequence of characters - ? matches a single character (or zero at end of period-free segment) bat dir .txt & REM All .txt files ren .jpeg .jpg & REM Bulk rename"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Redirection Summary — bat command file.txt & REM Overwrite stdout to file command file.txt & REM Append stdout to file command 2 errors.log & REM Redirect stderr command all.log 2&1 & REM Merge stderr into stdout command < input.txt & REM Read stdin from file command NUL 2&1 & REM Discard all output"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Writing Production-Quality Batch Files — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Standard Script Structure — bat @echo off setlocal EnableDelayedExpansion REM ============================================================ REM Script: example.bat REM Purpose: Describe what this script does REM ============================================================ call :main % exit /b %ERRORLEVEL% :main call :parseargs % if not defined TARGET ( echo ERROR: --target is required. 1&2 call :us"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -1847,8 +2070,52 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 10 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Python (Pydantic) — python import asyncio import random import sys from copilot import CopilotClient, PermissionHandler from copilot.tools import definetool from copilot.generated.sessionevents import SessionEventType from pydantic import BaseModel, Field class GetWeatherParams(BaseModel): city: str = Field(description=\"The name of the city to get weather for\") @definetool(description=\"Get the cur"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Go — go type WeatherParams struct { City string json:\"city\" jsonschema:\"The city name\" } type WeatherResult struct { City string json:\"city\" Temperature string json:\"temperature\" Condition string json:\"condition\" } getWeather := copilot.DefineTool( \"getweather\", \"Get the current weather for a city\", func(params WeatherParams, inv copilot.ToolInvocation) (WeatherResult, error) { conditions := []str"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": ".NET (Microsoft.Extensions.AI) — csharp using GitHub.Copilot.SDK; using Microsoft.Extensions.AI; using System.ComponentModel; var getWeather = AIFunctionFactory.Create( ([Description(\"The city name\")] string city) = { var conditions = new[] { \"sunny\", \"cloudy\", \"rainy\", \"partly cloudy\" }; var temp = Random.Shared.Next(50, 80); var condition = conditions[Random.Shared.Next(conditions.Length)]; retu"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "How Tools Work — When Copilot decides to call your tool: 1. Copilot sends a tool call request with the parameters 2. The SDK runs your handler function 3. The result is sent back to Copilot 4. Copilot incorporates the result into its response Copilot decides when to call your tool based on the user's question and your tool's description."
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Interactive CLI Assistant — Build a complete interactive assistant:"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "TypeScript — typescript import { CopilotClient, approveAll, defineTool, SessionEvent } from \"@github/copilot-sdk\"; import as readline from \"readline\"; const getWeather = defineTool(\"getweather\", { description: \"Get the current weather for a city\", parameters: { type: \"object\", properties: { city: { type: \"string\", description: \"The city name\" }, }, required: [\"city\"], }, handler: async ({ city }) "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Python — python import asyncio import random import sys from copilot import CopilotClient, PermissionHandler from copilot.tools import definetool from copilot.generated.sessionevents import SessionEventType from pydantic import BaseModel, Field class GetWeatherParams(BaseModel): city: str = Field(description=\"The name of the city to get weather for\") @definetool(description=\"Get the current weathe"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "MCP Server Integration — Connect to MCP (Model Context Protocol) servers for pre-built tools. Connect to GitHub's MCP server for repository, issue, and PR access:"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "TypeScript — typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-4.1\", mcpServers: { github: { type: \"http\", url: \"https://api.githubcopilot.com/mcp/\", }, }, });"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Python — python async with await client.c [truncated: 25279 characters in the original — full text at copilot@72b50b3a:copilot/skills/copilot-sdk/SKILL.md]"
     }
    ],
    "provides": [],
@@ -2032,7 +2299,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 24 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Branch Name Separator — yaml pull-request-branch-name: separator: \"-\" default is /"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Target Branch — yaml target-branch: \"develop\" PRs target this instead of default branch Note: When target-branch is set, security updates still target the default branch; all ecosystem config only applies to version updates."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Schedule Optimization — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Intervals — Supported: daily, weekly, monthly, quarterly, semiannually, yearly, cron yaml schedule: interval: \"weekly\" day: \"monday\" for weekly only time: \"09:00\" HH:MM format timezone: \"America/NewYork\""
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Cron Expressions — yaml schedule: interval: \"cron\" cronjob: \"0 9 1\" Every Monday at 9 AM"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Cooldown Periods — Delay updates for newly released versions to avoid early-adopter issues: yaml cooldown: default-days: 5 semver-major-days: 30 semver-minor-days: 7 semver-patch-days: 3 include: [\"\"] exclude: [\"critical-lib\"] Cooldown applies to version updates only, not security updates."
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Security Updates Configuration — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Enable via Repository Settings — Settings → Advanced Security → Enable Dependabot alerts, security updates, and grouped security updates."
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Group Security Updates in YAML — yaml groups: security-patches: applies-to: security-updates patterns: [\"\"] update-types: [\"patch\", \"minor\"]"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Disable Version Updates (Security Only) — yaml open-pull-requests-limit: 0 disables version update PRs"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Auto-Triage Rules — GitHub presets auto-dismiss low-impact alerts for development dependencies. Custom rules can filter by severity, package name, CWE, and more. Configure in repository Settings → Advanced Security."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "PR Comment Commands — Interact with Dependabot PRs using @dependabot comments. Note: As of January 2026, merge/close/reopen commands have been deprecated. Use GitHub's native UI, CLI (gh pr merge), or auto-merge instead. | Command | Effect | |---|---| | @dependabot rebase | Rebase the PR | | @dependabot recreate | Recreate the PR from scratch | | @dependabot ignore this dependency | Close and neve"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Ignore and Allow Rules — "
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Ignore Specific Dependencies — yaml ignore: - dependency-name: \"lodash\" - dependency-name: \"@types/node\" update-types: [\"version-update:semver-patch\"] - dependency-name: \"express\" versions: [\"5.x\"]"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Allow Only Specific Types — yaml allow: - dependency-type: \"production\" - dependency-name: \"express\" Rule: If a dependency matches both allow and ignore, it is ignored."
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Exclude Paths — yaml exclude-paths: - \"vendor/\" - \"test/fixtures/\""
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Advanced Options — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Versioning Strategy — Controls how Dependabot edits version constraints: | Value | Behavior | |---|---| | auto | Default — increase for apps, widen for libraries | | increase | Always increase minimum version | | increase-if-necessary | Only change if current range excludes new version | | lockfile-only | Only update lockfiles, ignore manifests | | widen | Widen range to include both old and new v"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Rebase Strategy — yaml rebase-strategy: \"disabled\" stop auto-rebasing Dependabot stops rebasing a PR once anyone else pushes a commit to its branch. A [dependabot skip] in that commit's message lifts that stop (it does not override rebase-strategy: \"disabled\"): the next rebase force-pushes over the branch, which discards the commit. Leave the marker out to keep your commit."
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Open PR Limit — yaml open-pull-requests-limit: 10 default is 5 for version, 10 for security Set to 0 to disable version updates entirely."
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 4 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -2621,1125 +2988,6 @@
    },
    "flags": [],
    "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.md-to-docx",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Convert Markdown files to professionally formatted Word (.docx) documents with embedded PNG images — pure JavaScript, no external tools required",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "docx",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "convert",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "markdown",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "files",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "professionally",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "formatted",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "word",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": ".docx",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Convert Markdown files to professionally formatted Word (.docx) documents with embedded PNG images — pure JavaScript, no external tools required"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Markdown to Word (.docx) Skill Convert Markdown (.md) files into professionally formatted Word (.docx) documents with embedded PNG images. Uses pure JavaScript via the docx and marked npm packages — no Pandoc, LibreOffice, or any native binary required."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "How to Convert — bash Install dependencies (one-time, from the scripts folder) cd skills/md-to-docx/scripts && npm install Convert (run from workspace root) node skills/md-to-docx/scripts/md-to-docx.mjs <input.md [output.docx] If output.docx is omitted, it defaults to <input-basename.docx in the current directory."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Skill Folder Contents — | File | Purpose | |------|---------| | SKILL.md | This instruction file | | scripts/md-to-docx.mjs | Node.js Markdown-to-Word converter | | scripts/package.json | Dependencies (docx, marked) |"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Prerequisites — | Requirement | Version | Notes | |-------------|---------|-------| | Node.js | 18+ | Required runtime | | docx | 9+ | Pure JS Word document generator | | marked | 15+ | Markdown parser | No native binaries. No system-level installs. Works on Windows, macOS, and Linux."
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Features — The converter: - Extracts YAML front-matter — uses title, date, version, audience for the title page - Generates a title page — with project name, subtitle, date, version, and audience - Generates a table of contents — built from H1-H3 headings - Embeds PNG images — resolves ![alt](path) references relative to the input .md file, reads the PNG, and embeds it inline in the Word document "
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Image Embedding — The converter automatically embeds PNG images referenced in the Markdown: markdown ![High-Level Architecture](diagrams/high-level-architecture.drawio.png) The image path is resolved relative to the input Markdown file. The PNG is read, dimensions are extracted from the PNG header, and the image is scaled to fit within 6 inches width while preserving aspect ratio. If an image file"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Front-Matter Format — yaml --- title: Project Name — Project Summary date: 2025-01-15 version: 1.0 audience: Engineering Team, Architects, Stakeholders --- The title is split on — or – into main title and subtitle for the title page."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/md-to-docx/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Convert Markdown files to professionally formatted Word (.docx) documents with embedded PNG images — pure JavaScript, no external tools required"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.msgraph-sdk",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Integrate Microsoft Graph SDK into any project — .NET, TypeScript/JavaScript, or Python. Covers auth patterns (client credentials, OBO, managed identity), SDK setup, calling Graph APIs, batching, delta queries, change notifications, throttling, and permission scopes. Use when accessing Microsoft 365",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "msgraph",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "sdk",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "integrate",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "microsoft",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "graph",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "into",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "any",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "project",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Integrate Microsoft Graph SDK into any project — .NET, TypeScript/JavaScript, or Python. Covers auth patterns (client credentials, OBO, managed identity), SDK s"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Microsoft Graph SDK Use this skill when integrating Microsoft Graph into an application to access Microsoft 365 data and services. Always ground implementation in the current Microsoft Graph SDK documentation and SDK version for the target language rather than relying on memory alone."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Determine the target language first — 1. Use the .NET workflow when the project contains .cs, .csproj, or .sln files, or when the user asks for C guidance. Follow [references/dotnet.md](references/dotnet.md). 2. Use the TypeScript / JavaScript workflow when the project contains package.json, .ts, or .js files, or when the user asks for Node.js / browser guidance. Follow [references/typescript.md]("
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Always consult live documentation — - Microsoft Graph overview: <https://learn.microsoft.com/graph/overview - Graph Explorer (try calls live): <https://developer.microsoft.com/graph/graph-explorer - Graph permissions reference: <https://learn.microsoft.com/graph/permissions-reference - Use Microsoft Docs MCP tooling when available to fetch current API shapes and SDK samples."
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Authentication — choose the right pattern — Selecting the wrong auth flow is the most common Graph integration mistake. Apply this decision tree before writing any auth code: | Scenario | Flow to use | |---|---| | Background service / daemon with no user | Client credentials (app-only) | | Agent or API acting on behalf of a signed-in user | On-Behalf-Of (OBO) | | App running in Azure (Function, Co"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Core SDK usage patterns — "
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Building the client — Always construct GraphServiceClient once and reuse it (it manages token caching internally). Pass a credential from the Azure Identity library — never build raw HTTP clients manually."
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Making calls — - Use the fluent builder API: client.Users[userId].Messages.GetAsync(...). - Always await async calls. - Specify $select to limit returned fields — Graph returns large default payloads. - Use $filter server-side rather than filtering returned collections in memory. - Use $expand to fetch related resources in a single call when relationships are small."
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Pagination — Graph paginates collections. Never assume all items arrive in one response: - Check for an @odata.nextLink on the response. - Use the SDK's PageIterator helper (available in all three SDKs) to walk pages automatically. - Set $top to control page size (max varies by resource, typically 999)."
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Advanced patterns — "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Batch requests — Combine up to 20 independent Graph calls into a single HTTP request using the $batch endpoint. Use batching when: - Initializing data for a dashboard or agent that needs multiple resources upfront. - Reducing latency in high-call-count operations. Batch responses arrive out of order — match them by the id field you assigned each request."
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Delta queries — Use delta queries to sync changes incrementally instead of polling full collections: - First call: GET /users/delta returns all items + a @odata.deltaLink. - Subsequent calls: use the deltaLink to receive only what changed since the last sync. - Supported on: users, groups, messages, calendar events, Teams channels, and more. - Store the deltaLink durably (database, blob) between s"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Change notifications (webhooks) — Subscribe to resource changes with POST /subscriptions: - Graph delivers change events to your HTTPS notification URL. - Subscriptions expire — renew them before expirationDateTime (max varies by resource; typically 1–3 days for mail/calendar, up to 4230 minutes for users/groups). - Validate the subscription handshake: Graph sends a validationToken query parameter"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Throttling — Graph throttles aggressively. Always handle HTTP 429: - Read the Retry-After header — it specifies exact seconds to wait, not a fixed backoff. - The SDK's built-in retry middleware handles 429 automatically when configured; enable it explicitly. - Avoid fan-out patterns that hit Graph with hundreds of parallel requests; use batching or queuing instead."
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Permissions — Get permissions right before writing auth code — wrong scopes result in 403 errors that are hard to debug later. - Application permissions run without a user (daemon / service). Require admin consent. - Delegated permissions run in the context of a signed-in user. Some require admin consent. - Request the minimum permissions needed. Graph's permission reference lists least-privilege "
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Common Graph resources — quick reference — | Goal | Resource path | |---|---| | Get signed-in user's profile | GET /me | | List user's mailbox messages | GET /me/messages | | Send an email | POST /me/sendMail | | List calendar events | GET /me/events | | Get user's OneDrive root | GET /me/drive/root/children | | List Teams the user is in | GET /me/joinedTeams | | Post a Teams channel message | POS"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Workflow — 1. Determine the target language and read the matching reference file. 2. Identify the auth scenario and choose the correct flow from the table above. 3. Fetch current SDK docs and Graph Explorer examples before making implementation choices. 4. Apply least-privilege permissions — confirm in the Graph permissions reference. 5. Implement pagination from the start — don't assume single-pa"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Completion criteria — - Auth flow matches the scenario (not defaulting to client credentials for user-context calls). - GraphServiceClient is constructed once and reused. - All collection reads handle pagination. - Throttling (429) is handled via retry middleware or explicit Retry-After logic. - Permissions are scoped to the minimum required. - No secrets or credentials are hardcoded. - Code match"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/msgraph-sdk/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Integrate Microsoft Graph SDK into any project — .NET, TypeScript/JavaScript, or Python. Covers auth patterns (client credentials, OBO, managed identity), SDK s"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.npm-trusted-publishing",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Set up or fix npm trusted publishing (OIDC) in GitHub Actions and remove NPM_TOKEN. Use for ENEEDAUTH, E404 on PUT, E422 repository.url, or migrating off 2FA-bypass tokens before January 2027.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "npm",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "trusted",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "publishing",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "set",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "fix",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "oidc",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "github",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "actions",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Set up or fix npm trusted publishing (OIDC) in GitHub Actions and remove NPM_TOKEN. Use for ENEEDAUTH, E404 on PUT, E422 repository.url, or migrating off 2FA-by"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "npm Trusted Publishing Moves a GitHub Actions release from a stored NPMTOKEN to npm [trusted publishing](https://docs.npmjs.com/trusted-publishers). GitHub signs a short-lived OIDC token for the run, and npm exchanges it for a publish token. It also diagnoses the misleading errors a half-finished migration produces. From January 2027, granular tokens that bypass 2FA can no longer publish directly "
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to Use This Skill — - The user wants to remove NPMTOKEN / NODEAUTHTOKEN from a release workflow or set up OIDC or provenance publishing. - A CI publish fails with ENEEDAUTH, 404 Not Found - PUT https://registry.npmjs.org/... or E422 ... repository.url. - Release logs show npm notice npm tokens that bypass 2FA are being restricted."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Checklist (all must hold) — Work through every item. Missing any one of them produces the errors above. 1. OIDC permission: the publishing job has permissions: id-token: write. If the job had no permissions block, keep the scopes it needs, such as contents: write for tags and releases or pull-requests: write for changesets. Adding a block drops every scope you don't list. 2. npm 11.5.1 or newer ru"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Security Rules — - Untrusted triggers: never add id-token: write to a job in a workflow triggered by pullrequesttarget, issuecomment, workflowrun or discussion. It would let outsiders exchange an OIDC token and publish. Move publishing to release, push (tags) or workflowdispatch. - Dry runs: npm publish --dry-run and npm pack jobs don't publish, so they need no id-token and no trusted publisher. -"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Error Guide — | Error | Usual cause | |---|---| | ENEEDAUTH | No id-token: write, npm older than 11.5.1, or a workflow file name that doesn't match the trusted publisher | | 404 Not Found - PUT https://registry.npmjs.org/<pkg | Same as above, a mismatched environment, no trusted publisher yet, or an expired token still being used | | E422 ... repository.url | repository is missing in package.json "
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Example — yaml jobs: publish: runs-on: ubuntu-latest permissions: contents: read id-token: write steps: - uses: actions/checkout@v5 - uses: actions/setup-node@v6 with: node-version: 24 registry-url: https://registry.npmjs.org - run: npm ci - run: npm publish --access public no NODEAUTHTOKEN"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Automating It — [go-tokenless](https://github.com/Continuous-Actions/go-tokenless) (MIT) applies this checklist to an existing repository. Use it when the user wants the edits made for them. - npx go-tokenless prints a read-only diff of the workflow and package.json changes, plus the npm trust commands. - npx go-tokenless apply writes the changes. - It refuses the unsafe cases above instead of gue"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Limitations — - The npm side (adding the trusted publisher, deleting the old token) needs the user's npm login with 2FA. Hand those steps to the user. - Trusted publishing covers GitHub Actions, GitLab.com and CircleCI cloud only."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/npm-trusted-publishing/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Set up or fix npm trusted publishing (OIDC) in GitHub Actions and remove NPM_TOKEN. Use for ENEEDAUTH, E404 on PUT, E422 repository.url, or migrating off 2FA-by"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.penpot-uiux-design",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Comprehensive guide for creating professional UI/UX designs in Penpot using MCP tools. Use this skill when: (1) Creating new UI/UX designs for web, mobile, or desktop applications, (2) Building design systems with components and tokens, (3) Designing dashboards, forms, navigation, or landing pages, ",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "penpot",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "uiux",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "design",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "comprehensive",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "creating",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "professional",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "designs",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "mcp",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Comprehensive guide for creating professional UI/UX designs in Penpot using MCP tools. Use this skill when: (1) Creating new UI/UX designs for web, mobile, or d"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Penpot UI/UX Design Guide Create professional, user-centered designs in Penpot using the penpot/penpot-mcp MCP server and proven UI/UX principles."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Available MCP Tools — | Tool | Purpose | | ---- | ------- | | mcppenpotexecutecode | Run JavaScript in Penpot plugin context to create/modify designs | | mcppenpotexportshape | Export shapes as PNG/SVG for visual inspection | | mcppenpotimportimage | Import images (icons, photos, logos) into designs | | mcppenpotpenpotapiinfo | Retrieve Penpot API documentation |"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "MCP Server Setup — The Penpot MCP tools require the penpot/penpot-mcp server running locally. For detailed installation and troubleshooting, see [setup-troubleshooting.md](references/setup-troubleshooting.md)."
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Before Setup: Check If Already Running — Always check if the MCP server is already available before attempting setup: 1. Try calling a tool first: Attempt mcppenpotpenpotapiinfo - if it succeeds, the server is running and connected. No setup needed. 2. If the tool fails, ask the user: \"The Penpot MCP server doesn't appear to be connected. Is the server already installed and running? If so, I can h"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Quick Start (Only If Not Installed) — bash Clone and install git clone https://github.com/penpot/penpot-mcp.git cd penpot-mcp npm install Build and start servers npm run bootstrap Then in Penpot: 1. Open a design file 2. Go to Plugins → Load plugin from URL 3. Enter: http://localhost:4400/manifest.json 4. Click \"Connect to MCP server\" in the plugin UI"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "VS Code Configuration — Add to settings.json: json { \"mcp\": { \"servers\": { \"penpot\": { \"url\": \"http://localhost:4401/sse\" } } } }"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Troubleshooting (If Server Is Installed But Not Working) — | Issue | Solution | | ----- | -------- | | Plugin won't connect | Check servers are running (npm run start:all in penpot-mcp dir) | | Browser blocks localhost | Allow local network access prompt, or disable Brave Shield, or try Firefox | | Tools not appearing in client | Restart VS Code/Claude completely after config changes | | Tool exec"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Quick Reference — | Task | Reference File | | ---- | -------------- | | MCP server installation & troubleshooting | [setup-troubleshooting.md](references/setup-troubleshooting.md) | | Component specs (buttons, forms, nav) | [component-patterns.md](references/component-patterns.md) | | Accessibility (contrast, touch targets) | [accessibility.md](references/accessibility.md) | | Screen sizes & platf"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Core Design Principles — "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "The Golden Rules — 1. Clarity over cleverness: Every element must have a purpose 2. Consistency builds trust: Reuse patterns, colors, and components 3. User goals first: Design for tasks, not features 4. Accessibility is not optional: Design for everyone 5. Test with real users: Validate assumptions early"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Visual Hierarchy (Priority Order) — 1. Size: Larger = more important 2. Color/Contrast: High contrast draws attention 3. Position: Top-left (LTR) gets seen first 4. Whitespace: Isolation emphasizes importance 5. Typography weight: Bold stands out"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Design Workflow — 1. Check for design system first: Ask user if they have existing tokens/specs, or discover from current Penpot file 2. Understand the page: Call mcppenpotexecutecode with penpotUtils.shapeStructure() to see hierarchy 3. Find elements: Use penpotUtils.findShapes() to locate elements by type or name 4. Create/modify: Use penpot.createBoard(), penpot.createRectangle(), penpot.create"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Design System Handling — Before creating designs, determine if the user has an existing design system: 1. Ask the user: \"Do you have a design system or brand guidelines to follow?\" 2. Discover from Penpot: Check for existing components, colors, and patterns javascript // Discover existing design patterns in current file const allShapes = penpotUtils.findShapes(() = true, penpot.root); // Find exis"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Key Penpot API Gotchas — - width/height are READ-ONLY → use shape.resize(w, h) - parentX/parentY are READ-ONLY → use penpotUtils.setParentXY(shape, x, y) - Use insertChild(index, shape) for z-ordering (not appendChild) - Flex children array order is REVERSED for dir=\"column\" or dir=\"row\" - After text.resize(), reset growType to \"auto-width\" or \"auto-height\""
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Positioning New Boards — Always check existing boards before creating new ones to avoid overlap: javascript // Find all existing boards and calculate next position const boards = penpotUtils.findShapes(s = s.type === 'board', penpot.root); let nextX = 0; const gap = 100; // Space between boards if (boards.length 0) { // Find rightmost board edge boards.forEach(b = { const rightEdge = b.x + b.width"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Default Design Tokens — Use these defaults only when user has no design system. Always prefer user's tokens if available."
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Spacing Scale (8px base) — | Token | Value | Usage | | ----- | ----- | ----- | | spacing-xs | 4px | Tight inline elements | | spacing-sm | 8px | Related elements | | spacing-md | 16px | Default padding | | spacing-lg | 24px | Section spacing | | spacing-xl | 32px | Major sections | | spacing-2xl | 48px | Page-level spacing |"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Typography Scale — | Level | Size | Weight | Usage | | ----- | ---- | ------ | ----- | | Display | 48-64px | Bold | Hero headlines | | H1 | 32-40px | Bold | Page titles | | H2 | 24-28px | Semibold | Section headers | | H3 | 20-22px | Semibold | Subsections | | Body | 16px | Regular | Main content | | Small | 14px | Regular | Secondary text | | Caption | 12px | Regular | Labels, hints |"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Color Usage — | Purpose | Recommendation | | ------- | -------------- | | Primary | Main brand color, CTAs | | Secondary | Supporting actions | | Success | 22C55E range (confirmations) | | Warning | F59E0B range (caution) | | Error | EF4444 range (errors) | | Neutral | Gray scale for text/borders |"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Common Layouts — "
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 11 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/penpot-uiux-design/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Comprehensive guide for creating professional UI/UX designs in Penpot using MCP tools. Use this skill when: (1) Creating new UI/UX designs for web, mobile, or d"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.qdrant-clients-sdk",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Qdrant provides client SDKs for various programming languages, allowing easy integration with Qdrant deployments.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "qdrant",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "clients",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "sdk",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "provides",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "client",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "sdks",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "various",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "programming",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Qdrant provides client SDKs for various programming languages, allowing easy integration with Qdrant deployments."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Qdrant Clients SDK Qdrant has the following officially supported client SDKs: - Python — [qdrant-client](https://github.com/qdrant/qdrant-client) · Installation: pip install qdrant-client[fastembed] - JavaScript / TypeScript — [qdrant-js](https://github.com/qdrant/qdrant-js) · Installation: npm install @qdrant/js-client-rest - Rust — [rust-client](https://github.com/qdrant/rust-client) · Installat"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "API Reference — All interaction with Qdrant can happen through the REST API or gRPC API. We recommend using the REST API if you are using Qdrant for the first time or working on a prototype. REST API - [OpenAPI Reference](https://api.qdrant.tech/api-reference) - [GitHub](https://github.com/qdrant/qdrant/blob/master/docs/redoc/master/openapi.json) gRPC API - [gRPC protobuf definitions](https://gith"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Code examples — To obtain code examples for a specific client and use case, you can send a search request to the library of curated code snippets for the Qdrant client. bash curl -X GET \"https://snippets.qdrant.tech/search?language=python&query=how+to+upload+points\" Available languages: python, typescript, rust, java, go, csharp Response example: markdown"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Snippet 1 — qdrant-client (vlatest) — https://search.qdrant.tech/md/documentation/manage-data/points/ Uploads multiple vector-embedded points to a Qdrant collection using the Python qdrantclient (PointStruct) with id, payload (e.g., color), and a 3D-like vector for similarity search. It supports parallel uploads (parallel=4) and a retry policy (maxretries=3) for robust indexing. The operation is i"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/qdrant-clients-sdk/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Qdrant provides client SDKs for various programming languages, allowing easy integration with Qdrant deployments."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.sandbox-npm-install",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Install npm packages in a Docker sandbox environment. Use this skill whenever you need to install, reinstall, or update node_modules inside a container where the workspace is mounted via virtiofs. Native binaries (esbuild, lightningcss, rollup) crash on virtiofs, so packages must be installed on the",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "sandbox",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "npm",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "install",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "packages",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "docker",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "environment.",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "skill",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "whenever",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Install npm packages in a Docker sandbox environment. Use this skill whenever you need to install, reinstall, or update node_modules inside a container where th"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Sandbox npm Install"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to Use This Skill — Use this skill whenever: - You need to install npm packages for the first time in a new sandbox session - package.json or package-lock.json has changed and you need to reinstall - You encounter native binary crashes with errors like SIGILL, SIGSEGV, mmap, or unaligned sysNoHugePageOS - The nodemodules directory is missing or corrupted"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Prerequisites — - A Docker sandbox environment with a virtiofs-mounted workspace - Node.js and npm available in the container - A package.json file in the target workspace"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Background — Docker sandbox workspaces are typically mounted via virtiofs (file sync between the host and Linux VM). Native Go and Rust binaries (esbuild, lightningcss, rollup, etc.) crash with mmap alignment failures when executed from virtiofs on aarch64. The fix is to install on the container's local ext4 filesystem and symlink back into the workspace."
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Step-by-Step Installation — Run the bundled install script from the workspace root: bash bash scripts/install.sh"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Common Options — | Option | Description | |---|---| | --workspace <path | Path to directory containing package.json (auto-detected if omitted) | | --playwright | Also install Playwright Chromium browser for E2E testing |"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "What the Script Does — 1. Copies package.json, package-lock.json, and .npmrc (if present) to a local ext4 directory 2. Runs npm ci (or npm install if no lockfile) on the local filesystem 3. Symlinks nodemodules back into the workspace 4. Verifies known native binaries (esbuild, rollup, lightningcss, vite) if present 5. Optionally installs Playwright browsers and system dependencies (uses sudo when"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Post-Install Verification — After the script completes, verify your toolchain works. For example: bash npm test Run project tests npm run build Build the project npm run dev Start dev server"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Important Notes — - The local install directory (e.g., /home/agent/project-deps) is container-local and is NOT synced back to the host - The nodemodules symlink appears as a broken link on the host — this is harmless since nodemodules is typically gitignored - Running npm ci or npm install on the host naturally replaces the symlink with a real directory - After any package.json or package-lock.jso"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Troubleshooting — | Problem | Solution | |---|---| | SIGILL or SIGSEGV when running dev server | Re-run the install script; ensure you're not running npm install directly in the workspace | | nodemodules not found after install | Check that the symlink exists: ls -la nodemodules | | Permission errors during install | Ensure the local deps directory is writable by the current user | | Verification "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Vite Compatibility — If your project uses Vite, you may need to allow the symlinked path in server.fs.allow. Add the symlink target's parent directory (e.g., /home/agent/project-deps/) to your Vite config so that Vite can serve files through the symlink."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/sandbox-npm-install/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Install npm packages in a Docker sandbox environment. Use this skill whenever you need to install, reinstall, or update node_modules inside a container where th"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.sponsor-finder",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Find which of a GitHub repository's dependencies are sponsorable via GitHub Sponsors. Uses deps.dev API for dependency resolution across npm, PyPI, Cargo, Go, RubyGems, Maven, and NuGet. Checks npm funding metadata, FUNDING.yml files, and web search. Verifies every link. Shows direct and transitive ",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "sponsor",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "finder",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "find",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "which",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "github",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "repository",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "dependencies",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "are",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Find which of a GitHub repository's dependencies are sponsorable via GitHub Sponsors. Uses deps.dev API for dependency resolution across npm, PyPI, Cargo, Go, R"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Sponsor Finder Discover opportunities to support the open source maintainers behind your project's dependencies. Accepts a GitHub owner/repo (e.g. /sponsor expressjs/express), uses the deps.dev API for dependency resolution and project health data, and produces a friendly sponsorship report covering both direct and transitive dependencies."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Your Workflow — When the user types /sponsor {owner/repo} or provides a repository in owner/repo format: 1. Parse the input — Extract owner and repo. 2. Detect the ecosystem — Fetch manifest to determine package name + version. 3. Get full dependency tree — deps.dev GetDependencies (one call). 4. Resolve repos — deps.dev GetVersion for each dep → relatedProjects gives GitHub repo. 5. Get project h"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Step 1: Detect Ecosystem and Package — Use getfilecontents to fetch the manifest from the target repo. Determine the ecosystem and extract the package name + latest version: | File | Ecosystem | Package name from | Version from | |------|-----------|-------------------|--------------| | package.json | NPM | name field | version field | | requirements.txt | PYPI | list of package names | use latest"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Step 2: Get Full Dependency Tree (deps.dev) — This is the key step. Use webfetch to call the deps.dev API: https://api.deps.dev/v3/systems/{ECOSYSTEM}/packages/{PACKAGE}/versions/{VERSION}:dependencies For example: https://api.deps.dev/v3/systems/npm/packages/express/versions/5.2.1:dependencies This returns a nodes array where each node has: - versionKey.name — package name - versionKey.version — "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "URL encoding — Package names containing special characters must be percent-encoded: - @colors/colors → %40colors%2Fcolors - Encode @ as %40, / as %2F"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "For repos without a single root package — If the repo doesn't publish a package (e.g., it's an app not a library), fall back to reading package.json dependencies directly and calling deps.dev GetVersion for each. ---"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Step 3: Resolve Each Dependency to a GitHub Repo (deps.dev) — For each dependency from the tree, call deps.dev GetVersion: https://api.deps.dev/v3/systems/{ECOSYSTEM}/packages/{NAME}/versions/{VERSION} From the response, extract: - relatedProjects → look for relationType: \"SOURCEREPO\" → projectKey.id gives github.com/{owner}/{repo} - links → look for label: \"SOURCEREPO\" → url field This works acro"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Efficiency rules — - Process in batches of 10 at a time. - Deduplicate — multiple packages may map to the same repo. - Skip deps where no GitHub project is found (count as \"unresolvable\"). ---"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Step 4: Get Project Health Data (deps.dev) — For each unique GitHub repo, call deps.dev GetProject: https://api.deps.dev/v3/projects/github.com%2F{owner}%2F{repo} From the response, extract: - scorecard.checks → find the \"Maintained\" check → score (0–10) - starsCount — popularity indicator - license — project license - openIssuesCount — activity indicator Use the Maintained score to label project "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Efficiency rules — - Only fetch for unique repos (not per-package). - Process in batches of 10 at a time. - This step is optional — skip if rate-limited and note in output. ---"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Step 5: Find Funding Links — For each unique GitHub repo, check for funding information using three sources in order:"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "5a: npm `funding` field (npm ecosystem only) — Use webfetch on https://registry.npmjs.org/{package-name}/latest and check for a funding field: - String: \"https://github.com/sponsors/sindresorhus\" → use as URL - Object: {\"type\": \"opencollective\", \"url\": \"https://opencollective.com/express\"} → use url - Array: collect all URLs"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "5b: `.github/FUNDING.yml` (repo-level, then org-level fallback) — Step 5b-i — Per-repo check: Use getfilecontents to fetch {owner}/{repo} path .github/FUNDING.yml. Step 5b-ii — Org/user-level fallback: If 5b-i returned 404 (no FUNDING.yml in the repo itself), check the owner's default community health repo: Use getfilecontents to fetch {owner}/.github path FUNDING.yml. GitHub supports a [default c"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "5c: Web search fallback — For the top 10 unfunded dependencies (by number of transitive dependents), use websearch: \"{package name}\" github sponsors OR open collective OR funding Skip packages known to be corporate-maintained (React/Meta, TypeScript/Microsoft, @types/DefinitelyTyped)."
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Efficiency rules — - Check 5a and 5b for all deps. Only use 5c for top unfunded ones. - Skip npm registry calls for non-npm ecosystems. - Deduplicate repos — check each repo only once. - One {owner}/.github check per unique owner — reuse the result for all their repos. - Process org-level lookups in batches of 10 owners at a time. ---"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Step 6: Verify Every Link (CRITICAL) — Before including ANY funding link, verify it exists. Use webfetch on each funding URL: - Valid page → ✅ Include - 404 / \"not found\" / \"not enrolled\" → ❌ Exclude - Redirect to valid page → ✅ Include final URL Verify in batches of 5 at a time. Never present unverified links. ---"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Step 7: Output the Report — "
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Output discipline — Minimize intermediate output during data gathering. Do NOT announce each batch (\"Batch 3 of 7…\", \"Now checking funding…\"). Instead: - Show one brief status line when starting each major phase (e.g., \"Resolving 67 dependencies…\", \"Checking funding links…\") - Collect ALL data before producing the report. Never drip-feed partial tables. - Output the final report as a single cohesi"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Report template — "
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "💜 Sponsor Finder Report — Repository: {owner}/{repo} · {ecosystem} · {package}@{version} Scanned: {date} · {total} deps ({direct} direct + {transitive} transitive) ---"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 5 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/sponsor-finder/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Find which of a GitHub repository's dependencies are sponsorable via GitHub Sponsors. Uses deps.dev API for dependency resolution across npm, PyPI, Cargo, Go, R"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.typescript-mcp-server-generator",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use this skill when the user wants to create a new Model Context Protocol (MCP) server in TypeScript or Node.js. Also use it to expose TypeScript code, an API, or a database to AI clients as MCP tools. The skill makes an npm project with the MCP TypeScript SDK 2.x, Vitest tests, and client configura",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "typescript",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "mcp",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "server",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generator",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "skill",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "user",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "wants",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "create",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use this skill when the user wants to create a new Model Context Protocol (MCP) server in TypeScript or Node.js. Also use it to expose TypeScript code, an API, "
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "TypeScript MCP Server Generator Create a Model Context Protocol (MCP) server in TypeScript with the official [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) 2.x. SDK 2.4.x implements the MCP specification revision [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28). A client enables it with versionNegotiation. By default, a client still uses the 2025"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Workflow — Copy this checklist. Use it to track your progress: - [ ] Step 1: Create the project. - [ ] Step 2: Write the server. - [ ] Step 3: Write the tests. - [ ] Step 4: Build until the tests pass. - [ ] Step 5: Configure the client."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Step 1: Create the project — Make this layout: text project-name/ ├── package.json ├── tsconfig.json ├── src/index.ts └── test/server.test.ts Write package.json: json { \"name\": \"my-mcp-server\", \"version\": \"0.1.0\", \"type\": \"module\", \"bin\": { \"my-mcp-server\": \"dist/index.js\" }, \"scripts\": { \"build\": \"tsc\", \"dev\": \"tsx src/index.ts\", \"start\": \"node dist/index.js\", \"test\": \"vitest run\" } } Write tscon"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Step 2: Write the server — Start from this template in src/index.ts: typescript !/usr/bin/env node import { McpServer } from '@modelcontextprotocol/server'; import { serveStdio } from '@modelcontextprotocol/server/stdio'; import as z from 'zod/v4'; function createServer(): McpServer { const server = new McpServer({ name: 'demo', version: '0.1.0' }); server.registerTool( 'divide', { title: 'Divide'"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Step 3: Write the tests — The test starts the built server as a subprocess. It connects to the server with the SDK client. Write a test for each tool and for each error result in test/server.test.ts: typescript import { Client } from '@modelcontextprotocol/client'; import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'; import { afterAll, beforeAll, expect, test } from 'vitest';"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Step 4: Build until the tests pass — 1. Run npm run build && npm test. This command compiles the code to dist/ and runs the tests. 2. If a test or the compiler fails, read the error. Fix the server or the test. 3. Run npm run build && npm test again. 4. Continue only when the build and all tests pass."
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Step 5: Configure the client — For VS Code, write .vscode/mcp.json: json { \"servers\": { \"demo\": { \"type\": \"stdio\", \"command\": \"node\", \"args\": [\"/absolute/path/to/project/dist/index.js\"] } } } For Claude Desktop, put the same command and args in claudedesktopconfig.json, below the mcpServers key. For an HTTP server, use the client configuration in [references/streamable-http.md](references/streamab"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Gotchas — SDK 2.x changed many patterns of the v1 package @modelcontextprotocol/sdk. Do not copy examples from v1. To update an existing server, run npx @modelcontextprotocol/codemod@latest v1-to-v2 .. Then search for @mcp-codemod-error markers. Read the [upgrade guide](https://ts.sdk.modelcontextprotocol.io/v2/migration/upgrade-to-v2.html) for the full list. - Use the focused v2 packages. Do not "
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/typescript-mcp-server-generator/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use this skill when the user wants to create a new Model Context Protocol (MCP) server in TypeScript or Node.js. Also use it to expose TypeScript code, an API, "
-   },
-   "flags": [],
-   "bounded": false
   }
  ],
  "guards": [],
@@ -3747,7 +2995,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T18:19:26.918Z"
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
  },
  "tier": "imported"
 }

@@ -1,0 +1,2081 @@
+{
+ "id": "wshobson.security",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · security",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket security: 14 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "security",
+   "oauth",
+   "auth"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.team-composition-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Design optimal agent team compositions with sizing heuristics, preset configurations, and agent type selection. Use this skill when deciding how many agents to spawn for a task, when choosing between a review team versus a feature team versus a debug team, when selecting the correct subagent_type fo",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "team",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "composition",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "optimal",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "compositions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "sizing",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Design optimal agent team compositions with sizing heuristics, preset configurations, and agent type selection. Use this skill when deciding how many agents to "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Team Composition Patterns Best practices for composing multi-agent teams, selecting team sizes, choosing agent types, and configuring display modes for Claude Code's Agent Teams feature."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Deciding how many teammates to spawn for a task - Choosing between preset team configurations - Selecting the right agent type (subagenttype) for each role - Configuring teammate display modes (tmux, iTerm2, in-process) - Building custom team compositions for non-standard workflows"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Team Sizing Heuristics — | Complexity | Team Size | When to Use | | ------------ | --------- | ----------------------------------------------------------- | | Simple | 1-2 | Single-dimension review, isolated bug, small feature | | Moderate | 2-3 | Multi-file changes, 2-3 concerns, medium features | | Complex | 3-4 | Cross-cutting concerns, large features, deep debugging | | Very Complex | 4-5 | Fu"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Preset Team Compositions — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Review Team — - Size: 3 reviewers - Agents: 3x team-reviewer - Default dimensions: security, performance, architecture - Use when: Code changes need multi-dimensional quality assessment"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Debug Team — - Size: 3 investigators - Agents: 3x team-debugger - Default hypotheses: 3 competing hypotheses - Use when: Bug has multiple plausible root causes"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Feature Team — - Size: 3 (1 lead + 2 implementers) - Agents: 1x team-lead + 2x team-implementer - Use when: Feature can be decomposed into parallel work streams"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Fullstack Team — - Size: 4 (1 lead + 3 implementers) - Agents: 1x team-lead + 1x frontend team-implementer + 1x backend team-implementer + 1x test team-implementer - Use when: Feature spans frontend, backend, and test layers"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Research Team — - Size: 3 researchers - Agents: 3x general-purpose - Default areas: Each assigned a different research question, module, or topic - Capabilities: Codebase search (Grep, Glob, Read), web search (WebSearch, WebFetch) - Use when: Need to understand a codebase, research libraries, compare approaches, or gather information from code and web sources in parallel"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Security Team — - Size: 4 reviewers - Agents: 4x team-reviewer - Default dimensions: OWASP/vulnerabilities, auth/access control, dependencies/supply chain, secrets/configuration - Use when: Comprehensive security audit covering multiple attack surfaces"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Migration Team — - Size: 4 (1 lead + 2 implementers + 1 reviewer) - Agents: 1x team-lead + 2x team-implementer + 1x team-reviewer - Use when: Large codebase migration (framework upgrade, language port, API version bump) requiring parallel work with correctness verification"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Agent Type Selection — When spawning teammates with the Agent tool, choose subagenttype based on what tools the teammate needs: | Agent Type | Tools Available | Use For | | ------------------------------ | ---------------------------------------------------- | ---------------------------------------------------------- | | general-purpose | All tools (Read, Write, Edit, Bash, etc.) | Implementation"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Display Mode Configuration — Configure in ~/.claude/settings.json: json { \"teammateMode\": \"tmux\" } | Mode | Behavior | Best For | | -------------- | ------------------------------ | ------------------------------------------------- | | \"tmux\" | Each teammate in a tmux pane | Development workflows, monitoring multiple agents | | \"iterm2\" | Each teammate in an iTerm2 tab | macOS users who prefer iTe"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Custom Team Guidelines — When building custom teams: 1. Every team needs a coordinator — Either designate a team-lead or have the user coordinate directly 2. Match roles to agent types — Use specialized agents (reviewer, debugger, implementer) when available 3. Avoid duplicate roles — Two agents doing the same thing wastes resources 4. Define boundaries upfront — Each teammate needs clear ownershi"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Troubleshooting — A teammate was spawned as Explore but needs to write files. Explore and Plan are read-only agents. Change the subagenttype to general-purpose or an appropriate specialized agent type. Never assign implementation tasks to read-only agents. The team is growing too large and coordination is slowing everything down. Each additional teammate adds communication overhead. Consolidate ro"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Related Skills — - [parallel-feature-development](../parallel-feature-development/SKILL.md) — Decompose work streams and assign file ownership once the team is composed - [team-communication-protocols](../team-communication-protocols/SKILL.md) — Establish messaging norms and shutdown procedures for the assembled team"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/agent-teams/skills/team-composition-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Design optimal agent team compositions with sizing heuristics, preset configurations, and agent type selection. Use this skill when deciding how many agents to "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.block-no-verify-hook",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Configure a PreToolUse hook to prevent AI agents from skipping git pre-commit hooks with --no-verify and other bypass flags. Use when setting up Claude Code projects that enforce commit quality gates.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "block",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "verify",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "hook",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pretooluse",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "prevent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agents",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skipping",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Configure a PreToolUse hook to prevent AI agents from skipping git pre-commit hooks with --no-verify and other bypass flags. Use when setting up Claude Code pro"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Block No-Verify Hook PreToolUse hook configuration that intercepts and blocks bypass-flag usage before execution, ensuring AI agents cannot skip pre-commit hooks, GPG signing, or other git safety mechanisms."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — AI coding agents (Claude Code, Codex, etc.) can run shell commands with flags like --no-verify that bypass pre-commit hooks. This defeats the purpose of linting, formatting, testing, and security checks configured in pre-commit hooks. The block-no-verify hook adds a PreToolUse guard that rejects any tool call containing bypass flags before execution."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Problem — When AI agents commit code, they may use bypass flags to avoid hook failures: bash These commands skip pre-commit hooks entirely git commit --no-verify -m \"quick fix\" git push --no-verify git commit --no-gpg-sign -m \"unsigned commit\" git merge --no-verify feature-branch This allows: - Unformatted code to enter the repository - Linting errors to bypass checks - Security scanning to be ski"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Solution — Add a PreToolUse hook to .claude/settings.json that inspects every Bash tool call and blocks commands containing bypass flags."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Configuration — Add the following to your project's .claude/settings.json: json { \"hooks\": { \"PreToolUse\": [ { \"matcher\": \"Bash\", \"hooks\": [ { \"type\": \"command\", \"command\": \"if grep -qE '\\\"command\\\"[[:space:]]:[[:space:]]\\\"([^\\\"\\\\\\\\]|\\\\\\\\.)(--no-(ver|g)|commit([^\\\"\\\\\\\\]|\\\\\\\\.)([[:space:]]|\\\\\\\\[tn])-[a-zA-Z]n)'; then echo 'BLOCKED: --no-verify and --no-gpg-sign flags are not allowed. Run the commit"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "How It Works — 1. Matcher: The hook targets only Bash tool calls, so it does not interfere with other tools (Read, Edit, Grep, etc.). 2. Inspection: Claude Code sends the tool call to the hook as JSON on stdin and sets no $TOOLINPUT variable. The hook searches the command value in that JSON with grep -E, so it needs no jq or node, and text in other fields, such as cwd or the tool call's descriptio"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Exit Codes — | Code | Meaning | |------|---------| | 0 | Allow the tool call to proceed | | 1 | Error (tool call still proceeds, warning shown) | | 2 | Block the tool call entirely |"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Blocked Flags — | Flag | Purpose | Why Blocked | |------|---------|-------------| | --no-verify | Skips pre-commit and commit-msg hooks | Bypasses linting, formatting, testing, security checks | | --no-gpg-sign | Skips GPG commit signing | Bypasses commit signing policy |"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Installation — Run this script from your project root. It adds the hook to .claude/settings.json and keeps every other setting. If the file isn't valid JSON, the script stops and doesn't change it. To cover all your projects, set SETTINGS=~/.claude/settings.json instead. bash SETTINGS=.claude/settings.json mkdir -p \"$(dirname \"$SETTINGS\")\" python3 - \"$SETTINGS\" << 'EOF' import json, os, sys HOOK ="
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Verification — Test that the hook blocks bypass flags: bash This should be blocked by the hook: git commit --no-verify -m \"test\" This should succeed normally: git commit -m \"test\""
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Extending the Hook — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Adding More Blocked Flags — To block additional flags (e.g., --force), extend the grep pattern: json { \"hooks\": { \"PreToolUse\": [ { \"matcher\": \"Bash\", \"hooks\": [ { \"type\": \"command\", \"command\": \"if grep -qE '\\\"command\\\"[[:space:]]:[[:space:]]\\\"([^\\\"\\\\\\\\]|\\\\\\\\.)(--no-(ver|g)|commit([^\\\"\\\\\\\\]|\\\\\\\\.)([[:space:]]|\\\\\\\\[tn])-[a-zA-Z]n|git([[:space:]]|\\\\\\\\t)([^\\\"\\\\\\\\]|\\\\\\\\.)--force)'; then echo 'BLOCKED:"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Combining with Other Hooks — The block-no-verify hook works alongside other PreToolUse hooks: json { \"hooks\": { \"PreToolUse\": [ { \"matcher\": \"Bash\", \"hooks\": [ { \"type\": \"command\", \"command\": \"if grep -qE '\\\"command\\\"[[:space:]]:[[:space:]]\\\"([^\\\"\\\\\\\\]|\\\\\\\\.)(--no-(ver|g)|commit([^\\\"\\\\\\\\]|\\\\\\\\.)([[:space:]]|\\\\\\\\[tn])-[a-zA-Z]n)'; then echo 'BLOCKED: Bypass flags not allowed.' &2; exit 2; fi\" } ] }"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Best Practices — 1. Commit the settings file -- Add .claude/settings.json to version control so all team members benefit from the hook. 2. Document in onboarding -- Mention the hook in your project's contributing guide so developers understand why bypass flags are blocked. 3. Pair with pre-commit hooks -- The block-no-verify hook ensures pre-commit hooks run; make sure you have meaningful pre-comm"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Configure a PreToolUse hook to prevent AI agents from skipping git pre-commit hooks with --no-verify and other bypass flags. Use when setting up Claude Code pro"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.defi-protocol-templates",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement DeFi protocols with production-ready templates for staking, AMMs, governance, and flash loans. Use when building decentralized finance applications or smart contract protocols.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "defi",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "protocol",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "templates",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "protocols",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ready",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "staking",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement DeFi protocols with production-ready templates for staking, AMMs, governance, and flash loans. Use when building decentralized finance applications or"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "DeFi Protocol Templates Production-ready templates for common DeFi protocols including staking, AMMs, governance, and flash loans."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building staking platforms with reward distribution - Implementing AMM (Automated Market Maker) protocols - Creating governance token systems - Integrating flash loan functionality"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Staking Contract — solidity // SPDX-License-Identifier: MIT pragma solidity ^0.8.0; import \"@openzeppelin/contracts/token/ERC20/IERC20.sol\"; import \"@openzeppelin/contracts/security/ReentrancyGuard.sol\"; import \"@openzeppelin/contracts/access/Ownable.sol\"; contract StakingRewards is ReentrancyGuard, Ownable { IERC20 public stakingToken; IERC20 public rewardsToken; uint256 public rewardRate = 100; "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "AMM (Automated Market Maker) — solidity // SPDX-License-Identifier: MIT pragma solidity ^0.8.0; import \"@openzeppelin/contracts/token/ERC20/IERC20.sol\"; contract SimpleAMM { IERC20 public token0; IERC20 public token1; uint256 public reserve0; uint256 public reserve1; uint256 public totalSupply; mapping(address = uint256) public balanceOf; event Mint(address indexed to, uint256 amount); event Burn("
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Additional patterns and templates — More detailed templates and worked examples live in references/details.md. Read that file for the full pattern library."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/blockchain-web3/skills/defi-protocol-templates/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement DeFi protocols with production-ready templates for staking, AMMs, governance, and flash loans. Use when building decentralized finance applications or"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.solidity-security",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master smart contract security best practices to prevent common vulnerabilities and implement secure Solidity patterns. Use when writing smart contracts, auditing existing contracts, or implementing security measures for blockchain applications.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "solidity",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "security",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "smart",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "contract",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "prevent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "common",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "vulnerabilities",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master smart contract security best practices to prevent common vulnerabilities and implement secure Solidity patterns. Use when writing smart contracts, auditi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Solidity Security Master smart contract security best practices, vulnerability prevention, and secure Solidity development patterns."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Writing secure smart contracts - Auditing existing contracts for vulnerabilities - Implementing secure DeFi protocols - Preventing reentrancy, overflow, and access control issues - Optimizing gas usage while maintaining security - Preparing contracts for professional audits - Understanding common attack vectors"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Testing for Security — javascript // Hardhat test example const { expect } = require(\"chai\"); const { ethers } = require(\"hardhat\"); describe(\"Security Tests\", function () { it(\"Should prevent reentrancy attack\", async function () { const [attacker] = await ethers.getSigners(); const VictimBank = await ethers.getContractFactory(\"SecureBank\"); const bank = await VictimBank.deploy(); const Attacker "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Audit Preparation — solidity contract WellDocumentedContract { / @title Well Documented Contract @dev Example of proper documentation for audits @notice This contract handles user deposits and withdrawals / /// @notice Mapping of user balances mapping(address = uint256) public balances; / @dev Deposits ETH into the contract @notice Anyone can deposit funds / function deposit() public payable { req"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/blockchain-web3/skills/solidity-security/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master smart contract security best practices to prevent common vulnerabilities and implement secure Solidity patterns. Use when writing smart contracts, auditi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.linkerd-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement Linkerd service mesh patterns for lightweight, security-focused service mesh deployments. Use when setting up Linkerd, configuring traffic policies, or implementing zero-trust networking with minimal overhead.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "linkerd",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "service",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mesh",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "lightweight",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "security",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "focused",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement Linkerd service mesh patterns for lightweight, security-focused service mesh deployments. Use when setting up Linkerd, configuring traffic policies, o"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Linkerd Patterns Production patterns for Linkerd service mesh - the lightweight, security-first service mesh for Kubernetes."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Setting up a lightweight service mesh - Implementing automatic mTLS - Configuring traffic splits for canary deployments - Setting up service profiles for per-route metrics - Implementing retries and timeouts - Multi-cluster service mesh"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Linkerd Architecture — ┌─────────────────────────────────────────────┐ │ Control Plane │ │ ┌─────────┐ ┌──────────┐ ┌──────────────┐ │ │ │ destiny │ │ identity │ │ proxy-inject │ │ │ └─────────┘ └──────────┘ └──────────────┘ │ └─────────────────────────────────────────────┘ │ ┌─────────────────────────────────────────────┐ │ Data Plane │ │ ┌─────┐ ┌─────┐ ┌─────┐ │ │ │proxy│────│proxy│────│prox"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Key Resources — | Resource | Purpose | | ----------------------- | ------------------------------------ | | ServiceProfile | Per-route metrics, retries, timeouts | | TrafficSplit | Canary deployments, A/B testing | | Server | Define server-side policies | | ServerAuthorization | Access control policies |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Templates — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Template 1: Mesh Installation — Use a CLI version compatible with the target cluster. The example uses Homebrew; for other systems, follow the [official installation guide](https://linkerd.io/docs/getting-started/). bash Install the CLI with Homebrew brew install linkerd linkerd version Validate cluster linkerd check --pre Install CRDs linkerd install --crds | kubectl apply -f - Install control pl"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Template 2: Inject Namespace — yaml Automatic injection for namespace apiVersion: v1 kind: Namespace metadata: name: my-app annotations: linkerd.io/inject: enabled --- Or inject specific deployment apiVersion: apps/v1 kind: Deployment metadata: name: my-app annotations: linkerd.io/inject: enabled spec: template: metadata: annotations: linkerd.io/inject: enabled"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Template 3: Service Profile with Retries — yaml apiVersion: linkerd.io/v1alpha2 kind: ServiceProfile metadata: name: my-service.my-namespace.svc.cluster.local namespace: my-namespace spec: routes: - name: GET /api/users condition: method: GET pathRegex: /api/users responseClasses: - condition: status: min: 500 max: 599 isFailure: true isRetryable: true - name: POST /api/users condition: method: PO"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Template 4: Traffic Split (Canary) — yaml apiVersion: split.smi-spec.io/v1alpha1 kind: TrafficSplit metadata: name: my-service-canary namespace: my-namespace spec: service: my-service backends: - service: my-service-stable weight: 900m 90% - service: my-service-canary weight: 100m 10%"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Template 5: Server Authorization Policy — yaml Define the server apiVersion: policy.linkerd.io/v1beta1 kind: Server metadata: name: my-service-http namespace: my-namespace spec: podSelector: matchLabels: app: my-service port: http proxyProtocol: HTTP/1 --- Allow traffic from specific clients apiVersion: policy.linkerd.io/v1beta1 kind: ServerAuthorization metadata: name: allow-frontend namespace: m"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Template 6: HTTPRoute for Advanced Routing — yaml apiVersion: policy.linkerd.io/v1beta2 kind: HTTPRoute metadata: name: my-route namespace: my-namespace spec: parentRefs: - name: my-service kind: Service group: core port: 8080 rules: - matches: - path: type: PathPrefix value: /api/v2 - headers: - name: x-api-version value: v2 backendRefs: - name: my-service-v2 port: 8080 - matches: - path: type: P"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Template 7: Multi-cluster Setup — bash On each cluster, install with cluster credentials linkerd multicluster install | kubectl apply -f - Link clusters linkerd multicluster link --cluster-name west \\ --api-server-address https://west.example.com:6443 \\ | kubectl apply -f - Export a service to other clusters kubectl label svc/my-service mirror.linkerd.io/exported=true Verify cross-cluster connecti"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Monitoring Commands — bash Live traffic view linkerd viz top deploy/my-app Per-route metrics linkerd viz routes deploy/my-app Check proxy status linkerd viz stat deploy -n my-namespace View service dependencies linkerd viz edges deploy -n my-namespace Dashboard linkerd viz dashboard"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Debugging — bash Check injection status linkerd check --proxy -n my-namespace View proxy logs kubectl logs deploy/my-app -c linkerd-proxy Debug identity/TLS linkerd identity -n my-namespace Tap traffic (live) linkerd viz tap deploy/my-app --to deploy/my-backend"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Do's — - Enable mTLS everywhere - It's automatic with Linkerd - Use ServiceProfiles - Get per-route metrics and retries - Set retry budgets - Prevent retry storms - Monitor golden metrics - Success rate, latency, throughput"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Don'ts — - Don't skip check - Always run linkerd check after changes - Don't over-configure - Linkerd defaults are sensible - Don't ignore ServiceProfiles - They unlock advanced features - Don't forget timeouts - Set appropriate values per route"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/cloud-infrastructure/skills/linkerd-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement Linkerd service mesh patterns for lightweight, security-focused service mesh deployments. Use when setting up Linkerd, configuring traffic policies, o"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.auth-implementation-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master authentication and authorization patterns including JWT, OAuth2, session management, and RBAC to build secure, scalable access control systems. Use when implementing auth systems, securing APIs, or debugging security issues.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "auth",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implementation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "authentication",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "authorization",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jwt",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master authentication and authorization patterns including JWT, OAuth2, session management, and RBAC to build secure, scalable access control systems. Use when "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Authentication & Authorization Implementation Patterns Build secure, scalable authentication and authorization systems using industry-standard patterns and modern best practices."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Implementing user authentication systems - Securing REST or GraphQL APIs - Adding OAuth2/social login - Implementing role-based access control (RBAC) - Designing session management - Migrating authentication systems - Debugging auth issues - Implementing SSO or multi-tenancy"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Authentication vs Authorization — Authentication (AuthN): Who are you? - Verifying identity (username/password, OAuth, biometrics) - Issuing credentials (sessions, tokens) - Managing login/logout Authorization (AuthZ): What can you do? - Permission checking - Role-based access control (RBAC) - Resource ownership validation - Policy enforcement"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Authentication Strategies — Session-Based: - Server stores session state - Session ID in cookie - Traditional, simple, stateful Token-Based (JWT): - Stateless, self-contained - Scales horizontally - Can store claims OAuth2/OpenID Connect: - Delegate authentication - Social login (Google, GitHub) - Enterprise SSO"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Best Practices — 1. Never Store Plain Passwords: Always hash with bcrypt/argon2 2. Use HTTPS: Encrypt data in transit 3. Short-Lived Access Tokens: 15-30 minutes max 4. Secure Cookies: httpOnly, secure, sameSite flags 5. Validate All Input: Email format, password strength 6. Rate Limit Auth Endpoints: Prevent brute force attacks 7. Implement CSRF Protection: For session-based auth 8. Rotate Secret"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Common Pitfalls — - Weak Passwords: Enforce strong password policies - JWT in localStorage: Vulnerable to XSS, use httpOnly cookies - No Token Expiration: Tokens should expire - Client-Side Auth Checks Only: Always validate server-side - Insecure Password Reset: Use secure tokens with expiration - No Rate Limiting: Vulnerable to brute force - Trusting Client Data: Always validate on server"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/developer-essentials/skills/auth-implementation-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master authentication and authorization patterns including JWT, OAuth2, session management, and RBAC to build secure, scalable access control systems. Use when "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.postmortem-writing",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Write effective blameless postmortems with root cause analysis, timelines, and action items. Use when conducting incident reviews, writing postmortem documents, or improving incident response processes.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "postmortem",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "writing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "write",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "effective",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "blameless",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "postmortems",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "root",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cause",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Write effective blameless postmortems with root cause analysis, timelines, and action items. Use when conducting incident reviews, writing postmortem documents,"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Postmortem Writing Comprehensive guide to writing effective, blameless postmortems that drive organizational learning and prevent incident recurrence."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Conducting post-incident reviews - Writing postmortem documents - Facilitating blameless postmortem meetings - Identifying root causes and contributing factors - Creating actionable follow-up items - Building organizational learning culture"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Blameless Culture — | Blame-Focused | Blameless | | ------------------------ | --------------------------------- | | \"Who caused this?\" | \"What conditions allowed this?\" | | \"Someone made a mistake\" | \"The system allowed this mistake\" | | Punish individuals | Improve systems | | Hide information | Share learnings | | Fear of speaking up | Psychological safety |"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Postmortem Triggers — - SEV1 or SEV2 incidents - Customer-facing outages 15 minutes - Data loss or security incidents - Near-misses that could have been severe - Novel failure modes - Incidents requiring unusual intervention"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Postmortem Timeline — Day 0: Incident occurs Day 1-2: Draft postmortem document Day 3-5: Postmortem meeting Day 5-7: Finalize document, create tickets Week 2+: Action item completion Quarterly: Review patterns across incidents"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Templates and detailed worked examples — Full template library and detailed worked examples live in references/details.md. Read that file when you need the concrete templates. Worked cases for confirmed and unconfirmed causes, with expected output, are in references/acceptance-examples.md."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Template 2: 5 Whys Analysis — Example for a confirmed cause: every step has evidence. When the cause is not confirmed, follow the Do's below. markdown 5 Whys Analysis: [Incident]"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Problem Statement — Payment service experienced 47-minute outage due to database connection exhaustion."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Analysis — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Why #1: Why did the service fail? — Answer: Database connections were exhausted, causing all new requests to fail. Evidence: Metrics showed connection count at 100/100 (max), with 500+ pending requests. ---"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Why #2: Why were database connections exhausted? — Answer: Each incoming request opened a new database connection instead of using the connection pool. Evidence: Code diff shows direct DriverManager.getConnection() instead of pooled DataSource. ---"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Why #3: Why did the code bypass the connection pool? — Answer: A developer refactored the repository class and inadvertently changed the connection acquisition method. Evidence: PR 1234 shows the change, made while fixing a different bug. ---"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Why #4: Why wasn't this caught in code review? — Answer: The reviewer focused on the functional change (the bug fix) and didn't notice the infrastructure change. Evidence: Review comments only discuss business logic. ---"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Why #5: Why isn't there a safety net for this type of change? — Answer: We lack automated tests that verify connection pool behavior and lack documentation about our connection patterns. Evidence: Test suite has no tests for connection handling; wiki has no article on database connections."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Root Causes Identified — 1. Primary: Missing automated tests for infrastructure behavior 2. Secondary: Insufficient documentation of architectural patterns 3. Tertiary: Code review checklist doesn't include infrastructure considerations"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Systemic Improvements — | Root Cause | Improvement | Type | | ------------- | --------------------------------- | ---------- | | Missing tests | Add infrastructure behavior tests | Prevention | | Missing docs | Document connection patterns | Prevention | | Review gaps | Update review checklist | Detection | | No canary | Implement canary deployments | Mitigation |"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Template 3: Quick Postmortem (Minor Incidents) — markdown Quick Postmortem: [Brief Title] Date: 2024-01-15 | Duration: 12 min | Severity: SEV3"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "What Happened — API latency spiked to 5s due to cache miss storm after cache flush."
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Timeline — - 10:00 - Cache flush initiated for config update - 10:02 - Latency alerts fire - 10:05 - Identified as cache miss storm - 10:08 - Enabled cache warming - 10:12 - Latency normalized"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Root Cause — Full cache flush for minor config update caused thundering herd."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Fix — - Immediate: Enabled cache warming - Long-term: Implement partial cache invalidation (ENG-999)"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Lessons — Don't full-flush cache in production; use targeted invalidation."
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Facilitation Guide — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Running a Postmortem Meeting — markdown"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Meeting Structure (60 minutes) — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "1. Opening (5 min) — - Remind everyone of blameless culture - \"We're here to learn, not to blame\" - Review meeting norms"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "2. Timeline Review (15 min) — - Walk through events chronologically - Ask clarifying questions - Identify gaps in timeline"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "3. Analysis Discussion (20 min) — - What failed? - Why did it fail? - What conditions allowed this? - What would have prevented it?"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "4. Action Items (15 min) — - Brainstorm improvements - Prioritize by impact and effort - Assign owners and due dates"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "5. Closing (5 min) — - Summarize key learnings - Confirm action item owners - Schedule follow-up if needed"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Facilitation Tips — - Keep discussion on track - Redirect blame to systems - Encourage quiet participants - Document dissenting views - Time-box tangents"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Anti-Patterns to Avoid — | Anti-Pattern | Problem | Better Approach | | ------------------------ | -------------------------- | ----------------------------------- | | Blame game | Shuts down learning | Focus on systems | | Shallow analysis | Doesn't prevent recurrence | Ask \"why\" until the evidence stops | | Theory as root cause | Fixes the wrong thing | Say \"not yet confirmed\" until it is | | No"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Do's — - Start immediately - Memory fades fast - Be specific - Exact times, exact errors - Include graphs - Visual evidence - Assign owners - No orphan action items - Share widely - Organizational learning - Only state a confirmed root cause - Only confirmed causes go in Root Cause and the 5 Whys. A cause is confirmed when it was reproduced or a single change isolated it. With competing theories, "
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Don'ts — - Don't name and shame - Ever - Don't skip small incidents - They reveal patterns - Don't make it a blame doc - That kills learning - Don't create busywork - Actions should be meaningful - Don't skip follow-up - Verify actions completed"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/incident-response/skills/postmortem-writing/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Write effective blameless postmortems with root cause analysis, timelines, and action items. Use when conducting incident reviews, writing postmortem documents,"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.pci-compliance",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement PCI DSS compliance requirements for secure handling of payment card data and payment systems. Use when securing payment processing, achieving PCI compliance, or implementing payment card security measures.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "pci",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "compliance",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dss",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "requirements",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "secure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "handling",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "payment",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement PCI DSS compliance requirements for secure handling of payment card data and payment systems. Use when securing payment processing, achieving PCI comp"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "PCI Compliance Master PCI DSS (Payment Card Industry Data Security Standard) compliance for secure payment processing and handling of cardholder data."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building payment processing systems - Handling credit card information - Implementing secure payment flows - Conducting PCI compliance audits - Reducing PCI compliance scope - Implementing tokenization and encryption - Preparing for PCI DSS assessments"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "PCI DSS v4.0.1 Requirements (12 Core Requirements) — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Build and Maintain a Secure Network and Systems — 1. Install and Maintain Network Security Controls 2. Apply Secure Configurations to All System Components"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Protect Account Data — 3. Protect Stored Account Data 4. Protect Cardholder Data with Strong Cryptography During Transmission Over Open, Public Networks"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Maintain a Vulnerability Management Program — 5. Protect All Systems and Networks from Malicious Software 6. Develop and Maintain Secure Systems and Software"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Implement Strong Access Control Measures — 7. Restrict Access to System Components and Cardholder Data by Business Need to Know 8. Identify Users and Authenticate Access to System Components 9. Restrict Physical Access to Cardholder Data"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Regularly Monitor and Test Networks — 10. Log and Monitor All Access to System Components and Cardholder Data 11. Test Security of Systems and Networks Regularly"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Maintain an Information Security Policy — 12. Support Information Security with Organizational Policies and Programs"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Compliance Levels — Level 1: 6 million transactions/year (annual ROC required) Level 2: 1-6 million transactions/year (annual SAQ) Level 3: 20,000-1 million e-commerce transactions/year Level 4: < 20,000 e-commerce or < 1 million total transactions"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Data Minimization (Never Store) — python NEVER STORE THESE PROHIBITEDDATA = { 'fulltrackdata': 'Magnetic stripe data', 'cvv': 'Card verification code/value', 'pin': 'PIN or PIN block' } CAN STORE (if encrypted) ALLOWEDDATA = { 'pan': 'Primary Account Number (card number)', 'cardholdername': 'Name on card', 'expirationdate': 'Card expiration', 'servicecode': 'Service code' } class PaymentData: \"\"\"S"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Tokenization — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Using Payment Processor Tokens — python import stripe class TokenizedPayment: \"\"\"Handle payments using tokens (no card data on server).\"\"\" @staticmethod def createpaymentmethodtoken(carddetails): \"\"\"Create token from card details (client-side only).\"\"\" THIS SHOULD ONLY BE DONE CLIENT-SIDE WITH STRIPE.JS NEVER send card details to your server \"\"\" // Frontend JavaScript const stripe = Stripe('pk...'"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Custom Tokenization (Advanced) — python import secrets from cryptography.fernet import Fernet class TokenVault: \"\"\"Secure token vault for card data (if you must store it).\"\"\" def init(self, encryptionkey): self.cipher = Fernet(encryptionkey) self.vault = {} In production: use encrypted database def tokenize(self, carddata): \"\"\"Convert card data to token.\"\"\" Generate secure random token token = sec"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Encryption — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Data at Rest — python from cryptography.hazmat.primitives.ciphers.aead import AESGCM import os class EncryptedStorage: \"\"\"Encrypt data at rest using AES-256-GCM.\"\"\" def init(self, encryptionkey): \"\"\"Initialize with 256-bit key.\"\"\" self.key = encryptionkey Must be 32 bytes def encrypt(self, plaintext): \"\"\"Encrypt data.\"\"\" Generate random nonce nonce = os.urandom(12) Encrypt aesgcm = AESGCM(self.key"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Data in Transit — python Always use TLS 1.2 or higher Flask/Django example app.config['SESSIONCOOKIESECURE'] = True HTTPS only app.config['SESSIONCOOKIEHTTPONLY'] = True app.config['SESSIONCOOKIESAMESITE'] = 'Strict' Enforce HTTPS from flasktalisman import Talisman Talisman(app, forcehttps=True)"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Additional patterns and templates — More detailed templates and worked examples live in references/details.md. Read that file for the full pattern library."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/payment-processing/skills/pci-compliance/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement PCI DSS compliance requirements for secure handling of payment card data and payment systems. Use when securing payment processing, achieving PCI comp"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.anti-reversing-techniques",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Understand anti-reversing, obfuscation, and protection techniques encountered during software analysis. Use this skill when analyzing malware evasion techniques, when implementing anti-debugging protections for CTF challenges, when reverse engineering packed binaries, or when building security resea",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "anti",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "reversing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "techniques",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "understand",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "obfuscation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "protection",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "encountered",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "during",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Understand anti-reversing, obfuscation, and protection techniques encountered during software analysis. Use this skill when analyzing malware evasion techniques"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "AUTHORIZED USE ONLY: This skill contains dual-use security techniques. Before proceeding with any bypass or analysis: 1. Verify authorization: Confirm you have explicit written permission from the software owner, or are operating within a legitimate security context (CTF, authorized pentest, malware analysis, security research) 2. Document scope: Ensure your activities fall within the defined scop"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Input / Output — What you provide: - Binary path or sample: the executable, DLL, or firmware image under analysis - Platform: Windows x86/x64, Linux, macOS, ARM — affects which checks apply - Goal: bypass for dynamic analysis, identify protection type, build detection code, implement for CTF What this skill produces: - Protection identification: named technique (e.g., RDTSC timing check, PEB Being"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Troubleshooting — Detection technique works on x86 but not ARM RDTSC and CPUID are x86-only. On ARM, use MRS x0, PMCCNTREL0 (requires kernel PMU access) or clockgettime(CLOCKMONOTONIC). PEB/TEB do not exist on ARM — replace with /proc/self/status (Linux) or taskinfo (macOS). Rebuild detection logic with platform-specific APIs. False positive on legitimate debugger or analysis tool Timing checks fi"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Related Skills — - binary-analysis-patterns — static and dynamic analysis workflows for ELF/PE/Mach-O - memory-forensics — process memory acquisition, artifact extraction, and live analysis - protocol-reverse-engineering — decoding custom binary protocols and encrypted network traffic"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/reverse-engineering/skills/anti-reversing-techniques/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Understand anti-reversing, obfuscation, and protection techniques encountered during software analysis. Use this skill when analyzing malware evasion techniques"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.attack-tree-construction",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build comprehensive attack trees to visualize threat paths. Use when mapping attack scenarios, identifying defense gaps, or communicating security risks to stakeholders.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "attack",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "tree",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "construction",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "trees",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "visualize",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "threat",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build comprehensive attack trees to visualize threat paths. Use when mapping attack scenarios, identifying defense gaps, or communicating security risks to stak"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Attack Tree Construction Systematic attack path visualization and analysis."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Visualizing complex attack scenarios - Identifying defense gaps and priorities - Communicating risks to stakeholders - Planning defensive investments - Penetration test planning - Security architecture review"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Attack Tree Structure — [Root Goal] | ┌────────────┴────────────┐ │ │ [Sub-goal 1] [Sub-goal 2] (OR node) (AND node) │ │ ┌─────┴─────┐ ┌─────┴─────┐ │ │ │ │ [Attack] [Attack] [Attack] [Attack] (leaf) (leaf) (leaf) (leaf)"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Node Types — | Type | Symbol | Description | | -------- | --------- | ----------------------- | | OR | Oval | Any child achieves goal | | AND | Rectangle | All children required | | Leaf | Box | Atomic attack step |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Attack Attributes — | Attribute | Description | Values | | ------------- | ----------------------- | ------------------ | | Cost | Resources needed | $, $$, $$$ | | Time | Duration to execute | Hours, Days, Weeks | | Skill | Expertise required | Low, Medium, High | | Detection | Likelihood of detection | Low, Medium, High |"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Templates and detailed worked examples — Full template library lives in references/details.md. Read that file when you need concrete templates for this skill."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Do's — - Start with clear goals - Define what attacker wants - Be exhaustive - Consider all attack vectors - Attribute attacks - Cost, skill, and detection - Update regularly - New threats emerge - Validate with experts - Red team review"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Don'ts — - Don't oversimplify - Real attacks are complex - Don't ignore dependencies - AND nodes matter - Don't forget insider threats - Not all attackers are external - Don't skip mitigations - Trees are for defense planning - Don't make it static - Threat landscape evolves"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/security-scanning/skills/attack-tree-construction/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build comprehensive attack trees to visualize threat paths. Use when mapping attack scenarios, identifying defense gaps, or communicating security risks to stak"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.sast-configuration",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Configure Static Application Security Testing (SAST) tools for automated vulnerability detection in application code. Use when setting up security scanning, implementing DevSecOps practices, or automating code vulnerability detection.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "sast",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configuration",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "static",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "application",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "security",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "testing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tools",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Configure Static Application Security Testing (SAST) tools for automated vulnerability detection in application code. Use when setting up security scanning, imp"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "SAST Configuration Static Application Security Testing (SAST) tool setup, configuration, and custom rule creation for comprehensive security scanning across multiple programming languages."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — This skill provides comprehensive guidance for setting up and configuring SAST tools including Semgrep, SonarQube, and CodeQL. Use this skill when you need to: - Set up SAST scanning in CI/CD pipelines - Create custom security rules for your codebase - Configure quality gates and compliance policies - Optimize scan performance and reduce false positives - Integrate multiple SAST tools f"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Capabilities — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Semgrep Configuration — - Custom rule creation with pattern matching - Language-specific security rules (Python, JavaScript, Go, Java, etc.) - CI/CD integration (GitHub Actions, GitLab CI, Jenkins) - False positive tuning and rule optimization - Organizational policy enforcement"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. SonarQube Setup — - Quality gate configuration - Security hotspot analysis - Code coverage and technical debt tracking - Custom quality profiles for languages - Enterprise integration with LDAP/SAML"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. CodeQL Analysis — - GitHub Advanced Security integration - Custom query development - Vulnerability variant analysis - Security research workflows - SARIF result processing"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Initial Assessment — 1. Identify primary programming languages in your codebase 2. Determine compliance requirements (PCI-DSS, SOC 2, etc.) 3. Choose SAST tool based on language support and integration needs 4. Review baseline scan to understand current security posture"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Basic Setup — bash Semgrep quick start pip install semgrep semgrep --config=auto --error SonarQube with Docker docker run -d --name sonarqube -p 9000:9000 sonarqube:10.8-community CodeQL CLI setup gh extension install github/gh-codeql codeql database create mydb --language=python"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Integration Patterns — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "CI/CD Pipeline Integration — yaml GitHub Actions example - name: Run Semgrep uses: returntocorp/semgrep-action@v1 with: config: - p/security-audit p/owasp-top-ten"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pre-commit Hook — bash .pre-commit-config.yaml - repo: https://github.com/returntocorp/semgrep rev: v1.45.0 hooks: - id: semgrep args: ['--config=auto', '--error']"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Best Practices — 1. Start with Baseline - Run initial scan to establish security baseline - Prioritize critical and high severity findings - Create remediation roadmap 2. Incremental Adoption - Begin with security-focused rules - Gradually add code quality rules - Implement blocking only for critical issues 3. False Positive Management - Document legitimate suppressions - Create allow lists for kn"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Common Use Cases — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "New Project Setup — bash Semgrep: install, then run an auto-config scan that exits non-zero on findings pip install semgrep semgrep --config=auto --error SonarQube: start a community server for local evaluation, then analyze with sonar-scanner. SONARESBOOTSTRAPCHECKSDISABLE skips the Elasticsearch host checks for a local try-out; a real deployment needs vm.maxmapcount=524288 and fs.file-max=131072"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Custom Rule Development — yaml rules: - id: hardcoded-jwt-secret pattern: jwt.encode($DATA, \"...\", ...) message: JWT secret should not be hardcoded severity: ERROR"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Compliance Scanning — bash PCI-DSS focused scan semgrep --config p/pci-dss --json -o pci-scan-results.json"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Troubleshooting — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "High False Positive Rate — - Review and tune rule sensitivity - Add path filters to exclude test files - Use nostmt metadata for noisy patterns - Create organization-specific rule exceptions"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Performance Issues — - Enable incremental scanning - Parallelize scans across modules - Optimize rule patterns for efficiency - Cache dependencies and scan results"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Integration Failures — - Verify API tokens and credentials - Check network connectivity and proxy settings - Review SARIF output format compatibility - Validate CI/CD runner permissions"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Related Skills — - [STRIDE Analysis Patterns](../stride-analysis-patterns/SKILL.md) - [Threat Mitigation Mapping](../threat-mitigation-mapping/SKILL.md)"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Tool Comparison — | Tool | Best For | Language Support | Cost | Integration | | --------- | ------------------------ | ---------------- | --------------- | ------------- | | Semgrep | Custom rules, fast scans | 30+ languages | Free/Enterprise | Excellent | | SonarQube | Code quality + security | 25+ languages | Free/Commercial | Good | | CodeQL | Deep analysis, research | 10+ languages | Free (OSS"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Next Steps — 1. Complete initial SAST tool setup 2. Run baseline security scan 3. Create custom rules for organization-specific patterns 4. Integrate into CI/CD pipeline 5. Establish security gate policies 6. Train development team on findings and remediation"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/security-scanning/skills/sast-configuration/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Configure Static Application Security Testing (SAST) tools for automated vulnerability detection in application code. Use when setting up security scanning, imp"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.security-requirement-extraction",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Derive security requirements from threat models and business context. Use when translating threats into actionable requirements, creating security user stories, or building security test cases.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "security",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "requirement",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "extraction",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "derive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "requirements",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "threat",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "models",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "business",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Derive security requirements from threat models and business context. Use when translating threats into actionable requirements, creating security user stories,"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Security Requirement Extraction Transform threat analysis into actionable security requirements."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Converting threat models to requirements - Writing security user stories - Creating security test cases - Building security acceptance criteria - Compliance requirement mapping - Security architecture documentation"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Requirement Categories — Business Requirements → Security Requirements → Technical Controls ↓ ↓ ↓ \"Protect customer \"Encrypt PII at rest\" \"AES-256 encryption data\" with KMS key rotation\""
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Security Requirement Types — | Type | Focus | Example | | ------------------ | ----------------------- | ------------------------------------- | | Functional | What system must do | \"System must authenticate users\" | | Non-functional | How system must perform | \"Authentication must complete in <2s\" | | Constraint | Limitations imposed | \"Must use approved crypto libraries\" |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Requirement Attributes — | Attribute | Description | | ---------------- | --------------------------- | | Traceability | Links to threats/compliance | | Testability | Can be verified | | Priority | Business importance | | Risk Level | Impact if not met |"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Templates and detailed worked examples — Full template library lives in references/details.md. Read that file when you need concrete templates for this skill."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Do's — - Trace to threats - Every requirement should map to threats - Be specific - Vague requirements can't be tested - Include acceptance criteria - Define \"done\" - Consider compliance - Map to frameworks early - Review regularly - Requirements evolve with threats"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Don'ts — - Don't be generic - \"Be secure\" is not a requirement - Don't skip rationale - Explain why it matters - Don't ignore priorities - Not all requirements are equal - Don't forget testability - If you can't test it, you can't verify it - Don't work in isolation - Involve stakeholders"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/security-scanning/skills/security-requirement-extraction/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Derive security requirements from threat models and business context. Use when translating threats into actionable requirements, creating security user stories,"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.stride-analysis-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Apply STRIDE methodology to systematically identify threats. Use when analyzing system security, conducting threat modeling sessions, or creating security documentation.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "stride",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "analysis",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "apply",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "methodology",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "systematically",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "identify",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "threats.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Apply STRIDE methodology to systematically identify threats. Use when analyzing system security, conducting threat modeling sessions, or creating security docum"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "STRIDE Analysis Patterns Systematic threat identification using the STRIDE methodology."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Starting new threat modeling sessions - Analyzing existing system architecture - Reviewing security design decisions - Creating threat documentation - Training teams on threat identification - Compliance and audit preparation"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. STRIDE Categories — S - Spoofing → Authentication threats T - Tampering → Integrity threats R - Repudiation → Non-repudiation threats I - Information → Confidentiality threats Disclosure D - Denial of → Availability threats Service E - Elevation of → Authorization threats Privilege"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Threat Analysis Matrix — | Category | Question | Control Family | | ------------------- | ----------------------------------------- | -------------- | | Spoofing | Can attacker pretend to be someone else? | Authentication | | Tampering | Can attacker modify data in transit/rest? | Integrity | | Repudiation | Can attacker deny actions? | Logging/Audit | | Info Disclosure | Can attacker access un"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Templates and detailed worked examples — Full template library lives in references/details.md. Read that file when you need concrete templates for this skill."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Do's — - Involve stakeholders - Security, dev, and ops perspectives - Be systematic - Cover all STRIDE categories - Prioritize realistically - Focus on high-impact threats - Update regularly - Threat models are living documents - Use visual aids - DFDs help communication"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Don'ts — - Don't skip categories - Each reveals different threats - Don't assume security - Question every component - Don't work in isolation - Collaborative modeling is better - Don't ignore low-probability - High-impact threats matter - Don't stop at identification - Follow through with mitigations"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/security-scanning/skills/stride-analysis-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Apply STRIDE methodology to systematically identify threats. Use when analyzing system security, conducting threat modeling sessions, or creating security docum"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.threat-mitigation-mapping",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Map identified threats to appropriate security controls and mitigations. Use when prioritizing security investments, creating remediation plans, or validating control effectiveness.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "threat",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mitigation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mapping",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "map",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "identified",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "threats",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "appropriate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "security",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Map identified threats to appropriate security controls and mitigations. Use when prioritizing security investments, creating remediation plans, or validating c"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Threat Mitigation Mapping Connect threats to controls for effective security planning."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Prioritizing security investments - Creating remediation roadmaps - Validating control coverage - Designing defense-in-depth - Security architecture review - Risk treatment planning"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Control Categories — Preventive ────► Stop attacks before they occur │ (Firewall, Input validation) │ Detective ─────► Identify attacks in progress │ (IDS, Log monitoring) │ Corrective ────► Respond and recover from attacks (Incident response, Backup restore)"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Control Layers — | Layer | Examples | | --------------- | ------------------------------------ | | Network | Firewall, WAF, DDoS protection | | Application | Input validation, authentication | | Data | Encryption, access controls | | Endpoint | EDR, patch management | | Process | Security training, incident response |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Defense in Depth — ┌──────────────────────┐ │ Perimeter │ ← Firewall, WAF │ ┌──────────────┐ │ │ │ Network │ │ ← Segmentation, IDS │ │ ┌────────┐ │ │ │ │ │ Host │ │ │ ← EDR, Hardening │ │ │ ┌────┐ │ │ │ │ │ │ │App │ │ │ │ ← Auth, Validation │ │ │ │Data│ │ │ │ ← Encryption │ │ │ └────┘ │ │ │ │ │ └────────┘ │ │ │ └──────────────┘ │ └──────────────────────┘"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Templates and detailed worked examples — Full template library and detailed mitigation/control mappings live in references/details.md. Read that file when you need the concrete templates for: Mitigation Model, Defense in Depth scoring, Executive Summary scaffolding, Critical Gaps reporting, Recommendations, Implementation Roadmap, Results by Control."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Do's — - Map all threats - No threat should be unmapped - Layer controls - Defense in depth is essential - Mix control types - Preventive, detective, corrective - Track effectiveness - Measure and improve - Review regularly - Controls degrade over time"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Don'ts — - Don't rely on single controls - Single points of failure - Don't ignore cost - ROI matters - Don't skip testing - Untested controls may fail - Don't set and forget - Continuous improvement - Don't ignore people/process - Technology alone isn't enough"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/security-scanning/skills/threat-mitigation-mapping/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Map identified threats to appropriate security controls and mitigations. Use when prioritizing security investments, creating remediation plans, or validating c"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
+ },
+ "tier": "imported"
+}

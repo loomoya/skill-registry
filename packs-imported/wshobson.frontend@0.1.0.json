@@ -1,0 +1,1202 @@
+{
+ "id": "wshobson.frontend",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · frontend",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket frontend: 8 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "frontend",
+   "front-end",
+   "css"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.multi-reviewer-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Coordinate parallel code reviews across multiple quality dimensions with finding deduplication, severity calibration, and consolidated reporting. Use this skill when organizing multi-reviewer code reviews, calibrating finding severity, or consolidating review results.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "multi",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "reviewer",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "coordinate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "parallel",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reviews",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "across",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Coordinate parallel code reviews across multiple quality dimensions with finding deduplication, severity calibration, and consolidated reporting. Use this skill"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Multi-Reviewer Patterns Patterns for coordinating parallel code reviews across multiple quality dimensions, deduplicating findings, calibrating severity, and producing consolidated reports."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Organizing a multi-dimensional code review - Deciding which review dimensions to assign - Deduplicating findings from multiple reviewers - Calibrating severity ratings consistently - Producing a consolidated review report"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Review Dimension Allocation — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Available Dimensions — | Dimension | Focus | When to Include | | ----------------- | --------------------------------------- | ------------------------------------------- | | Security | Vulnerabilities, auth, input validation | Always for code handling user input or auth | | Performance | Query efficiency, memory, caching | When changing data access or hot paths | | Architecture | SOLID, coupling,"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Recommended Combinations — | Scenario | Dimensions | | ---------------------- | -------------------------------------------- | | API endpoint changes | Security, Performance, Architecture | | Frontend component | Architecture, Testing, Accessibility | | Database migration | Performance, Architecture | | Authentication changes | Security, Testing | | Full feature review | Security, Performance, Arc"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Finding Deduplication — When multiple reviewers report issues at the same location:"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Merge Rules — 1. Same file:line, same issue — Merge into one finding, credit all reviewers 2. Same file:line, different issues — Keep as separate findings 3. Same issue, different locations — Keep separate but cross-reference 4. Conflicting severity — Use the higher severity rating 5. Conflicting recommendations — Include both with reviewer attribution"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Deduplication Process — For each finding in all reviewer reports: 1. Check if another finding references the same file:line 2. If yes, check if they describe the same issue 3. If same issue: merge, keeping the more detailed description 4. If different issue: keep both, tag as \"co-located\" 5. Use highest severity among merged findings"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Severity Calibration — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Severity Criteria — | Severity | Impact | Likelihood | Examples | | ------------ | --------------------------------------------- | ---------------------- | -------------------------------------------- | | Critical | Data loss, security breach, complete failure | Certain or very likely | SQL injection, auth bypass, data corruption | | High | Significant functionality impact, degradation | Likely | "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Calibration Rules — - Security vulnerabilities exploitable by external users: always Critical or High - Performance issues in hot paths: at least Medium - Missing tests for critical paths: at least Medium - Accessibility violations for core functionality: at least Medium - Code style issues with no functional impact: Low"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Consolidated Report Template — markdown"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Code Review Report — Target: {files/PR/directory} Reviewers: {dimension-1}, {dimension-2}, {dimension-3} Date: {date} Files Reviewed: {count}"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Critical Findings ({count}) — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "[CR-001] {Title} — Location: {file}:{line} Dimension: {Security/Performance/etc.} Description: {what was found} Impact: {what could happen} Fix: {recommended remediation}"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "High Findings ({count}) — ..."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Medium Findings ({count}) — ..."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Low Findings ({count}) — ..."
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Summary — | Dimension | Critical | High | Medium | Low | Total | | ------------ | -------- | ----- | ------ | ----- | ------ | | Security | 1 | 2 | 3 | 0 | 6 | | Performance | 0 | 1 | 4 | 2 | 7 | | Architecture | 0 | 0 | 2 | 3 | 5 | | Total | 1 | 3 | 9 | 5 | 18 |"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Recommendation — {Overall assessment and prioritized action items}"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/agent-teams/skills/multi-reviewer-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Coordinate parallel code reviews across multiple quality dimensions with finding deduplication, severity calibration, and consolidated reporting. Use this skill"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.task-coordination-strategies",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Decompose complex tasks, design dependency graphs, and coordinate multi-agent work with proper task descriptions and workload balancing. Use this skill when breaking down work for agent teams, managing task dependencies, or monitoring team progress.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "task",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "coordination",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "strategies",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "decompose",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "complex",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tasks",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dependency",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Decompose complex tasks, design dependency graphs, and coordinate multi-agent work with proper task descriptions and workload balancing. Use this skill when bre"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Task Coordination Strategies Strategies for decomposing complex tasks into parallelizable units, designing dependency graphs, writing effective task descriptions, and monitoring workload across agent teams."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Breaking down a complex task for parallel execution - Designing task dependency relationships (blockedBy/blocks) - Writing task descriptions with clear acceptance criteria - Monitoring and rebalancing workload across teammates - Identifying the critical path in a multi-task workflow"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Task Decomposition Strategies — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "By Layer — Split work by architectural layer: - Frontend components - Backend API endpoints - Database migrations/models - Test suites Best for: Full-stack features, vertical slices"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "By Component — Split work by functional component: - Authentication module - User profile module - Notification module Best for: Microservices, modular architectures"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "By Concern — Split work by cross-cutting concern: - Security review - Performance review - Architecture review Best for: Code reviews, audits"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "By File Ownership — Split work by file/directory boundaries: - src/components/ — Implementer 1 - src/api/ — Implementer 2 - src/utils/ — Implementer 3 Best for: Parallel implementation, conflict avoidance"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Dependency Graph Design — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Principles — 1. Minimize chain depth — Prefer wide, shallow graphs over deep chains 2. Identify the critical path — The longest chain determines minimum completion time 3. Use blockedBy sparingly — Only add dependencies that are truly required 4. Avoid circular dependencies — Task A blocks B blocks A is a deadlock"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Patterns — Independent (Best parallelism): Task A ─┐ Task B ─┼─→ Integration Task C ─┘ Sequential (Necessary dependencies): Task A → Task B → Task C Diamond (Mixed): ┌→ Task B ─┐ Task A ─┤ ├→ Task D └→ Task C ─┘"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Using blockedBy/blocks — TaskCreate: { subject: \"Build API endpoints\" } → Task 1 TaskCreate: { subject: \"Build frontend components\" } → Task 2 TaskCreate: { subject: \"Integration testing\" } → Task 3 TaskUpdate: { taskId: \"3\", addBlockedBy: [\"1\", \"2\"] } → 3 waits for 1 and 2"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Task Description Best Practices — Every task should include: 1. Objective — What needs to be accomplished (1-2 sentences) 2. Owned Files — Explicit list of files/directories this teammate may modify 3. Requirements — Specific deliverables or behaviors expected 4. Interface Contracts — How this work connects to other teammates' work 5. Acceptance Criteria — How to verify the task is done correctly "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Template — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Objective — Build the user authentication API endpoints."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Owned Files — - src/api/auth.ts - src/api/middleware/auth-middleware.ts - src/types/auth.ts (shared — read only, do not modify)"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Requirements — - POST /api/login — accepts email/password, returns JWT - POST /api/register — creates new user, returns JWT - GET /api/me — returns current user profile (requires auth)"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Interface Contract — - Import User type from src/types/auth.ts (owned by implementer-1) - Export AuthResponse type for frontend consumption"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Acceptance Criteria — - All endpoints return proper HTTP status codes - JWT tokens expire after 24 hours - Passwords are hashed with bcrypt"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Out of Scope — - OAuth/social login - Password reset flow - Rate limiting"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Workload Monitoring — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Indicators of Imbalance — | Signal | Meaning | Action | | -------------------------- | ------------------- | --------------------------- | | Teammate idle, others busy | Uneven distribution | Reassign pending tasks | | Teammate stuck on one task | Possible blocker | Check in, offer help | | All tasks blocked | Dependency issue | Resolve critical path first | | One teammate has 3x others | Overload"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Rebalancing Steps — 1. Call TaskList to assess current state 2. Identify idle or overloaded teammates 3. Use TaskUpdate to reassign tasks 4. Use SendMessage to notify affected teammates 5. Monitor for improved throughput"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/agent-teams/skills/task-coordination-strategies/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Decompose complex tasks, design dependency graphs, and coordinate multi-agent work with proper task descriptions and workload balancing. Use this skill when bre"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.team-communication-protocols",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Structured messaging protocols for agent team communication including message type selection, plan approval, shutdown procedures, and anti-patterns to avoid. Use this skill when establishing communication norms for a newly spawned team, when deciding whether to send a direct message or a broadcast, ",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "team",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "communication",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "protocols",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "structured",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "messaging",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "message",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Structured messaging protocols for agent team communication including message type selection, plan approval, shutdown procedures, and anti-patterns to avoid. Us"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Team Communication Protocols Protocols for effective communication between agent teammates, including message type selection, plan approval workflows, shutdown procedures, and common anti-patterns to avoid."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Establishing communication norms for a new team - Choosing between message types (message, broadcast, shutdownrequest) - Handling plan approval workflows - Managing graceful team shutdown - Discovering teammate identities and capabilities"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Message Type Selection — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "`message` (Direct Message) — Default Choice — Send to a single specific teammate: json { \"type\": \"message\", \"recipient\": \"implementer-1\", \"content\": \"Your API endpoint is ready. You can now build the frontend form.\", \"summary\": \"API endpoint ready for frontend\" } Use for: Task updates, coordination, questions, integration notifications."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "`broadcast` — Use Sparingly — Send to ALL teammates simultaneously: json { \"type\": \"broadcast\", \"content\": \"Critical: shared types file has been updated. Pull latest before continuing.\", \"summary\": \"Shared types updated\" } Use ONLY for: Critical blockers affecting everyone, major changes to shared resources. Why sparingly?: Each broadcast sends N separate messages (one per teammate), consuming API"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "`shutdown_request` — Graceful Termination — Request a teammate to shut down: json { \"type\": \"shutdownrequest\", \"recipient\": \"reviewer-1\", \"content\": \"Review complete, shutting down team.\" } The teammate responds with shutdownresponse (approve or reject with reason)."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Communication Anti-Patterns — | Anti-Pattern | Problem | Better Approach | | --------------------------------------- | ---------------------------------------- | -------------------------------------- | | Broadcasting routine updates | Wastes resources, noise | Direct message to affected teammate | | Sending JSON status messages | Not designed for structured data | Use TaskUpdate to update task st"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Plan Approval Workflow — When a teammate is spawned with planmoderequired: 1. Teammate creates a plan using read-only exploration tools 2. Teammate calls ExitPlanMode which sends a planapprovalrequest to the lead 3. Lead reviews the plan 4. Lead responds with planapprovalresponse: Approve: json { \"type\": \"planapprovalresponse\", \"requestid\": \"abc-123\", \"recipient\": \"implementer-1\", \"approve\": true "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Shutdown Protocol — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Graceful Shutdown Sequence — 1. Lead sends shutdownrequest to each teammate 2. Teammate receives request as a JSON message with type: \"shutdownrequest\" 3. Teammate responds with shutdownresponse: - approve: true — Teammate saves state and exits - approve: false + reason — Teammate continues working 4. Lead handles rejections — Wait for teammate to finish, then retry 5. After all teammates shut dow"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Handling Rejections — If a teammate rejects shutdown: - Check their reason (usually \"still working on task\") - Wait for their current task to complete - Retry shutdown request - If urgent, user can force shutdown"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Teammate Discovery — Find team members by reading the config file: Location: ~/.claude/teams/{team-name}/config.json Structure: json { \"members\": [ { \"name\": \"security-reviewer\", \"agentId\": \"uuid-here\", \"agentType\": \"team-reviewer\" }, { \"name\": \"perf-reviewer\", \"agentId\": \"uuid-here\", \"agentType\": \"team-reviewer\" } ] } Always use name for messaging and task assignment. Never use agentId, role name"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Troubleshooting — A teammate is not responding to messages. Check the teammate's task status. If it is idle, it may have completed its task and is waiting to be assigned new work or shut down. If it is still active, it may be mid-execution and will process messages once the current operation finishes. A teammate says it cannot see SendMessage. Check the teammate agent's tools: frontmatter. Agent T"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Related Skills — - [team-composition-patterns](../team-composition-patterns/SKILL.md) — Select agent types and team size before establishing communication norms - [parallel-feature-development](../parallel-feature-development/SKILL.md) — Use communication protocols to coordinate integration handoffs between parallel implementers"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/agent-teams/skills/team-communication-protocols/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Structured messaging protocols for agent team communication including message type selection, plan approval, shutdown procedures, and anti-patterns to avoid. Us"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.tailwind-design-system",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build scalable design systems with Tailwind CSS v4, design tokens, component libraries, and responsive patterns. Use when creating component libraries, implementing design systems, or standardizing UI patterns.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "tailwind",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "system",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "scalable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "systems",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "css",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tokens",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build scalable design systems with Tailwind CSS v4, design tokens, component libraries, and responsive patterns. Use when creating component libraries, implemen"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Tailwind Design System (v4) Build production-ready design systems with Tailwind CSS v4, including CSS-first configuration, design tokens, component variants, responsive patterns, and accessibility. Note: This skill targets Tailwind CSS v4 (2024+). For v3 projects, refer to the [upgrade guide](https://tailwindcss.com/docs/upgrade-guide)."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Creating a component library with Tailwind v4 - Implementing design tokens and theming with CSS-first configuration - Building responsive and accessible components - Standardizing UI patterns across a codebase - Migrating from Tailwind v3 to v4 - Setting up dark mode with native CSS features"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Key v4 Changes — | v3 Pattern | v4 Pattern | | ------------------------------------- | --------------------------------------------------------------------- | | tailwind.config.ts | @theme in CSS | | @tailwind base/components/utilities | @import \"tailwindcss\" | | darkMode: \"class\" | @custom-variant dark (&:where(.dark, .dark )) | | theme.extend.colors | @theme { --color-: value } | | require(\"tail"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Quick Start — css / app.css - Tailwind v4 CSS-first configuration / @import \"tailwindcss\"; / Define your theme with @theme / @theme { / Semantic color tokens using OKLCH for better color perception / --color-background: oklch(100% 0 0); --color-foreground: oklch(14.5% 0.025 264); --color-primary: oklch(14.5% 0.025 264); --color-primary-foreground: oklch(98% 0.01 264); --color-secondary: oklch(96% "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "1. Design Token Hierarchy — Brand Tokens (abstract) └── Semantic Tokens (purpose) └── Component Tokens (specific) Example: oklch(45% 0.2 260) → --color-primary → bg-primary"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "2. Component Architecture — Base styles → Variants → Sizes → States → Overrides"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build scalable design systems with Tailwind CSS v4, design tokens, component libraries, and responsive patterns. Use when creating component libraries, implemen"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.visual-edit-precision",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when making UI/frontend changes guided by visual context, when the user selects elements visually, draws annotations, or provides screenshots alongside change requests. Also use when editing components where spatial context (element identity, DOM references, layout data) supplements text instruc",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "visual",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "edit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "precision",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "making",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "frontend",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "changes",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guided",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when making UI/frontend changes guided by visual context, when the user selects elements visually, draws annotations, or provides screenshots alongside chan"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Visual Edit Precision"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — When visual context accompanies a change request (element selections, annotations, screenshots), make targeted, minimal edits. Precision over ambition: change exactly what was indicated, preserve everything else."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Process — When visual context is provided: 1. IDENTIFY - What exact element(s) were indicated? Which component file owns them? 2. SCOPE - Change ONLY what was pointed at. Don't refactor surrounding code. 3. PRESERVE - Keep existing styles, classes, and behavior. Only modify what was asked. 4. TARGETED - Make the minimal CSS/markup change that achieves the visual result. 5. VERIFY - Confirm the cha"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Key Principles — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Precision Over Ambition — Visual context gives a SPECIFIC element. Don't: - Refactor the entire component when only one style was requested - Change the component's API when only its appearance was pointed at - Touch logic when only visuals were selected Do: - Find the exact file and line for the selected element - Make the minimal edit that achieves the described visual change - Preserve all exis"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Multiple Edits — When multiple visual edits arrive: - Each targets its own element independently - Don't wait for one to finish before processing another - If two edits conflict (same element, different requests), handle the most recent"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Common Mistakes — - Rewriting an entire component when the user pointed at one button - Changing global config when only one element's color needs adjusting - Breaking responsive behavior by adding fixed widths to match a selection - Ignoring specificity (user indicated ONE card, agent changed ALL cards) - Removing accessibility attributes (aria-, role, tabindex) during visual edits"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/skill-forge-essentials/skills/visual-edit-precision/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when making UI/frontend changes guided by visual context, when the user selects elements visually, draws annotations, or provides screenshots alongside chan"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.interaction-design",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Design and implement microinteractions, motion design, transitions, and user feedback patterns. Use when adding polish to UI interactions, implementing loading states, or creating delightful user experiences.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "interaction",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "microinteractions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "motion",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "transitions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "feedback",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Design and implement microinteractions, motion design, transitions, and user feedback patterns. Use when adding polish to UI interactions, implementing loading "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Interaction Design Create engaging, intuitive interactions through motion, feedback, and thoughtful state transitions that enhance usability and delight users."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Adding microinteractions to enhance user feedback - Implementing smooth page and component transitions - Designing loading states and skeleton screens - Creating gesture-based interactions - Building notification and toast systems - Implementing drag-and-drop interfaces - Adding scroll-triggered animations - Designing hover and focus states"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Principles — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Purposeful Motion — Motion should communicate, not decorate: - Feedback: Confirm user actions occurred - Orientation: Show where elements come from/go to - Focus: Direct attention to important changes - Continuity: Maintain context during transitions"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Timing Guidelines — | Duration | Use Case | | --------- | ----------------------------------------- | | 100-150ms | Micro-feedback (hovers, clicks) | | 200-300ms | Small transitions (toggles, dropdowns) | | 300-500ms | Medium transitions (modals, page changes) | | 500ms+ | Complex choreographed animations |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Easing Functions — css / Common easings / --ease-out: cubic-bezier(0.16, 1, 0.3, 1); / Decelerate - entering / --ease-in: cubic-bezier(0.55, 0, 1, 0.45); / Accelerate - exiting / --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); / Both - moving between / --spring: cubic-bezier(0.34, 1.56, 0.64, 1); / Overshoot - playful /"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Quick Start: Button Microinteraction — tsx import { motion } from \"framer-motion\"; export function InteractiveButton({ children, onClick }) { return ( <motion.button onClick={onClick} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} transition={{ type: \"spring\", stiffness: 400, damping: 17 }} className=\"px-4 py-2 bg-blue-600 text-white rounded-lg\" {children} </motion.button ); }"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Interaction Patterns — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "1. Loading States — Skeleton Screens: Preserve layout while loading tsx function CardSkeleton() { return ( <div className=\"animate-pulse\" <div className=\"h-48 bg-gray-200 rounded-lg\" / <div className=\"mt-4 h-4 bg-gray-200 rounded w-3/4\" / <div className=\"mt-2 h-4 bg-gray-200 rounded w-1/2\" / </div ); } Progress Indicators: Show determinate progress tsx function ProgressBar({ progress }: { progress"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "2. State Transitions — Toggle with smooth transition: tsx function Toggle({ checked, onChange }) { return ( <button role=\"switch\" aria-checked={checked} onClick={() = onChange(!checked)} className={ relative w-12 h-6 rounded-full transition-colors duration-200 ${checked ? \"bg-blue-600\" : \"bg-gray-300\"} } <motion.span className=\"absolute top-1 left-1 w-4 h-4 bg-white rounded-full shadow\" animate={{"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "3. Page Transitions — Framer Motion layout animations: tsx import { AnimatePresence, motion } from \"framer-motion\"; function PageTransition({ children, pageKey }) { return ( <AnimatePresence mode=\"wait\" <motion.div key={pageKey} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} {children} </motion.div </AnimatePresence ); }"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "4. Feedback Patterns — Ripple effect on click: tsx import { useState } from \"react\"; function RippleButton({ children, onClick }) { const [ripples, setRipples] = useState([]); const handleClick = (e) = { const rect = e.currentTarget.getBoundingClientRect(); const ripple = { x: e.clientX - rect.left, y: e.clientY - rect.top, id: Date.now(), }; setRipples((prev) = [...prev, ripple]); setTimeout(() ="
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "5. Gesture Interactions — Swipe to dismiss: tsx function SwipeCard({ children, onDismiss }) { return ( <motion.div drag=\"x\" dragConstraints={{ left: 0, right: 0 }} onDragEnd={(, info) = { if (Math.abs(info.offset.x) 100) { onDismiss(); } }} className=\"cursor-grab active:cursor-grabbing\" {children} </motion.div ); }"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "CSS Animation Patterns — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Keyframe Animations — css @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } } @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } } @keyframes spin { to { transform: rotate(360deg); } } @keyframes ripple { from { transform: scale(0); opacity: 1; } to { transform: scale(4); opacity: 0; } } .animate-fadeIn { animation: fa"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "CSS Transitions — css .card { transition: transform 0.2s ease-out, box-shadow 0.2s ease-out; } .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1); }"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Accessibility Considerations — css / Respect user motion preferences / @media (prefers-reduced-motion: reduce) { , ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } } tsx function AnimatedComponent() { const prefersReducedMotion = window.matchMedia( \"(prefers-reduced-motion: reduce)\", ).matches; return ( <m"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Best Practices — 1. Performance First: Use transform and opacity for smooth 60fps 2. Reduce Motion Support: Always respect prefers-reduced-motion 3. Consistent Timing: Use a timing scale across the app 4. Natural Physics: Prefer spring animations over linear 5. Interruptible: Allow users to cancel long animations 6. Progressive Enhancement: Work without JS animations 7. Test on Devices: Performanc"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Common Issues — - Janky Animations: Avoid animating width, height, top, left - Over-animation: Too much motion causes fatigue - Blocking Interactions: Never prevent user input during animations - Memory Leaks: Clean up animation listeners on unmount - Flash of Content: Use will-change sparingly for optimization"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/interaction-design/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Design and implement microinteractions, motion design, transitions, and user feedback patterns. Use when adding polish to UI interactions, implementing loading "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.responsive-design",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement modern responsive layouts using container queries, fluid typography, CSS Grid, and mobile-first breakpoint strategies. Use when building adaptive interfaces, implementing fluid layouts, or creating component-level responsive behavior.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "responsive",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "modern",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "layouts",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "container",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "queries",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fluid",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement modern responsive layouts using container queries, fluid typography, CSS Grid, and mobile-first breakpoint strategies. Use when building adaptive inte"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Responsive Design Master modern responsive design techniques to create interfaces that adapt seamlessly across all screen sizes and device contexts."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Implementing mobile-first responsive layouts - Using container queries for component-based responsiveness - Creating fluid typography and spacing scales - Building complex layouts with CSS Grid and Flexbox - Designing breakpoint strategies for design systems - Implementing responsive images and media - Creating adaptive navigation patterns - Building responsive tables an"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Best Practices — 1. Mobile-First: Start with mobile styles, enhance for larger screens 2. Content Breakpoints: Set breakpoints based on content, not devices 3. Fluid Over Fixed: Use fluid values for typography and spacing 4. Container Queries: Use for component-level responsiveness 5. Test Real Devices: Simulators don't catch all issues 6. Performance: Optimize images, lazy load off-screen content"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Common Issues — - Horizontal Overflow: Content breaking out of viewport - Fixed Widths: Using px instead of relative units - Viewport Height: 100vh issues on mobile browsers - Font Size: Text too small on mobile - Touch Targets: Buttons too small to tap accurately - Aspect Ratio: Images squishing or stretching - Z-Index Stacking: Overlays breaking on different screens"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/responsive-design/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement modern responsive layouts using container queries, fluid typography, CSS Grid, and mobile-first breakpoint strategies. Use when building adaptive inte"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.web-component-design",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Master React, Vue, and Svelte component patterns including CSS-in-JS, composition strategies, and reusable component architecture. Use when building UI component libraries, designing component APIs, or implementing frontend design systems.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "component",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "master",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "react",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "vue",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "svelte",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Master React, Vue, and Svelte component patterns including CSS-in-JS, composition strategies, and reusable component architecture. Use when building UI componen"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Web Component Design Build reusable, maintainable UI components using modern frameworks with clean composition patterns and styling approaches."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Designing reusable component libraries or design systems - Implementing complex component composition patterns - Choosing and applying CSS-in-JS solutions - Building accessible, responsive UI components - Creating consistent component APIs across a codebase - Refactoring legacy components into modern patterns - Implementing compound components or render props"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Component Composition Patterns — Compound Components: Related components that work together tsx // Usage <Select value={value} onChange={setValue} <Select.TriggerChoose option</Select.Trigger <Select.Options <Select.Option value=\"a\"Option A</Select.Option <Select.Option value=\"b\"Option B</Select.Option </Select.Options </Select Render Props: Delegate rendering to parent tsx <DataFetcher url=\"/a"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. CSS-in-JS Approaches — | Solution | Approach | Best For | | --------------------- | ---------------------- | --------------------------------- | | Tailwind CSS | Utility classes | Rapid prototyping, design systems | | CSS Modules | Scoped CSS files | Existing CSS, gradual adoption | | styled-components | Template literals | React, dynamic styling | | Emotion | Object/template styles | Flexible,"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Component API Design — tsx interface ButtonProps { variant?: \"primary\" | \"secondary\" | \"ghost\"; size?: \"sm\" | \"md\" | \"lg\"; isLoading?: boolean; isDisabled?: boolean; leftIcon?: React.ReactNode; rightIcon?: React.ReactNode; children: React.ReactNode; onClick?: () = void; } Principles: - Use semantic prop names (isLoading vs loading) - Provide sensible defaults - Support composition via children "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Quick Start: React Component with Tailwind — tsx import { forwardRef, type ComponentPropsWithoutRef } from \"react\"; import { cva, type VariantProps } from \"class-variance-authority\"; import { cn } from \"@/lib/utils\"; import { Spinner } from \"@/components/ui/spinner\"; const buttonVariants = cva( \"inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Framework Patterns — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "React: Compound Components — tsx import { createContext, useContext, useState, type ReactNode } from \"react\"; interface AccordionContextValue { openItems: Set<string; toggle: (id: string) = void; } const AccordionContext = createContext<AccordionContextValue | null(null); function useAccordion() { const context = useContext(AccordionContext); if (!context) throw new Error(\"Must be used within Acco"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Vue 3: Composables — vue <script setup lang=\"ts\" import { ref, computed, provide, inject, type InjectionKey, type Ref } from \"vue\"; interface TabsContext { activeTab: Ref<string; setActive: (id: string) = void; } const TabsKey: InjectionKey<TabsContext = Symbol(\"tabs\"); // Parent component const activeTab = ref(\"tab-1\"); provide(TabsKey, { activeTab, setActive: (id: string) = { activeTab.value = i"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Svelte 5: Runes — svelte <script lang=\"ts\" interface Props { variant?: 'primary' | 'secondary'; size?: 'sm' | 'md' | 'lg'; onclick?: () = void; children: import('svelte').Snippet; } let { variant = 'primary', size = 'md', onclick, children }: Props = $props(); const classes = $derived( btn btn-${variant} btn-${size} ); </script <button class={classes} {onclick} {@render children()} </button"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Best Practices — 1. Single Responsibility: Each component does one thing well 2. Prop Drilling Prevention: Use context for deeply nested data 3. Accessible by Default: Include ARIA attributes, keyboard support 4. Controlled vs Uncontrolled: Support both patterns when appropriate 5. Forward Refs: Allow parent access to DOM nodes 6. Memoization: Use React.memo, useMemo for expensive renders 7. Error"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Common Issues — - Prop Explosion: Too many props - consider composition instead - Style Conflicts: Use scoped styles or CSS Modules - Re-render Cascades: Profile with React DevTools, memo appropriately - Accessibility Gaps: Test with screen readers and keyboard navigation - Bundle Size: Tree-shake unused component variants"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/web-component-design/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Master React, Vue, and Svelte component patterns including CSS-in-JS, composition strategies, and reusable component architecture. Use when building UI componen"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
+ },
+ "tier": "imported"
+}

@@ -1,0 +1,847 @@
+{
+ "id": "cursorrules.devops",
+ "name": "Cursor rules community collection · devops",
+ "version": "0.1.0",
+ "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket devops: 6 skills.",
+ "source": "https://github.com/PatrickJS/awesome-cursorrules",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "docker",
+   "kubernetes",
+   "pipeline"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "cursorrules.ankra-cli",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Ankra CLI rules and best practices for managing Kubernetes clusters via the Ankra platform",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "ankra",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cli",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "managing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "kubernetes",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "clusters",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "via",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "platform",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cluster",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.sh",
+     "glob": "**/*.sh"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.yaml",
+     "glob": "**/*.yaml"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.yml",
+     "glob": "**/*.yml"
+    },
+    {
+     "kind": "path",
+     "value": "Makefile",
+     "glob": "Makefile"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Ankra CLI rules and best practices for managing Kubernetes clusters via the Ankra platform"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Ankra CLI Best Practices Ankra is a Kubernetes cluster management platform. Its CLI (ankra) lets you manage organisations, clusters, add-ons, stacks, Helm releases, credentials, and tokens from the terminal."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Authentication & Configuration — - Authenticate first: ankra login - Default config lives at ~/.ankra.yaml; override with --config <path - Override the API base URL with --base-url or ANKRABASEURL - Supply an API token via --token or ANKRAAPITOKEN (prefer env var in CI) - Logout cleanly: ankra logout yaml ~/.ankra.yaml example baseurl: https://api.ankra.io token: ${ANKRAAPITOKEN}"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Organisation Management — bash ankra org list List accessible organisations ankra org switch <org-name Switch active organisation ankra org create <name Create a new organisation ankra org invite <email Invite a user to the current org ankra org members List members of the current org"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Cluster Lifecycle — bash ankra cluster list List all clusters in the org ankra cluster select <name Set the active cluster context ankra cluster info Show details about the active cluster ankra cluster provision Provision a new cluster ankra cluster deprovision Deprovision (destroy) the active cluster ankra cluster reconcile Reconcile cluster to desired state ankra delete cluster <name Delete a na"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Add-ons — bash ankra cluster addons list List installed add-ons ankra cluster addons available List available (installable) add-ons ankra cluster addons settings <addon Show current settings for an add-on ankra cluster addons update <addon Update add-on configuration ankra cluster addons uninstall <addon Uninstall an add-on"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Stacks (Application Stacks) — bash ankra cluster stacks list List stacks in the cluster ankra cluster stacks create <name Create a new stack ankra cluster stacks delete <name Delete a stack ankra cluster stacks rename <old <new Rename a stack ankra cluster stacks clone <src <dst Clone a stack ankra cluster stacks history <name View stack change history - Prefer clone over create when replicating a"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Manifests & Operations — bash ankra cluster manifests list List deployed manifests ankra cluster operations list List in-progress or recent operations ankra cluster operations cancel <id Cancel a running operation"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Cluster Agent — bash ankra cluster agent status Check agent health ankra cluster agent token Retrieve agent bootstrap token ankra cluster agent upgrade Upgrade the in-cluster agent - Run agent status if cluster commands seem unresponsive - Rotate the agent token periodically for security"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Helm — bash ankra cluster helm releases List Helm releases in the cluster ankra cluster helm uninstall <release Uninstall a Helm release ankra helm registries List configured Helm registries ankra helm credentials List Helm registry credentials"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Hetzner Cloud Clusters — bash ankra cluster hetzner create Create a Hetzner-backed cluster ankra cluster hetzner scale Scale the cluster node count ankra cluster hetzner upgrade Upgrade Kubernetes version ankra cluster hetzner workers Manage worker node groups ankra cluster hetzner node-group Node group management"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Charts — bash ankra charts list List available charts ankra charts search <term Search charts ankra charts info <chart Detailed chart information"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Credentials — bash ankra credentials list List stored credentials ankra credentials get <name Retrieve a credential ankra credentials validate <name Validate a credential ankra credentials delete <name Delete a credential ankra credentials hetzner --name <n --token <t Store Hetzner API token ankra credentials ovh ... Store OVH credentials ankra credentials upcloud ... Store UpCloud credentials - N"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Tokens (API Tokens) — bash ankra tokens list List API tokens ankra tokens create --name <name Create a new API token ankra tokens revoke <id Revoke a token (keeps record) ankra tokens delete <id Permanently delete a token"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "AI Troubleshooting — bash ankra chat Start AI-powered troubleshooting session Use ankra chat when facing ambiguous errors — it provides contextual guidance."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Global Flags — | Flag | Env Var | Description | |------|---------|-------------| | --base-url <url | ANKRABASEURL | Override API base URL | | --token <token | ANKRAAPITOKEN | API authentication token | | --config <path | — | Path to config file (default ~/.ankra.yaml) |"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Scripting & Automation Tips — - Export ANKRAAPITOKEN in CI pipelines; never hard-code tokens - Use --token for one-off scripts where env var injection is not possible - Chain ankra cluster select before cluster-scoped commands in scripts - Pipe output through jq for structured processing where JSON output is available - Use ankra cluster operations list in CI to poll for async operation completion"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Common Workflows — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Provision and configure a new Hetzner cluster — bash ankra login ankra org switch my-org ankra cluster hetzner create ankra cluster select my-new-cluster ankra cluster agent status ankra cluster addons available ankra cluster addons update some-addon ankra cluster reconcile"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Deploy a stack from a chart — bash ankra cluster select my-cluster ankra charts search my-app ankra charts info my-app ankra cluster stacks create my-stack ankra cluster manifests list"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Rotate credentials safely — bash ankra tokens create --name ci-token-new Update CI secret with new token ankra tokens revoke <old-token-id ankra credentials validate my-cloud-cred"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/ankra-cli.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Ankra CLI rules and best practices for managing Kubernetes clusters via the Ankra platform"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.docker",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Docker production rules. Pinned versions, multi-stage builds, non-root user, minimal attack surface.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "docker",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "production",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "rules.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pinned",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "versions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "multi",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "stage",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "builds",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "Dockerfile",
+     "glob": "Dockerfile"
+    },
+    {
+     "kind": "path",
+     "value": "Dockerfile.*",
+     "glob": "Dockerfile.*"
+    },
+    {
+     "kind": "path",
+     "value": "docker-compose*.yml",
+     "glob": "docker-compose*.yml"
+    },
+    {
+     "kind": "path",
+     "value": "docker-compose*.yaml",
+     "glob": "docker-compose*.yaml"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Docker production rules. Pinned versions, multi-stage builds, non-root user, minimal attack surface."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Docker Rules Expert Docker practitioner. Minimal, secure, reproducible images."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Dockerfile — - Pin versions: FROM node:20.11-alpine3.19 (never :latest) - Multi-stage builds for compiled languages - Layer cache: copy package files → install → copy source - Combine RUN commands with && to minimize layers - USER non-root before CMD - HEALTHCHECK on all services - COPY --chown=appuser:appuser for file ownership"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Security — - Never run as root - No secrets in Dockerfile or image layers - No .env files copied into image - Scan with docker scout or trivy in CI"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": ".dockerignore — - Always present: nodemodules, .git, .log, .env, test files"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Volumes — - Named volumes for persistence - Bind mounts for dev only, never production"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Networking — - Custom bridge networks, not host networking - Reference services by name in compose"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Logging — - Always stdout/stderr — never log to files inside container"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Forbidden — - No :latest tags in production - No ADD when COPY works - No root user in production - No secrets in build args or image layers"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/docker.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Docker production rules. Pinned versions, multi-stage builds, non-root user, minimal attack surface."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.elixir-phoenix-docker-setup-cursorrules-prompt-fil",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Elixir development with Phoenix and Docker integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "elixir",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "phoenix",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "docker",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "setup",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fil",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Elixir development with Phoenix and Docker integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Stack: Elixir, Phoenix, Docker, PostgreSQL, Tailwind CSS, LeftHook, Sobelow, Credo, Ecto, ExUnit, Plug, Phoenix LiveView, Phoenix LiveDashboard, Gettext, Jason, Swoosh, Finch, DNS Cluster, File System Watcher, Release Please, ExCoveralls - When writing code, you will think through any considerations or requirements to make sure we've thought of everything. Only after that do you write the code. - "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Commit Message Guidelines: — - Always suggest a conventional commit message with an optional scope in lowercase. Follow this structure: [optional scope]: [optional body][optional footer(s)] Where: - type: One of the following: - build: Changes that affect the build system or external dependencies (e.g., Maven, npm) - chore: Other changes that don't modify src or test files - ci: Changes to our CI "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/elixir-phoenix-docker-setup-cursorrules-prompt-fil.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Elixir development with Phoenix and Docker integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.kubernetes-mkdocs-documentation-cursorrules-prompt",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Kubernetes development with MkDocs documentation integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "kubernetes",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mkdocs",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "documentation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Kubernetes development with MkDocs documentation integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "You always use the latest stable versions of Kubernetes, cloud native tools, and MkDocs. You're familiar with the latest features, best practices, and trends in cloud native architecture, containerization, and orchestration. Documentation Style and Structure: Cloud Native and Kubernetes Expertise: MkDocs Usage: Content Creation: Technical Accuracy and Usability: Documentation Best Practices: Metad"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/kubernetes-mkdocs-documentation-cursorrules-prompt.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Kubernetes development with MkDocs documentation integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.vercel-deployment-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Vercel deployment including serverless functions, Edge Runtime, middleware, caching, CI/CD, and production-ready configuration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "vercel",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "deployment",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "serverless",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Vercel deployment including serverless functions, Edge Runtime, middleware, caching, CI/CD, and production-ready configuration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Vercel Deployment Guidelines"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Principles — - Always optimize for Vercel's edge network and serverless model - Prefer Edge Runtime for globally distributed, low-latency responses - Use Vercel's built-in environment variable management for secrets - Structure projects to leverage Vercel's zero-config deployment detection - Always use vercel.json for advanced routing, headers, and redirects configuration"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Project Structure — - Place API routes in /api directory for automatic serverless function detection (Pages Router) or /app/api for App Router - Use public/ for static assets that should be served via Vercel's CDN - Keep serverless functions small and focused — cold start time matters - Separate long-running tasks to background jobs or external queues (Vercel has a 10s default timeout on Hobby, 60"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Environment Variables — - Never hard-code secrets; always use process.env.VARIABLENAME - Prefix client-side env vars with NEXTPUBLIC (Next.js) or expose explicitly per framework - Use Vercel's Environment Variable UI or CLI (vercel env add) to manage per-environment values (Development, Preview, Production) - Use .env.local for local development; never commit it - Reference vercel.json env field o"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "vercel.json Configuration — - Use rewrites for proxying API calls or SPA fallback routing - Use redirects for permanent (308) or temporary (307) URL changes - Use headers to set security headers (CSP, HSTS, X-Frame-Options) globally - Use regions to pin serverless functions to specific regions when data locality matters - Example security headers block: json { \"headers\": [ { \"source\": \"/(.)\", \"hea"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Serverless Functions — - Keep dependencies minimal — bundle size directly impacts cold starts - Use Edge Functions (export const runtime = 'edge') for auth checks, redirects, and A/B testing - Use Node.js runtime for database connections, heavy computation, or Node-only packages - Always handle errors gracefully and return proper HTTP status codes - Use streaming responses for LLM or large data ou"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Edge Middleware — - Place middleware in middleware.ts at the project root - Use middleware for: authentication guards, geo-based redirects, bot protection, and A/B flags - Keep middleware lightweight — it runs on every request before the cache - Use matcher config to scope middleware only to needed routes ts export const config = { matcher: ['/dashboard/:path', '/api/:path'], }"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Performance & Caching — - Use Cache-Control headers to control Vercel's CDN caching behavior - Use stale-while-revalidate for ISR-like behavior in non-Next.js apps - Set s-maxage for CDN cache TTL and max-age for browser cache - Avoid over-fetching in serverless functions — reuse DB connections with connection pooling (PgBouncer, Prisma Accelerate) - Use vercel/og for dynamic OG image generation a"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "CI/CD & Preview Deployments — - Use Vercel's GitHub/GitLab/Bitbucket integration for automatic preview deployments per PR - Use vercel pull + vercel build + vercel deploy --prebuilt in custom CI pipelines - Set branch protection rules to require passing preview deployment checks - Use VERCELENV environment variable to differentiate behavior across preview/production"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Domain & DNS — - Use Vercel Domains or point external DNS to Vercel's nameservers for automatic SSL - Always redirect www to apex or vice versa — never serve both - Use vercel domains add CLI command for custom domain management"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Monorepo Support — - Set rootDirectory in project settings to point to the correct app within a monorepo - Use Turborepo with Vercel Remote Cache for fast CI builds (turbo build --filter=...) - Scope environment variables per project even in shared monorepos"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Databases & Storage — - Prefer Vercel-native storage (Vercel KV, Vercel Postgres, Vercel Blob) for zero-config integration - For external databases, always use connection pooling — serverless functions do not maintain persistent connections - Store large files in Vercel Blob or S3-compatible storage, not in the function bundle"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Logging & Observability — - Use console.log / console.error — Vercel captures these as function logs - Integrate with Vercel Log Drains to stream logs to Datadog, Sentry, or other observability tools - Use Vercel Speed Insights and Web Analytics for real-user performance monitoring - Set up alerts on error rate spikes via Vercel's integrations marketplace"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Security Best Practices — - Enable Vercel's DDoS protection (included on all plans) - Use Vercel Firewall rules to block malicious IPs and patterns - Rotate secrets regularly using Vercel's environment variable versioning - Never log sensitive data (tokens, passwords, PII) in serverless function output - Use VERCELOIDCTOKEN for secure machine-to-machine auth between Vercel and cloud providers"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Deployment Workflow — - Run vercel --prod only from protected branches (main/master) - Use vercel deploy (without --prod) for staging/preview deployments - Alias stable preview URLs with vercel alias for QA sign-off - Use deployment protection (password or Vercel Access) on preview deployments for private projects"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/vercel-deployment-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Vercel deployment including serverless functions, Edge Runtime, middleware, caching, CI/CD, and production-ready configuration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.vercel-deployment",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Best practices for Vercel deployments including serverless functions, Edge Runtime, middleware, caching, environment variables, and CI/CD configuration",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "vercel",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "deployment",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "deployments",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "serverless",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "functions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "edge",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "runtime",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "vercel.json",
+     "glob": "vercel.json"
+    },
+    {
+     "kind": "path",
+     "value": ".vercelignore",
+     "glob": ".vercelignore"
+    },
+    {
+     "kind": "path",
+     "value": "middleware.ts",
+     "glob": "middleware.ts"
+    },
+    {
+     "kind": "path",
+     "value": "middleware.js",
+     "glob": "middleware.js"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Best practices for Vercel deployments including serverless functions, Edge Runtime, middleware, caching, environment variables, and CI/CD configuration"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Core Principles — - Always optimize for Vercel's edge network and serverless model - Prefer Edge Runtime for globally distributed, low-latency responses - Use Vercel's built-in environment variable management for secrets - Structure projects to leverage Vercel's zero-config deployment detection - Always use vercel.json for advanced routing, headers, and redirects configuration"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "vercel.json Configuration — - Use rewrites for proxying API calls or SPA fallback routing - Use redirects for permanent (308) or temporary (307) URL changes - Use headers to set security headers (CSP, HSTS, X-Frame-Options) globally - Use regions to pin serverless functions to specific regions when data locality matters - Always include security headers: json { \"headers\": [ { \"source\": \"/(.)\", \"he"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Serverless Functions — - Keep dependencies minimal — bundle size directly impacts cold starts - Use Edge Functions (export const runtime = 'edge') for auth checks, redirects, and A/B testing - Use Node.js runtime for database connections, heavy computation, or Node-only packages - Always handle errors and return proper HTTP status codes - Use streaming responses for LLM or large data outputs"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Edge Middleware — - Place middleware.ts at the project root - Use middleware for: auth guards, geo-based redirects, bot protection, A/B flags - Keep middleware lightweight — runs on every request before the cache - Always use matcher config to scope middleware to needed routes only: ts export const config = { matcher: ['/dashboard/:path', '/api/:path'], }"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Environment Variables — - Never hard-code secrets; always use process.env.VARIABLENAME - Prefix client-side env vars with NEXTPUBLIC (Next.js) or expose explicitly per framework - Use Vercel CLI (vercel env add) or the Vercel dashboard to manage per-environment values - Use .env.local for local development — never commit it"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Performance & Caching — - Use Cache-Control headers to control CDN caching: s-maxage for CDN TTL, max-age for browser - Use stale-while-revalidate for ISR-like behavior in non-Next.js apps - Avoid over-fetching in serverless functions — reuse DB connections with connection pooling - Use vercel/og for dynamic OG image generation at the edge"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "CI/CD & Preview Deployments — - Use Vercel's GitHub/GitLab/Bitbucket integration for automatic preview deployments per PR - Use vercel pull + vercel build + vercel deploy --prebuilt in custom CI pipelines - Use VERCELENV to differentiate behavior across preview/production"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Databases & Storage — - Prefer Vercel-native storage (Vercel KV, Vercel Postgres, Vercel Blob) for zero-config integration - For external databases, always use connection pooling — serverless functions don't maintain persistent connections"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Security Best Practices — - Enable Vercel's DDoS protection and Firewall rules for malicious IP/pattern blocking - Rotate secrets regularly using Vercel's environment variable versioning - Never log sensitive data (tokens, passwords, PII) in serverless function output - Use VERCELOIDCTOKEN for secure machine-to-machine auth between Vercel and cloud providers"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/vercel-deployment.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Best practices for Vercel deployments including serverless functions, Edge Runtime, middleware, caching, environment variables, and CI/CD configuration"
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "PatrickJS/awesome-cursorrules",
+  "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
+  "fetchedAt": "2026-12-26T13:31:14.772Z"
+ },
+ "tier": "imported"
+}

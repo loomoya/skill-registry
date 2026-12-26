@@ -1,0 +1,169 @@
+{
+ "id": "davila7.game",
+ "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · game",
+ "version": "0.1.0",
+ "description": "Imported from davila7/claude-code-templates@cb08c023 (MIT). 396 skills admitted by the gate. Bucket game: 1 skills.",
+ "source": "https://github.com/davila7/claude-code-templates",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "game",
+   "gamedev",
+   "unreal"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "davila7.game-development",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when building, fixing or tuning any video game. Invoke it before writing or changing game code (game loop, movement, physics, input, enemies, levels), in any engine (Godot, Unity, Unreal, Phaser, PixiJS, Three.js, Babylon.js, raw Canvas/WebGL) or platform (web, mobile, PC/console, VR/AR). Covers",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "game",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fixing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tuning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "any",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "video",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "game.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when building, fixing or tuning any video game. Invoke it before writing or changing game code (game loop, movement, physics, input, enemies, levels), in an"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Game Development Core principles that hold in every engine, plus a map of the reference guides in references/. Read this file first, then open only the references the task needs."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Workflow — 1. Find out what already exists. Before suggesting an engine or architecture, look for project files: | File in the project | Engine / stack | |---------------------|----------------| | project.godot, .gd, .tscn | Godot | | ProjectSettings/ProjectVersion.txt, Assets/, .unity | Unity | | .uproject, Source/, Config/DefaultEngine.ini | Unreal | | package.json with phaser, pixi.js, three, @"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Reference guides — Each file is self-contained. Load it with the Read tool when the task touches its topic. | When the task involves... | Read | |---------------------------|------| | Browser games: framework choice, WebGPU/WebGL, asset loading, audio unlock, PWA | [references/web-games.md](references/web-games.md) | | iOS/Android: touch input, battery, thermals, store rules | [references/mobile-g"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core principles — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Game loop with a fixed timestep — Run simulation (physics, gameplay) at a fixed rate and render as often as the display allows, interpolating between the last two simulation states. A variable dt in physics makes jumps, collisions and replays depend on frame rate. js const STEP = 1 / 60; // simulation rate (seconds) const MAXFRAME = 0.25; // clamp to avoid the \"spiral of death\" after a stall le"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Input as actions, not keys — Map device input to named actions and read only actions in gameplay code: \"jump\" → Space, Gamepad South, tap \"move\" → WASD / arrows, left stick, virtual joystick This gives rebinding, gamepad and touch support for free, and makes input recordable for replays and tests. Use the engine's system where it exists (Godot InputMap, Unity Input System actions, Unreal Enhanc"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Pick the simplest pattern that fits — | Pattern | Use when | Example | |---------|----------|---------| | State machine | A handful of exclusive states | Player: idle, run, jump, fall | | Object pool | Frequent spawn/destroy | Bullets, particles, damage numbers | | Events / signals | One system reacts to another | Health change updates the HUD | | Command | Undo, replay, networking | Recorded i"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. Frame budget — | Target | Budget per frame | |--------|------------------| | 30 FPS | 33.3 ms | | 60 FPS | 16.7 ms | | 72 FPS (Quest) | 13.9 ms | | 90 FPS (VR) | 11.1 ms | | 120 FPS | 8.3 ms | CPU (logic, physics, AI, draw submission) and GPU (rendering) work in parallel, so each must fit the budget on its own; the slower one sets the frame rate. Leave headroom (about 20%) for spikes and slower"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "5. AI by complexity — | Approach | Use when | |----------|----------| | FSM | Few states, predictable behaviour | | Behavior tree | Many reusable behaviours, designer-tunable | | Utility AI | Choosing among many options by score | | GOAP / planning | Emergent multi-step goals (costly; rarely needed) | Run AI at a lower rate than the frame (5-10 Hz is often enough) and spread agents across frames."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "6. Collision — | Technique | Best for | |-----------|----------| | AABB / circle | Most 2D games, cheap broad checks | | Capsule | Characters (slides along walls and steps) | | Spatial hash / grid | Many objects of similar size | | Quadtree / BVH | Large worlds with varied sizes | Use simple collision shapes under detailed visuals. Fast objects need swept (continuous) collision or a raycast betwee"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "7. Game feel — Small touches decide whether controls feel responsive: coyote time (jump allowed ~100 ms after leaving a ledge), jump buffering, variable jump height, hit-stop of a few frames on impact, short screen shake that decays, and an audio and visual response to every player action within the same frame."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Anti-patterns — | Don't | Do | |-------|----| | Physics with variable dt | Fixed timestep, interpolate rendering | | Read raw keys in gameplay code | Action map | | Allocate objects every frame | Pools and reused buffers | | Poll every system every frame | Events, dirty flags, lower tick rates | | Optimize by guess | Profile, fix the top item, profile again | | Build menus and content before the l"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/game-development/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when building, fixing or tuning any video game. Invoke it before writing or changing game code (game loop, movement, physics, input, enemies, levels), in an"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "davila7/claude-code-templates",
+  "commit": "cb08c023d4c199525594e5953866ed242fe9a165",
+  "fetchedAt": "2026-12-26T13:31:30.220Z"
+ },
+ "tier": "imported"
+}

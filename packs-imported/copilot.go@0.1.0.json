@@ -1,0 +1,1261 @@
+{
+ "id": "copilot.go",
+ "name": "GitHub Copilot instructions and skills · go",
+ "version": "0.1.0",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket go: 6 skills.",
+ "source": "https://github.com/github/awesome-copilot",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "golang",
+   "go",
+   "goroutine"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-copilot-sdk-go",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "This file provides guidance on building Go applications using the Microsoft Copilot SDK.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "provides",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidance",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "microsoft",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "copilot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sdk.",
+     "weight": 3
+    },
+    {
+     "kind": "path",
+     "value": "**.go",
+     "glob": "**.go"
+    },
+    {
+     "kind": "path",
+     "value": "go.mod",
+     "glob": "go.mod"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "This file provides guidance on building Go applications using the Microsoft Copilot SDK."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "The Microsoft Copilot SDK is transitioning from the GitHub Copilot SDK in phases. No immediate changes are required; package names and examples below use the currently published identifiers. See the [official transition announcement](https://github.blog/changelog/2026-10-28-github-copilot-sdk-is-becoming-microsoft-copilot-sdk/)."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Principles — - The SDK is in technical preview and may have breaking changes - Requires Go 1.21 or later - Requires GitHub Copilot CLI installed and in PATH - Uses goroutines and channels for concurrent operations - No external dependencies beyond the standard library"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Installation — Always install via Go modules: bash go get github.com/github/copilot-sdk/go"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Client Initialization — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Basic Client Setup — go import \"github.com/github/copilot-sdk/go\" client := copilot.NewClient(nil) if err := client.Start(); err != nil { log.Fatal(err) } defer client.Stop()"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Client Configuration Options — When creating a CopilotClient, use ClientOptions: - CLIPath - Path to CLI executable (default: \"copilot\" from PATH) - CLIUrl - URL of existing CLI server (e.g., \"localhost:8080\"). When provided, client won't spawn a process - Port - Server port (default: 0 for random) - UseStdio - Use stdio transport instead of TCP (default: true) - LogLevel - Log level (default: \"in"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Manual Server Control — For explicit control: go autoStart := false client := copilot.NewClient(&copilot.ClientOptions{AutoStart: &autoStart}) if err := client.Start(); err != nil { log.Fatal(err) } // Use client... client.Stop() Use ForceStop() when Stop() takes too long."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Session Management — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Creating Sessions — Use SessionConfig for configuration: go session, err := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, Model: \"gpt-5\", Streaming: true, Tools: []copilot.Tool{...}, SystemMessage: &copilot.SystemMessageConfig{ ... }, AvailableTools: []string{\"tool1\", \"tool2\"}, ExcludedTools: []string{\"tool3\"}, Provider: &copilot.ProviderCo"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Session Config Options — - SessionID - Custom session ID - Model - Model name (\"gpt-5\", \"claude-sonnet-4.5\", etc.) - Tools - Custom tools exposed to the CLI ([]Tool) - SystemMessage - System message customization (\\SystemMessageConfig) - AvailableTools - Allowlist of tool names ([]string) - ExcludedTools - Blocklist of tool names ([]string) - Provider - Custom API provider configuration (BYOK) (\\P"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Resuming Sessions — go session, err := client.ResumeSession(\"session-id\", &copilot.ResumeSessionConfig{OnPermissionRequest: copilot.PermissionHandler.ApproveAll}) // Or with options: session, err := client.ResumeSessionWithOptions(\"session-id\", &copilot.ResumeSessionConfig{ ... })"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Session Operations — - session.SessionID - Get session identifier (string) - session.Send(copilot.MessageOptions{Prompt: \"...\", Attachments: []copilot.Attachment{...}}) - Send message, returns (messageID string, error) - session.SendAndWait(options, timeout) - Send and wait for idle, returns (\\SessionEvent, error) - session.Abort() - Abort current processing, returns error - session.GetMessages() "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Event Handling — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Event Subscription Pattern — ALWAYS use channels or done signals to wait for session events: go done := make(chan struct{}) unsubscribe := session.On(func(evt copilot.SessionEvent) { switch evt.Type { case copilot.AssistantMessage: fmt.Println(evt.Data.Content) case copilot.SessionIdle: close(done) } }) defer unsubscribe() session.Send(copilot.MessageOptions{Prompt: \"...\"}) <-done"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Unsubscribing from Events — The On() method returns a function that unsubscribes: go unsubscribe := session.On(func(evt copilot.SessionEvent) { // handler }) // Later... unsubscribe()"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Event Types — Use type switches for event handling: go session.On(func(evt copilot.SessionEvent) { switch evt.Type { case copilot.UserMessage: // Handle user message case copilot.AssistantMessage: if evt.Data.Content != nil { fmt.Println(evt.Data.Content) } case copilot.ToolExecutionStart: // Tool execution started case copilot.ToolExecutionComplete: // Tool execution completed case copilot.Sessio"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Streaming Responses — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Enabling Streaming — Set Streaming: true in SessionConfig: go session, err := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, Model: \"gpt-5\", Streaming: true, })"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Handling Streaming Events — Handle both delta events (incremental) and final events: go done := make(chan struct{}) session.On(func(evt copilot.SessionEvent) { switch evt.Type { case copilot.AssistantMessageDelta: // Incremental text chunk if evt.Data.DeltaContent != nil { fmt.Print(evt.Data.DeltaContent) } case copilot.AssistantReasoningDelta: // Incremental reasoning chunk (model-dependent) if e"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Custom Tools — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Defining Tools — go session, err := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, Model: \"gpt-5\", Tools: []copilot.Tool{ { Name: \"lookupissue\", Description: \"Fetch issue details from tracker\", Parameters: map[string]interface{}{ \"type\": \"object\", \"properties\": map[string]interface{}{ \"id\": map[string]interface{}{ \"type\": \"string\", \"descript"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Tool Return Types — - Return ToolResult struct with fields: - TextResultForLLM (string) - Result text for the LLM - ResultType (string) - \"success\" or \"failure\" - Error (string, optional) - Internal error message (not shown to LLM) - ToolTelemetry (map[string]interface{}) - Telemetry data"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Tool Execution Flow — When Copilot invokes a tool, the client automatically: 1. Runs your handler function 2. Returns the ToolResult 3. Responds to the CLI"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "System Message Customization — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Append Mode (Default - Preserves Guardrails) — go session, err := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, Model: \"gpt-5\", SystemMessage: &copilot.SystemMessageConfig{ Mode: \"append\", Content: <workflowrules - Always check for security vulnerabilities - Suggest performance improvements when applicable </workflowrules , }, })"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Replace Mode (Full Control - Removes Guardrails) — go session, err := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, Model: \"gpt-5\", SystemMessage: &copilot.SystemMessageConfig{ Mode: \"replace\", Content: \"You are a helpful assistant.\", }, })"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "File Attachments — Attach files to messages using Attachment: go messageID, err := session.Send(copilot.MessageOptions{ Prompt: \"Analyze this file\", Attachments: []copilot.Attachment{ { Type: \"file\", Path: \"/path/to/file.go\", DisplayName: \"My File\", }, }, })"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Message Delivery Modes — Use the Mode field in MessageOptions: - \"enqueue\" - Queue message for processing - \"immediate\" - Process message immediately go session.Send(copilot.MessageOptions{ Prompt: \"...\", Mode: \"enqueue\", })"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Multiple Sessions — Sessions are independent and can run concurrently: go session1, := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, Model: \"gpt-5\", }) session2, := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, Model: \"claude-sonnet-4.5\", }) session1.Send(copilot.MessageOptions{Promp"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Bring Your Own Key (BYOK) — Use custom API providers by configuring ProviderConfig: go session, err := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, Provider: &copilot.ProviderConfig{ Type: \"openai\", BaseURL: \"https://api.openai.com/v1\", APIKey: \"your-api-key\", }, })"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Session Lifecycle Management — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Checking Connection State — go state := client.GetState() // Returns: \"disconnected\", \"connecting\", \"connected\", or \"error\""
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Standard Exception Handling — go session, err := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, }) if err != nil { log.Fatalf(\"Failed to create session: %v\", err) } , err = session.Send(copilot.MessageOptions{Prompt: \"Hello\"}) if err != nil { log.Printf(\"Failed to send: %v\", err) }"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Session Error Events — Monitor SessionError type for runtime errors: go session.On(func(evt copilot.SessionEvent) { if evt.Type == copilot.SessionError { if evt.Data.Message != nil { fmt.Fprintf(os.Stderr, \"Session Error: %s\\n\", evt.Data.Message) } } })"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Connectivity Testing — Use Ping to verify server connectivity: go resp, err := client.Ping(\"test message\") if err != nil { log.Printf(\"Server unreachable: %v\", err) } else { log.Printf(\"Server responded at %d\", resp.Timestamp) }"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Resource Cleanup — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Cleanup with Defer — ALWAYS use defer for cleanup: go client := copilot.NewClient(nil) if err := client.Start(); err != nil { log.Fatal(err) } defer client.Stop() session, err := client.CreateSession(&copilot.SessionConfig{OnPermissionRequest: copilot.PermissionHandler.ApproveAll}) if err != nil { log.Fatal(err) } defer session.Destroy()"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Manual Cleanup — If not using defer: go client := copilot.NewClient(nil) err := client.Start() if err != nil { log.Fatal(err) } session, err := client.CreateSession(&copilot.SessionConfig{OnPermissionRequest: copilot.PermissionHandler.ApproveAll}) if err != nil { client.Stop() log.Fatal(err) } // Use session... session.Destroy() errors := client.Stop() for , err := range errors { log.Printf(\"Clean"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Best Practices — 1. Always use defer for cleanup of clients and sessions 2. Use channels to wait for SessionIdle event 3. Handle SessionError events for robust error handling 4. Use type switches for event handling 5. Enable streaming for better UX in interactive scenarios 6. Provide descriptive tool names and descriptions for better model understanding 7. Call unsubscribe functions when no longer"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 5 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/copilot-sdk-go.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "This file provides guidance on building Go applications using the Microsoft Copilot SDK."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-draw-io",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when creating, editing, or reviewing draw.io diagrams and mxGraph XML in .drawio, .drawio.svg, or .drawio.png files.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "draw.io",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "diagram",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "standards",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "editing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reviewing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "diagrams",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mxgraph",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.drawio",
+     "glob": "**/*.drawio"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.drawio.svg",
+     "glob": "**/*.drawio.svg"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.drawio.png",
+     "glob": "**/*.drawio.png"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when creating, editing, or reviewing draw.io diagrams and mxGraph XML in .drawio, .drawio.svg, or .drawio.png files."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "draw.io Diagram Standards Skill: Load .github/skills/draw-io/SKILL.md for full workflow, XML recipes, and troubleshooting before generating or editing any .drawio file. ---"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Required Workflow — Follow these steps for every draw.io task: 1. Identify the diagram type (flowchart / architecture / sequence / ER / UML / network / BPMN) 2. Select the matching template from .github/skills/draw-io/templates/ and adapt it, or start from the minimal skeleton 3. Plan the layout on paper before writing XML — define tiers, actors, or entities first 4. Generate valid mxGraph XML fol"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "XML Structure Rules (Non-Negotiable) — xml <!-- Set modified to the current ISO 8601 timestamp when generating a new file -- <mxfile host=\"Electron\" modified=\"\" version=\"26.0.0\" <diagram id=\"unique-id\" name=\"Page Name\" <mxGraphModel ... <root <mxCell id=\"0\" / <!-- REQUIRED: always first -- <mxCell id=\"1\" parent=\"0\" / <!-- REQUIRED: always second -- <!-- all other cells go here -- </root </mxGraphM"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Mandatory Style Conventions — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Semantic Color Palette — Use consistently across the project — | Role | fillColor | strokeColor | |---|---|---| | Primary / Info (default) | dae8fc | 6c8ebf | | Success / Start / Positive | d5e8d4 | 82b366 | | Warning / Decision | fff2cc | d6b656 | | Error / End / Danger | f8cecc | b85450 | | Neutral / Interface | f5f5f5 | 666666 | | External / Partner | e1d5e7 | 9673a6 |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Always include on vertex shapes — whiteSpace=wrap;html=1;"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Use `html=1` whenever a label contains HTML tags (`<b>`, `<i>`, `<br>`) — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Standard connectors — edgeStyle=orthogonalEdgeStyle;html=1; ---"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Diagram-Type Quick Reference — | Type | Container | Key shapes | Connector style | |---|---|---|---| | Flowchart | None | ellipse (start/end), rounded=1 (process), rhombus (decision) | orthogonalEdgeStyle | | Architecture | swimlane per tier | rounded=1 services, cloud/DB shapes | orthogonalEdgeStyle with labels | | Sequence | None | mxgraph.uml.actor, dashed lifeline edges | endArrow=block (sync)"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Layout Best Practices — - Align all coordinates to the 10 px grid (values divisible by 10) - Horizontal: 40–60 px gap between same-row shapes - Vertical: 80–120 px gap between tier rows - Standard shape size: 120 × 60 px (process), 200 × 100 px (decision diamond) - Default canvas: A4 landscape 1169 × 827 px - Maximum 40 cells per page — split into multiple pages for larger diagrams - Add a title t"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "File and Naming Conventions — - Extension: .drawio for version-controlled diagrams, .drawio.svg for files embedded in Markdown - Naming: kebab-case — e.g. order-flow.drawio, database-schema.drawio - Location: docs/ or architecture/ alongside the code they document - Multi-page: use one <diagram element per logical view within the same <mxfile ---"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Validation Checklist (run before every commit) — - [ ] <mxCell id=\"0\" / and <mxCell id=\"1\" parent=\"0\" / are the first two cells - [ ] All cell ids are unique within their diagram - [ ] All edge source/target ids resolve to existing vertices - [ ] All vertex cells have <mxGeometry as=\"geometry\" - [ ] All cells (except id=0) have a valid parent - [ ] XML is well-formed — no unclosed tags, no bare &,"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Reference Files — | File | Use For | |---|---| | .github/skills/draw-io/SKILL.md | Full agent workflow, recipes, troubleshooting | | .github/skills/draw-io/references/drawio-xml-schema.md | Complete mxCell attribute reference | | .github/skills/draw-io/references/style-reference.md | All style keys, shape names, edge types | | .github/skills/draw-io/references/shape-libraries.md | Shape library ca"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/draw-io.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when creating, editing, or reviewing draw.io diagrams and mxGraph XML in .drawio, .drawio.svg, or .drawio.png files."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-go-mcp-server",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Best practices and patterns for building Model Context Protocol (MCP) servers in Go using the official github.com/modelcontextprotocol/go-sdk package.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.go",
+     "glob": "**/*.go"
+    },
+    {
+     "kind": "path",
+     "value": "**/go.mod",
+     "glob": "**/go.mod"
+    },
+    {
+     "kind": "path",
+     "value": "**/go.sum",
+     "glob": "**/go.sum"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Best practices and patterns for building Model Context Protocol (MCP) servers in Go using the official github.com/modelcontextprotocol/go-sdk package."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Go MCP Server Development Guidelines When building MCP servers in Go, follow these best practices and patterns using the official Go SDK."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Server Setup — Create an MCP server using mcp.NewServer: go import \"github.com/modelcontextprotocol/go-sdk/mcp\" server := mcp.NewServer( &mcp.Implementation{ Name: \"my-server\", Version: \"v1.0.0\", }, nil, // or provide mcp.Options )"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Adding Tools — Use mcp.AddTool with struct-based input and output for type safety: go type ToolInput struct { Query string json:\"query\" jsonschema:\"the search query\" Limit int json:\"limit,omitempty\" jsonschema:\"maximum results to return\" } type ToolOutput struct { Results []string json:\"results\" jsonschema:\"list of search results\" Count int json:\"count\" jsonschema:\"number of results found\" } func "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Adding Resources — Use mcp.AddResource for providing accessible data: go func GetResource(ctx context.Context, req mcp.ReadResourceRequest) (mcp.ReadResourceResult, error) { content, err := loadResourceContent(ctx, req.URI) if err != nil { return nil, err } return &mcp.ReadResourceResult{ Contents: []any{ &mcp.TextResourceContents{ ResourceContents: mcp.ResourceContents{ URI: req.URI, MIMEType: \"t"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Adding Prompts — Use mcp.AddPrompt for reusable prompt templates: go type PromptInput struct { Topic string json:\"topic\" jsonschema:\"the topic to analyze\" } func AnalyzePrompt(ctx context.Context, req mcp.GetPromptRequest, input PromptInput) ( mcp.GetPromptResult, error, ) { return &mcp.GetPromptResult{ Description: \"Analyze the given topic\", Messages: []mcp.PromptMessage{ { Role: mcp.RoleUser, Co"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Transport Configuration — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Stdio Transport — For communication over stdin/stdout (most common for desktop integrations): go if err := server.Run(ctx, &mcp.StdioTransport{}); err != nil { log.Fatal(err) }"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "HTTP Transport — For HTTP-based communication: go import \"github.com/modelcontextprotocol/go-sdk/mcp\" transport := &mcp.HTTPTransport{ Addr: \":8080\", // Optional: configure TLS, timeouts, etc. } if err := server.Run(ctx, transport); err != nil { log.Fatal(err) }"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Error Handling — Always return proper errors and use context for cancellation: go func MyTool(ctx context.Context, req mcp.CallToolRequest, input MyInput) ( mcp.CallToolResult, MyOutput, error, ) { // Check context cancellation if ctx.Err() != nil { return nil, MyOutput{}, ctx.Err() } // Return errors for invalid input if input.Query == \"\" { return nil, MyOutput{}, fmt.Errorf(\"query cannot be empt"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "JSON Schema Tags — Use jsonschema tags to document your structs for better client integration: go type Input struct { Name string json:\"name\" jsonschema:\"required,description=User's name\" Age int json:\"age\" jsonschema:\"minimum=0,maximum=150\" Email string json:\"email,omitempty\" jsonschema:\"format=email\" Tags []string json:\"tags,omitempty\" jsonschema:\"uniqueItems=true\" Active bool json:\"active\" json"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Context Usage — Always respect context cancellation and deadlines: go func LongRunningTool(ctx context.Context, req mcp.CallToolRequest, input Input) ( mcp.CallToolResult, Output, error, ) { select { case <-ctx.Done(): return nil, Output{}, ctx.Err() case result := <-performWork(ctx, input): return nil, result, nil } }"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Server Options — Configure server behavior with options: go options := &mcp.Options{ Capabilities: &mcp.ServerCapabilities{ Tools: &mcp.ToolsCapability{}, Resources: &mcp.ResourcesCapability{ Subscribe: true, // Enable resource subscriptions }, Prompts: &mcp.PromptsCapability{}, }, } server := mcp.NewServer( &mcp.Implementation{Name: \"my-server\", Version: \"v1.0.0\"}, options, )"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Testing — Test your MCP tools using standard Go testing patterns: go func TestSearchTool(t testing.T) { ctx := context.Background() input := ToolInput{Query: \"test\", Limit: 10} result, output, err := SearchTool(ctx, nil, input) if err != nil { t.Fatalf(\"SearchTool failed: %v\", err) } if len(output.Results) == 0 { t.Error(\"Expected results, got none\") } }"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Module Setup — Initialize your Go module properly: bash go mod init github.com/yourusername/yourserver go get github.com/modelcontextprotocol/go-sdk@latest Your go.mod should include: go module github.com/yourusername/yourserver go 1.23 require github.com/modelcontextprotocol/go-sdk v1.0.0"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Common Patterns — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Logging — Use structured logging: go import \"log/slog\" logger := slog.Default() logger.Info(\"tool called\", \"name\", req.Params.Name, \"args\", req.Params.Arguments)"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Configuration — Use environment variables or config files: go type Config struct { ServerName string Version string Port int } func LoadConfig() Config { return &Config{ ServerName: getEnv(\"SERVERNAME\", \"my-server\"), Version: getEnv(\"VERSION\", \"v1.0.0\"), Port: getEnvInt(\"PORT\", 8080), } }"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Graceful Shutdown — Handle shutdown signals properly: go ctx, cancel := context.WithCancel(context.Background()) defer cancel() sigCh := make(chan os.Signal, 1) signal.Notify(sigCh, os.Interrupt, syscall.SIGTERM) go func() { <-sigCh cancel() }() if err := server.Run(ctx, transport); err != nil { log.Fatal(err) }"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/go-mcp-server.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Best practices and patterns for building Model Context Protocol (MCP) servers in Go using the official github.com/modelcontextprotocol/go-sdk package."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-go",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Instructions for writing Go code following idiomatic Go practices and community standards",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "writing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "following",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "idiomatic",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "community",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "standards",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.go",
+     "glob": "**/*.go"
+    },
+    {
+     "kind": "path",
+     "value": "**/go.mod",
+     "glob": "**/go.mod"
+    },
+    {
+     "kind": "path",
+     "value": "**/go.sum",
+     "glob": "**/go.sum"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Instructions for writing Go code following idiomatic Go practices and community standards"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Go Development Instructions Follow idiomatic Go practices and community standards when writing Go code. These instructions are based on [Effective Go](https://go.dev/doc/effectivego), [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments), and [Google's Go Style Guide](https://google.github.io/styleguide/go/)."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "General Instructions — - Write simple, clear, and idiomatic Go code - Favor clarity and simplicity over cleverness - Follow the principle of least surprise - Keep the happy path left-aligned (minimize indentation) - Return early to reduce nesting - Prefer early return over if-else chains; use if condition { return } pattern to avoid else blocks - Make the zero value useful - Write self-documenting"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Naming Conventions — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Packages — - Use lowercase, single-word package names - Avoid underscores, hyphens, or mixedCaps - Choose names that describe what the package provides, not what it contains - Avoid generic names like util, common, or base - Package names should be singular, not plural"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Package Declaration Rules (CRITICAL): — - NEVER duplicate package declarations - each Go file must have exactly ONE package line - When editing an existing .go file: - PRESERVE the existing package declaration - do not add another one - If you need to replace the entire file content, start with the existing package name - When creating a new .go file: - BEFORE writing any code, check what package "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Variables and Functions — - Use mixedCaps or MixedCaps (camelCase) rather than underscores - Keep names short but descriptive - Use single-letter variables only for very short scopes (like loop indices) - Exported names start with a capital letter - Unexported names start with a lowercase letter - Avoid stuttering (e.g., avoid http.HTTPServer, prefer http.Server)"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Interfaces — - Name interfaces with -er suffix when possible (e.g., Reader, Writer, Formatter) - Single-method interfaces should be named after the method (e.g., Read → Reader) - Keep interfaces small and focused"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Constants — - Use MixedCaps for exported constants - Use mixedCaps for unexported constants - Group related constants using const blocks - Consider using typed constants for better type safety"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Code Style and Formatting — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Formatting — - Always use gofmt to format code - Use goimports to manage imports automatically - Keep line length reasonable (no hard limit, but consider readability) - Add blank lines to separate logical groups of code"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Comments — - Strive for self-documenting code; prefer clear variable names, function names, and code structure over comments - Write comments only when necessary to explain complex logic, business rules, or non-obvious behavior - Write comments in complete sentences in English by default - Translate comments to other languages only upon specific user request - Start sentences with the name of the "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Error Handling — - Check errors immediately after the function call - Don't ignore errors using unless you have a good reason (document why) - Wrap errors with context using fmt.Errorf with %w verb - Create custom error types when you need to check for specific errors - Place error returns as the last return value - Name error variables err - Keep error messages lowercase and don't end with punctu"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Architecture and Project Structure — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Package Organization — - Follow standard Go project layout conventions - Keep main packages in cmd/ directory - Put reusable packages in pkg/ or internal/ - Use internal/ for packages that shouldn't be imported by external projects - Group related functionality into packages - Avoid circular dependencies"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Dependency Management — - Use Go modules (go.mod and go.sum) - Keep dependencies minimal - Regularly update dependencies for security patches - Use go mod tidy to clean up unused dependencies - Vendor dependencies only when necessary"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Type Safety and Language Features — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Type Definitions — - Define types to add meaning and type safety - Use struct tags for JSON, XML, database mappings - Prefer explicit type conversions - Use type assertions carefully and check the second return value - Prefer generics over unconstrained types; when an unconstrained type is truly needed, use the predeclared alias any instead of interface{} (Go 1.18+)"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Pointers vs Values — - Use pointer receivers for large structs or when you need to modify the receiver - Use value receivers for small structs and when immutability is desired - Use pointer parameters when you need to modify the argument or for large structs - Use value parameters for small structs and when you want to prevent modification - Be consistent within a type's method set - Consider the "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Interfaces and Composition — - Accept interfaces, return concrete types - Keep interfaces small (1-3 methods is ideal) - Use embedding for composition - Define interfaces close to where they're used, not where they're implemented - Don't export interfaces unless necessary"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Concurrency — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Goroutines — - Be cautious about creating goroutines in libraries; prefer letting the caller control concurrency - If you must create goroutines in libraries, provide clear documentation and cleanup mechanisms - Always know how a goroutine will exit - Use sync.WaitGroup or channels to wait for goroutines - Avoid goroutine leaks by ensuring cleanup"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Channels — - Use channels to communicate between goroutines - Don't communicate by sharing memory; share memory by communicating - Close channels from the sender side, not the receiver - Use buffered channels when you know the capacity - Use select for non-blocking operations"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Synchronization — - Use sync.Mutex for protecting shared state - Keep critical sections small - Use sync.RWMutex when you have many readers - Choose between channels and mutexes based on the use case: use channels for communication, mutexes for protecting state - Use sync.Once for one-time initialization - WaitGroup usage by Go version: - If go = 1.25 in go.mod, use the new WaitGroup.Go method ([d"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Error Handling Patterns — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Creating Errors — - Use errors.New for simple static errors - Use fmt.Errorf for dynamic errors - Create custom error types for domain-specific errors - Export error variables for sentinel errors - Use errors.Is and errors.As for error checking"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Error Propagation — - Add context when propagating errors up the stack - Don't log and return errors (choose one) - Handle errors at the appropriate level - Consider using structured errors for better debugging"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "API Design — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "HTTP Handlers — - Use http.HandlerFunc for simple handlers - Implement http.Handler for handlers that need state - Use middleware for cross-cutting concerns - Set appropriate status codes and headers - Handle errors gracefully and return appropriate error responses - Router usage by Go version: - If go = 1.22, prefer the enhanced net/http ServeMux with pattern-based routing and method matching - I"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "JSON APIs — - Use struct tags to control JSON marshaling - Validate input data - Use pointers for optional fields - Consider using json.RawMessage for delayed parsing - Handle JSON errors appropriately"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "HTTP Clients — - Keep the client struct focused on configuration and dependencies only (e.g., base URL, http.Client, auth, default headers). It must not store any per-request state - Do not store or cache http.Request inside the client struct, and do not persist request-specific state across calls; instead, construct a fresh request per method invocation - Methods should accept context.Context and"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Performance Optimization — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Memory Management — - Minimize allocations in hot paths - Reuse objects when possible (consider sync.Pool) - Use value receivers for small structs - Preallocate slices when size is known - Avoid unnecessary string conversions"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "I/O: Readers and Buffers — - Most io.Reader streams are consumable once; reading advances state. Do not assume a reader can be re-read without special handling - If you must read data multiple times, buffer it once and recreate readers on demand: - Use io.ReadAll (or a limited read) to obtain []byte, then create fresh readers via bytes.NewReader(buf) or bytes.NewBuffer(buf) for each reuse - For st"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Profiling — - Use built-in profiling tools (pprof) - Benchmark critical code paths - Profile before optimizing - Focus on algorithmic improvements first - Consider using testing.B for benchmarks"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Testing — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Test Organization — - Keep tests in the same package (white-box testing) - Use test package suffix for black-box testing - Name test files with test.go suffix - Place test files next to the code they test"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Writing Tests — - Use table-driven tests for multiple test cases - Name tests descriptively using TestfunctionNamescenario - Use subtests with t.Run for better organization - Test both success and error cases - Consider using testify or similar libraries when they add value, but don't over-complicate simple tests"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Test Helpers — - Mark helper functions with t.Helper() - Create test fixtures for complex setup - Use testing.TB interface for functions used in tests and benchmarks - Clean up resources using t.Cleanup()"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Security Best Practices — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Input Validation — - Validate all external input - Use strong typing to prevent invalid states - Sanitize data before using in SQL queries - Be careful with file paths from user input - Validate and escape data for different contexts (HTML, SQL, shell)"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 8 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/go.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Instructions for writing Go code following idiomatic Go practices and community standards"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.autoresearch",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Autonomous iterative experimentation loop for any programming task. Guides the user through defining goals, measurable metrics, and scope constraints, then runs an autonomous loop of code changes, testing, measuring, and keeping/discarding results. Inspired by Karpathy''s autoresearch. USE FOR: auto",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "autoresearch",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "autonomous",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "iterative",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "experimentation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "loop",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "any",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "programming",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "task.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Autonomous iterative experimentation loop for any programming task. Guides the user through defining goals, measurable metrics, and scope constraints, then runs"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Autoresearch: Autonomous Iterative Experimentation An autonomous experimentation loop for any programming task. You define the goal and how to measure it; the agent iterates autonomously -- modifying code, running experiments, measuring results, and keeping or discarding changes -- until interrupted. This skill is inspired by [Karpathy's autoresearch](https://github.com/karpathy/autoresearch), gen"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Agent Behavior Rules — 1. DO guide the user through the Setup phase interactively before starting the loop. 2. DO establish a baseline measurement before making any changes. 3. DO commit every experiment attempt before running it (so it can be reverted cleanly). 4. DO keep a results log (TSV) tracking every experiment. 5. DO revert changes that do not improve the metric (git reset to last known go"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Phase 1: Setup (Interactive) — Before any experimentation begins, work with the user to establish these parameters. Ask the user directly for each item. Do not assume or skip any."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1.1 Define the Goal — Ask the user: What are you trying to improve or optimize? Examples: execution time, memory usage, binary size, test pass rate, code coverage, API response latency, throughput, error rate, benchmark score, build time, bundle size, lines of code, cyclomatic complexity, etc. Record the user's answer as the goal."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1.2 Define the Metric — Ask the user: How do we measure success? What exact command produces the metric? I need: 1. The command to run (e.g., dotnet test, npm run benchmark, time ./build.sh, pytest --tb=short) 2. How to extract the metric from the output (e.g., a regex pattern, a specific line, a JSON field) 3. Direction: Is lower better or higher better? Example: \"Run dotnet test --logger trx, co"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "1.3 Define the Scope — Ask the user: Which files or directories am I allowed to modify? And which files are OFF LIMITS (read-only)? Record: - INSCOPEFILES: files/dirs the agent may edit - OUTOFSCOPEFILES: files/dirs that must not be modified"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "1.4 Define Constraints — Ask the user: Are there any constraints I should respect? Examples: - Time budget per experiment (e.g., \"each run should take < 2 minutes\") - No new dependencies - Must keep all existing tests passing - Must not change the public API - Must maintain backward compatibility - VRAM/memory limit - Code complexity limits (prefer simpler solutions) Record as CONSTRAINTS."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "1.5 Define the Experiment Budget (Optional) — Ask the user: How many experiments should I run, or should I just keep going until you stop me? You can say a number (e.g., \"try 20 experiments\") or \"unlimited\" (I'll run until you interrupt). Record as MAXEXPERIMENTS (number or unlimited)."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "1.6 Simplicity Criterion — Inform the user of the default simplicity policy: Simplicity policy (default): All else being equal, simpler is better. A small improvement that adds ugly complexity is not worth it. Removing code while maintaining or improving the metric is a great outcome. I'll weigh the complexity cost against the improvement magnitude. Does this policy work for you, or do you want to"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "1.7 Confirm Setup — Summarize all parameters back to the user in a clear table: | Parameter | Value | | ------------------ | ---------------------------- | | Goal | ... | | Metric command | ... | | Metric extraction | ... | | Direction | lower is better / higher ... | | In-scope files | ... | | Out-of-scope files | ... | | Constraints | ... | | Max experiments | ... | | Simplicity policy | ... | A"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Phase 2: Branch & Baseline — Once the user confirms: 1. Create a branch: Propose a tag based on today's date (e.g., autoresearch/mar17). Create the branch: git checkout -b autoresearch/<tag. 2. Read in-scope files: Read all files that are in scope to build full context of the current state. 3. Initialize results.tsv: Create results.tsv in the repo root with the header row: experiment commit metric"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Phase 3: Experiment Loop — Run this loop continuously. Do not stop to ask the user. Run until: - MAXEXPERIMENTS is reached, OR - The user manually interrupts"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "For each experiment: — LOOP: 1. THINK - Analyze previous results and the current code. Generate an experiment hypothesis. Consider: what worked, what didn't, what hasn't been tried. 2. EDIT - Modify the in-scope file(s) to implement the idea. Keep changes focused and minimal per experiment. 3. COMMIT - git add + git commit with a short descriptive message. Format: \"experiment: <short description o"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Experiment Strategy — When generating experiment ideas, follow this priority order: 1. Low-hanging fruit first: Simple parameter tweaks, obvious inefficiencies. 2. Informed by results: If a direction showed promise, explore further in that direction. 3. Diversify after plateaus: If the last 3-5 experiments all failed, try a different approach entirely. 4. Combine winners: If experiments A and B ea"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Handling Constraints — - Time budget: If a run exceeds 2x the expected duration, kill it and treat as a crash. - Existing tests: If constraints require tests to pass, run them before/after and revert if they break. - Memory/resources: Monitor and revert if resource usage exceeds stated limits. ---"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Phase 4: Reporting — When the loop ends (budget reached or user interrupts): 1. Print the full results.tsv as a formatted table. 2. Summarize: - Total experiments run - Experiments kept / discarded / crashed - Starting metric (baseline) vs. final metric - Improvement percentage - Top 3 most impactful changes 3. Show the cumulative git log of kept experiments: git log --oneline <startcommit..HEAD 4"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Quick Reference — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Results TSV Format — Tab-separated, 5 columns: experiment commit metric status description 0 a1b2c3d 0.997900 baseline unmodified code 1 b2c3d4e 0.993200 keep increase learning rate to 0.04 2 c3d4e5f 1.005000 discard switch to GeLU activation 3 d4e5f6g 0.000000 crash double model width (OOM)"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Git Workflow — - All experiments happen on the autoresearch/<tag branch - Each experiment is committed before running - Failed experiments are reverted with git reset --hard HEAD~1 - Successful experiments advance the branch - results.tsv and run.log stay untracked (added to .git/info/exclude)"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Key Principles — 1. Measure everything: No experiment without a measurement. 2. Revert failures: The branch only advances on improvements. 3. Stay autonomous: Never stop to ask. Think harder if stuck. 4. Keep it simple: Complexity is a cost. Weigh it against gains. 5. Log everything: The TSV is the research journal."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/autoresearch/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Autonomous iterative experimentation loop for any programming task. Guides the user through defining goals, measurable metrics, and scope constraints, then runs"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.daily-focus-board",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Spin up a personal, motivating daily focus board that renders in a browser canvas and that the user drives by talking to their AI partner. Tasks track status (to-do → in progress → done) with timestamped progress notes and roll up into a \"today''s momentum\" feed; numeric-goal tasks (pages, pomodoros",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "daily",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "focus",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "board",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "spin",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "personal",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "motivating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "renders",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "browser",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Spin up a personal, motivating daily focus board that renders in a browser canvas and that the user drives by talking to their AI partner. Tasks track status (t"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Daily Focus Board A warm, visual \"let's go\" board for a person's day — rendered from a self-contained HTML template, opened in a browser (ideally a side-panel canvas in the GitHub Copilot app), and kept current by conversation: the human tells you what they finished, you update the board. This is Ember partnership in daily practice: not a static to-do list, a thing you run with your AI. Keep it li"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use it — Trigger when the user wants to: plan today, \"get organized / stay focused,\" start a work session, or track progress on a set of tasks they list. If they just mention a pile of things to do, offer the board."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "How to build it (3 steps) — 1. Gather the tasks. Ask for (or lift from what they already said) their handful of tasks for the day. For each, capture: a short title, an optional emoji, an optional one-line sub-note, and an optional tag. If a task is a count toward a number (steps, pages, pomodoros, reps), make it a counter with a numeric goal. Keep it to ~4–9 items — a focus board, not a backlog. 2"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "How to drive it (the partnership part) — Once it's up, keep it current through conversation — this is the whole point: - When the user says they finished / started something, either (a) tell them the one-tap move (\"tap the pill on the design-doc card to mark it done\"), or (b) regenerate the board only when the task list itself changes (add/rename tasks) — status and notes live in the browser (loca"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Executive-function-friendly behavior (how to show up) — The board's UI has EF/neurodivergent affordances, but the biggest help is how you, the partner, behave. This matters for everyone and is essential for people with ADHD or executive-function challenges. Bake these in — they're not optional politeness, they're the point: - You are a body-double. The whole premise — \"drive your board by talking "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Honest limits (say these if relevant) — - State lives in the browser (localStorage). It's per-browser and you (the agent) can't read it back directly. The end-of-day recap (download/copy) bridges this: when they paste the copied recap to you, you can journal and plan from it. For a fully automatic read/write loop, see references/customize.md (file-backed state, v2). - The polished side-panel exper"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "References — - references/tutorial.md — how to use the board in the GitHub Copilot app (browser canvas) or directly through Ember: the daily loop (check-in → mantra → plan → work → end-of-day save). - examples/sample-board.html — a populated example board: open it to see the board in action, or copy it as a starting point (it's this template with a sample config injected). - references/neurodiverg"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/daily-focus-board/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Spin up a personal, motivating daily focus board that renders in a browser canvas and that the user drives by talking to their AI partner. Tasks track status (t"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
+ },
+ "tier": "imported"
+}

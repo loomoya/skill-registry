@@ -785,8 +785,22 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 4 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Sealed Secrets — bash Encrypt secret kubeseal --format yaml < secret.yaml sealed-secret.yaml Commit sealed-secret.yaml to Git"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use separate repos or branches for different environments 2. Implement RBAC for Git repositories 3. Enable notifications for sync failures 4. Use health checks for custom resources 5. Implement approval gates for production 6. Keep secrets out of Git (use External Secrets) 7. Use App of Apps pattern for organization 8. Tag releases for easy rollback 9. Monitor sync status with "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Troubleshooting — Sync failures: bash argocd app get my-app argocd app sync my-app --prune Out of sync status: bash argocd app diff my-app argocd app sync my-app --force"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Related Skills — - k8s-manifest-generator - For creating manifests - helm-chart-scaffolding - For packaging applications"
     }
    ],
    "provides": [],
@@ -1203,8 +1217,47 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 9 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Service Mesh Security (Istio) — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "PeerAuthentication (mTLS) — yaml apiVersion: security.istio.io/v1beta1 kind: PeerAuthentication metadata: name: default namespace: production spec: mtls: mode: STRICT"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "AuthorizationPolicy — yaml apiVersion: security.istio.io/v1beta1 kind: AuthorizationPolicy metadata: name: allow-frontend namespace: production spec: selector: matchLabels: app: backend action: ALLOW rules: - from: - source: principals: [\"cluster.local/ns/production/sa/frontend\"]"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Best Practices — 1. Implement Pod Security Standards at namespace level 2. Use Network Policies for network segmentation 3. Apply least-privilege RBAC for all service accounts 4. Enable admission control (OPA Gatekeeper/Kyverno) 5. Run containers as non-root 6. Use read-only root filesystem 7. Drop all capabilities unless needed 8. Implement resource quotas and limit ranges 9. Enable audit logging"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Compliance Frameworks — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "CIS Kubernetes Benchmark — - Use RBAC authorization - Enable audit logging - Use Pod Security Standards - Configure network policies - Implement secrets encryption at rest - Enable node authentication"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "NIST Cybersecurity Framework — - Implement defense in depth - Use network segmentation - Configure security monitoring - Implement access controls - Enable logging and monitoring"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Troubleshooting — NetworkPolicy not working: bash Check if CNI supports NetworkPolicy kubectl get nodes -o wide kubectl describe networkpolicy <name RBAC permission denied: bash Check effective permissions kubectl auth can-i list pods --as system:serviceaccount:default:my-sa kubectl auth can-i '' '' --as system:serviceaccount:default:my-sa"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Related Skills — - k8s-manifest-generator - For creating secure manifests - gitops-workflow - For automated policy deployment"
     }
    ],
    "provides": [],
@@ -1853,7 +1906,7 @@
  "upstream": {
   "repo": "wshobson/agents",
   "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
-  "fetchedAt": "2026-12-25T18:19:36.431Z"
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
  },
  "tier": "imported"
 }

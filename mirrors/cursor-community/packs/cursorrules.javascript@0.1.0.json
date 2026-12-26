@@ -204,7 +204,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 26 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Loading Templates — - Use the start() method with template data to load existing templates: typescript // Load template from localStorage const selectedTemplate = JSON.parse(localStorage.getItem('currentEmailData')); if (selectedTemplate) { beefreeSDKInstance.start(selectedTemplate); console.log('Loaded template from localStorage'); } else { // Start with empty template beefreeSDKInstance.start();"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Template Storage — - Store templates in localStorage for persistence while testing: typescript // Save template data localStorage.setItem('currentEmailData', JSON.stringify(templateData)); localStorage.setItem('currentEmailName', emailName); // Load template data const emailData = localStorage.getItem('currentEmailData'); const emailName = localStorage.getItem('currentEmailName');"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Autosave Functionality — - Implement autosave to prevent data loss: typescript onAutoSave: function (jsonFile) { console.log(\"Auto-saving template...\"); localStorage.setItem(\"email.autosave\", jsonFile); }"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "HTML Import Guidelines — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "HTML Importer API — - Use the HTML Importer API to convert existing HTML templates to Beefree SDK format - API endpoint: https://api.getbee.io/v1/conversion/html-to-json - Reference: [HTML Importer API Documentation](https://docs.beefree.io/beefree-sdk/apis/html-importer-api/import-html)"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Import Process — - Convert HTML templates to Beefree SDK's native JSON format: javascript const response = await fetch('https://api.getbee.io/v1/conversion/html-to-json', { method: 'POST', headers: { \"Authorization\": \"Bearer Enter Dev Console API Key as Bearer token\", \"Content-Type\": \"text/html\" }, body: \"<!DOCTYPE html<html<body<h1Hello World</h1</body</html\" }); const data = await response.json("
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Loading Imported Templates — - Load imported templates into the Beefree SDK: typescript const importedTemplate = await importHtmlTemplate(htmlContent); beefreeSDK.start(importedTemplate);"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Error Handling Guidelines — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "onError Callback — - ALWAYS implement the onError callback to handle SDK errors: typescript onError: function (errorMessage) { console.error(\"Beefree SDK error:\", errorMessage); // Display user-friendly error message document.getElementById('beefree-sdk-container').innerHTML = '<div class=\"error\"Error loading Beefree SDK: ' + errorMessage.message + '</div'; }"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Authentication Error Handling — - Handle authentication failures gracefully: typescript function getBeeToken(callback) { fetch('/api/beefree/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clientid: 'yourclientid', clientsecret: 'yourclientsecret', uid: beeConfig.uid }) }) .then(response = { if (!response.ok) throw new Error('Auth failed: ' + respon"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Template Change Tracking Guidelines — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Track Message Changes — - Implement template change tracking to monitor changes made by end users - Reference: [Track Message Changes Documentation](https://docs.beefree.io/beefree-sdk/getting-started/tracking-message-changes)"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Change Detection — - Use the onChange callback to track template changes: typescript onChange: function (jsonFile, response) { console.log('json', jsonFile); console.log('response', response); },"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Customization Guidelines — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "UI Customization — Customize the Beefree SDK appearance with: - [Customized Themes](https://docs.beefree.io/beefree-sdk/other-customizations/appearance/themes) - [Custom CSS](https://docs.beefree.io/beefree-sdk/other-customizations/appearance/custom-css)"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Language Customization — - Set the language for internationalization: typescript const beeConfig = { container: 'beefree-sdk-container', language: 'en-US', // or 'es-ES', 'fr-FR', etc. };"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Merge Tags and Special Links — - Configure merge tags and special links for email personalization: typescript const beeConfig = { container: 'beefree-sdk-container', mergeTags: [ { name: \"First Name\", value: \"[firstname]\" }, { name: \"Last Name\", value: \"[lastname]\" }, { name: \"Email\", value: \"[email]\" }, { name: \"Company\", value: \"[company]\" } ], specialLinks: [ { type: \"unsubscribe\", label: \"Unsu"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Other Customizations — Reference the official [Beefree SDK technical documentation](https://docs.beefree.io/beefree-sdk) for a comprehnsive reference of possible customizations."
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Performance Optimization — - Initialize the Beefree SDK only when it is actually needed in your application. - Properly clean up SDK resources when they are no longer required (e.g., when navigating away or closing the editor). - Handle errors gracefully to prevent application crashes or unexpected behavior."
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -868,7 +968,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-25T18:19:25.064Z"
+  "fetchedAt": "2026-12-26T13:31:14.772Z"
  },
  "tier": "imported"
 }

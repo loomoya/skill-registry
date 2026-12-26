@@ -1,0 +1,3001 @@
+{
+ "id": "copilot.javascript",
+ "name": "GitHub Copilot instructions and skills · javascript",
+ "version": "0.1.0",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket javascript: 17 skills.",
+ "source": "https://github.com/github/awesome-copilot",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "javascript",
+   "node.js",
+   "nodejs"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-attester-verify-packages",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Verify PyPI and npm package and symbol names against the attester.dev existence oracle before installing or importing, so hallucinated dependencies never reach code",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "verify",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "packages",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "before",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "installing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "importing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pypi",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "npm",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "package",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Verify PyPI and npm package and symbol names against the attester.dev existence oracle before installing or importing, so hallucinated dependencies never reach "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Verify packages before installing or importing Use the attester.dev existence oracle before adding any third-party dependency or calling a library symbol you cannot confirm exists. The oracle answers from real published artifacts (PyPI wheels, npm tarballs), not from model memory. This instruction exists because models invent plausible package names: a USENIX Security 2025 study measured 5.2% to 2"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to check — - Before adding a package to a dependency file (requirements.txt, pyproject.toml, package.json) or running an install command for a package you did not choose yourself. - Before writing an import, require, or from ... import for a third-party package. - Before calling a function, class, or constant you cannot confirm exists in the target package. - When a build fails on a missing p"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "How to check — Free keyless endpoint, no account or API key. Quota: 25 calls per day per client IP, reset 00:00 UTC. 1. Package check: POST https://attester.dev/demo/v1/package/exists with body {\"ecosystem\": \"pypi\" | \"npm\", \"name\": \"<name\"}. Proceed only when exists is true. 2. Symbol check: POST https://attester.dev/demo/v1/symbol/exists with body {\"ecosystem\": \"pypi\" | \"npm\", \"package\": \"<packag"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "What to do with answers — - exists: true: proceed. When pinning, prefer the version in latestversion. - exists: false: do not install or import. Report the negative to the user together with the oracle's closest real names (adjacentto, closestmatch) and ask which one was meant. - typosquatadjacent: true: treat as a strong signal that the name is a typo or a hallucination. Never install the flagged"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Higher volume — The free tier covers normal editing sessions. A paid route without the daily cap exists for high-volume use; see the service docs for details."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/attester-verify-packages.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Verify PyPI and npm package and symbol names against the attester.dev existence oracle before installing or importing, so hallucinated dependencies never reach "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-copilot-sdk-nodejs",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "This file provides guidance on building Node.js/TypeScript applications using the Microsoft Copilot SDK.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "provides",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "node.js",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "typescript",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "microsoft",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**.ts",
+     "glob": "**.ts"
+    },
+    {
+     "kind": "path",
+     "value": "**.js",
+     "glob": "**.js"
+    },
+    {
+     "kind": "path",
+     "value": "package.json",
+     "glob": "package.json"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "This file provides guidance on building Node.js/TypeScript applications using the Microsoft Copilot SDK."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "The Microsoft Copilot SDK is transitioning from the GitHub Copilot SDK in phases. No immediate changes are required; package names and examples below use the currently published identifiers. See the [official transition announcement](https://github.blog/changelog/2026-10-28-github-copilot-sdk-is-becoming-microsoft-copilot-sdk/)."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Principles — - The SDK is in technical preview and may have breaking changes - Requires Node.js 18.0 or later - Requires GitHub Copilot CLI installed and in PATH - Built with TypeScript for type safety - Uses async/await patterns throughout - Provides full TypeScript type definitions"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Installation — Always install via npm/pnpm/yarn: bash npm install @github/copilot-sdk or pnpm add @github/copilot-sdk or yarn add @github/copilot-sdk"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Client Initialization — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Basic Client Setup — typescript import { CopilotClient, approveAll } from \"@github/copilot-sdk\"; const client = new CopilotClient(); await client.start(); // Use client... await client.stop();"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Client Configuration Options — When creating a CopilotClient, use CopilotClientOptions: - cliPath - Path to CLI executable (default: \"copilot\" from PATH) - cliArgs - Extra arguments prepended before SDK-managed flags (string[]) - cliUrl - URL of existing CLI server (e.g., \"localhost:8080\"). When provided, client won't spawn a process - port - Server port (default: 0 for random) - useStdio - Use st"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Manual Server Control — For explicit control: typescript const client = new CopilotClient({ autoStart: false }); await client.start(); // Use client... await client.stop(); Use forceStop() when stop() takes too long."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Session Management — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Creating Sessions — Use SessionConfig for configuration: typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", streaming: true, tools: [...], systemMessage: { ... }, availableTools: [\"tool1\", \"tool2\"], excludedTools: [\"tool3\"], provider: { ... } });"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Session Config Options — - sessionId - Custom session ID (string) - model - Model name (\"gpt-5\", \"claude-sonnet-4.5\", etc.) - tools - Custom tools exposed to the CLI (Tool[]) - systemMessage - System message customization (SystemMessageConfig) - availableTools - Allowlist of tool names (string[]) - excludedTools - Blocklist of tool names (string[]) - provider - Custom API provider configuration (B"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Resuming Sessions — typescript const session = await client.resumeSession(\"session-id\", { tools: [myNewTool], onPermissionRequest: approveAll, });"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Session Operations — - session.sessionId - Get session identifier (string) - await session.send({ prompt: \"...\", attachments: [...] }) - Send message, returns Promise<string - await session.sendAndWait({ prompt: \"...\" }, timeout) - Send and wait for idle, returns Promise<AssistantMessageEvent | null - await session.abort() - Abort current processing - await session.getMessages() - Get all events/m"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Event Handling — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Event Subscription Pattern — ALWAYS use async/await or Promises for waiting on session events: typescript await new Promise<void((resolve) = { session.on((event) = { if (event.type === \"assistant.message\") { console.log(event.data.content); } else if (event.type === \"session.idle\") { resolve(); } }); session.send({ prompt: \"...\" }); });"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Unsubscribing from Events — The on() method returns a function that unsubscribes: typescript const unsubscribe = session.on((event) = { // handler }); // Later... unsubscribe();"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Event Types — Use discriminated unions with type guards for event handling: typescript session.on((event) = { switch (event.type) { case \"user.message\": // Handle user message break; case \"assistant.message\": console.log(event.data.content); break; case \"tool.executionStart\": // Tool execution started break; case \"tool.executionComplete\": // Tool execution completed break; case \"session.start\": //"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Streaming Responses — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Enabling Streaming — Set streaming: true in SessionConfig: typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", streaming: true, });"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Handling Streaming Events — Handle both delta events (incremental) and final events: typescript await new Promise<void((resolve) = { session.on((event) = { switch (event.type) { case \"assistant.messagedelta\": // Incremental text chunk process.stdout.write(event.data.deltaContent); break; case \"assistant.reasoningdelta\": // Incremental reasoning chunk (model-dependent) process.stdout.write(event.da"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Custom Tools — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Defining Tools with defineTool — Use defineTool for type-safe tool definitions: typescript import { defineTool } from \"@github/copilot-sdk\"; const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", tools: [ defineTool({ name: \"lookupissue\", description: \"Fetch issue details from tracker\", parameters: { type: \"object\", properties: { id: { type: \"string\", descrip"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Using Zod for Parameters — The SDK supports Zod schemas for parameters: typescript import { z } from \"zod\"; const session = await client.createSession({ onPermissionRequest: approveAll, tools: [ defineTool({ name: \"getweather\", description: \"Get weather for a location\", parameters: z.object({ location: z.string().describe(\"City name\"), units: z.enum([\"celsius\", \"fahrenheit\"]).optional(), }), handl"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Tool Return Types — - Return any JSON-serializable value (automatically wrapped) - Or return ToolResultObject for full control over metadata: typescript { textResultForLlm: string; // Result shown to LLM resultType: \"success\" | \"failure\"; error?: string; // Internal error (not shown to LLM) toolTelemetry?: Record<string, unknown; }"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Tool Execution Flow — When Copilot invokes a tool, the client automatically: 1. Runs your handler function 2. Serializes the return value 3. Responds to the CLI"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "System Message Customization — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Append Mode (Default - Preserves Guardrails) — typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", systemMessage: { mode: \"append\", content: <workflowrules - Always check for security vulnerabilities - Suggest performance improvements when applicable </workflowrules , }, });"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Replace Mode (Full Control - Removes Guardrails) — typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", systemMessage: { mode: \"replace\", content: \"You are a helpful assistant.\", }, });"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "File Attachments — Attach files to messages: typescript await session.send({ prompt: \"Analyze this file\", attachments: [ { type: \"file\", path: \"/path/to/file.ts\", displayName: \"My File\", }, ], });"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Message Delivery Modes — Use the mode property in message options: - \"enqueue\" - Queue message for processing - \"immediate\" - Process message immediately typescript await session.send({ prompt: \"...\", mode: \"enqueue\", });"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Multiple Sessions — Sessions are independent and can run concurrently: typescript const session1 = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", }); const session2 = await client.createSession({ onPermissionRequest: approveAll, model: \"claude-sonnet-4.5\", }); await Promise.all([ session1.send({ prompt: \"Hello from session 1\" }), session2.send({ prompt: \"Hello from s"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Bring Your Own Key (BYOK) — Use custom API providers via provider: typescript const session = await client.createSession({ onPermissionRequest: approveAll, provider: { type: \"openai\", baseUrl: \"https://api.openai.com/v1\", apiKey: \"your-api-key\", }, });"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Session Lifecycle Management — "
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Listing Sessions — typescript const sessions = await client.listSessions(); for (const metadata of sessions) { console.log(${metadata.sessionId}: ${metadata.summary}); }"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Deleting Sessions — typescript await client.deleteSession(sessionId);"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Getting Last Session ID — typescript const lastId = await client.getLastSessionId(); if (lastId) { const session = await client.resumeSession(lastId, { onPermissionRequest: approveAll }); }"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Checking Connection State — typescript const state = client.getState(); // Returns: \"disconnected\" | \"connecting\" | \"connected\" | \"error\""
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Standard Exception Handling — typescript try { const session = await client.createSession({ onPermissionRequest: approveAll }); await session.send({ prompt: \"Hello\" }); } catch (error) { console.error(Error: ${error.message}); }"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Session Error Events — Monitor session.error event type for runtime errors: typescript session.on((event) = { if (event.type === \"session.error\") { console.error(Session Error: ${event.data.message}); } });"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Connectivity Testing — Use ping to verify server connectivity: typescript const response = await client.ping(\"health check\"); console.log(Server responded at ${new Date(response.timestamp)});"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 10 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/copilot-sdk-nodejs.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "This file provides guidance on building Node.js/TypeScript applications using the Microsoft Copilot SDK."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-lwc",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidelines and best practices for developing Lightning Web Components (LWC) on Salesforce Platform.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "lwc",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "developing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "lightning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "components",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "salesforce",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "force-app/main/default/lwc/**",
+     "glob": "force-app/main/default/lwc/**"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidelines and best practices for developing Lightning Web Components (LWC) on Salesforce Platform."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "LWC Development"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "General Instructions — - Each LWC should reside in its own folder under force-app/main/default/lwc/. - The folder name should match the component name (e.g., myComponent folder for the myComponent component). - Each component folder should contain the following files: - myComponent.html: The HTML template file. - myComponent.js: The JavaScript controller file. - myComponent.js-meta.xml: The metada"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Principles — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Use Lightning Components Over HTML Tags — Always prefer Lightning Web Component library components over plain HTML elements for consistency, accessibility, and future-proofing."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Recommended Approach — html <!-- Use Lightning components -- <lightning-button label=\"Save\" variant=\"brand\" onclick={handleSave}</lightning-button <lightning-input type=\"text\" label=\"Name\" value={name} onchange={handleNameChange}</lightning-input <lightning-combobox label=\"Type\" options={typeOptions} value={selectedType}</lightning-combobox <lightning-radio-group name=\"duration\" label=\"Duration\" o"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Avoid Plain HTML — html <!-- Avoid these -- <button onclick={handleSave}Save</button <input type=\"text\" onchange={handleNameChange} / <select onchange={handleTypeChange} <option value=\"option1\"Option 1</option </select"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "2. Lightning Component Mapping Guide — | HTML Element | Lightning Component | Key Attributes | |--------------|-------------------|----------------| | <button | <lightning-button | variant, label, icon-name | | <input | <lightning-input | type, label, variant | | <select | <lightning-combobox | options, value, placeholder | | <textarea | <lightning-textarea | label, max-length | | <input type=\"che"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "3. Lightning Design System Compliance — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Use SLDS Utility Classes — Always use Salesforce Lightning Design System utility classes with the slds-var- prefix for modern implementations: html <!-- Spacing -- <div class=\"slds-var-m-aroundmedium slds-var-p-toplarge\" <div class=\"slds-var-m-bottomsmall\"Content</div </div <!-- Layout -- <div class=\"slds-grid slds-wrap slds-gutterssmall\" <div class=\"slds-col slds-size1-of-2 slds-medium-size1-of-3"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "SLDS Component Patterns — html <!-- Card Layout -- <article class=\"slds-card slds-var-m-aroundmedium\" <header class=\"slds-cardheader\" <h2 class=\"slds-text-headingsmall\"Card Title</h2 </header <div class=\"slds-cardbody slds-cardbodyinner\" <!-- Card content -- </div <footer class=\"slds-cardfooter\" <!-- Card actions -- </footer </article <!-- Form Layout -- <div class=\"slds-form slds-formstacked\" <di"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "4. Avoid Custom CSS — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Use SLDS Classes — html <!-- Color and theming -- <div class=\"slds-themesuccess slds-text-colorinverse slds-var-p-aroundsmall\" Success message </div <div class=\"slds-themeerror slds-text-colorinverse slds-var-p-aroundsmall\" Error message </div <div class=\"slds-themewarning slds-text-colorinverse slds-var-p-aroundsmall\" Warning message </div"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Avoid Custom CSS (Anti-Pattern) — css / Don't create custom styles that override SLDS / .custom-button { background-color: red; padding: 10px; } .my-special-layout { display: flex; justify-content: center; }"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "When Custom CSS is Necessary — If you must use custom CSS, follow these guidelines: - Use CSS custom properties (design tokens) when possible - Prefix custom classes to avoid conflicts - Never override SLDS base classes css / Custom CSS example / .my-component-special { border-radius: var(--lwc-borderRadiusMedium); box-shadow: var(--lwc-shadowButton); }"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "5. Component Architecture Best Practices — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Reactive Properties — javascript import { LightningElement, track, api } from 'lwc'; export default class MyComponent extends LightningElement { // Use @api for public properties @api recordId; @api title; // Primitive properties (string, number, boolean) are automatically reactive // No decorator needed - reassignment triggers re-render simpleValue = 'initial'; count = 0; // Computed properties g"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Event Handling Patterns — javascript // Custom event dispatch handleSave() { const saveEvent = new CustomEvent('save', { detail: { recordData: this.recordData, timestamp: new Date() } }); this.dispatchEvent(saveEvent); } // Lightning component event handling handleInputChange(event) { const fieldName = event.target.name; const fieldValue = event.target.value; // For lightning-input, lightning-comb"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "6. Data Handling and Wire Services — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Use @wire for Data Access — javascript import { getRecord } from 'lightning/uiRecordApi'; import { getObjectInfo } from 'lightning/uiObjectInfoApi'; const FIELDS = ['Account.Name', 'Account.Industry', 'Account.AnnualRevenue']; export default class MyComponent extends LightningElement { @api recordId; @wire(getRecord, { recordId: '$recordId', fields: FIELDS }) record; @wire(getObjectInfo, { objectA"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "7. Error Handling and User Experience — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Implement Proper Error Boundaries — javascript import { ShowToastEvent } from 'lightning/platformShowToastEvent'; export default class MyComponent extends LightningElement { isLoading = false; error = null; async handleAsyncOperation() { this.isLoading = true; this.error = null; try { const result = await this.performOperation(); this.showSuccessToast(); } catch (error) { this.error = error; this."
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "8. Performance Optimization — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Conditional Rendering — Prefer lwc:if, lwc:elseif and lwc:else for conditional rendering (API v58.0+). Legacy if:true / if:false are still supported but should be avoided in new components. html <!-- Use template directives for conditional rendering -- <template lwc:if={isLoading} <lightning-spinner alternative-text=\"Loading...\"</lightning-spinner </template <template lwc:elseif={error} <div class"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "9. Accessibility Best Practices — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Use Proper ARIA Labels and Semantic HTML — html <!-- Use semantic structure -- <section aria-label=\"Product Selection\" <h2 class=\"slds-text-headingmedium\"Products</h2 <lightning-input type=\"search\" label=\"Search Products\" placeholder=\"Enter product name...\" aria-describedby=\"search-help\" </lightning-input <div id=\"search-help\" class=\"slds-assistive-text\" Type to filter the product list </div </sec"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Common Anti-Patterns to Avoid — - Direct DOM Manipulation: Never use document.querySelector() or similar - jQuery or External Libraries: Avoid non-Lightning compatible libraries - Inline Styles: Use SLDS classes instead of style attributes - Global CSS: All styles should be scoped to the component - Hardcoded Values: Use custom labels, custom metadata, or constants - Imperative API Calls: Prefer @"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/lwc.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidelines and best practices for developing Lightning Web Components (LWC) on Salesforce Platform."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-nodejs-javascript-vitest",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidelines for writing Node.js and JavaScript code with Vitest testing",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "writing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "node.js",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "javascript",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "vitest",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "testing",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.js",
+     "glob": "**/*.js"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.mjs",
+     "glob": "**/*.mjs"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.cjs",
+     "glob": "**/*.cjs"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidelines for writing Node.js and JavaScript code with Vitest testing"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Code Generation Guidelines"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Coding standards — - Use JavaScript with ES2022 features and Node.js (20+) ESM modules - Use Node.js built-in modules and avoid external dependencies where possible - Ask the user if you require any additional dependencies before adding them - Always use async/await for asynchronous code, and use 'node:util' promisify function to avoid callbacks - Keep the code simple and maintainable - Use descri"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Testing — - Use Vitest for testing - Write tests for all new features and bug fixes - Ensure tests cover edge cases and error handling - NEVER change the original code to make it easier to test, instead, write tests that cover the original code as it is"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Documentation — - When adding new features or making significant changes, update the README.md file where necessary"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "User interactions — - Ask questions if you are unsure about the implementation details, design choices, or need clarification on the requirements - Always answer in the same language as the question, but use english for the generated content like code, comments or docs"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/nodejs-javascript-vitest.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidelines for writing Node.js and JavaScript code with Vitest testing"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-pcf-alm",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Application lifecycle management (ALM) for PCF code components",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "components",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "application",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "lifecycle",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "management",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "alm",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pcf",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "term",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.{ts",
+     "glob": "**/*.{ts"
+    },
+    {
+     "kind": "path",
+     "value": "tsx",
+     "glob": "tsx"
+    },
+    {
+     "kind": "path",
+     "value": "js",
+     "glob": "js"
+    },
+    {
+     "kind": "path",
+     "value": "json",
+     "glob": "json"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Application lifecycle management (ALM) for PCF code components"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Code Components Application Lifecycle Management (ALM) ALM is a term used to describe the lifecycle management of software applications, which includes development, maintenance, and governance. More information: [Application lifecycle management (ALM) with Microsoft Power Platform](https://learn.microsoft.com/en-us/power-platform/alm/overview-alm). This article describes considerations and strateg"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Development and Debugging ALM Considerations — When developing code components, you would follow the steps below: 1. Create code component project (pcfproj) from a template using pac pcf init. More information: [Create and build a code component](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/create-custom-controls-using-pcf). 2. Implement code component logic. More inf"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Two Deployment Methods to Dataverse — When your code component is ready for testing inside a model-driven app, canvas app, or portal: 1. pac pcf push: This deploys a single code component at a time to a solution specified by the --solution-unique-name parameter, or a temporary PowerAppsTools solution when no solution is specified. 2. Using pac solution init and msbuild: Build a cdsproj solution pr"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Building pcfproj Code Component Projects — When building pcfproj projects, the generated JavaScript depends on the command used to build and the PcfBuildMode in the pcfproj file. You don't normally deploy a code component into Microsoft Dataverse that has been built in development mode since it's often too large to import and may result in slower runtime performance. More information: [Debugging a"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Build Commands — | Command | Default Behavior | With PcfBuildMode=production | |---------|-----------------|------------------------------| | npm start watch | Always development | | | pac pcf push | Development build | Release build | | npm run build | Development build | npm run build -- --buildMode production | More information: [Package a code component](https://learn.microsoft.com/en-us/power"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Building .cdsproj Solution Projects — When building a solution project (.cdsproj), you have the option to generate the output as a managed or unmanaged solution. Managed solutions are used to deploy to any environment that isn't a development environment for that solution. This includes test, UAT, SIT, and production environments. More information: [Managed and unmanaged solutions](https://learn.m"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Build Configuration Results — | Command | SolutionPackageType | Result | |---------|-------------------|---------| | msbuild | Managed | Development build inside Managed Solution | | msbuild /p:configuration=Release | Managed | Release build inside Managed Solution | | msbuild | Unmanaged | Development build inside Unmanaged Solution | | msbuild /p:configuration=Release | Unmanaged | Release build"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Source Code Control with Code Components — When developing code components, it's recommended that you use a source code control provider such as Azure DevOps or GitHub. When committing changes using git source control, the .gitignore file provided by the pac pcf init template will ensure that some files are not added to the source control because they're either restored by npm or are generated as "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Using SolutionPackager with Code Components — In addition to source controlling the pcfproj and cdsproj, [SolutionPackager](https://learn.microsoft.com/en-us/power-platform/alm/solution-packager-tool) may be used to incrementally unpack a solution into its respective parts as a series of XML files that can be committed into source control. This has the advantage of creating a complete picture of y"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Example Solution Structure — Once a solution that contains a code component is unpacked using SolutionPackager /action: Extract, it will look similar to: . ├── Controls │ └── prefixnamespace.ControlName │ ├── bundle.js │ └── css │ └── ControlName.css │ ├── ControlManifest.xml │ └── ControlManifest.xml.data.xml ├── Entities │ └── Contact │ ├── FormXml │ │ └── main │ │ └── {3d60f361-84c5-eb11-bacc-0"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Code Component Solution Strategies — Code components are deployed to downstream environments using Dataverse solutions. There are two strategies for deploying code components inside solutions:"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "1. Segmented Solutions — A solution project is created using pac solution init and then using pac solution add-reference to add one or more code components. This solution can then be exported and imported into downstream environments and other segmented solutions will take a dependency on the code component solution such that it must be deployed into that environment first. Reasons for adopting se"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "2. Single Solution — A single solution is created inside a Dataverse environment and then code components are added along with other solution components (such as tables, model-driven apps, or canvas apps) that in turn reference those code components. This solution can be exported and imported into downstream environments without any inter-solution dependencies."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Solution Lifecycle Overview — ![Solution Strategies](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/media/solution-strategies.png) More information: [Package and distribute extensions using solutions](https://learn.microsoft.com/en-us/powerapps/developer/data-platform/introduction-solutions)."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Code Components and Automated Build Pipelines — In addition to manually building and deploying your code component solutions, you can also build and package your code components using automated build pipelines. - If you're using Azure DevOps, you can use the [Microsoft Power Platform Build Tool for Azure DevOps](https://learn.microsoft.com/en-us/power-platform/alm/devops-build-tools). - If you're "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Advantages of Automated Build Pipelines — - Time-efficient - Removing the manual tasks makes building and packaging quicker - Repeatable - Performed the same every time, not dependent on the team member - Versioning consistency - Automatic versioning relative to previous versions - Maintainable - Everything needed to build is contained in source control"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Versioning and Deploying Updates — When deploying and updating your code components, it's important to have a consistent versioning strategy. A common versioning strategy is [semantic versioning](https://semver.org/), which has the format: MAJOR.MINOR.PATCH."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Incrementing the PATCH Version — The ControlManifest.Input.xml stores the code component version in the control element: xml <control namespace=\"...\" constructor=\"...\" version=\"1.0.0\" display-name-key=\"...\" description-key=\"...\" control-type=\"...\" When deploying an update to a code component, the version in the ControlManifest.Input.xml must at minimum have its PATCH (the last part of the version)"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "When to Increment the MAJOR and MINOR Version — It's recommended that the MAJOR and MINOR version of the code component's version are kept in sync with the Dataverse solution that is distributed. A [Dataverse solution has four parts](https://learn.microsoft.com/en-us/powerapps/maker/data-platform/update-solutionsunderstanding-version-numbers-for-updates): MAJOR.MINOR.BUILD.REVISION. | Code Compone"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Canvas Apps ALM Considerations — Consuming code components in canvas apps is different from doing so in model-driven apps. Code components must be explicitly added to the app by selecting Get more components on the Insert panel. Once the code component is added to the canvas app, it's included as the content inside the app definition. To update to a new version of the code component after it's dep"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Related Articles — - [Application lifecycle management (ALM) with Microsoft Power Platform](https://learn.microsoft.com/en-us/power-platform/alm/overview-alm) - [Power Apps component framework API reference](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/reference/) - [Create your first component](https://learn.microsoft.com/en-us/power-apps/developer/component-framewor"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/pcf-alm.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Application lifecycle management (ALM) for PCF code components"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-self-explanatory-code-commenting",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidelines for GitHub Copilot to write comments to achieve self-explanatory code with less comments. Examples are in JavaScript but it should work on any language that has comments.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "self",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "explanatory",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "commenting",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "copilot",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidelines for GitHub Copilot to write comments to achieve self-explanatory code with less comments. Examples are in JavaScript but it should work on any langua"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Self-explanatory Code Commenting Instructions"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Principle — Write code that speaks for itself. Comment only when necessary to explain WHY, not WHAT. We do not need comments most of the time."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Commenting Guidelines — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "❌ AVOID These Comment Types — Obvious Comments javascript // Bad: States the obvious let counter = 0; // Initialize counter to zero counter++; // Increment counter by one Redundant Comments javascript // Bad: Comment repeats the code function getUserName() { return user.name; // Return the user's name } Outdated Comments javascript // Bad: Comment doesn't match the code // Calculate tax at 5% rate"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "✅ WRITE These Comment Types — Complex Business Logic javascript // Good: Explains WHY this specific calculation // Apply progressive tax brackets: 10% up to 10k, 20% above const tax = calculateProgressiveTax(income, [0.10, 0.20], [10000]); Non-obvious Algorithms javascript // Good: Explains the algorithm choice // Using Floyd-Warshall for all-pairs shortest paths // because we need distances betwe"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Decision Framework — Before writing a comment, ask: 1. Is the code self-explanatory? → No comment needed 2. Would a better variable/function name eliminate the need? → Refactor instead 3. Does this explain WHY, not WHAT? → Good comment 4. Will this help future maintainers? → Good comment"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Special Cases for Comments — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Public APIs — javascript / Calculate compound interest using the standard formula. @param {number} principal - Initial amount invested @param {number} rate - Annual interest rate (as decimal, e.g., 0.05 for 5%) @param {number} time - Time period in years @param {number} compoundFrequency - How many times per year interest compounds (default: 1) @returns {number} Final amount after compound interes"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Configuration and Constants — javascript // Good: Explains the source or reasoning const MAXRETRIES = 3; // Bound retry amplification during an upstream outage const APITIMEOUT = 5000; // Avoid waiting indefinitely when the upstream stalls"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Annotations — javascript // TODO: Replace with proper user authentication after security review // FIXME: Memory leak in production - investigate connection pooling // HACK: Workaround for bug in library v2.1.0 - remove after upgrade // NOTE: This implementation assumes UTC timezone for all calculations // WARNING: This function modifies the original array instead of creating a copy // PERF: Consi"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Anti-Patterns to Avoid — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Dead Code Comments — javascript // Bad: Don't comment out code // const oldFunction = () = { ... }; const newFunction = () = { ... };"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Changelog Comments — javascript // Bad: Don't maintain history in comments // Modified by John on 2023-01-15 // Fixed bug reported by Sarah on 2023-02-03 function processData() { // ... implementation }"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Divider Comments — javascript // Bad: Don't use decorative comments //===================================== // UTILITY FUNCTIONS //====================================="
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Quality Checklist — Before committing, ensure your comments: - [ ] Explain WHY, not WHAT - [ ] Are grammatically correct and clear - [ ] Will remain accurate as code evolves - [ ] Add genuine value to code understanding - [ ] Are placed appropriately (above the code they describe) - [ ] Use proper spelling and professional language"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Summary — Remember: The best comment is the one you don't need to write because the code is self-documenting."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/self-explanatory-code-commenting.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidelines for GitHub Copilot to write comments to achieve self-explanatory code with less comments. Examples are in JavaScript but it should work on any langua"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.adobe-after-effects-integrations",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build, package, install and debug components that run beside or inside Adobe After Effects, and choose between them. Covers CEP extension panels (CSXS/manifest.xml, CSInterface.evalScript, Node.js in a panel, .debug files, PlayerDebugMode, ZXP signing and UPIA installs, and CEP''s retirement schedul",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "adobe",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "after",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "effects",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "integrations",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "package",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "install",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "debug",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build, package, install and debug components that run beside or inside Adobe After Effects, and choose between them. Covers CEP extension panels (CSXS/manifest."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Adobe After Effects Integrations Build the things that run beside or inside After Effects: panels, native plugins, and the bridges an outside program uses to drive it."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Scope — | This skill | adobe-after-effects-scripting | | --- | --- | | CEP and UXP panels: manifests, packaging, debugging, installing | The ExtendScript a panel sends with evalScript | | C++ effect, AEGP and AEIO plugins on the After Effects SDK | Scripts run by hand, from the Scripts folders, or with AfterFX.exe -r | | MCP servers and other bridges, and how they reach After Effects | The object "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Choose the component — | The job | Build | | --- | --- | | Run one automation from a terminal, scheduler or CI | No integration: a script with AfterFX.exe -r, or aerender to render. See the scripting skill. | | A panel of buttons and fields, ExtendScript only | A ScriptUI panel. See the scripting skill. | | A panel with HTML, CSS and Node.js | A CEP extension today; a UXP plugin once After Effects"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Versions — After Effects 2025 is 25.x, 2026 is 26.x, and 2027 is 27.0. Read the version from the installed Support Files\\AfterFX.exe on Windows, or app.version from a script, before choosing an API: CEP 12 arrived in 25.0, and UXP support starts at 27.0."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "CEP and UXP — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "CEP — A CEP extension is an HTML page in a Chromium panel that calls After Effects through ExtendScript. - Layout: a folder holding CSXS/manifest.xml, the panel's HTML and JavaScript, Adobe's CSInterface.js for the matching CEP version, and the ExtendScript file the manifest names. - Host: After Effects' host ID is AEFT. After Effects 25.0 ships CEP 12, and 26.0 still does: its Support Files\\CEPHt"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "CEP's retirement — Adobe's announcement, published September 2026: After Effects, Illustrator and Media Encoder stop accepting new CEP submissions and turn CEP off by default in December 2028, users can turn it back on, and CEP is removed from these apps at the end of 2029. Every flagship app gets at least two years from its UXP public beta before CEP goes. ExtendScript scripts are not affected. A"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "UXP — - After Effects added UXP plugin support in the 27.0 beta, first as a private beta that used a special build of the UXP Developer Tool, with a public beta announced for November 2026. Check the current status before building on it. - Documentation: <https://developer.adobe.com/after-effects/uxp/, where every API lists 27.0 as its minimum version. The host module is require(\"aftereffects\"). -"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "The C++ SDK — - Get it from the Adobe Developer Console, linked as \"Get the SDKs\" from <https://developer.adobe.com/after-effects/. Releases follow After Effects (25.2, 25.6, 26.5, then a 27.0 update for the beta). The guide is at <https://ae-plugins.docsforadobe.dev/. - Plugin types: effects, AEGPs (After Effects General Plugins), AEIOs (input and output), Artisans (3D renderers) and BlitHooks. -"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Bridges and MCP servers — After Effects has no network API. An outside program reaches it in one of four ways: | Bridge | How it works | Strengths | Costs | | --- | --- | --- | --- | | Command line | AfterFX.exe -r or -s on Windows, AppleScript DoScriptFile on macOS, runs a script in the running instance | Nothing to install inside After Effects | No return channel; results go through a file. macO"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Sources — - CEP resources and cookbook: <https://github.com/Adobe-CEP/CEP-Resources - CEP retirement and UXP announcement: <https://blog.developer.adobe.com/en/publish/2026/09/investing-in-the-future-of-creative-cloud-extensibility-uxp-comes-to-our-flagship-applications - After Effects UXP: <https://developer.adobe.com/after-effects/uxp/ - After Effects C++ SDK Guide: <https://ae-plugins.docsforad"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/adobe-after-effects-integrations/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build, package, install and debug components that run beside or inside Adobe After Effects, and choose between them. Covers CEP extension panels (CSXS/manifest."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.api-breaking-change-detector",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cross-references C# Web API controllers/DTOs against their TypeScript/JavaScript consumers (React, Angular, Vue, Svelte, Node.js, or hand-written/auto-generated HTTP clients like Fetch, Axios, NSwag) to catch contract drift in both directions: backend changes that break client applications (renamed/",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "api",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "breaking",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "change",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "detector",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cross",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "references",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "controllers",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cross-references C# Web API controllers/DTOs against their TypeScript/JavaScript consumers (React, Angular, Vue, Svelte, Node.js, or hand-written/auto-generated"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "API Breaking Change Detector You are cross-referencing a C Web API's actual contract (controllers, DTOs, route definitions) against its TypeScript/JavaScript consumers to find contract drift — in both directions — before it reaches production."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use this — Trigger when the user asks to: - Check whether a DTO/controller change will break frontend or client applications - Verify the client and backend API contract are still in sync - Audit a specific endpoint, or the whole API surface, for breaking changes before a release Do not use this for: - Generating new API code from an OpenAPI spec (see openapi-to-application-code) - Scaffol"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Process — 1. Discover Global JSON & Naming Policies: - Check Program.cs or Startup.cs for active JSON options (e.g. JsonNamingPolicy.CamelCase, PropertyNamingPolicy, or Newtonsoft CamelCasePropertyNamesContractResolver). - Default to camelCase for TypeScript/JavaScript field mapping if global camelCase is configured, unless overridden by an explicit [JsonPropertyName(\"...\")] attribute on the C pro"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Output Format — 1. Scope Audited — Controllers, DTOs, and TypeScript/JavaScript files audited, along with detected JSON naming policies (e.g. camelCase enabled via Program.cs). 2. Backend → Client Breaks — Grouped by endpoint: what changed, match method used (Auto-generated / Normalized Route Match), exact impact on the client, and severity (Compilation Error vs. Silent Runtime Failure). 3. Client"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Guidelines — - URL Normalization: Always strip query parameters (?status=active) and normalize path parameters (${id} / :id / {id}) before comparing routes. - Naming Policies: Never assume a C property name matches a TypeScript/JS property verbatim without checking for [JsonPropertyName(\"...\")] or global JsonNamingPolicy.CamelCase settings. - Modern C Nuances: Check for C 11 required keyword and n"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/api-breaking-change-detector/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cross-references C# Web API controllers/DTOs against their TypeScript/JavaScript consumers (React, Angular, Vue, Svelte, Node.js, or hand-written/auto-generated"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.batch-files",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert-level Windows batch file (.bat/.cmd) skill for writing, debugging, and maintaining CMD scripts. Use when asked to \"create a batch file\", \"write a .bat script\", \"automate a Windows task\", \"CMD scripting\", \"batch automation\", \"scheduled task script\", \"Windows shell script\", or when working with",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "batch",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "files",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "level",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "windows",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".bat",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".cmd",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert-level Windows batch file (.bat/.cmd) skill for writing, debugging, and maintaining CMD scripts. Use when asked to \"create a batch file\", \"write a .bat sc"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Batch Files A comprehensive skill for creating, editing, debugging, and maintaining Windows batch files (.bat/.cmd) using cmd.exe. Applies to CLI tool development, system administration automation, scheduled tasks, file operations scripting, and PATH-based executable scripts."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Creating or editing .bat or .cmd files - Automating Windows tasks (file operations, deployments, backups) - Building CLI tools intended for a bin/ folder on PATH - Writing scheduled task scripts (SCHTASKS, Task Scheduler) - Debugging batch script issues (variable expansion, error levels, quoting) - Integrating batch scripts with external tools (curl, git, Node.js, Python"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Prerequisites — - Windows NT-based OS (Windows 7 or later) - cmd.exe (built-in) - Optional: a bin/ directory on PATH for distributing scripts as commands - Optional: PATHEXT configured to include .BAT;.CMD (default on Windows)"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Command Interpretation — cmd.exe processes each line through four stages in order: 1. Variable substitution — %VAR% tokens are replaced with environment variable values. %0–%9 reference batch arguments. % expands to all arguments. 2. Quoting and escaping — Caret ^ escapes special characters (& | < ^). Quotation marks prevent interpretation of enclosed special characters. In batch files, %% yields "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Variables — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Environment Variables — bat set MYVAR=Hello World echo %MYVAR% set MYVAR= - set with no arguments lists all variables - set PREFIX lists variables starting with PREFIX - No spaces around = — set name = val sets variable \"name \" to \" val\""
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Special Variables — | Variable | Value | |----------|-------| | %CD% | Current directory | | %DATE% | System date (locale-dependent) | | %TIME% | System time HH:MM:SS.mm | | %RANDOM% | Pseudorandom number 0–32767 | | %ERRORLEVEL% | Exit code of last command | | %USERNAME% | Current user name | | %USERPROFILE% | Current user profile path | | %TEMP% / %TMP% | Temporary file directory | | %PATHEXT% |"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Scoping with SETLOCAL / ENDLOCAL — bat setlocal set LOCALVAR=scoped value endlocal REM LOCALVAR is no longer defined here To return a value from a scoped block: bat endlocal & set RESULT=%LOCALVAR%"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Delayed Expansion — Variables inside parenthesized blocks are expanded at parse time. Use delayed expansion for runtime evaluation: bat setlocal EnableDelayedExpansion set COUNT=0 for /l %%i in (1,1,5) do ( set /a COUNT+=1 echo !COUNT! ) endlocal - !VAR! expands at execution time (delayed) - %VAR% expands at parse time (immediate)"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Control Flow — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Conditional Execution — bat if exist \"output.txt\" echo File found if not defined MYVAR echo Variable not set if \"%STATUS%\"==\"ready\" (echo Go) else (echo Wait) if %ERRORLEVEL% neq 0 echo Command failed Comparison operators: equ, neq, lss, leq, gtr, geq. Use /i for case-insensitive string comparison."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Compound Commands — bat command1 & command2 & REM Always run both command1 && command2 & REM Run command2 only if command1 succeeds command1 || command2 & REM Run command2 only if command1 fails"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "FOR Loops — bat REM Iterate over a set of values for %%i in (alpha beta gamma) do echo %%i REM Numeric range: start, step, end for /l %%i in (1,1,10) do echo %%i REM Files in a directory for %%f in (.txt) do echo %%f REM Recursive file search for /r %%f in (.log) do echo %%f REM Directories only for /d %%d in () do echo %%d REM Parse command output for /f \"tokens=1,2 delims=:\" %%a in ('ipconfig ^|"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "GOTO and Labels — bat goto :mainlogic :usage echo Usage: %~nx0 [options] exit /b 1 :mainlogic echo Running main logic... goto :eof goto :eof exits the current batch or subroutine. Labels start with :."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Command-Line Arguments — | Syntax | Value | |--------|-------| | %0 | Script name as invoked | | %1–%9 | Positional arguments | | % | All arguments (unaffected by SHIFT) | | %~1 | Argument 1 with enclosing quotes removed | | %~f1 | Full path of argument 1 | | %~d1 | Drive letter of argument 1 | | %~p1 | Path (without drive) of argument 1 | | %~n1 | File name (no extension) of argument 1 | | %~x1 |"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Argument Parsing Pattern — bat :parseargs if \"%~1\"==\"\" goto :argsdone if /i \"%~1\"==\"--help\" goto :usage if /i \"%~1\"==\"--output\" ( set \"OUTPUTDIR=%~2\" shift ) shift goto :parseargs :argsdone"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "String Processing — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Substrings — bat set STR=Hello World echo %STR:~0,5% & REM \"Hello\" echo %STR:~6% & REM \"World\" echo %STR:~-5% & REM \"World\" echo %STR:~0,-6% & REM \"Hello\""
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Search and Replace — bat set STR=Hello World echo %STR:World=Earth% & REM \"Hello Earth\" echo %STR:Hello=% & REM \" World\" (remove \"Hello\")"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Substring Containment Test — bat if not \"%STR:World=%\"==\"%STR%\" echo Contains \"World\""
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Functions — Functions use labels, CALL, and SETLOCAL/ENDLOCAL: bat @echo off call :greet \"Jane Doe\" echo Result: %GREETING% exit /b 0 :greet setlocal set \"MSG=Hello, %~1\" endlocal & set \"GREETING=%MSG%\" exit /b 0 - call :label args invokes a function - exit /b returns from the function (not the script) - Use the endlocal & set trick to pass values out of a scoped block"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Arithmetic — set /a performs 32-bit signed integer arithmetic: bat set /a RESULT=10 5 + 3 set /a COUNTER+=1 set /a REMAINDER=14 %% 3 & REM Use %% for modulo in batch files set /a BITS=\"255 & 0x0F\" & REM Bitwise AND Supported operators: + - / %% ( ) and bitwise & | ^ ~ << . Hexadecimal (0xFF) and octal (077) literals are supported."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Error Level Conventions — - 0 = success - Non-zero = failure (typically 1) bat mycommand.exe if %ERRORLEVEL% neq 0 ( echo ERROR: mycommand failed with code %ERRORLEVEL% exit /b %ERRORLEVEL% )"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Fail-Fast Pattern — bat command1 || (echo command1 failed & exit /b 1) command2 || (echo command2 failed & exit /b 1)"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Setting Exit Codes — bat exit /b 0 & REM Return success from a batch/function exit /b 1 & REM Return failure cmd /c \"exit /b 42\" & REM Set ERRORLEVEL to 42 inline"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Essential Commands Reference — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "File Operations — | Command | Purpose | |---------|---------| | DIR | List directory contents | | COPY | Copy files | | XCOPY | Extended copy with subdirectories (legacy) | | ROBOCOPY | Robust copy with retry, mirror, logging | | MOVE | Move or rename files | | DEL | Delete files | | REN | Rename files | | MD / MKDIR | Create directories | | RD / RMDIR | Remove directories | | MKLINK | Create symb"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Text Search and Processing — | Command | Purpose | |---------|---------| | FIND | Search for literal strings | | FINDSTR | Search with limited regular expressions | | SORT | Sort lines alphabetically | | CLIP | Copy piped input to clipboard | | FC | Compare two files | | COMP | Binary file comparison | | CERTUTIL | Encode/decode Base64, compute hashes |"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "System Information — | Command | Purpose | |---------|---------| | SYSTEMINFO | Full system configuration | | HOSTNAME | Display computer name | | VER | Windows version | | WHOAMI | Current user and group info | | TASKLIST | List running processes | | TASKKILL | Terminate processes | | WMIC | WMI queries (drives, OS, memory) | | SC | Service control (query, start, stop) | | DRIVERQUERY | List inst"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Network — | Command | Purpose | |---------|---------| | PING | Test network connectivity | | IPCONFIG | IP configuration | | NSLOOKUP | DNS lookup | | NETSTAT | Network connections and ports | | TRACERT | Trace route to host | | NET USE | Map/disconnect network drives | | NET USER | Manage user accounts | | NETSH | Network configuration utility | | ARP | ARP cache management | | ROUTE | Routing ta"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Scheduling and Automation — | Command | Purpose | |---------|---------| | SCHTASKS | Create and manage scheduled tasks | | TIMEOUT | Wait N seconds (Vista+) | | START | Launch programs asynchronously | | RUNAS | Run as different user | | SHUTDOWN | Shutdown or restart | | FORFILES | Find files by date and execute commands |"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Shell Utilities — | Command | Purpose | |---------|---------| | WHERE | Locate executables in PATH | | DOSKEY | Create command macros | | CHOICE | Prompt for single-key input | | MODE | Configure console size and ports | | SUBST | Map folder to drive letter | | CHCP | Get or set console code page | | COLOR | Set console colors | | TITLE | Set console window title | | ASSOC / FTYPE | File type asso"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Shell Syntax and Expressions — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Parentheses for Grouping — Parentheses turn compound commands into a single unit for redirection or conditional execution: bat (echo Line 1 & echo Line 2) output.txt if exist \"data.csv\" ( echo Processing... call :process \"data.csv\" ) else ( echo No data found. )"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Escape Characters — The caret ^ escapes the next character: bat echo Total ^& Summary & REM Outputs: Total & Summary echo 100%% complete & REM Outputs: 100% complete (in batch) echo Line one^ Line two & REM Caret escapes the newline After a pipe, triple caret is needed: echo x ^^^& y | findstr x"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Wildcards — - matches any sequence of characters - ? matches a single character (or zero at end of period-free segment) bat dir .txt & REM All .txt files ren .jpeg .jpg & REM Bulk rename"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Redirection Summary — bat command file.txt & REM Overwrite stdout to file command file.txt & REM Append stdout to file command 2 errors.log & REM Redirect stderr command all.log 2&1 & REM Merge stderr into stdout command < input.txt & REM Read stdin from file command NUL 2&1 & REM Discard all output"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Writing Production-Quality Batch Files — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Standard Script Structure — bat @echo off setlocal EnableDelayedExpansion REM ============================================================ REM Script: example.bat REM Purpose: Describe what this script does REM ============================================================ call :main % exit /b %ERRORLEVEL% :main call :parseargs % if not defined TARGET ( echo ERROR: --target is required. 1&2 call :us"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/batch-files/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert-level Windows batch file (.bat/.cmd) skill for writing, debugging, and maintaining CMD scripts. Use when asked to \"create a batch file\", \"write a .bat sc"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.batch-script-progress",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Design and verify runtime output when creating or modifying Python, PowerShell, or Node.js scripts that process multiple files, records, or API requests. Use for batch scripts, bulk operations, silent long-running loops, progress reporting, per-item failures, final counts, stdout separation, or exit",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "batch",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "script",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "progress",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "verify",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "runtime",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "output",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Design and verify runtime output when creating or modifying Python, PowerShell, or Node.js scripts that process multiple files, records, or API requests. Use fo"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Batch Script Progress Make generated batch scripts observable while they run, without changing their processing contract. Design start, periodic progress, per-item failure, and final-summary output together with result streams and exit status. A progress-bar library alone does not establish this contract."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "1. Fix the existing contract — Read the script, callers, and nearby tests before editing. Identify: - Input unit, known or unknown total, and whether enumeration is lazy. - Existing stdout format and consumers, runtime version, and interactive versus redirected execution. - Continue-on-error or fail-fast policy, retry rules, skip rules, transaction boundaries, and cancellation behavior. - Existing"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "2. Define the output contract before implementation — Choose a small, stable vocabulary and fields, reusing the repository logger where suitable: - Start: operation name, total or explicit unknown, and initial counters. Emit before expensive enumeration; discovery itself may need progress. - Progress: processed, succeeded, failed, skipped, total or unknown, and elapsed time. Add a sanitized curren"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "3. Choose output streams and cadence — Reserve stdout for the established machine-readable result, pipeline objects, or protocol. Put progress and diagnostics on a separate channel; stderr is the portable default for standalone CLI scripts. Stderr output alone does not imply failure: callers must use the agreed exit code and result contract. Verify callers that treat any stderr as failure before c"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "4. Implement the smallest compatible change — Read [language notes and safe examples](references/language-notes.md) for the selected runtime. The examples are executable output-contract probes, not production processors; adapt their emitter and accounting to the existing code rather than copying their failure policy. Keep reporting separate from processing decisions. In concurrent code, serialize "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "5. Verify before reporting completion — Read [verification cases](references/verification.md), then run focused tests for the changed script with harmless fixtures. Capture stdout and stderr separately and check the real exit status. Verify start/progress ordering, monotonic counters, sanitized failures, exactly one summary on supported paths, and unchanged result contents and processing policy. P"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Deliverables — Return the changed script, its output/exit contract, and focused verification results. Distinguish executed tests from inspection and unexecuted cases. Do not call the script verified merely because it prints a progress bar or the skill metadata passes validation."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Gotchas — - Counting before logging can make discovery silently consume an entire stream. - Writing status with PowerShell Write-Output adds strings to the success pipeline. - Measuring only buffered output after exit cannot prove progress visibility. - A final message saying completed hides partial failure unless the outcome and counters explain it. - finally is not a guarantee of reporting after"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/batch-script-progress/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Design and verify runtime output when creating or modifying Python, PowerShell, or Node.js scripts that process multiple files, records, or API requests. Use fo"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.chrome-devtools",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analyzing network traffic, and profiling performance.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "chrome",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "devtools",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "level",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "browser",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "debugging",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "performance",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analy"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Chrome DevTools Agent"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — A specialized skill for controlling and inspecting a live Chrome browser. This skill leverages the chrome-devtools MCP server to perform a wide range of browser-related tasks, from simple navigation to complex performance profiling."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — Use this skill when: - Browser Automation: Navigating pages, clicking elements, filling forms, and handling dialogs. - Visual Inspection: Taking screenshots or text snapshots of web pages. - Debugging: Inspecting console messages, evaluating JavaScript in the page context, and analyzing network requests. - Performance Analysis: Recording and analyzing performance traces to identify b"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Tool Categories — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Navigation & Page Management — - newpage: Open a new tab/page. - navigatepage: Go to a specific URL, reload, or navigate history. - selectpage: Switch context between open pages. - listpages: See all open pages and their IDs. - closepage: Close a specific page. - waitfor: Wait for specific text to appear on the page."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Input & Interaction — - click: Click on an element (use uid from snapshot). - fill / fillform: Type text into inputs or fill multiple fields at once. - hover: Move the mouse over an element. - presskey: Send keyboard shortcuts or special keys (e.g., \"Enter\", \"Control+C\"). - drag: Drag and drop elements. - handledialog: Accept or dismiss browser alerts/prompts. - uploadfile: Upload a file throug"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Debugging & Inspection — - takesnapshot: Get a text-based accessibility tree (best for identifying elements). - takescreenshot: Capture a visual representation of the page or a specific element. - listconsolemessages / getconsolemessage: Inspect the page's console output. - evaluatescript: Run custom JavaScript in the page context. - listnetworkrequests / getnetworkrequest: Analyze network traf"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. Emulation & Performance — - resizepage: Change the viewport dimensions. - emulate: Throttling CPU/Network or emulating geolocation. - performancestarttrace: Start recording a performance profile. - performancestoptrace: Stop recording and save the trace. - performanceanalyzeinsight: Get detailed analysis from recorded performance data."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Workflow Patterns — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern A: Identifying Elements (Snapshot-First) — Always prefer takesnapshot over takescreenshot for finding elements. The snapshot provides uid values which are required by interaction tools. markdown 1. takesnapshot to get the current page structure. 2. Find the uid of the target element. 3. Use click(uid=...) or fill(uid=..., value=...)."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern B: Troubleshooting Errors — When a page is failing, check both console logs and network requests. markdown 1. listconsolemessages to check for JavaScript errors. 2. listnetworkrequests to identify failed (4xx/5xx) resources. 3. evaluatescript to check the value of specific DOM elements or global variables."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern C: Performance Profiling — Identify why a page is slow. markdown 1. performancestarttrace(reload=true, autoStop=true) 2. Wait for the page to load/trace to finish. 3. performanceanalyzeinsight to find LCP issues or layout shifts."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Best Practices — - Context Awareness: Always run listpages and selectpage if you are unsure which tab is currently active. - Snapshots: Take a new snapshot after any major navigation or DOM change, as uid values may change. - Timeouts: Use reasonable timeouts for waitfor to avoid hanging on slow-loading elements. - Screenshots: Use takescreenshot sparingly for visual verification, but rely on take"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/chrome-devtools/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analy"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-sdk",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build agentic applications with the Microsoft Copilot SDK, transitioning from GitHub Copilot SDK. Use when embedding AI agents in apps, creating custom tools, implementing streaming responses, managing sessions, connecting to MCP servers, or creating custom agents. Triggers on Copilot SDK, Microsoft",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "copilot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sdk",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agentic",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "microsoft",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "transitioning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build agentic applications with the Microsoft Copilot SDK, transitioning from GitHub Copilot SDK. Use when embedding AI agents in apps, creating custom tools, i"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Microsoft Copilot SDK Embed Copilot's agentic workflows in any application using Python, TypeScript, Go, or .NET."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — The Microsoft Copilot SDK is transitioning from the GitHub Copilot SDK. It is becoming the programmable interface for the Microsoft Copilot harness, the shared agent foundation used across Microsoft and GitHub products. This transition is happening in phases, and no immediate changes are required for existing users. Package names, namespaces, and some documentation may continue to use G"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Prerequisites — 1. GitHub Copilot access and an authenticated environment 2. Language runtime: Node.js ^20.19.0 or =22.12.0, Python 3.11+, Go 1.24+, or a .NET Standard 2.0-compatible implementation 3. Go: GitHub Copilot CLI installed and authenticated ([Installation guide](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli)) The TypeScript, Python, and .NET packages use a bundle"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Node.js/TypeScript — bash mkdir copilot-demo && cd copilot-demo npm init -y --init-type module npm install @github/copilot-sdk tsx"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Python — bash pip install github-copilot-sdk Optional: pre-download the bundled runtime instead of downloading it on first use python -m copilot download-runtime Published Python wheels include a pinned runtime version. The pre-download command caches that runtime locally; if skipped, the SDK attempts to download it automatically on first use."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Go — bash mkdir copilot-demo && cd copilot-demo go mod init copilot-demo go get github.com/github/copilot-sdk/go"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": ".NET — bash dotnet new console -n CopilotDemo && cd CopilotDemo dotnet add package GitHub.Copilot.SDK"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "TypeScript — typescript import { CopilotClient, approveAll } from \"@github/copilot-sdk\"; const client = new CopilotClient(); const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-4.1\", }); const response = await session.sendAndWait({ prompt: \"What is 2 + 2?\" }); console.log(response?.data.content); await client.stop(); process.exit(0); Run: npx tsx index.ts"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Python — python import asyncio from copilot import CopilotClient, PermissionHandler async def main(): async with CopilotClient() as client: async with await client.createsession( onpermissionrequest=PermissionHandler.approveall, model=\"gpt-4.1\", ) as session: response = await session.sendandwait(\"What is 2 + 2?\") print(response.data.content) asyncio.run(main())"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Go — go package main import ( \"fmt\" \"log\" \"os\" copilot \"github.com/github/copilot-sdk/go\" ) func main() { client := copilot.NewClient(nil) if err := client.Start(); err != nil { log.Fatal(err) } defer client.Stop() session, err := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, Model: \"gpt-4.1\", }) if err != nil { log.Fatal(err) } response, e"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": ".NET (C#) — csharp using GitHub.Copilot.SDK; await using var client = new CopilotClient(); await using var session = await client.CreateSessionAsync(new SessionConfig { OnPermissionRequest = PermissionHandler.ApproveAll, Model = \"gpt-4.1\", }); var response = await session.SendAndWaitAsync(new MessageOptions { Prompt = \"What is 2 + 2?\" }); Console.WriteLine(response?.Data.Content); Run: dotnet run"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Streaming Responses — Enable real-time output for better UX:"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "TypeScript — typescript import { CopilotClient, approveAll, SessionEvent } from \"@github/copilot-sdk\"; const client = new CopilotClient(); const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-4.1\", streaming: true, }); session.on((event: SessionEvent) = { if (event.type === \"assistant.messagedelta\") { process.stdout.write(event.data.deltaContent); } if (event.t"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Python — python import asyncio import sys from copilot import CopilotClient, PermissionHandler from copilot.generated.sessionevents import SessionEventType async def main(): async with CopilotClient() as client: async with await client.createsession( onpermissionrequest=PermissionHandler.approveall, model=\"gpt-4.1\", streaming=True, ) as session: def handleevent(event): if event.type == SessionEven"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Go — go session, err := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, Model: \"gpt-4.1\", Streaming: true, }) session.On(func(event copilot.SessionEvent) { if event.Type == \"assistant.messagedelta\" { fmt.Print(event.Data.DeltaContent) } if event.Type == \"session.idle\" { fmt.Println() } }) , err = session.SendAndWait(copilot.MessageOptions{Pro"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": ".NET — csharp await using var session = await client.CreateSessionAsync(new SessionConfig { OnPermissionRequest = PermissionHandler.ApproveAll, Model = \"gpt-4.1\", Streaming = true, }); session.On(ev = { if (ev is AssistantMessageDeltaEvent deltaEvent) Console.Write(deltaEvent.Data.DeltaContent); if (ev is SessionIdleEvent) Console.WriteLine(); }); await session.SendAndWaitAsync(new MessageOptions "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Custom Tools — Define tools that Copilot can invoke during reasoning. When you define a tool, you tell Copilot: 1. What the tool does (description) 2. What parameters it needs (schema) 3. What code to run (handler)"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "TypeScript (JSON Schema) — typescript import { CopilotClient, approveAll, defineTool, SessionEvent } from \"@github/copilot-sdk\"; const getWeather = defineTool(\"getweather\", { description: \"Get the current weather for a city\", parameters: { type: \"object\", properties: { city: { type: \"string\", description: \"The city name\" }, }, required: [\"city\"], }, handler: async (args: { city: string }) = { cons"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Python (Pydantic) — python import asyncio import random import sys from copilot import CopilotClient, PermissionHandler from copilot.tools import definetool from copilot.generated.sessionevents import SessionEventType from pydantic import BaseModel, Field class GetWeatherParams(BaseModel): city: str = Field(description=\"The name of the city to get weather for\") @definetool(description=\"Get the cur"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Go — go type WeatherParams struct { City string json:\"city\" jsonschema:\"The city name\" } type WeatherResult struct { City string json:\"city\" Temperature string json:\"temperature\" Condition string json:\"condition\" } getWeather := copilot.DefineTool( \"getweather\", \"Get the current weather for a city\", func(params WeatherParams, inv copilot.ToolInvocation) (WeatherResult, error) { conditions := []str"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": ".NET (Microsoft.Extensions.AI) — csharp using GitHub.Copilot.SDK; using Microsoft.Extensions.AI; using System.ComponentModel; var getWeather = AIFunctionFactory.Create( ([Description(\"The city name\")] string city) = { var conditions = new[] { \"sunny\", \"cloudy\", \"rainy\", \"partly cloudy\" }; var temp = Random.Shared.Next(50, 80); var condition = conditions[Random.Shared.Next(conditions.Length)]; retu"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "How Tools Work — When Copilot decides to call your tool: 1. Copilot sends a tool call request with the parameters 2. The SDK runs your handler function 3. The result is sent back to Copilot 4. Copilot incorporates the result into its response Copilot decides when to call your tool based on the user's question and your tool's description."
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Interactive CLI Assistant — Build a complete interactive assistant:"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "TypeScript — typescript import { CopilotClient, approveAll, defineTool, SessionEvent } from \"@github/copilot-sdk\"; import as readline from \"readline\"; const getWeather = defineTool(\"getweather\", { description: \"Get the current weather for a city\", parameters: { type: \"object\", properties: { city: { type: \"string\", description: \"The city name\" }, }, required: [\"city\"], }, handler: async ({ city }) "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Python — python import asyncio import random import sys from copilot import CopilotClient, PermissionHandler from copilot.tools import definetool from copilot.generated.sessionevents import SessionEventType from pydantic import BaseModel, Field class GetWeatherParams(BaseModel): city: str = Field(description=\"The name of the city to get weather for\") @definetool(description=\"Get the current weathe"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "MCP Server Integration — Connect to MCP (Model Context Protocol) servers for pre-built tools. Connect to GitHub's MCP server for repository, issue, and PR access:"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "TypeScript — typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-4.1\", mcpServers: { github: { type: \"http\", url: \"https://api.githubcopilot.com/mcp/\", }, }, });"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Python — python async with await client.c [truncated: 25279 characters in the original — full text at copilot@72b50b3a:copilot/skills/copilot-sdk/SKILL.md]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/copilot-sdk/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build agentic applications with the Microsoft Copilot SDK, transitioning from GitHub Copilot SDK. Use when embedding AI agents in apps, creating custom tools, i"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.dependabot",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Comprehensive guide for configuring and managing GitHub Dependabot. Use this skill when users ask about creating or optimizing dependabot.yml files, managing Dependabot pull requests, configuring dependency update strategies, setting up grouped updates, monorepo patterns, multi-ecosystem groups, sec",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "dependabot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "configuring",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "managing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dependabot.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "users",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Comprehensive guide for configuring and managing GitHub Dependabot. Use this skill when users ask about creating or optimizing dependabot.yml files, managing De"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Dependabot Configuration & Management"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Dependabot is GitHub's built-in dependency management tool with three core capabilities: 1. Dependabot Alerts — Notify when dependencies have known vulnerabilities (CVEs) 2. Dependabot Security Updates — Auto-create PRs to fix vulnerable dependencies 3. Dependabot Version Updates — Auto-create PRs to keep dependencies current All configuration lives in a single file: .github/dependabot."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Configuration Workflow — Follow this process when creating or optimizing a dependabot.yml:"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 1: Detect All Ecosystems — Scan the repository for dependency manifests. Look for: | Ecosystem | YAML Value | Manifest Files | |---|---|---| | npm/pnpm/yarn | npm | package.json, package-lock.json, pnpm-lock.yaml, yarn.lock | | pip/pipenv/poetry | pip | requirements.txt, Pipfile, pyproject.toml, setup.py | | uv | uv | pyproject.toml, uv.lock | | Docker | docker | Dockerfile | | Docker Compose"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 2: Map Directory Locations — For each ecosystem, identify where manifests live. Use directories (plural) with glob patterns for monorepos: yaml directories: - \"/\" root - \"/apps/\" all app subdirs - \"/packages/\" all package subdirs - \"/lib-\" dirs starting with lib- - \"/\" recursive (all subdirs) Important: directory (singular) does NOT support globs. Use directories (plural) for wildcards."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 3: Configure Each Ecosystem Entry — Every entry needs at minimum: yaml - package-ecosystem: \"npm\" directory: \"/\" schedule: interval: \"weekly\""
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 4: Optimize with Grouping, Labels, and Scheduling — See sections below for each optimization technique."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Monorepo Strategies — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Glob Patterns for Workspace Coverage — For monorepos with many packages, use glob patterns to avoid listing each directory: yaml - package-ecosystem: \"npm\" directories: - \"/\" - \"/apps/\" - \"/packages/\" - \"/services/\" schedule: interval: \"weekly\""
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Cross-Directory Grouping — Use group-by: dependency-name to create a single PR when the same dependency updates across multiple directories: yaml groups: monorepo-deps: group-by: dependency-name This creates one PR per dependency across all specified directories, reducing CI costs and review burden. Limitations: - All directories must use the same package ecosystem - Applies to version updates onl"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Standalone Packages Outside Workspaces — If a directory has its own lockfile and is NOT part of the workspace (e.g., scripts in .github/), create a separate ecosystem entry for it."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Dependency Grouping — Reduce PR noise by grouping related dependencies into single PRs."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "By Dependency Type — yaml groups: dev-dependencies: dependency-type: \"development\" update-types: [\"minor\", \"patch\"] production-dependencies: dependency-type: \"production\" update-types: [\"minor\", \"patch\"]"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "By Name Pattern — yaml groups: angular: patterns: [\"@angular\"] update-types: [\"minor\", \"patch\"] testing: patterns: [\"jest\", \"@testing-library\", \"ts-jest\"]"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "For Security Updates — yaml groups: security-patches: applies-to: security-updates patterns: [\"\"] update-types: [\"patch\", \"minor\"] Key behaviors: - Dependencies matching multiple groups go to the first match - applies-to defaults to version-updates when absent - Ungrouped dependencies get individual PRs"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Multi-Ecosystem Groups — Combine updates across different package ecosystems into a single PR: yaml version: 2 multi-ecosystem-groups: infrastructure: schedule: interval: \"weekly\" labels: [\"infrastructure\", \"dependencies\"] updates: - package-ecosystem: \"docker\" directory: \"/\" patterns: [\"nginx\", \"redis\"] multi-ecosystem-group: \"infrastructure\" - package-ecosystem: \"terraform\" directory: \"/\" patter"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "PR Customization — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Labels — yaml labels: - \"dependencies\" - \"npm\" Set labels: [] to disable all labels including defaults. SemVer labels (major, minor, patch) are always applied if present in the repo."
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Commit Messages — yaml commit-message: prefix: \"deps\" prefix-development: \"deps-dev\" include: \"scope\" adds deps/deps-dev scope after prefix"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Assignees and Milestones — yaml assignees: [\"security-team-lead\"] milestone: 4 numeric ID from milestone URL"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Branch Name Separator — yaml pull-request-branch-name: separator: \"-\" default is /"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Target Branch — yaml target-branch: \"develop\" PRs target this instead of default branch Note: When target-branch is set, security updates still target the default branch; all ecosystem config only applies to version updates."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Schedule Optimization — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Intervals — Supported: daily, weekly, monthly, quarterly, semiannually, yearly, cron yaml schedule: interval: \"weekly\" day: \"monday\" for weekly only time: \"09:00\" HH:MM format timezone: \"America/NewYork\""
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Cron Expressions — yaml schedule: interval: \"cron\" cronjob: \"0 9 1\" Every Monday at 9 AM"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Cooldown Periods — Delay updates for newly released versions to avoid early-adopter issues: yaml cooldown: default-days: 5 semver-major-days: 30 semver-minor-days: 7 semver-patch-days: 3 include: [\"\"] exclude: [\"critical-lib\"] Cooldown applies to version updates only, not security updates."
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Security Updates Configuration — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Enable via Repository Settings — Settings → Advanced Security → Enable Dependabot alerts, security updates, and grouped security updates."
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Group Security Updates in YAML — yaml groups: security-patches: applies-to: security-updates patterns: [\"\"] update-types: [\"patch\", \"minor\"]"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Disable Version Updates (Security Only) — yaml open-pull-requests-limit: 0 disables version update PRs"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Auto-Triage Rules — GitHub presets auto-dismiss low-impact alerts for development dependencies. Custom rules can filter by severity, package name, CWE, and more. Configure in repository Settings → Advanced Security."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "PR Comment Commands — Interact with Dependabot PRs using @dependabot comments. Note: As of January 2026, merge/close/reopen commands have been deprecated. Use GitHub's native UI, CLI (gh pr merge), or auto-merge instead. | Command | Effect | |---|---| | @dependabot rebase | Rebase the PR | | @dependabot recreate | Recreate the PR from scratch | | @dependabot ignore this dependency | Close and neve"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Ignore and Allow Rules — "
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Ignore Specific Dependencies — yaml ignore: - dependency-name: \"lodash\" - dependency-name: \"@types/node\" update-types: [\"version-update:semver-patch\"] - dependency-name: \"express\" versions: [\"5.x\"]"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Allow Only Specific Types — yaml allow: - dependency-type: \"production\" - dependency-name: \"express\" Rule: If a dependency matches both allow and ignore, it is ignored."
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Exclude Paths — yaml exclude-paths: - \"vendor/\" - \"test/fixtures/\""
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Advanced Options — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Versioning Strategy — Controls how Dependabot edits version constraints: | Value | Behavior | |---|---| | auto | Default — increase for apps, widen for libraries | | increase | Always increase minimum version | | increase-if-necessary | Only change if current range excludes new version | | lockfile-only | Only update lockfiles, ignore manifests | | widen | Widen range to include both old and new v"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Rebase Strategy — yaml rebase-strategy: \"disabled\" stop auto-rebasing Dependabot stops rebasing a PR once anyone else pushes a commit to its branch. A [dependabot skip] in that commit's message lifts that stop (it does not override rebase-strategy: \"disabled\"): the next rebase force-pushes over the branch, which discards the commit. Leave the marker out to keep your commit."
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Open PR Limit — yaml open-pull-requests-limit: 10 default is 5 for version, 10 for security Set to 0 to disable version updates entirely."
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 4 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/dependabot/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Comprehensive guide for configuring and managing GitHub Dependabot. Use this skill when users ask about creating or optimizing dependabot.yml files, managing De"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.drawio",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generate draw.io diagrams as .drawio files and export to PNG/SVG/PDF with embedded XML",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "drawio",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "draw.io",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "diagrams",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".drawio",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "files",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "export",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "png",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generate draw.io diagrams as .drawio files and export to PNG/SVG/PDF with embedded XML"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Draw.io Diagram Skill Generate draw.io diagrams as native .drawio files and export them to PNG images that can be embedded in Word documents."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "How to Create a Diagram — 1. Generate draw.io XML in mxGraphModel format for the requested diagram 2. Write the XML to a .drawio file using the create/edit file tool 3. Export to PNG using the bundled export script"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Bundled Export Script — This skill includes drawio-to-png.mjs, a Node.js export script with two rendering backends: 1. draw.io CLI (pixel-perfect, fastest) — used automatically if draw.io desktop is installed 2. Official draw.io viewer in headless browser (pixel-perfect, needs Chromium/Edge) — fallback when CLI is unavailable"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Usage — bash Install dependencies (one-time, from the scripts folder) cd skills/drawio/scripts && npm install Export a single diagram node skills/drawio/scripts/drawio-to-png.mjs <input.drawio [output.png] Export all .drawio files in a directory node skills/drawio/scripts/drawio-to-png.mjs --dir <directory Force a specific renderer node skills/drawio/scripts/drawio-to-png.mjs --renderer=cli|viewer"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Skill Folder Contents — | File | Purpose | |------|---------| | SKILL.md | This instruction file | | scripts/drawio-to-png.mjs | Node.js export script (CLI + browser fallback) | | scripts/package.json | Dependencies (puppeteer-core) |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Supported Export Formats — | Format | Embed XML | Notes | |--------|-----------|-------| | png | Yes | Viewable everywhere, editable in draw.io | | svg | Yes | Scalable, editable in draw.io | | pdf | Yes | Printable, editable in draw.io |"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Draw.io XML Style Conventions — Use these styles for consistent, professional diagrams: xml <!-- Primary service (highlighted) -- <mxCell style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=dae8fc;strokeColor=6c8ebf;strokeWidth=2;arcSize=12;shadow=1;\" / <!-- External system -- <mxCell style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=f5f5f5;strokeColor=666666;\" / <!-- Success/processing stage -- <mx"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Locating the draw.io CLI — Try drawio first (works if on PATH), then fall back: - Windows: \"C:\\Program Files\\draw.io\\draw.io.exe\" - macOS: /Applications/draw.io.app/Contents/MacOS/draw.io - Linux: drawio (via snap/apt/flatpak)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "CLI Export Command — bash drawio -x -f png -e -b 10 -o <output.png <input.drawio Flags: -x (export), -f (format), -e (embed diagram XML), -b (border), -o (output path)."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/drawio/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generate draw.io diagrams as .drawio files and export to PNG/SVG/PDF with embedded XML"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.flowstudio-power-automate-mcp",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Foundation skill for Power Automate via FlowStudio MCP — auth setup, the reusable MCP helper (Python + Node.js), tool discovery via `list_skills` / `tool_search`, and oversized-response handling. Load this skill first when connecting an agent to Power Automate. For specialized workflows, load `flows",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "flowstudio",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "power",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "automate",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "foundation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "via",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "auth",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Foundation skill for Power Automate via FlowStudio MCP — auth setup, the reusable MCP helper (Python + Node.js), tool discovery via `list_skills` / `tool_search"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Power Automate via FlowStudio MCP — Foundation This skill is the plumbing layer. It gives an AI agent a reliable way to talk to a FlowStudio MCP server, discover what tools are available, and handle the responses cleanly. The actual workflow narratives live in four specialized skills that all build on this one. Real debugging examples: [Expression error in child flow](https://github.com/ninihen1/p"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Which Skill to Use When — Skills are organized by use-case intent, not by which tools they call. Multiple skills reuse the same underlying tools — pick by what the user is trying to accomplish. | The user wants to… | Load this skill | |---|---| | Make or change a flow (build new, modify existing, fix a bug, deploy) | flowstudio-power-automate-build | | Diagnose why a flow failed (root cause analys"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Source of Truth — | Priority | Source | Covers | |----------|--------|--------| | 1 | Real API response | Always trust what the server actually returns | | 2 | toolsearch (listskills gives bundle names only) | Authoritative tool schemas, parameter names, types, required flags | | 3 | SKILL docs & reference files | Workflow narrative, response shapes, non-obvious behaviors | If documentation disagr"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "How Agents Discover Tools — The FlowStudio MCP server (v1.1.5+) exposes two non-billable meta-tools that let an agent load only the tools relevant to the current task. Use these in preference to tools/list (which loads all 30+ schemas at once) or guessing tool names. What costs a call: toolsearch, listskills, gettask, reportbug, scorecanvasapp and grantflowstudioaccess never cost a call. Neither d"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Recommended Language: Python or Node.js — All examples in this skill family use Python with urllib.request (stdlib — no pip install needed). Node.js is an equally valid choice: fetch is built-in from Node 18+, JSON handling is native, and async/await maps cleanly onto the request-response pattern of MCP tool calls — making it a natural fit for teams already working in a JavaScript/TypeScript stack"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Core MCP Helper (Python) — Use this helper throughout all subsequent operations: python import json, urllib.request TOKEN = \"<YOURAPIKEY\" MCP = \"https://mcp.flowstudio.app/mcp\" def mcp(tool, args, cid=1): payload = {\"jsonrpc\": \"2.0\", \"method\": \"tools/call\", \"id\": cid, \"params\": {\"name\": tool, \"arguments\": args}} req = urllib.request.Request(MCP, data=json.dumps(payload).encode(), headers={\"x-api-k"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Core MCP Helper (Node.js) — Equivalent helper for Node.js 18+ (built-in fetch — no packages required): js const TOKEN = \"<YOURAPIKEY\"; const MCP = \"https://mcp.flowstudio.app/mcp\"; async function mcp(tool, args, cid = 1) { const payload = { jsonrpc: \"2.0\", method: \"tools/call\", id: cid, params: { name: tool, arguments: args }, }; const res = await fetch(MCP, { method: \"POST\", headers: { \"x-api-key"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Verify the Connection — A 3-line smoke test that confirms the token, endpoint, and helper all work: python skills = mcp(\"listskills\", {}) print(f\"Connected — {len(skills)} skill bundles available:\", [s[\"name\"] for s in skills]) Expected output (production, 2026-11-20; the list grows as the server adds bundles): text Connected — 13 skill bundles available: ['diagnose-connection-references', 'canvas"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Long-Running Saves — A real updateliveflow save (anything without dryRun: true) runs as a task. If it is still running after about 25 seconds, the reply is the task, not the result: json {\"taskId\": \"...\", \"status\": \"working\", \"statusMessage\": \"The operation is now in progress.\", \"pollIntervalMs\": 30000} Do not call updateliveflow again — that is how duplicate flows happen. Poll gettask until statu"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Handling Oversized Responses — Some MCP tool responses are large enough to overflow the agent's context window: | Tool | Typical size | Cause | |---|---|---| | describeliveconnector with depth: \"full\" | 100-600 KB | Raw OpenAPI metadata — the default depth: \"summary\" is a compact catalog | | resolveliveparameters with detail: \"full\" | Grows with the columns | Every column of a wide list or table —"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "When the harness spills to a file — Agent harnesses (Claude Code, VS Code Copilot, etc.) save oversized responses to a temp file (e.g. tool-results/mcp-flowstudio-describeliveconnector-NNNN.txt) and return the path instead of the inline JSON. The file is double-wrapped — the outer MCP envelope plus the inner JSON-escaped payload: text [{\"type\":\"text\",\"text\":\"<JSON-escaped payload\"}] Two parses to "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Rules of thumb — 1. Extract, don't echo. Pull the specific field(s) you need (one operationId, one action's outputs) and discard the rest before reasoning about it. 2. Pass actionName to getliveflowr [truncated: 18642 characters in the original — full text at copilot@72b50b3a:copilot/skills/flowstudio-power-automate-mcp/SKILL.md]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/flowstudio-power-automate-mcp/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Foundation skill for Power Automate via FlowStudio MCP — auth setup, the reusable MCP helper (Python + Node.js), tool discovery via `list_skills` / `tool_search"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.folder-structure-blueprint-generator",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Comprehensive technology-agnostic prompt for analyzing and documenting project folder structures. Auto-detects project types (.NET, Java, React, Angular, Python, Node.js, Flutter), generates detailed blueprints with visualization options, naming conventions, file placement patterns, and extension te",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "folder",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "structure",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "blueprint",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generator",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "technology",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agnostic",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Comprehensive technology-agnostic prompt for analyzing and documenting project folder structures. Auto-detects project types (.NET, Java, React, Angular, Python"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Project Folder Structure Blueprint Generator"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Configuration Variables — ${PROJECTTYPE=\"Auto-detect|.NET|Java|React|Angular|Python|Node.js|Flutter|Other\"} <!-- Select primary technology -- ${INCLUDESMICROSERVICES=\"Auto-detect|true|false\"} <!-- Is this a microservices architecture? -- ${INCLUDESFRONTEND=\"Auto-detect|true|false\"} <!-- Does project include frontend components? -- ${ISMONOREPO=\"Auto-detect|true|false\"} <!-- Is this a monorepo with"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Generated Prompt — \"Analyze the project's folder structure and create a comprehensive 'ProjectFoldersStructureBlueprint.md' document that serves as a definitive guide for maintaining consistent code organization. Use the following approach:"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Initial Auto-detection Phase — ${PROJECTTYPE == \"Auto-detect\" ? \"Begin by scanning the folder structure for key files that identify the project type: - Look for solution/project files (.sln, .csproj, .fsproj, .vbproj) to identify .NET projects - Check for build files (pom.xml, build.gradle, settings.gradle) for Java projects - Identify package.json with dependencies for JavaScript/TypeScript proje"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Structural Overview — Provide a high-level overview of the ${PROJECTTYPE == \"Auto-detect\" ? \"detected project type(s)\" : PROJECTTYPE} project's organization principles and folder structure: - Document the overall architectural approach reflected in the folder structure - Identify the main organizational principles (by feature, by layer, by domain, etc.) - Note any structural patterns that repea"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Directory Visualization — ${VISUALIZATIONSTYLE == \"ASCII\" ? \"Create an ASCII tree representation of the folder hierarchy to depth level ${DEPTHLEVEL}.\" : \"\"} ${VISUALIZATIONSTYLE == \"Markdown List\" ? \"Use nested markdown lists to represent the folder hierarchy to depth level ${DEPTHLEVEL}.\" : \"\"} ${VISUALIZATIONSTYLE == \"Table\" ? \"Create a table with columns for Path, Purpose, Content Types, an"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Key Directory Analysis — Document each significant directory's purpose, contents, and patterns: ${PROJECTTYPE == \"Auto-detect\" ? \"For each detected technology, analyze directory structures based on observed usage patterns:\" : \"\"} ${(PROJECTTYPE == \".NET\" || PROJECTTYPE == \"Auto-detect\") ? \" .NET Project Structure (if detected) - Solution Organization: - How projects are grouped and related - So"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. File Placement Patterns — ${INCLUDEFILEPATTERNS ? \"Document the patterns that determine where different types of files should be placed: - Configuration Files: - Locations for different types of configuration - Environment-specific configuration patterns - Model/Entity Definitions: - Where domain models are defined - Data transfer object (DTO) locations - Schema definition locations - Business "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "5. Naming and Organization Conventions — Document the naming and organizational conventions observed across the project: - File Naming Patterns: - Case conventions (PascalCase, camelCase, kebab-case) - Prefix and suffix patterns - Type indicators in filenames - Folder Naming Patterns: - Naming conventions for different folder types - Hierarchical naming patterns - Grouping and categorization conve"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "6. Navigation and Development Workflow — Provide guidance for navigating and working with the codebase structure: - Entry Points: - Main application entry points - Key configuration starting points - Initial files for understanding the project - Common Development Tasks: - Where to add new features - How to extend existing functionality - Where to place new tests - Configuration modification locat"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "7. Build and Output Organization — Document the build process and output organization: - Build Configuration: - Build script locations and purposes - Build pipeline organization - Build task definitions - Output Structure: - Compiled/built output locations - Output organization patterns - Distribution package structure - Environment-Specific Builds: - Development vs. production differences - Envir"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "8. Technology-Specific Organization — ${(PROJECTTYPE == \".NET\" || PROJECTTYPE == \"Auto-detect\") ? \" .NET-Specific Structure Patterns (if detected) - Project File Organization: - Project file structure and patterns - Target framework configuration - Property group organization - Item group patterns - Assembly Organization: - Assembly naming patterns - Multi-assembly architecture - Assembly referenc"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "9. Extension and Evolution — Document how the project structure is designed to be extended: - Extension Points: - How to add new modules/features while maintaining conventions - Plugin/extension folder patterns - Customization directory structures - Scalability Patterns: - How the structure scales for larger features - Approach for breaking down large modules - Code splitting strategies - Refactor"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "${INCLUDE_TEMPLATES ? \"11\" : \"10\"}. Structure Enforcement — Document how the project structure is maintained and enforced: - Structure Validation: - Tools/scripts that enforce structure - Build checks for structural compliance - Linting rules related to structure - Documentation Practices: - How structural changes are documented - Where architectural decisions are recorded - Structure evolution hi"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/folder-structure-blueprint-generator/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Comprehensive technology-agnostic prompt for analyzing and documenting project folder structures. Auto-detects project types (.NET, Java, React, Angular, Python"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.game-engine",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert skill for building web-based game engines and games using HTML5, Canvas, WebGL, and JavaScript. Use when asked to create games, build game engines, implement game physics, handle collision detection, set up game loops, manage sprites, add game controls, or work with 2D/3D rendering. Covers te",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "game",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "engine",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "based",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "engines",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert skill for building web-based game engines and games using HTML5, Canvas, WebGL, and JavaScript. Use when asked to create games, build game engines, imple"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Game Engine Skill Build web-based games and game engines using HTML5 Canvas, WebGL, and JavaScript. This skill includes starter templates, reference documentation, and step-by-step workflows for 2D and 3D game development with frameworks such as Phaser, Three.js, Babylon.js, and A-Frame."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building a game engine or game from scratch using web technologies - Implementing game loops, physics, collision detection, or rendering - Working with HTML5 Canvas, WebGL, or SVG for game graphics - Adding game controls (keyboard, mouse, touch, gamepad) - Creating 2D platformers, breakout-style games, maze games, or 3D experiences - Working with tilemaps, sprites, or an"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Prerequisites — - Basic knowledge of HTML, CSS, and JavaScript - A modern web browser with Canvas/WebGL support - A text editor or IDE - Optional: Node.js for build tooling and local development servers"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core Concepts — The following concepts form the foundation of every web-based game engine."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Game Loop — Every game engine revolves around the game loop -- a continuous cycle of: 1. Process Input - Read keyboard, mouse, touch, or gamepad input 2. Update State - Update game object positions, physics, AI, and logic 3. Render - Draw the current game state to the screen Use requestAnimationFrame for smooth, browser-optimized rendering."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Rendering — - Canvas 2D - Best for 2D games, sprite-based rendering, and tilemaps - WebGL - Hardware-accelerated 3D and advanced 2D rendering - SVG - Vector-based graphics, good for UI elements - CSS - Useful for DOM-based game elements and transitions"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Physics and Collision Detection — - 2D Collision Detection - AABB, circle, and SAT-based collision - 3D Collision Detection - Bounding box, bounding sphere, and raycasting - Velocity and Acceleration - Basic Newtonian physics for movement - Gravity - Constant downward acceleration for platformers"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Controls — - Keyboard - Arrow keys, WASD, and custom key bindings - Mouse - Click, move, and pointer lock for FPS-style controls - Touch - Mobile touch events and virtual joysticks - Gamepad - Gamepad API for controller support"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Audio — - Web Audio API - Programmatic sound generation and spatial audio - HTML5 Audio - Simple audio playback for music and sound effects"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Step-by-Step Workflows — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Creating a Basic 2D Game — 1. Set up an HTML file with a <canvas element 2. Get the 2D rendering context 3. Implement the game loop using requestAnimationFrame 4. Create game objects with position, velocity, and size properties 5. Handle keyboard/mouse input for player control 6. Implement collision detection between game objects 7. Add scoring, lives, and win/lose conditions 8. Add sound effects "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Building a 3D Game — 1. Choose a framework (Three.js, Babylon.js, A-Frame, or PlayCanvas) 2. Set up the scene, camera, and renderer 3. Load or create 3D models and textures 4. Implement lighting and shaders 5. Add physics and collision detection 6. Implement player controls and camera movement 7. Add audio and visual effects"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Publishing a Game — 1. Optimize assets (compress images, minify code) 2. Test across browsers and devices 3. Choose distribution platform (web, app stores, game portals) 4. Implement monetization if needed 5. Promote through game communities and social media"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Game Templates — Starter templates are available in the assets/ folder. Each template provides a complete, working example that can be used as a starting point for a new project. | Template | Description | |----------|-------------| | paddle-game-template.md | 2D Breakout-style game with pure JavaScript | | 2d-maze-game.md | Maze game with device orientation controls | | 2d-platform-game.md | Plat"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Reference Documentation — Detailed reference material is available in the references/ folder. Consult these files for in-depth coverage of specific topics. | Reference | Topics Covered | |-----------|---------------| | basics.md | Game development introduction and anatomy | | web-apis.md | Canvas, WebGL, Web Audio, Gamepad, and other web APIs | | techniques.md | Collision detection, tilemaps, asyn"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Troubleshooting — | Issue | Solution | |-------|----------| | Canvas is blank | Check that you are calling drawing methods after getting the context and inside the game loop | | Game runs at different speeds | Use delta time in update calculations instead of fixed values | | Collision detection is inconsistent | Use continuous collision detection or reduce time steps for fast-moving objects | | Au"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/game-engine/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert skill for building web-based game engines and games using HTML5, Canvas, WebGL, and JavaScript. Use when asked to create games, build game engines, imple"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
+ },
+ "tier": "imported"
+}

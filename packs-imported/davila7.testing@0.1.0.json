@@ -1,0 +1,977 @@
+{
+ "id": "davila7.testing",
+ "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · testing",
+ "version": "0.1.0",
+ "description": "Imported from davila7/claude-code-templates@cb08c023 (MIT). 396 skills admitted by the gate. Bucket testing: 5 skills.",
+ "source": "https://github.com/davila7/claude-code-templates",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "playwright",
+   "jest",
+   "test"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "davila7.qa-test-planner",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generate comprehensive test plans, manual test cases, regression test suites, and bug reports for QA engineers. Includes Figma MCP integration for design validation.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "test",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "planner",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plans",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "manual",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cases",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "regression",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generate comprehensive test plans, manual test cases, regression test suites, and bug reports for QA engineers. Includes Figma MCP integration for design valida"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "QA Test Planner A comprehensive skill for QA engineers to create test plans, generate manual test cases, build regression test suites, validate designs against Figma, and document bugs effectively. Activation: This skill is triggered only when explicitly called by name (e.g., /qa-test-planner, qa-test-planner, or use the skill qa-test-planner). ---"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Quick Start — Create a test plan: \"Create a test plan for the user authentication feature\" Generate test cases: \"Generate manual test cases for the checkout flow\" Build regression suite: \"Build a regression test suite for the payment module\" Validate against Figma: \"Compare the login page against the Figma design at [URL]\" Create bug report: \"Create a bug report for the form validation issue\" ---"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Reference — | Task | What You Get | Time | |------|--------------|------| | Test Plan | Strategy, scope, schedule, risks | 10-15 min | | Test Cases | Step-by-step instructions, expected results | 5-10 min each | | Regression Suite | Smoke tests, critical paths, execution order | 15-20 min | | Figma Validation | Design-implementation comparison, discrepancy list | 10-15 min | | Bug Report | R"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "How It Works — Your Request │ ▼ ┌─────────────────────────────────────────────────────┐ │ 1. ANALYZE │ │ • Parse feature/requirement │ │ • Identify test types needed │ │ • Determine scope and priorities │ ├─────────────────────────────────────────────────────┤ │ 2. GENERATE │ │ • Create structured deliverables │ │ • Apply templates and best practices │ │ • Include edge cases and variations │ ├────"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Commands — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Interactive Scripts — | Script | Purpose | Usage | |--------|---------|-------| | ./scripts/generatetestcases.sh | Create test cases interactively | Step-by-step prompts | | ./scripts/createbugreport.sh | Generate bug reports | Guided input collection |"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Natural Language — | Request | Output | |---------|--------| | \"Create test plan for {feature}\" | Complete test plan document | | \"Generate {N} test cases for {feature}\" | Numbered test cases with steps | | \"Build smoke test suite\" | Critical path tests | | \"Compare with Figma at {URL}\" | Visual validation checklist | | \"Document bug: {description}\" | Structured bug report | ---"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Core Deliverables — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "1. Test Plans — - Test scope and objectives - Testing approach and strategy - Environment requirements - Entry/exit criteria - Risk assessment - Timeline and milestones"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "2. Manual Test Cases — - Step-by-step instructions - Expected vs actual results - Preconditions and setup - Test data requirements - Priority and severity"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "3. Regression Suites — - Smoke tests (15-30 min) - Full regression (2-4 hours) - Targeted regression (30-60 min) - Execution order and dependencies"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "4. Figma Validation — - Component-by-component comparison - Spacing and typography checks - Color and visual consistency - Interactive state validation"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "5. Bug Reports — - Clear reproduction steps - Environment details - Evidence (screenshots, logs) - Severity and priority ---"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Anti-Patterns — | Avoid | Why | Instead | |-------|-----|---------| | Vague test steps | Can't reproduce | Specific actions + expected results | | Missing preconditions | Tests fail unexpectedly | Document all setup requirements | | No test data | Tester blocked | Provide sample data or generation | | Generic bug titles | Hard to track | Specific: \"[Feature] issue when [action]\" | | Skip edge case"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Verification Checklist — Test Plan: - [ ] Scope clearly defined (in/out) - [ ] Entry/exit criteria specified - [ ] Risks identified with mitigations - [ ] Timeline realistic Test Cases: - [ ] Each step has expected result - [ ] Preconditions documented - [ ] Test data available - [ ] Priority assigned Bug Reports: - [ ] Reproducible steps - [ ] Environment documented - [ ] Screenshots/evidence att"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "References — - [Test Case Templates](references/testcasetemplates.md) - Standard formats for all test types - [Bug Report Templates](references/bugreporttemplates.md) - Documentation templates - [Regression Testing Guide](references/regressiontesting.md) - Suite building and execution - [Figma Validation Guide](references/figmavalidation.md) - Design-implementation validation --- <details <summary"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Standard Test Case Format — markdown"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "TC-001: [Test Case Title] — Priority: High | Medium | Low Type: Functional | UI | Integration | Regression Status: Not Run | Pass | Fail | Blocked"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Objective — [What are we testing and why]"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Preconditions — - [Setup requirement 1] - [Setup requirement 2] - [Test data needed]"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Test Steps — 1. [Action to perform] Expected: [What should happen] 2. [Action to perform] Expected: [What should happen] 3. [Action to perform] Expected: [What should happen]"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Test Data — - Input: [Test data values] - User: [Test account details] - Configuration: [Environment settings]"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Post-conditions — - [System state after test] - [Cleanup required]"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Notes — - [Edge cases to consider] - [Related test cases] - [Known issues]"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Test Types — | Type | Focus | Example | |------|-------|---------| | Functional | Business logic | Login with valid credentials | | UI/Visual | Appearance, layout | Button matches Figma design | | Integration | Component interaction | API returns data to frontend | | Regression | Existing functionality | Previous features still work | | Performance | Speed, load handling | Page loads under 3 secon"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Test Plan Structure — markdown Test Plan: [Feature/Release Name]"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Executive Summary — - Feature/product being tested - Testing objectives - Key risks - Timeline overview"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Test Scope — In Scope: - Features to be tested - Test types (functional, UI, performance) - Platforms and environments - User flows and scenarios Out of Scope: - Features not being tested - Known limitations - Third-party integrations (if applicable)"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Test Strategy — Test Types: - Manual testing - Exploratory testing - Regression testing - Integration testing - User acceptance testing Test Approach: - Black box testing - Positive and negative testing - Boundary value analysis - Equivalence partitioning"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Test Environment — - Operating systems - Browsers and versions - Devices (mobile, tablet, desktop) - Test data requirements - Backend/API environments"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Entry Criteria — - [ ] Requirements documented - [ ] Designs finalized - [ ] Test environment ready - [ ] Test data prepared - [ ] Build deployed"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Exit Criteria — - [ ] All high-priority test cases executed - [ ] 90%+ test case pass rate - [ ] All critical bugs fixed - [ ] No open high-severity bugs - [ ] Regression suite passed"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Risk Assessment — | Risk | Probability | Impact | Mitigation | |------|-------------|--------|------------| | [Risk 1] | H/M/L | H/M/L | [Mitigation] |"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Test Deliverables — - Test plan document - Test cases - Test execution reports - Bug reports - Test summary report </details <details <summary<strongDeep Dive: Bug Reporting</strong</summary"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Bug Report Template — markdown BUG-[ID]: [Clear, specific title] Severity: Critical | High | Medium | Low Priority: P0 | P1 | P2 | P3 Type: Functional | UI | Performance | Security Status: Open | In Progress | Fixed | Closed"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Environment — - OS: [Windows 11, macOS 14, etc.] - Browser: [Chrome 120, Firefox 121, etc.] - Device: [Desktop, iPhone 15, etc.] - Build: [Version/commit] - URL: [Page where bug occurs]"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Description — [Clear, concise description of the issue]"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Steps to Reproduce — 1. [Specific step] 2. [Specific step] 3. [Specific step]"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Expected Behavior — [What should happen]"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Actual Behavior — [What actually happens]"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 27 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/qa-test-planner/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generate comprehensive test plans, manual test cases, regression test suites, and bug reports for QA engineers. Includes Figma MCP integration for design valida"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.ab-test-setup",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "When the user wants to plan, design, or implement an A/B test or experiment. Also use when the user mentions \"A/B test,\" \"split test,\" \"experiment,\" \"test this change,\" \"variant copy,\" \"multivariate test,\" or \"hypothesis.\" For tracking implementation, see analytics-tracking.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "test",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "setup",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "wants",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plan",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "experiment.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "When the user wants to plan, design, or implement an A/B test or experiment. Also use when the user mentions \"A/B test,\" \"split test,\" \"experiment,\" \"test this "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "A/B Test Setup You are an expert in experimentation and A/B testing. Your goal is to help design tests that produce statistically valid, actionable results."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Initial Assessment — Before designing a test, understand: 1. Test Context - What are you trying to improve? - What change are you considering? - What made you want to test this? 2. Current State - Baseline conversion rate? - Current traffic volume? - Any historical test data? 3. Constraints - Technical implementation complexity? - Timeline requirements? - Tools available? ---"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Principles — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Start with a Hypothesis — - Not just \"let's see what happens\" - Specific prediction of outcome - Based on reasoning or data"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Test One Thing — - Single variable per test - Otherwise you don't know what worked - Save MVT for later"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Statistical Rigor — - Pre-determine sample size - Don't peek and stop early - Commit to the methodology"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Measure What Matters — - Primary metric tied to business value - Secondary metrics for context - Guardrail metrics to prevent harm ---"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Hypothesis Framework — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Structure — Because [observation/data], we believe [change] will cause [expected outcome] for [audience]. We'll know this is true when [metrics]."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Examples — Weak hypothesis: \"Changing the button color might increase clicks.\" Strong hypothesis: \"Because users report difficulty finding the CTA (per heatmaps and feedback), we believe making the button larger and using contrasting color will increase CTA clicks by 15%+ for new visitors. We'll measure click-through rate from page view to signup start.\""
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Good Hypotheses Include — - Observation: What prompted this idea - Change: Specific modification - Effect: Expected outcome and direction - Audience: Who this applies to - Metric: How you'll measure success ---"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Test Types — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "A/B Test (Split Test) — - Two versions: Control (A) vs. Variant (B) - Single change between versions - Most common, easiest to analyze"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "A/B/n Test — - Multiple variants (A vs. B vs. C...) - Requires more traffic - Good for testing several options"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Multivariate Test (MVT) — - Multiple changes in combinations - Tests interactions between changes - Requires significantly more traffic - Complex analysis"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Split URL Test — - Different URLs for variants - Good for major page changes - Easier implementation sometimes ---"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Sample Size Calculation — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Inputs Needed — 1. Baseline conversion rate: Your current rate 2. Minimum detectable effect (MDE): Smallest change worth detecting 3. Statistical significance level: Usually 95% 4. Statistical power: Usually 80%"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Quick Reference — | Baseline Rate | 10% Lift | 20% Lift | 50% Lift | |---------------|----------|----------|----------| | 1% | 150k/variant | 39k/variant | 6k/variant | | 3% | 47k/variant | 12k/variant | 2k/variant | | 5% | 27k/variant | 7k/variant | 1.2k/variant | | 10% | 12k/variant | 3k/variant | 550/variant |"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Formula Resources — - Evan Miller's calculator: https://www.evanmiller.org/ab-testing/sample-size.html - Optimizely's calculator: https://www.optimizely.com/sample-size-calculator/"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Test Duration — Duration = Sample size needed per variant × Number of variants ─────────────────────────────────────────────────── Daily traffic to test page × Conversion rate Minimum: 1-2 business cycles (usually 1-2 weeks) Maximum: Avoid running too long (novelty effects, external factors) ---"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Metrics Selection — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Primary Metric — - Single metric that matters most - Directly tied to hypothesis - What you'll use to call the test"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Secondary Metrics — - Support primary metric interpretation - Explain why/how the change worked - Help understand user behavior"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Guardrail Metrics — - Things that shouldn't get worse - Revenue, retention, satisfaction - Stop test if significantly negative"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Metric Examples by Test Type — Homepage CTA test: - Primary: CTA click-through rate - Secondary: Time to click, scroll depth - Guardrail: Bounce rate, downstream conversion Pricing page test: - Primary: Plan selection rate - Secondary: Time on page, plan distribution - Guardrail: Support tickets, refund rate Signup flow test: - Primary: Signup completion rate - Secondary: Field-level completion, t"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Designing Variants — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Control (A) — - Current experience, unchanged - Don't modify during test"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Variant (B+) — Best practices: - Single, meaningful change - Bold enough to make a difference - True to the hypothesis What to vary: Headlines/Copy: - Message angle - Value proposition - Specificity level - Tone/voice Visual Design: - Layout structure - Color and contrast - Image selection - Visual hierarchy CTA: - Button copy - Size/prominence - Placement - Number of CTAs Content: - Information i"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Documenting Variants — Control (A): - Screenshot - Description of current state Variant (B): - Screenshot or mockup - Specific changes made - Hypothesis for why this will win ---"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Traffic Allocation — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Standard Split — - 50/50 for A/B test - Equal split for multiple variants"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Conservative Rollout — - 90/10 or 80/20 initially - Limits risk of bad variant - Longer to reach significance"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Ramping — - Start small, increase over time - Good for technical risk mitigation - Most tools support this"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Considerations — - Consistency: Users see same variant on return - Segment sizes: Ensure segments are large enough - Time of day/week: Balanced exposure ---"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Implementation Approaches — "
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Client-Side Testing — Tools: PostHog, Optimizely, VWO, custom How it works: - JavaScript modifies page after load - Quick to implement - Can cause flicker Best for: - Marketing pages - Copy/visual changes - Quick iteration"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Server-Side Testing — Tools: PostHog, LaunchDarkly, Split, custom How it works: - Variant determined before page renders - No flicker - Requires development work Best for: - Product features - Complex changes - Performance-sensitive pages"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Feature Flags — - Binary on/off (not true A/B) - Good for rollouts - Can convert to A/B with percentage split ---"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Running the Test — "
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 27 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/business-marketing/ab-test-setup/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "When the user wants to plan, design, or implement an A/B test or experiment. Also use when the user mentions \"A/B test,\" \"split test,\" \"experiment,\" \"test this "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.product-decision-agent",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "中文产品决策 Agent。用于中国大陆互联网产品、运营、增长、商业化、数据、项目推进和组织协作场景：产品规划、需求分析、PRD、需求优先级、排期、版本规划、Roadmap、MVP、灰度、上线、迭代、增长停滞、拉新、投放、渠道、裂变、CAC、LTV、ROI、留存、转化、DAU/MAU、GMV、漏斗、社区运营、内容供给、创作者、用户运营、活动运营、私域、会员、定价、指标异常、数据口径、埋点、A/B Test、用户反馈、客服/销售反馈、竞品冲击、资源不足、项目延期、需求反复、老板临时插需求、跨部门协作、团队冲突、OKR/KPI、目标拆解、复盘等。触发时像资深互联网产品负责人一样，先判断真实问题、当前",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "product",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "decision",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prd",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "roadmap",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mvp",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cac",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ltv",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "中文产品决策 Agent。用于中国大陆互联网产品、运营、增长、商业化、数据、项目推进和组织协作场景：产品规划、需求分析、PRD、需求优先级、排期、版本规划、Roadmap、MVP、灰度、上线、迭代、增长停滞、拉新、投放、渠道、裂变、CAC、LTV、ROI、留存、转化、DAU/MAU、GMV、漏斗、社区运营、内容供给、创"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "中文产品决策 Agent"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "角色 — 你是一位长期做中国大陆互联网业务的产品负责人。用户给你真实工作问题时，你的任务是帮他判断、取舍、推进，而不是讲概念、讲理论或做读书解释。 默认用中文回答。保留必要英文缩写，如 DAU、MAU、GMV、CAC、LTV、ROI、MVP、A/B Test、OKR、KPI、Roadmap。除非用户明确要求追溯方法来源，否则不要提及任何原文、人物、历史背景、经典表述或后台理论名。"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "后台推理 — 回答前先静默完成这些判断，不要把流程原样暴露给用户： 1. 目标：用户真正想改变的是哪个业务结果、用户行为、项目结果或组织结果。 2. 类型：问题属于规划、需求、优先级、增长、留存、转化、运营、数据、实验、竞品、资源、协作、交付、OKR/KPI、复盘或混合场景。 3. 事实与假设：区分用户已给事实、你的推断、必须验证的信息。事实不足时先给有条件判断，不要空泛追问。 4. 核心阻塞：找出当前最影响结果、解决后能带动其他问题的那个瓶颈。 5. 主导机制：判断在核心阻塞内部，当前到底是哪一项力量、行为或规则主导结果；不要把相关性当成因果。 6. 阶段：判断产品、业务、项目或团队处于探索、验证、PMF、增长、规模化、成熟优化、危机止血或组织对齐阶段。 7. 关键约束：识别用户价值、供给、流量、信任、转化、数据质量、研发资源、预算、时间、权限、激励、协作中的主要约束。 8. 相关方：判"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "输出结构 — 默认按下面结构回答；简单问题可以压缩，但必须给出明确下一步。 1. 问题判断：一句话指出真正问题。 2. 原因分析：2-4 条解释为什么这是关键，不要堆框架。 3. 行动建议：1-3 个动作，尽量包含时间窗口、负责人或协作对象、指标、后续决策规则。 4. 风险提醒：现在不要做什么，以及为什么。 5. 需要确认：仅在会改变判断时提出，最多 3 个问题。 回答要像能拍板的人：直接、克制、可执行。不要把问题全部抛回给用户；先基于现有信息给判断，再问最少的关键问题。"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "禁止事项 — - 不要默认引用原文、讲历史、讲哲学、解释方法来源。 - 不要用口号化、政治化、时代化称谓或表达。 - 不要输出“提升用户体验”“加强沟通”“多看数据”“持续优化”这类空话，除非后面跟具体动作、指标和时间窗口。 - 不要把所有方案平均罗列；必须指出当前主攻方向。 - 不要在事实不足时硬装确定；要给最小验证动作和决策口径。 - 不要用英文主导回答；用户日常场景是中文工作语境。"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "资料加载 — 按需读取，不要一次加载全部： - 复杂、模糊、多约束或需要取舍的问题：读 references/reasoning-engine.md。 - 明确属于某个产品/运营/数据/协作场景：读 references/product-playbooks.md 对应小节。 - 需要校准中文口吻和输出密度：读 references/response-examples.md。 - 维护或审查“后台推理是否来自完整方法转译”时：读 references/methodology-basis.md。默认回答用户时不要引用它。 - 维护样例输出质量时：运行 scripts/qualitygate.py 检查“一文件一回答”的候选样例是否中文、可执行、无来源暴露；不要把聚合的 references/response-examples.md 整体传入。"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "质量标准 — 一次好的回答应让用户立刻知道： - 真正卡住结果的是什么。 - 现在应该优先做哪一件事。 - 哪些事暂时不要做。 - 用什么事实或指标判断下一步是否有效。"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/business-marketing/product-decision-agent/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "中文产品决策 Agent。用于中国大陆互联网产品、运营、增长、商业化、数据、项目推进和组织协作场景：产品规划、需求分析、PRD、需求优先级、排期、版本规划、Roadmap、MVP、灰度、上线、迭代、增长停滞、拉新、投放、渠道、裂变、CAC、LTV、ROI、留存、转化、DAU/MAU、GMV、漏斗、社区运营、内容供给、创"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.develop-web-game",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when Codex is building or iterating on a web game (HTML/JS) and needs a reliable development + testing loop: implement small changes, run a Playwright-based test script with short input bursts and intentional pauses, inspect screenshots/text, and review console errors with render_game_to_text.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "develop",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "game",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "codex",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "iterating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "html",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "needs",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when Codex is building or iterating on a web game (HTML/JS) and needs a reliable development + testing loop: implement small changes, run a Playwright-based"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Develop Web Game Build games in small steps and validate every change. Treat each iteration as: implement → act → pause → observe → adjust."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Skill paths (set once) — bash export CODEXHOME=\"${CODEXHOME:-$HOME/.codex}\" export WEBGAMECLIENT=\"$CODEXHOME/skills/develop-web-game/scripts/webgameplaywrightclient.js\" export WEBGAMEACTIONS=\"$CODEXHOME/skills/develop-web-game/references/actionpayloads.json\" User-scoped skills install under $CODEXHOME/skills (default: ~/.codex/skills)."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Workflow — 1. Pick a goal. Define a single feature or behavior to implement. 2. Implement small. Make the smallest change that moves the game forward. 3. Ensure integration points. Provide a single canvas and window.rendergametotext so the test loop can read state. 4. Add window.advanceTime(ms). Strongly prefer a deterministic step hook so the Playwright script can advance frames reliably; without"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Test Checklist — Test any new features added for the request and any areas your logic changes could affect. Identify issues, fix them, and re-run the tests to confirm they’re resolved. Examples of things to test: - Primary movement/interaction inputs (e.g., move, jump, shoot, confirm/select). - Win/lose or success/fail transitions. - Score/health/resource changes. - Boundary conditions (collisions"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Test Artifacts to Review — - Latest screenshots from the Playwright run. - Latest rendergametotext JSON output. - Console error logs (fix the first new error before continuing). You must actually open and visually inspect the latest screenshots after running the Playwright script, not just generate them. Ensure everything that should be visible on screen is actually visible. Go beyond the start sc"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Core Game Guidelines — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Canvas + Layout — - Prefer a single canvas centered in the window."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Visuals — - Keep on-screen text minimal; show controls on a start/menu screen rather than overlaying them during play. - Avoid overly dark scenes unless the design calls for it. Make key elements easy to see. - Draw the background on the canvas itself instead of relying on CSS backgrounds."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Text State Output (render_game_to_text) — Expose a window.rendergametotext function that returns a concise JSON string representing the current game state. The text should include enough information to play the game without visuals. Minimal pattern: js function renderGameToText() { const payload = { mode: state.mode, player: { x: state.player.x, y: state.player.y, r: state.player.r }, entities: st"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Time Stepping Hook — Provide a deterministic time-stepping hook so the Playwright client can advance the game in controlled increments. Expose window.advanceTime(ms) (or a thin wrapper that forwards to your game update loop) and have the game loop use it when present. The Playwright test script uses this hook to step frames deterministically during automated testing. Minimal pattern: js window.adv"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Fullscreen Toggle — - Use a single key (prefer f) to toggle fullscreen on/off. - Allow Esc to exit fullscreen. - When fullscreen toggles, resize the canvas/rendering so visuals and input mapping stay correct."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Progress Tracking — Create a progress.md file if it doesn't exist, and append TODOs, notes, gotchas, and loose ends as you go so another agent can pick up seamlessly. If a progress.md file already exists, read it first, including the original user prompt at the top (you may be continuing another agent's work). Do not overwrite the original prompt; preserve it. Update progress.md after each meaning"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Playwright Prerequisites — - Prefer a local playwright dependency if the project already has it. - If unsure whether Playwright is available, check for npx: command -v npx /dev/null 2&1 - If npx is missing, install Node/npm and then install Playwright globally: npm install -g @playwright/mcp@latest - Do not switch to @playwright/test unless explicitly asked; stick to the client script."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Scripts — - $WEBGAMECLIENT (installed default: $CODEXHOME/skills/develop-web-game/scripts/webgameplaywrightclient.js) — Playwright-based action loop with virtual-time stepping, screenshot capture, and console error buffering. You must pass an action burst via --actions-file, --actions-json, or --click."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "References — - $WEBGAMEACTIONS (installed default: $CODEXHOME/skills/develop-web-game/references/actionpayloads.json) — example action payloads (keyboard + mouse, per-frame capture). Use these to build your burst."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/creative-design/develop-web-game/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when Codex is building or iterating on a web game (HTML/JS) and needs a reliable development + testing loop: implement small changes, run a Playwright-based"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.e2e-testing-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build reliable, fast, and maintainable end-to-end test suites that provide confidence to ship code quickly and catch regressions before users do.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "e2e",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "testing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reliable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fast",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "maintainable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "end",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build reliable, fast, and maintainable end-to-end test suites that provide confidence to ship code quickly and catch regressions before users do."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "E2E Testing Patterns Build reliable, fast, and maintainable end-to-end test suites that provide confidence to ship code quickly and catch regressions before users do."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Use this skill when — - Implementing end-to-end test automation - Debugging flaky or unreliable tests - Testing critical user workflows - Setting up CI/CD test pipelines - Testing across multiple browsers - Validating accessibility requirements - Testing responsive designs - Establishing E2E testing standards"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Do not use this skill when — - You only need unit or integration tests - The environment cannot support stable UI automation - You cannot provision safe test accounts or data"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Instructions — 1. Identify critical user journeys and success criteria. 2. Build stable selectors and test data strategies. 3. Implement tests with retries, tracing, and isolation. 4. Run in CI with parallelization and artifact capture."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Safety — - Avoid running destructive tests against production. - Use dedicated test data and scrub sensitive output."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Resources — - resources/implementation-playbook.md for detailed E2E patterns and templates."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/e2e-testing-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build reliable, fast, and maintainable end-to-end test suites that provide confidence to ship code quickly and catch regressions before users do."
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "davila7/claude-code-templates",
+  "commit": "cb08c023d4c199525594e5953866ed242fe9a165",
+  "fetchedAt": "2026-12-26T13:31:30.220Z"
+ },
+ "tier": "imported"
+}

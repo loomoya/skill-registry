@@ -1,0 +1,163 @@
+{
+ "id": "davila7.kotlin",
+ "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · kotlin",
+ "version": "0.1.0",
+ "description": "Imported from davila7/claude-code-templates@cb08c023 (MIT). 396 skills admitted by the gate. Bucket kotlin: 1 skills.",
+ "source": "https://github.com/davila7/claude-code-templates",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "kotlin",
+   "coroutines"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "davila7.kotlin-coroutines-expert",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert patterns for Kotlin Coroutines and Flow, covering structured concurrency, error handling, and testing.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "kotlin",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "coroutines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "flow",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "covering",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "structured",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "concurrency",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert patterns for Kotlin Coroutines and Flow, covering structured concurrency, error handling, and testing."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Kotlin Coroutines Expert"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — A guide to mastering asynchronous programming with Kotlin Coroutines. Covers advanced topics like structured concurrency, Flow transformations, exception handling, and testing strategies."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Use when implementing asynchronous operations in Kotlin. - Use when designing reactive data streams with Flow. - Use when debugging coroutine cancellations or exceptions. - Use when writing unit tests for suspending functions or Flows."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step-by-Step Guide — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Structured Concurrency — Always launch coroutines within a defined CoroutineScope. Use coroutineScope or supervisorScope to group concurrent tasks. kotlin suspend fun loadDashboardData(): DashboardData = coroutineScope { val userDeferred = async { userRepo.getUser() } val settingsDeferred = async { settingsRepo.getSettings() } DashboardData( user = userDeferred.await(), settings = settingsDefer"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Exception Handling — Use CoroutineExceptionHandler for top-level scopes, but rely on try-catch within suspending functions for granular control. kotlin val handler = CoroutineExceptionHandler { , exception - println(\"Caught $exception\") } viewModelScope.launch(handler) { try { riskyOperation() } catch (e: IOException) { // Handle network error specifically } }"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Reactive Streams with Flow — Use StateFlow for state that needs to be retained, and SharedFlow for events. kotlin // Cold Flow (Lazy) val searchResults: Flow<List<Item = searchQuery .debounce(300) .flatMapLatest { query - searchRepo.search(query) } .flowOn(Dispatchers.IO) // Hot Flow (State) val uiState: StateFlow<UiState = uiState.asStateFlow()"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Examples — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Example 1: Parallel Execution with Error Handling — kotlin suspend fun fetchDataWithErrorHandling() = supervisorScope { val task1 = async { try { api.fetchA() } catch (e: Exception) { null } } val task2 = async { api.fetchB() } // If task2 fails, task1 is NOT cancelled because of supervisorScope val result1 = task1.await() val result2 = task2.await() // May throw }"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Best Practices — - ✅ Do: Use Dispatchers.IO for blocking I/O operations. - ✅ Do: Cancel scopes when they are no longer needed (e.g., ViewModel.onCleared). - ✅ Do: Use TestScope and runTest for unit testing coroutines. - ❌ Don't: Use GlobalScope. It breaks structured concurrency and can lead to leaks. - ❌ Don't: Catch CancellationException unless you rethrow it."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Troubleshooting — Problem: Coroutine test hangs or fails unpredictably. Solution: Ensure you are using runTest and injecting TestDispatcher into your classes so you can control virtual time."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/kotlin-coroutines-expert/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert patterns for Kotlin Coroutines and Flow, covering structured concurrency, error handling, and testing."
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "davila7/claude-code-templates",
+  "commit": "cb08c023d4c199525594e5953866ed242fe9a165",
+  "fetchedAt": "2026-12-26T13:31:30.220Z"
+ },
+ "tier": "imported"
+}

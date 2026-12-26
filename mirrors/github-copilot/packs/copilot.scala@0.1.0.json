@@ -2,7 +2,7 @@
  "id": "copilot.scala",
  "name": "GitHub Copilot instructions and skills · scala",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket scala: 2 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket scala: 2 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -199,8 +199,67 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 13 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Corrupt Record Handling — scala val df = spark.read .option(\"mode\", \"PERMISSIVE\") // default: keeps corrupt rows .option(\"columnNameOfCorruptRecord\", \"corruptrecord\") .schema(schema) .json(\"data/events\") val clean = df.filter($\"corruptrecord\".isNull).drop(\"corruptrecord\") val bad = df.filter($\"corruptrecord\".isNotNull) bad.write.json(\"data/quarantine\")"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Accumulator-Based Error Counting — scala val parseErrors = spark.sparkContext.longAccumulator(\"parseErrors\") val parsed = df.map { row = try { parseRow(row) } catch { case : Exception = parseErrors.add(1) null } }.filter( != null) println(s\"Parse errors: ${parseErrors.value}\") Caveat: Accumulators are only guaranteed accurate inside actions (count, collect, write). If tasks are retried due to fail"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Streaming (Structured Streaming) — scala val stream = spark.readStream .format(\"kafka\") .option(\"kafka.bootstrap.servers\", \"broker:9092\") .option(\"subscribe\", \"events\") .option(\"startingOffsets\", \"latest\") .load() val parsed = stream .selectExpr(\"CAST(value AS STRING) as json\") .select(fromjson($\"json\", schema).as(\"data\")) .select(\"data.\") val query = parsed.writeStream .format(\"delta\") .option(\"c"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Delta Lake Integration — scala import io.delta.tables.DeltaTable // Upsert / merge val target = DeltaTable.forPath(spark, \"data/customers\") target.as(\"t\") .merge(updatesDF.as(\"s\"), \"t.id = s.id\") .whenMatched.updateAll() .whenNotMatched.insertAll() .execute() // Time travel val yesterday = spark.read .format(\"delta\") .option(\"timestampAsOf\", \"2025-01-15\") .load(\"data/customers\") // Optimize and va"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Performance Tuning Checklist — 1. Minimize shuffles — use broadcast joins, pre-partition data, avoid unnecessary groupBy. 2. Avoid collect() on large DataFrames — it pulls all data to the driver. 3. Prefer explain(true) to inspect physical plans before running expensive jobs. 4. Enable Adaptive Query Execution (AQE): scala spark.conf.set(\"spark.sql.adaptive.enabled\", \"true\") spark.conf.set(\"spark."
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Testing — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Unit Testing Transformations — Test pure transformation functions without a SparkSession when possible: scala import org.scalatest.funsuite.AnyFunSuite class TransformationsTest extends AnyFunSuite { test(\"parseStatus maps known values correctly\") { assert(parseStatus(\"active\") == \"ACTIVE\") assert(parseStatus(\"DISABLED\") == \"INACTIVE\") assert(parseStatus(null) == \"UNKNOWN\") } }"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Integration Testing with SparkSession — Use a shared SparkSession for DataFrame-level tests: scala import org.apache.spark.sql.SparkSession import org.scalatest.BeforeAndAfterAll import org.scalatest.funsuite.AnyFunSuite trait SparkTestBase extends AnyFunSuite with BeforeAndAfterAll { lazy val spark: SparkSession = SparkSession.builder() .master(\"local[2]\") .appName(\"test\") .config(\"spark.sql.shuf"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Application Packaging — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Fat JAR with sbt-assembly — scala // project/plugins.sbt addSbtPlugin(\"com.eed3si9n\" % \"sbt-assembly\" % \"2.1.5\") // build.sbt assembly / assemblyMergeStrategy := { case PathList(\"META-INF\", ) = MergeStrategy.discard case = MergeStrategy.first }"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Spark Submit — bash spark-submit \\ --class com.example.MainApp \\ --master yarn \\ --deploy-mode cluster \\ --num-executors 10 \\ --executor-memory 8g \\ --executor-cores 4 \\ --conf spark.sql.adaptive.enabled=true \\ --conf spark.serializer=org.apache.spark.serializer.KryoSerializer \\ target/scala-2.13/my-app-assembly-1.0.jar \\ --input s3://bucket/input \\ --output s3://bucket/output"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Common Anti-Patterns — | Anti-Pattern | Why It's Bad | Fix | |---|---|---| | collect() on large data | OOM on driver | Use take(n), show(), or write to storage | | count() inside loops | Triggers full DAG evaluation each time | Cache and count once | | UDF for built-in operations | Disables Catalyst optimizer | Use org.apache.spark.sql.functions. | | var for DataFrames | Mutable references cause c"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Dynamic Allocation — Enable dynamic allocation to let Spark scale executors up and down based on workload demand. This is essential for shared clusters where fixed executor counts waste resources during idle stages: scala spark.conf.set(\"spark.dynamicAllocation.enabled\", \"true\") spark.conf.set(\"spark.dynamicAllocation.minExecutors\", \"2\") spark.conf.set(\"spark.dynamicAllocation.maxExecutors\", \"50\")"
     }
    ],
    "provides": [],
@@ -399,7 +458,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 26 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Avoid apply() on Classes — scala // Avoid apply on classes - hard to trace class TreeNode { def apply(name: String): TreeNode = { ... } // Don't do this } // OK on companion objects as factory object TreeNode { def apply(name: String): TreeNode = new TreeNode(name) // OK }"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "override Modifier — scala // Always use override - even for abstract methods trait Parent { def hello(data: Map[String, String]): Unit } class Child extends Parent { // Without override, this might not actually override! override def hello(data: Map[String, String]): Unit = { println(data) } }"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Avoid Destructuring in Constructors — scala // Don't use destructuring binds in constructors class MyClass { // Bad - creates non-transient Tuple2 @transient private val (a, b) = someFuncThatReturnsTuple2() // Good @transient private val tuple = someFuncThatReturnsTuple2() @transient private val a = tuple.1 @transient private val b = tuple.2 }"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Avoid Call-by-Name — scala // Avoid call-by-name parameters // Bad - caller can't tell if executed once or many times def print(value: = Int): Unit = { println(value) println(value + 1) } // Good - explicit function type def print(value: () = Int): Unit = { println(value()) println(value() + 1) }"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Avoid Multiple Parameter Lists — scala // Avoid multiple parameter lists (except for implicits) // Bad case class Person(name: String, age: Int)(secret: String) // Good case class Person(name: String, age: Int, secret: String) // Exception: separate list for implicits (but avoid implicits!) def foo(x: Int)(implicit ec: ExecutionContext): Future[Int]"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Symbolic Methods — scala // Only use for arithmetic operators class Vector { def +(other: Vector): Vector = { ... } // OK def -(other: Vector): Vector = { ... } // OK } // Don't use for other methods // Bad channel ! msg stream1 = stream2 // Good channel.send(msg) stream1.join(stream2)"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Type Inference — scala // Always type public methods def getUserById(id: Long): Option[User] = { ... } // Always type implicit methods implicit def stringToInt(s: String): Int = s.toInt // Type variables when not obvious (3 second rule) val user: User = complexComputation() // OK to omit when obvious val count = 5 val name = \"Alice\""
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Return Statements — scala // Avoid return in closures - uses exceptions under the hood def receive(rpc: WebSocketRPC): Option[Response] = { tableFut.onComplete { table = if (table.isFailure) { return None // Don't do this - wrong thread! } } } // Use return as guard to simplify control flow def doSomething(obj: Any): Any = { if (obj eq null) { return null } // do something } // Use return to break"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Recursion and Tail Recursion — scala // Avoid recursion unless naturally recursive (trees, graphs) // Use @tailrec for tail-recursive methods @scala.annotation.tailrec def max0(data: Array[Int], pos: Int, max: Int): Int = { if (pos == data.length) { max } else { max0(data, pos + 1, if (data(pos) max) data(pos) else max) } } // Prefer explicit loops for clarity def max(data: Array[Int]): Int = { va"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Implicits — scala // Avoid implicits unless: // 1. Building a DSL // 2. Implicit type parameters (ClassTag, TypeTag) // 3. Private type conversions within your class // If you must use them, don't overload object ImplicitHolder { // Bad - can't selectively import def toRdd(seq: Seq[Int]): RDD[Int] = { ... } def toRdd(seq: Seq[Long]): RDD[Long] = { ... } } // Good - distinct names object ImplicitHo"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Type Safety — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Algebraic Data Types — scala // Sum types - sealed traits with case classes sealed trait PaymentMethod case class CreditCard(number: String, cvv: String) extends PaymentMethod case class PayPal(email: String) extends PaymentMethod case class BankTransfer(account: String, routing: String) extends PaymentMethod def processPayment(payment: PaymentMethod): Either[Error, Receipt] = payment match { case"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Option over null — scala // Use Option instead of null def findUserById(id: Long): Option[User] = { database.query(id) } // Use Option() to guard against nulls def myMethod1(input: String): Option[String] = Option(transform(input)) // Don't use Some() - it won't protect against null def myMethod2(input: String): Option[String] = Some(transform(input)) // Bad // Pattern matching on Option def proce"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Error Handling with Either — scala sealed trait ValidationError case class InvalidEmail(email: String) extends ValidationError case class InvalidAge(age: Int) extends ValidationError case class MissingField(field: String) extends ValidationError def validateUser(data: Map[String, String]): Either[ValidationError, User] = { for { name <- data.get(\"name\").toRight(MissingField(\"name\")) email <- data."
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Try vs Exceptions — scala // Don't return Try from APIs // Bad def getUser(id: Long): Try[User] // Good - explicit throws @throws(classOf[DatabaseConnectionException]) def getUser(id: Long): Option[User] // Use NonFatal for catching exceptions import scala.util.control.NonFatal try { dangerousOperation() } catch { case NonFatal(e) = logger.error(\"Operation failed\", e) case e: InterruptedException "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Collections — "
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Prefer Immutable Collections — scala import scala.collection.immutable. // Good val numbers = List(1, 2, 3, 4, 5) val doubled = numbers.map( 2) val evens = numbers.filter( % 2 == 0) val userMap = Map( 1L - \"Alice\", 2L - \"Bob\" ) val updated = userMap + (3L - \"Charlie\") // Use Stream (Scala 2.12) or LazyList (Scala 2.13) for lazy sequences val fibonacci: LazyList[BigInt] = BigInt(0) :: BigInt(1) :: "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Monadic Chaining — scala // Avoid chaining more than 3 operations // Break after flatMap // Don't chain with if-else blocks // Bad - too complex database.get(name).flatMap { elem = elem.data.get(\"address\").flatMap(Option.apply) } // Good - more readable def getAddress(name: String): Option[String] = { if (!database.contains(name)) { return None } database(name).data.get(\"address\") match { case Som"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Performance — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Use while Loops — scala // For performance-critical code, use while instead of for/map val arr = Array.fill(1000)(Random.nextInt()) // Slow val newArr = arr.zipWithIndex.map { case (elem, i) = if (i % 2 == 0) 0 else elem } // Fast val newArr = new Array[Int](arr.length) var i = 0 while (i < arr.length) { newArr(i) = if (i % 2 == 0) 0 else arr(i) i += 1 }"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -424,7 +583,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T18:19:26.918Z"
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
  },
  "tier": "imported"
 }

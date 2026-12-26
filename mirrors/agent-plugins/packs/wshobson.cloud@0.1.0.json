@@ -184,8 +184,62 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 12 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Project Variables — yaml deploy: script: Fail if a variable is missing, but never print its value - test -n \"$APIKEY\" || { echo \"APIKEY is not set\"; exit 1; } - test -n \"$DATABASEURL\" || { echo \"DATABASEURL is not set\"; exit 1; }"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Protected and Masked Variables — - Protected: Only available in protected branches - Masked: Hidden in job logs - File type: Stored as file"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Best Practices — 1. Never commit secrets to Git 2. Use different secrets per environment 3. Rotate secrets regularly 4. Implement least-privilege access 5. Enable audit logging 6. Use secret scanning (GitGuardian, TruffleHog) 7. Mask secrets in logs 8. Encrypt secrets at rest 9. Use short-lived tokens when possible 10. Document secret requirements"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Secret Rotation — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Automated Rotation with AWS — python import boto3 import json def lambdahandler(event, context): client = boto3.client('secretsmanager') Get current secret response = client.getsecretvalue(SecretId='my-secret') currentsecret = json.loads(response['SecretString']) Generate new password newpassword = generatestrongpassword() Update database password updatedatabasepassword(newpassword) Update secret "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Manual Rotation Process — 1. Generate new secret 2. Update secret in secret store 3. Update applications to use new secret 4. Verify functionality 5. Revoke old secret"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "External Secrets Operator — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Kubernetes Integration — yaml apiVersion: external-secrets.io/v1beta1 kind: SecretStore metadata: name: vault-backend namespace: production spec: provider: vault: server: \"https://vault.example.com:8200\" path: \"secret\" version: \"v2\" auth: kubernetes: mountPath: \"kubernetes\" role: \"production\" --- apiVersion: external-secrets.io/v1beta1 kind: ExternalSecret metadata: name: database-credentials name"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Secret Scanning — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Pre-commit Hook — bash !/bin/bash .git/hooks/pre-commit Check for secrets with TruffleHog docker run --rm -v \"$(pwd):/repo\" \\ trufflesecurity/trufflehog:3.88 \\ filesystem --directory=/repo if [ $? -ne 0 ]; then echo \"❌ Secret detected! Commit blocked.\" exit 1 fi"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "CI/CD Secret Scanning — yaml secret-scan: stage: security image: trufflesecurity/trufflehog:3.88 script: - trufflehog filesystem . allowfailure: false"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Related Skills — - github-actions-templates - For GitHub Actions integration - gitlab-ci-patterns - For GitLab CI integration - deployment-pipeline-design - For pipeline architecture"
     }
    ],
    "provides": [],
@@ -369,8 +423,92 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 18 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Preemptible VMs — - Up to 80% savings - 24-hour maximum runtime - Best for batch workloads"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "OCI Cost Optimization — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Flexible Shapes — - Scale OCPUs and memory independently - Match instance sizing to workload demand - Reduce wasted capacity from fixed VM shapes"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Commitments and Budgets — - Use annual commitments for predictable spend - Set compartment-level budgets with alerts - Track monthly forecasts with OCI Cost Analysis"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Preemptible Capacity — - Use preemptible instances for batch and ephemeral workloads - Keep interruption-tolerant autoscaling groups - Mix with standard capacity for critical services"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Tagging Strategy — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "AWS Tagging — hcl locals { commontags = { Environment = \"production\" Project = \"my-project\" CostCenter = \"engineering\" Owner = \"team@example.com\" ManagedBy = \"terraform\" } } resource \"awsinstance\" \"example\" { ami = \"ami-12345678\" instancetype = \"t3.medium\" tags = merge( local.commontags, { Name = \"web-server\" } ) } Reference: See references/tagging-standards.md"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Cost Monitoring — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Budget Alerts — hcl AWS Budget resource \"awsbudgetsbudget\" \"monthly\" { name = \"monthly-budget\" budgettype = \"COST\" limitamount = \"1000\" limitunit = \"USD\" timeperiodstart = \"2024-01-0100:00\" timeunit = \"MONTHLY\" notification { comparisonoperator = \"GREATERTHAN\" threshold = 80 thresholdtype = \"PERCENTAGE\" notificationtype = \"ACTUAL\" subscriberemailaddresses = [\"team@example.com\"] } }"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Cost Anomaly Detection — - AWS Cost Anomaly Detection - Azure Cost Management alerts - GCP Budget alerts - OCI Budgets and Cost Analysis"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Architecture Patterns — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Pattern 1: Serverless First — - Use Lambda/Functions for event-driven - Pay only for execution time - Auto-scaling included - No idle costs"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Pattern 2: Right-Sized Databases — Development: t3.small RDS Staging: t3.large RDS Production: r6g.2xlarge RDS with read replicas"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Pattern 3: Multi-Tier Storage — Hot data: S3 Standard Warm data: S3 Standard-IA (30 days) Cold data: S3 Glacier (90 days) Archive: S3 Deep Archive (365 days)"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Pattern 4: Auto-Scaling — hcl resource \"awsautoscalingpolicy\" \"scaleup\" { name = \"scale-up\" scalingadjustment = 2 adjustmenttype = \"ChangeInCapacity\" cooldown = 300 autoscalinggroupname = awsautoscalinggroup.main.name } resource \"awscloudwatchmetricalarm\" \"cpuhigh\" { alarmname = \"cpu-high\" comparisonoperator = \"GreaterThanThreshold\" evaluationperiods = \"2\" metricname = \"CPUUtilization\" namespace ="
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Cost Optimization Checklist — - [ ] Implement cost allocation tags - [ ] Delete unused resources (EBS, EIPs, snapshots) - [ ] Right-size instances based on utilization - [ ] Use reserved capacity for steady workloads - [ ] Implement auto-scaling - [ ] Optimize storage classes - [ ] Use lifecycle policies - [ ] Enable cost anomaly detection - [ ] Set budget alerts - [ ] Review costs weekly - [ ] Us"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Tools — - AWS: Cost Explorer, Cost Anomaly Detection, Compute Optimizer - Azure: Cost Management, Advisor - GCP: Cost Management, Recommender - OCI: Cost Analysis, Budgets, Cloud Advisor - Multi-cloud: CloudHealth, Cloudability, Kubecost"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Related Skills — - terraform-module-library - For resource provisioning - multi-cloud-architecture - For cloud selection"
     }
    ],
    "provides": [],
@@ -554,8 +692,62 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 12 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Routing Configuration — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "BGP Configuration — On-Premises Router: - AS Number: 65000 - Advertise: 10.0.0.0/8 Cloud Router: - AS Number: 64512 (AWS), 65515 (Azure), provider-assigned for GCP/OCI - Advertise: Cloud VPC/VNet CIDRs"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Route Propagation — - Enable route propagation on route tables - Use BGP for dynamic routing - Implement route filtering - Monitor route advertisements"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Security Best Practices — 1. Use private connectivity (Direct Connect/ExpressRoute/Interconnect/FastConnect) 2. Implement encryption for VPN tunnels 3. Use VPC endpoints to avoid internet routing 4. Configure network ACLs and security groups 5. Enable VPC Flow Logs for monitoring 6. Implement DDoS protection 7. Use PrivateLink/Private Endpoints 8. Monitor connections with CloudWatch/Azure Monitor/"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "High Availability — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Dual VPN Tunnels — hcl resource \"awsvpnconnection\" \"primary\" { vpngatewayid = awsvpngateway.main.id customergatewayid = awscustomergateway.primary.id type = \"ipsec.1\" } resource \"awsvpnconnection\" \"secondary\" { vpngatewayid = awsvpngateway.main.id customergatewayid = awscustomergateway.secondary.id type = \"ipsec.1\" }"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Active-Active Configuration — - Multiple connections from different locations - BGP for automatic failover - Equal-cost multi-path (ECMP) routing - Monitor health of all connections"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Monitoring and Troubleshooting — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Key Metrics — - Tunnel status (up/down) - Bytes in/out - Packet loss - Latency - BGP session status"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Troubleshooting — bash AWS VPN aws ec2 describe-vpn-connections aws ec2 get-vpn-connection-telemetry Azure VPN az network vpn-connection show az network vpn-connection show-device-config-script OCI IPSec VPN oci network ip-sec-connection list oci network cpe list"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Cost Optimization — 1. Right-size connections based on traffic 2. Use VPN for low-bandwidth workloads 3. Consolidate traffic through fewer connections 4. Minimize data transfer costs 5. Use dedicated private links for high bandwidth 6. Implement caching to reduce traffic"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Related Skills — - multi-cloud-architecture - For architecture decisions - terraform-module-library - For IaC implementation"
     }
    ],
    "provides": [],
@@ -739,8 +931,27 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 5 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Phase 2: Pilot — - Select pilot workload - Implement in target cloud - Test thoroughly - Document learnings"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Phase 3: Migration — - Migrate workloads incrementally - Maintain dual-run period - Monitor performance - Validate functionality"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Phase 4: Optimization — - Right-size resources - Implement cloud-native services - Optimize costs - Enhance security"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Best Practices — 1. Use infrastructure as code (Terraform/OpenTofu) 2. Implement CI/CD pipelines for deployments 3. Design for failure across clouds 4. Use managed services when possible 5. Implement comprehensive monitoring 6. Automate cost optimization 7. Follow security best practices 8. Document cloud-specific configurations 9. Test disaster recovery procedures 10. Train teams on multiple clou"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Related Skills — - terraform-module-library - For IaC implementation - cost-optimization - For cost management - hybrid-cloud-networking - For connectivity"
     }
    ],
    "provides": [],
@@ -1032,7 +1243,7 @@
  "upstream": {
   "repo": "wshobson/agents",
   "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
-  "fetchedAt": "2026-12-25T18:19:36.431Z"
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
  },
  "tier": "imported"
 }

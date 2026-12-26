@@ -1705,8 +1705,22 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 4 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Required Changes — 🔴 [Blocking issue 1] 🔴 [Blocking issue 2]"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Suggestions — 💡 [Improvement 1] 💡 [Improvement 2]"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Questions — ❓ [Clarification needed on X] ❓ [Alternative approach consideration]"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Verdict — ✅ Approve after addressing required changes"
     }
    ],
    "provides": [],
@@ -1890,8 +1904,32 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Pattern 3: Production Bugs — markdown"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Production Debugging — 1. Gather evidence - Error tracking (Sentry, Bugsnag) - Application logs - User reports - Metrics/monitoring 2. Reproduce locally - Use production data (anonymized) - Match environment - Follow exact steps 3. Safe investigation - Don't change production - Use feature flags - Add monitoring/logging - Test fixes in staging"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Best Practices — 1. Reproduce First: Can't fix what you can't reproduce 2. Isolate the Problem: Remove complexity until minimal case 3. Read Error Messages: They're usually helpful 4. Check Recent Changes: Most bugs are recent 5. Use Version Control: Git bisect, blame, history 6. Take Breaks: Fresh eyes see better 7. Document Findings: Help future you 8. Fix Root Cause: Not just symptoms"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Common Debugging Mistakes — - Making Multiple Changes: Change one thing at a time - Not Reading Error Messages: Read the full stack trace - Assuming It's Complex: Often it's simple - Debug Logging in Prod: Remove before shipping - Not Using Debugger: console.log isn't always best - Giving Up Too Soon: Persistence pays off - Not Testing the Fix: Verify it actually works"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Quick Debugging Checklist — markdown"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "When Stuck, Check: — - [ ] Spelling errors (typos in variable names) - [ ] Case sensitivity (fileName vs filename) - [ ] Null/undefined values - [ ] Array index off-by-one - [ ] Async timing (race conditions) - [ ] Scope issues (closure, hoisting) - [ ] Type mismatches - [ ] Missing dependencies - [ ] Environment variables - [ ] File paths (absolute vs relative) - [ ] Cache issues (clear cache) - "
     }
    ],
    "provides": [],
@@ -2700,8 +2738,42 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 8 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Infrastructure Dashboard — Key Panels: - CPU utilization per node - Memory usage per node - Disk I/O - Network traffic - Pod count by namespace - Node status"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Database Dashboard — Key Panels: - Queries per second - Connection pool usage - Query latency (P50, P95, P99) - Active connections - Database size - Replication lag - Slow queries"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Application Dashboard — Key Panels: - Request rate - Error rate - Response time (percentiles) - Active users/sessions - Cache hit rate - Queue length"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Best Practices — 1. Start with templates (Grafana community dashboards) 2. Use consistent naming for panels and variables 3. Group related metrics in rows 4. Set appropriate time ranges (default: Last 6 hours) 5. Use variables for flexibility 6. Add panel descriptions for context 7. Configure units correctly 8. Set meaningful thresholds for colors 9. Use consistent colors across dashboards 10. Tes"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Dashboard as Code — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Terraform Provisioning — hcl resource \"grafanadashboard\" \"apimonitoring\" { configjson = file(\"${path.module}/dashboards/api-monitoring.json\") folder = grafanafolder.monitoring.id } resource \"grafanafolder\" \"monitoring\" { title = \"Production Monitoring\" }"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Ansible Provisioning — yaml - name: Deploy Grafana dashboards copy: src: \"{{ item }}\" dest: /etc/grafana/dashboards/ withfileglob: - \"dashboards/.json\" notify: restart grafana"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Related Skills — - prometheus-configuration - For metric collection - slo-implementation - For SLO dashboards"
     }
    ],
    "provides": [],
@@ -3683,8 +3755,37 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 7 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Improving Decompilation — java // In Ghidra scripting // Fix function signature Function func = getFunctionAt(toAddr(0x401000)); func.setReturnType(IntegerDataType.dataType, SourceType.USERDEFINED); // Create structure type StructureDataType struct = new StructureDataType(\"MyStruct\", 0); struct.add(IntegerDataType.dataType, \"fielda\", null); struct.add(PointerDataType.dataType, \"next\", null); // Ap"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Pattern Matching Scripts — python Find all calls to dangerous functions for func in currentProgram.getFunctionManager().getFunctions(True): for ref in getReferencesTo(func.getEntryPoint()): if func.getName() in [\"strcpy\", \"sprintf\", \"gets\"]: print(f\"Dangerous call at {ref.getFromAddress()}\")"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "IDA Pro Patterns — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "IDAPython Analysis — python import idaapi import idautils import idc Find all function calls def findcalls(funcname): for funcea in idautils.Functions(): for head in idautils.Heads(funcea, idc.findfuncend(funcea)): if idc.printinsnmnem(head) == \"call\": target = idc.getoperandvalue(head, 0) if idc.getfuncname(target) == funcname: print(f\"Call to {funcname} at {hex(head)}\") Rename functions based on"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Analysis Workflow — 1. Initial triage: File type, architecture, imports/exports 2. String analysis: Identify interesting strings, error messages 3. Function identification: Entry points, exports, cross-references 4. Control flow mapping: Understand program structure 5. Data structure recovery: Identify structs, arrays, globals 6. Algorithm identification: Crypto, hashing, compression 7. Documentat"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Common Pitfalls — - Optimizer artifacts: Code may not match source structure - Inline functions: Functions may be expanded inline - Tail call optimization: jmp instead of call + ret - Dead code: Unreachable code from optimization - Position-independent code: RIP-relative addressing"
     }
    ],
    "provides": [],
@@ -3868,8 +3969,47 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 9 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Writing Memory YARA Rules — yara rule SuspiciousInjection { meta: description = \"Detects common injection shellcode\" strings: // Common shellcode patterns $mz = { 4D 5A } $shellcode1 = { 55 8B EC 83 EC } // Function prologue $apihash = { 68 ?? ?? ?? ?? 68 ?? ?? ?? ?? E8 } // Push hash, call condition: $mz at 0 or any of ($shellcode) } rule CobaltStrikeBeacon { meta: description = \"Detects Cobalt S"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Scanning Memory — bash Scan all process memory vol -f memory.raw windows.yarascan --yara-rules rules.yar Scan specific process vol -f memory.raw windows.yarascan --yara-rules rules.yar --pid 1234 Scan kernel memory vol -f memory.raw windows.yarascan --yara-rules rules.yar --kernel"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "String Analysis — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Extracting Strings — bash Basic string extraction strings -a memory.raw allstrings.txt Unicode strings strings -el memory.raw allstrings.txt Targeted extraction from process dump vol -f memory.raw windows.memmap --pid 1234 --dump strings -a pid.1234.dmp processstrings.txt Pattern matching grep -E \"(https?://|[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3})\" allstrings.txt"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "FLOSS for Obfuscated Strings — bash FLOSS extracts obfuscated strings floss malware.exe flossoutput.txt From memory dump floss pid.1234.dmp"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Acquisition Best Practices — 1. Minimize footprint: Use lightweight acquisition tools 2. Document everything: Record time, tool, and hash of capture 3. Verify integrity: Hash memory dump immediately after capture 4. Chain of custody: Maintain proper forensic handling"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Analysis Best Practices — 1. Start broad: Get overview before deep diving 2. Cross-reference: Use multiple plugins for same data 3. Timeline correlation: Correlate memory findings with disk/network 4. Document findings: Keep detailed notes and screenshots 5. Validate results: Verify findings through multiple methods"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Common Pitfalls — - Stale data: Memory is volatile, analyze promptly - Incomplete dumps: Verify dump size matches expected RAM - Symbol issues: Ensure correct symbol files for OS version - Smear: Memory may change during acquisition - Encryption: Some data may be encrypted in memory"
     }
    ],
    "provides": [],
@@ -4053,8 +4193,12 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 2 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Monitoring Cadence — Weekly: - Product release notes - News mentions Monthly: - Win/loss analysis review - Positioning map updates Quarterly: - Deep competitive review - Strategy adjustment Annually: - Major strategy reassessment - Market trends analysis"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Quick Start — To analyze competitive landscape: 1. Identify competitors - Direct, indirect, and future threats 2. Apply Porter's Five Forces - Assess industry attractiveness 3. Create positioning map - Visualize competitive space 4. Profile top 3-5 competitors - Deep dive on key rivals 5. Identify differentiation - What makes you unique 6. Analyze pricing - Where do you fit? 7. Assess advantages -"
     }
    ],
    "provides": [],
@@ -4347,8 +4491,12 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 2 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Model Validation — Sanity Checks: - [ ] Revenue growth rate is achievable (3x in Year 2, 2x in Year 3) - [ ] Unit economics are realistic (LTV/CAC 3, payback < 18 months) - [ ] Burn multiple is reasonable (< 2.0 in Year 2-3) - [ ] Headcount scales with revenue (revenue per employee growing) - [ ] Gross margin is appropriate for business model - [ ] S&M spending aligns with CAC and growth targets B"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Quick Start — To create a startup financial model: 1. Define business model - Revenue drivers and pricing 2. Project revenue - Cohort-based with retention 3. Model costs - COGS, S&M, R&D, G&A by month 4. Plan headcount - Hiring by role and department 5. Calculate cash flow - Expenses - revenue = burn, then runway 6. Compute metrics - CAC, LTV, burn multiple, runway 7. Create scenarios - Conservati"
     }
    ],
    "provides": [],
@@ -4532,8 +4680,32 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Reporting Cadence — Daily: - MRR, active users - Sign-ups, conversions Weekly: - Growth rates - Retention cohorts - Sales pipeline Monthly: - Full metric suite - Board reporting - Investor updates Quarterly: - Trend analysis - Benchmarking - Strategy review"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Common Mistakes — Mistake 1: Vanity Metrics Don't focus on: - Total users (without retention) - Page views (without engagement) - Downloads (without activation) Focus on actionable metrics tied to value. Mistake 2: Too Many Metrics Track 5-7 core metrics intensely, not 50 loosely. Mistake 3: Ignoring Unit Economics CAC and LTV are critical even at seed stage. Mistake 4: Not Segmenting Break down m"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Investor Metrics — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "What VCs Want to See — Seed Round: - MRR growth rate - User retention - Early unit economics - Product engagement Series A: - ARR and growth rate - CAC payback < 18 months - LTV:CAC 3.0 - Net dollar retention 100% - Burn multiple < 2.0 Series B+: - Rule of 40 40% - Efficient growth (magic number) - Path to profitability - Market leadership metrics"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Metric Presentation — Dashboard Format: Current MRR: $250K (↑ 18% MoM) ARR: $3.0M (↑ 280% YoY) CAC: $1,200 | LTV: $4,800 | LTV:CAC = 4.0x NDR: 112% | Logo Retention: 92% Burn: $180K/mo | Runway: 18 months Include: - Current value - Growth rate or trend - Context (target, benchmark)"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Quick Start — To implement startup metrics framework: 1. Identify business model - SaaS, marketplace, consumer, B2B 2. Choose 5-7 core metrics - Based on stage and model 3. Establish tracking - Set up analytics and dashboards 4. Calculate unit economics - CAC, LTV, payback 5. Set targets - Use benchmarks for goals 6. Review regularly - Weekly for core metrics 7. Share with team - Align on goals an"
     }
    ],
    "provides": [],
@@ -4717,8 +4889,42 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 8 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Cost Comparison — Full-Time: - Lower hourly cost - Benefits and overhead - Long-term commitment - Cultural fit matters Contract: - Higher hourly rate ($75-$200/hour vs. $40-$100/hour FTE equivalent) - No benefits or overhead - Flexible engagement - Easier to scale up/down"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Hiring Velocity — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Realistic Timeline — Role Opening to Hire: - Junior: 6-8 weeks - Mid-Level: 8-12 weeks - Senior: 12-16 weeks - Executive: 16-24 weeks Time to Productivity: - Junior: 4-6 months - Mid-Level: 2-4 months - Senior: 1-3 months - Executive: 3-6 months"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Planning Buffer — Always add 2-3 months buffer to hiring plans. Example: If need engineer by July 1: - Start recruiting: April 1 (12 weeks) - Productivity: September 1 (2 months ramp)"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Budget Planning — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Compensation as % of Revenue — Early Stage (Seed): - Total comp: 120-150% of revenue (burning cash to grow) - Engineering: 50-60% - Sales: 30-40% - Other: 20-30% Growth Stage (Series A): - Total comp: 70-100% of revenue - Engineering: 35-45% - Sales: 25-35% - Other: 20-30%"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Headcount Budget Formula — Total Comp Budget = Σ (Role Count × Fully-Loaded Cost × % of Year) Example: 3 Engineers × $202K × 100% = $606K 2 AEs × $230K × 75% (mid-year start) = $345K 1 PM × $162K × 100% = $162K Total: $1.1M"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Quick Start — To plan team composition: 1. Identify stage - Pre-seed, seed, or Series A 2. Define roles - What functions are needed now 3. Prioritize hires - Critical path for business goals 4. Set compensation - Base salary + equity by level 5. Plan timeline - Account for recruiting and ramp time 6. Calculate budget - Fully-loaded cost × headcount 7. Design org chart - Reporting structure and spa"
     }
    ],
    "provides": [],
@@ -4902,8 +5108,17 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 3 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Icon Component — tsx interface IconProps { name: string; size?: \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"; className?: string; } const sizeMap = { xs: 12, sm: 16, md: 20, lg: 24, xl: 32, }; export function Icon({ name, size = \"md\", className }: IconProps) { return ( <svg width={sizeMap[size]} height={sizeMap[size]} className={cn(\"inline-block flex-shrink-0\", className)} aria-hidden=\"true\" <use href={/icons"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Best Practices — 1. Establish Constraints: Limit choices to maintain consistency 2. Document Decisions: Create a living style guide 3. Test Accessibility: Verify contrast, sizing, touch targets 4. Use Semantic Tokens: Name by purpose, not appearance 5. Design Mobile-First: Start with constraints, add complexity 6. Maintain Vertical Rhythm: Consistent spacing creates harmony 7. Limit Font Weights: "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Common Issues — - Inconsistent Spacing: Not using a defined scale - Poor Contrast: Failing WCAG requirements - Font Overload: Too many families or weights - Magic Numbers: Arbitrary values instead of tokens - Missing States: Forgetting hover, focus, disabled - No Dark Mode Plan: Retrofitting is harder than planning"
     }
    ],
    "provides": [],
@@ -4927,7 +5142,7 @@
  "upstream": {
   "repo": "wshobson/agents",
   "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
-  "fetchedAt": "2026-12-25T18:19:36.431Z"
+  "fetchedAt": "2026-12-26T13:31:31.106Z"
  },
  "tier": "imported"
 }

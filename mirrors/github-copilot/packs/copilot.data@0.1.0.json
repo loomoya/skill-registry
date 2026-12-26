@@ -2,7 +2,7 @@
  "id": "copilot.data",
  "name": "GitHub Copilot instructions and skills · data",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket data: 46 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket data: 27 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -486,7 +486,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 25 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Update Multiple Records (Broadcast) — python Apply same update to multiple records accountids = [\"id1\", \"id2\", \"id3\"] client.update(\"account\", accountids, { \"industrycode\": 1, Retail \"accountmanagerid\": \"manager-guid\" }) print(f\"Updated {len(accountids)} records with same data\")"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Delete Multiple Records — python Delete multiple records with optimized bulk delete recordids = [\"id1\", \"id2\", \"id3\", \"id4\", \"id5\"] client.delete(\"account\", recordids, usebulkdelete=True) print(f\"Deleted {len(recordids)} records\") ---"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "5. Data Manipulation Patterns — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Retrieve, Modify, Update Pattern — python Retrieve single record account = client.get(\"account\", recordid) Modify locally originalamount = account.get(\"creditlimit\", 0) newamount = originalamount + 10000 Update back client.update(\"account\", recordid, {\"creditlimit\": newamount}) print(f\"Updated creditlimit: {originalamount} → {newamount}\")"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Batch Processing Pattern — python Retrieve in batches with paging batchsize = 100 processed = 0 for page in client.get(\"account\", top=batchsize, filter=\"statecode eq 0\"): Process each page batchupdates = [] for account in page: if account.get(\"creditlimit\", 0) 100000: batchupdates.append({ \"id\": account['accountid'], \"accountmanagerid\": \"senior-manager-guid\" }) Batch update for update in batchupda"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Conditional Operations Pattern — python from PowerPlatform.Dataverse.core.errors import DataverseError def safeupdate(table, recordid, data, checkfield=None, checkvalue=None): \"\"\"Update with pre-condition check.\"\"\" try: if checkfield and checkvalue: Verify condition before updating record = client.get(table, recordid, select=[checkfield]) if record.get(checkfield) != checkvalue: print(f\"Condition "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "6. Formatted Values & Display — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Retrieving Formatted Values — python When you retrieve a record with option set or money fields, you can request formatted values for display record = client.get( \"account\", recordid, select=[\"name\", \"creditlimit\", \"industrycode\"] ) Raw values name = record.get(\"name\") \"Contoso Ltd\" limit = record.get(\"creditlimit\") 100000.00 industry = record.get(\"industrycode\") 1 Formatted values (returned in OD"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "7. Performance Optimization — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Column Selection Strategy — python ❌ Retrieve all columns (slow, uses more bandwidth) account = client.get(\"account\", recordid) ✅ Retrieve only needed columns (fast, efficient) account = client.get( \"account\", recordid, select=[\"accountid\", \"name\", \"creditlimit\", \"telephone1\"] )"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Filtering on Server — python ❌ Retrieve all, filter locally (inefficient) allaccounts = [] for page in client.get(\"account\"): allaccounts.extend(page) largeaccounts = [a for a in allaccounts if a.get(\"creditlimit\", 0) 100000] ✅ Filter on server, retrieve only matches (efficient) largeaccounts = [] for page in client.get(\"account\", filter=\"creditlimit gt 100000\"): largeaccounts.extend(page)"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Paging Large Result Sets — python ❌ Load all results at once (memory intensive) allaccounts = list(client.get(\"account\")) ✅ Process in pages (memory efficient) processed = 0 for page in client.get(\"account\", top=1000): for account in page: processaccount(account) processed += 1 print(f\"Processed: {processed}\")"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Batch Operations — python ❌ Individual creates in loop (slow) for accountdata in accounts: client.create(\"account\", accountdata) ✅ Batch create (fast, optimized) createdids = client.create(\"account\", accounts) ---"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "8. Error Handling in Advanced Scenarios — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Handling Metadata Errors — python from PowerPlatform.Dataverse.core.errors import MetadataError try: tableinfo = client.createtable(\"newCustomTable\", {\"name\": \"string\"}) except MetadataError as e: print(f\"Metadata operation failed: {e}\") Handle table creation specific errors"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Handling Validation Errors — python from PowerPlatform.Dataverse.core.errors import ValidationError try: client.create(\"account\", {\"name\": None}) Invalid: name required except ValidationError as e: print(f\"Validation error: {e}\") Handle validation specific errors"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Handling HTTP Errors — python from PowerPlatform.Dataverse.core.errors import HttpError try: client.get(\"account\", \"invalid-guid\") except HttpError as e: if \"404\" in str(e): print(\"Record not found\") elif \"403\" in str(e): print(\"Access denied\") else: print(f\"HTTP error: {e}\")"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Handling SQL Errors — python from PowerPlatform.Dataverse.core.errors import SQLParseError try: results = client.querysql(\"SELECT INVALID SYNTAX\") except SQLParseError as e: print(f\"SQL parse error: {e}\") ---"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "9. Working with Relationships — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Creating Related Records — python Create parent account parentids = client.create(\"account\", { \"name\": \"Parent Company\", \"creditlimit\": 500000 }) parentid = parentids[0] Create child accounts with parent reference children = [ {\"name\": \"Subsidiary A\", \"parentaccountid\": parentid}, {\"name\": \"Subsidiary B\", \"parentaccountid\": parentid}, {\"name\": \"Subsidiary C\", \"parentaccountid\": parentid}, ] childi"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 5 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -671,8 +771,72 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 14 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Small Files (<128 MB) — python ✅ FAST - Single request client.uploadfile( tablename=\"account\", recordid=recordid, columnname=\"documentcolumn\", filepath=\"smallfile.pdf\" )"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Large Files (>128 MB) — python ✅ OPTIMIZED - Chunked upload client.uploadfile( tablename=\"account\", recordid=recordid, columnname=\"documentcolumn\", filepath=\"largefile.pdf\", mode='chunk', ifnonematch=True ) SDK automatically: 1. Splits file into 4MB chunks 2. Uploads chunks in parallel 3. Assembles on server ---"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "8. OData Query Optimization — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "SQL Alternative (Simple Queries) — python ✅ SOMETIMES FASTER - Direct SQL for SELECT only Limited support: single SELECT, optional WHERE/TOP/ORDER BY records = client.get( \"account\", sql=\"SELECT accountid, name FROM account WHERE statecode = 0 ORDER BY name\" )"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Complex Queries — python ❌ NOT SUPPORTED - JOINs, complex WHERE sql=\"SELECT a.accountid, c.fullname FROM account a JOIN contact c ON a.accountid = c.parentcustomerid\" ✅ WORKAROUND - Get accounts, then contacts for each accounts = client.get(\"account\", select=[\"accountid\", \"name\"]) for account in accounts: contacts = client.get( \"contact\", filter=f\"parentcustomerid eq '{account['accountid']}'\" ) pr"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "9. Memory Management — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Process Large Datasets Incrementally — python import gc def processlargetable(client, tablename): \"\"\"Process millions of records without memory issues.\"\"\" for page in client.get(tablename, pagesize=5000): for record in page: result = processrecord(record) saveresult(result) Force garbage collection between pages gc.collect()"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "DataFrame Integration with Chunking — python import pandas as pd def loadtodataframechunked(client, tablename, chunksize=10000): \"\"\"Load data to DataFrame in chunks.\"\"\" dfs = [] for page in client.get(tablename, pagesize=1000): dfchunk = pd.DataFrame(page) dfs.append(dfchunk) Combine when chunk threshold reached if len(dfs) = chunksize // 1000: df = pd.concat(dfs, ignoreindex=True) processchunk(df"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "10. Rate Limiting Handling — SDK has minimal retry support - implement manually: python import time from PowerPlatform.Dataverse.core.errors import DataverseError def callwithbackoff(func, maxretries=3): \"\"\"Call function with exponential backoff for rate limits.\"\"\" for attempt in range(maxretries): try: return func() except DataverseError as e: if e.statuscode == 429: Too Many Requests if attempt "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "11. Transaction Consistency (Known Limitation) — SDK doesn't have transactional guarantees: python ⚠️ If bulk operation partially fails, some records may be created def createwithconsistencycheck(client, tablename, payloads): \"\"\"Create records and verify all succeeded.\"\"\" try: ids = client.create(tablename, payloads) Verify all records created created = client.get( tablename, filter=f\"isof(Microso"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "12. Monitoring Performance — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Log Operation Duration — python import time import logging logger = logging.getLogger(\"dataverse\") def monitoredoperation(operationname): \"\"\"Decorator to monitor operation performance.\"\"\" def decorator(func): def wrapper(args, kwargs): start = time.time() try: result = func(args, kwargs) duration = time.time() - start logger.info(f\"{operationname}: {duration:.2f}s\") return result except Exception "
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "13. Performance Checklist — | Item | Status | Notes | |------|--------|-------| | Reuse client instance | ☐ | Create once, reuse | | Use select to limit columns | ☐ | Only retrieve needed data | | Filter server-side with OData | ☐ | Don't fetch all and filter | | Use pagination with pagesize | ☐ | Process incrementally | | Batch operations | ☐ | Use create/update for multiple | | Tune batch size b"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "14. See Also — - [Dataverse Web API Performance](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/optimize-performance-create-update) - [OData Query Options](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/query-data-web-api) - [SDK Working with Data](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/sdk-python/work-data)"
     }
    ],
    "provides": [],
@@ -1084,8 +1248,67 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 13 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Linting — Linting is where a tool can scan the code for potential issues. The template used by pac pcf init installs the eslint module to your project and configures it by adding an .eslintrc.json file. To configure, at the command-line use: bash npx eslint --init Then answer the following questions when prompted: - How would you like to use ESLint? Answer: To check syntax, find problems, and enfo"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "HTML Browser User Interface Development — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Use Microsoft Fluent UI React — [Fluent UI React](https://developer.microsoft.com/fluentui/get-started/web) is the official [open source](https://github.com/microsoft/fluentui) React front-end framework designed to build experiences that fit seamlessly into a broad range of Microsoft products. Power Apps itself uses Fluent UI, meaning you are able to create UI that's consistent with the rest of yo"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Use Path-Based Imports from Fluent to Reduce Bundle Size — Currently, the code component templates used with pac pcf init won't use tree-shaking, which is the process where webpack detects modules imported that aren't used and removes them. If you import from Fluent UI using the following command, it imports and bundles the entire library: typescript import { Button } from '@fluentui/react' To avo"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Optimize React Rendering — When using React, follow React specific best practices regarding minimizing rendering of components: - Only make a call to ReactDOM.render inside the updateView method when a bound property or framework aspect change requires the UI to reflect the change. You can use updatedProperties to determine what has changed. - Use PureComponent (with class components) or React.mem"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Check Accessibility — Ensure that code components are accessible so that keyboard only and screen-reader users can use them: - Provide keyboard navigation alternatives to mouse/touch events - Ensure that alt and [ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA) (Accessible Rich Internet Applications) attributes are set so that screen readers announce an accurate representatio"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Always Use Asynchronous Network Calls — When making network calls, never use a synchronous blocking request since this causes the app to stop responding and result in slow performance. More information: [Interact with HTTP and HTTPS resources asynchronously](https://learn.microsoft.com/en-us/powerapps/developer/model-driven-apps/best-practices/business-logic/interact-http-https-resources-asynchron"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Write Code for Multiple Browsers — Model-driven apps, canvas apps, and portals all support multiple browsers. Be sure to only use techniques that are supported on all modern browsers, and test with a representative set of browsers for your intended audience. - [Limits and configurations](https://learn.microsoft.com/en-us/powerapps/maker/canvas-apps/limits-and-config) - [Supported web browsers](htt"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Code Components Should Plan for Supporting Multiple Clients and Screen Formats — Code components can be rendered in multiple clients (model-driven apps, canvas apps, portals) and screen formats (mobile, tablet, web). - Using trackContainerResize allows code components to respond to changes in the available width and height - Using allocatedHeight and allocatedWidth can be combined with getFormFact"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Always Use Scoped CSS Rules — When you implement styling to your code components using CSS, ensure that the CSS is scoped to your component using the automatically generated CSS classes applied to the container DIV element for your component. If your CSS is scoped globally, it might break the existing styling of the form or screen where the code component is rendered. For example, if your namespac"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Avoid Use of Web Storage Objects — Code components shouldn't use the HTML web storage objects, like window.localStorage and window.sessionStorage, to store data. Data stored locally on the user's browser or mobile client isn't secure and not guaranteed to be available reliably."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "ALM/Azure DevOps/GitHub — See the article on [Code component application lifecycle management (ALM)](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/code-components-alm) for best practices on code components with ALM/Azure DevOps/GitHub."
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Related Articles — - [What are code components](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/custom-controls-overview) - [Code components for canvas apps](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/component-framework-for-canvas-apps) - [Create and build a code component](https://learn.microsoft.com/en-us/power-apps/developer/component-"
     }
    ],
    "provides": [],
@@ -1289,7 +1512,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 50 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "5. Data Sources — Configure data connections: yaml DataSources: MyTable: Type: Table Parameters: TableLogicalName: account MyActions: Type: Actions ConnectorId: sharedoffice365users Parameters: Additional connector parameters"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Data Source Types: — - Table: Dataverse tables or other tabular data - Actions: Connector actions and flows"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "6. Editor State — Maintains editor organization: yaml EditorState: ScreensOrder: - Screen1 - Screen2 - Screen3 ComponentDefinitionsOrder: - MyComponent - AnotherComponent"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Power Fx Formula Guidelines — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Formula Syntax: — - All formulas must start with = - Use Power Fx syntax for expressions - Null values can be represented as null (without quotes) - Examples: yaml Text: =\"Hello World\" X: =10 Visible: =Toggle1.Value OnSelect: =Navigate(Screen2, ScreenTransition.Fade) OptionalProperty: null Represents no value"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Common Formula Patterns: — yaml Static values Text: =\"Static Text\" X: =50 Visible: =true Control references Text: =TextInput1.Text Visible: =Toggle1.Value Parent references (for controls in containers/galleries) Width: =Parent.Width - 20 Height: =Parent.TemplateHeight In gallery templates Functions OnSelect: =Navigate(NextScreen, ScreenTransition.Slide) Text: =Concatenate(\"Hello \", User().FullName"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Z-Index and Control Ordering: — - Controls in the Children array are ordered by z-index - First control in array = bottom layer (z-index 1) - Last control in array = top layer (highest z-index) - All controls use ascending order starting from 1"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Naming Conventions — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Entity Names: — - Screen names: Descriptive and unique - Control names: TypeName + Number (e.g., Button1, Label2) - Component names: PascalCase"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Property Names: — - Standard properties: Use exact casing from schema - Custom properties: PascalCase recommended"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "1. Structure Organization: — - Keep screens logically organized - Group related controls using the Group property - Use meaningful names for all entities"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "2. Formula Writing: — - Keep formulas readable and well-formatted - Use comments in complex formulas when possible - Avoid overly complex nested expressions"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "3. Component Design: — - Design components to be reusable - Provide clear descriptions for custom properties - Use appropriate property kinds (Input/Output)"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "4. Data Source Management: — - Use descriptive names for data sources - Document connection requirements - Keep data source configurations minimal"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Validation Rules — "
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Required Properties: — - All controls must have a Control property - Component definitions must have DefinitionType - Data sources must have Type"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Naming Patterns: — - Entity names: Minimum 1 character, alphanumeric - Control type IDs: Follow pattern ^([A-Z][a-zA-Z0-9]/)?[A-Z][a-zA-Z0-9](@\\d+\\.\\d+\\.\\d+)?$ - Code component names: Follow pattern ^([a-z][a-z0-9]{1,7})([a-zA-Z0-9]\\.)+[a-zA-Z0-9]+$"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Common Issues and Solutions — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "1. Invalid Control Types: — - Ensure control types are spelled correctly - Check for proper casing - Verify control type is supported in schema"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 30 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -1494,8 +1817,87 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 17 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Advanced Modeling Patterns — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "1. Date Table Design — Essential Date Table Attributes: ✅ Continuous date range (no gaps) ✅ Mark as date table in Power BI ✅ Include standard hierarchy (Year Quarter Month Day) ✅ Add business-specific columns (FiscalYear, WorkingDay, Holiday) ✅ Use Date data type for date column Date Table Implementation: DateKey (Integer): 20240315 (YYYYMMDD format) Date (Date): 2024-03-15 Year (Integer): 2024 Qu"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "2. Slowly Changing Dimensions (SCD) — Type 1 SCD (Overwrite): - Update existing records with new values - Lose historical context - Simple to implement and maintain - Use for non-critical attribute changes Type 2 SCD (History Preservation): - Create new records for changes - Maintain complete history - Include effective date ranges - Use surrogate keys for unique identification Implementation Patt"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "3. Role-Playing Dimensions — Scenario: Date table used for Order Date, Ship Date, Delivery Date Implementation Options: Option 1: Multiple Relationships (Recommended) - Single Date table with multiple relationships to Fact - One active relationship (Order Date) - Inactive relationships for Ship Date and Delivery Date - Use USERELATIONSHIP in DAX measures Option 2: Multiple Date Tables - Separate t"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "4. Bridge Tables for Many-to-Many — Scenario: Students can be in multiple Courses, Courses can have multiple Students Bridge Table Design: DimStudent (1) ← StudentKey → () BridgeStudentCourse () ← CourseKey → (1) DimCourse Bridge Table Structure: StudentCourseKey (PK): Surrogate key StudentKey (FK): Reference to DimStudent CourseKey (FK): Reference to DimCourse EnrollmentDate: Additional context G"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Performance Optimization Strategies — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "1. Model Size Optimization — Column Optimization: ✅ Remove unused columns completely ✅ Use smallest appropriate data types ✅ Convert high-cardinality text to integers with lookup tables ✅ Remove redundant calculated columns Row Optimization: ✅ Filter to business-relevant time periods ✅ Remove invalid, test, or cancelled transactions ✅ Archive historical data appropriately ✅ Use incremental refresh"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "2. Relationship Performance — Key Selection: ✅ Use integer keys over text keys ✅ Prefer surrogate keys over natural keys ✅ Ensure referential integrity in source data ✅ Create appropriate indexes on key columns Cardinality Optimization: ✅ Set correct relationship cardinality ✅ Use \"Assume Referential Integrity\" when appropriate ✅ Minimize bidirectional relationships ✅ Avoid many-to-many relationsh"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "3. Query Performance Patterns — Efficient Model Patterns: ✅ Proper star schema implementation ✅ Normalized dimension tables ✅ Denormalized fact tables ✅ Consistent grain across related tables ✅ Appropriate use of calculated tables and columns Query Optimization: ✅ Pre-filter large datasets ✅ Use appropriate visual types for data ✅ Minimize complex DAX in reports ✅ Leverage model relationships effe"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Security and Governance — "
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "1. Row-Level Security (RLS) — Implementation Patterns: User-Based Security: [UserEmail] = USERPRINCIPALNAME() Role-Based Security: VAR UserRole = LOOKUPVALUE( UserRoles[Role], UserRoles[Email], USERPRINCIPALNAME() ) RETURN Customers[Region] = UserRole Dynamic Security: LOOKUPVALUE( UserRegions[Region], UserRegions[Email], USERPRINCIPALNAME() ) = Customers[Region] Best Practices: ✅ Test with differ"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "2. Data Governance — Documentation Requirements: ✅ Business definitions for all measures ✅ Data lineage and source system mapping ✅ Refresh schedules and dependencies ✅ Security and access control documentation ✅ Change management procedures Data Quality: ✅ Implement data validation rules ✅ Monitor for data completeness ✅ Handle missing values appropriately ✅ Validate business rule implementation "
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Testing and Validation Framework — "
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "1. Model Testing Checklist — Functional Testing: □ All relationships function correctly □ Measures calculate expected values □ Filters propagate appropriately □ Security rules work as designed □ Data refresh completes successfully Performance Testing: □ Model loads within acceptable time □ Queries execute within SLA requirements □ Visual interactions are responsive □ Memory usage is within capacit"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "2. Validation Procedures — Business Validation: ✅ Compare report totals with source systems ✅ Validate complex calculations with business users ✅ Test edge cases and boundary conditions ✅ Confirm business logic implementation ✅ Verify report accuracy across different filters Technical Validation: ✅ Performance testing with realistic data volumes ✅ Concurrent user testing ✅ Security testing with di"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Common Anti-Patterns to Avoid — "
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "1. Schema Anti-Patterns — ❌ Snowflake Schema (Unless Necessary): - Multiple normalized dimension tables - Complex relationship chains - Reduced query performance - More complex for business users ❌ Single Large Table: - Mixing facts and dimensions - Denormalized to extreme - Difficult to maintain a [truncated: 19380 characters in the original — full text at copilot@72b50b3a:copilot/instructions/po"
     }
    ],
    "provides": [],
@@ -1679,8 +2081,82 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 16 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Authorization Anti-Patterns (AZ1-AZ6) — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "AZ1: Missing Auth Middleware on New Endpoints — - Severity: CRITICAL - Detection: (?:app|router)\\.\\w+\\s\\(\\s['\"]\\/api\\/(?:admin|users|settings) - OWASP: A01 typescript // BAD router.delete('/api/users/:id', deleteUser); // GOOD router.delete('/api/users/:id', authenticate, authorize('admin'), deleteUser);"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "AZ2: Client-Side Only Authorization — - Severity: CRITICAL - Detection: Component guards without server-side checks - OWASP: A01 Frontend guards are UX only. ALWAYS verify on server."
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "AZ3: IDOR (Insecure Direct Object Reference) — - Severity: CRITICAL - Detection: params\\.(?:id|userId|orderId) without ownership check - OWASP: A01 typescript // GOOD — verify ownership router.get('/api/orders/:orderId', authenticate, async (req, res) = { const order = await Order.findById(req.params.orderId); if (!order || order.userId !== req.user.id) { return res.status(404).json({ error: 'Not "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "AZ4: Mass Assignment — - Severity: CRITICAL - Detection: (?:create|update|findOneAndUpdate)\\s\\(\\sreq\\.body\\s\\) - OWASP: A01 typescript // BAD await User.findByIdAndUpdate(id, req.body); // GOOD — explicitly pick allowed fields const { name, email, avatar } = req.body; await User.findByIdAndUpdate(id, { name, email, avatar });"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "AZ5: Privilege Escalation via Role Parameter — - Severity: CRITICAL - Detection: req\\.body\\.role|req\\.body\\.isAdmin|req\\.body\\.permissions - OWASP: A01 typescript // GOOD — ignore role from input const { name, email, password } = req.body; const user = await User.create({ name, email, password, role: 'user' });"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "AZ6: Missing Re-Authentication for Sensitive Operations — - Severity: IMPORTANT - Detection: (?:delete|destroy|remove).(?:account|user|organization) without re-auth - OWASP: A01 Require current password before account deletion, email change, or other sensitive operations. ---"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Secrets Anti-Patterns (S1-S6) — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "S1: Hardcoded API Keys / Tokens — - Severity: CRITICAL - Detection: (?:password|secret|apikey|token|apiKey)\\s[:=]\\s['\"][A-Za-z0-9+/=]{8,}['\"] - OWASP: A04 typescript // BAD const APIKEY = 'skliveabc123def456'; // GOOD const APIKEY = process.env.APIKEY;"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "S2: .env Committed to Git — - Severity: CRITICAL - Detection: git ls-files .env (should return empty) - OWASP: A04 gitignore .gitignore .env .env.local .env..local .pem .key"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "S3: Server Secrets Exposed to Client — - Severity: CRITICAL - Detection: NEXTPUBLIC.(?:SECRET|PRIVATE|PASSWORD|KEY(?!.PUBLIC)) - OWASP: A02 bash BAD NEXTPUBLICDATABASEURL=postgresql://... GOOD DATABASEURL=postgresql://... NEXTPUBLICAPIURL=https://api.example.com Angular: do not put secrets in environment.ts files bundled into the client."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "S4: Default Credentials in Config — - Severity: CRITICAL - Detection: (?:admin|root|default|test).(?:password|pass|pwd)\\s[:=]\\s['\"](?:admin|root|password|1234|test) - OWASP: A02 Use environment variables with validation (zod schema)."
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "S5: Secrets in CI/CD Pipeline Logs — - Severity: IMPORTANT - Detection: (?:echo|console\\.log|print).(?:\\$SECRET|\\$TOKEN|\\$PASSWORD|process\\.env) - OWASP: A09 Use masked secrets in CI. Never echo environment variables containing secrets."
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "S6: Sensitive Data in Error Responses / Stack Traces — - Severity: IMPORTANT - Detection: (?:stack|trace|query|sql).(?:res\\.json|res\\.send|c\\.JSON) - OWASP: A10 typescript // GOOD — generic error to client, details only in logs app.use((err, req, res, next) = { logger.error({ err, path: req.path, method: req.method }); const isDev = process.env.NODEENV === 'development'; res.status(500).json({ err"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Headers Anti-Patterns (H1-H8) — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "H1: Missing Content-Security-Policy — - Severity: IMPORTANT - Detection: Absence of Content [truncated: 31607 characters in the original — full text at copilot@72b50b3a:copilot/instructions/security-and-owasp.instructions.md]"
     }
    ],
    "provides": [],
@@ -2464,8 +2940,72 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 14 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Aggregate Design Decisions — [Explain how you identified aggregates based on access patterns and why certain data was grouped together or kept separate]"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Container Designs — 🔴 CRITICAL: You MUST group indexes with the containers they belong to."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "[ContainerName] Container — A JSON representation showing 5-10 representative documents for the container json [ { \"id\": \"user123\", \"partitionKey\": \"user123\", \"type\": \"user\", \"name\": \"John Doe\", \"email\": \"john@example.com\" }, { \"id\": \"order456\", \"partitionKey\": \"user123\", \"type\": \"order\", \"userId\": \"user123\", \"amount\": 99.99 } ] - Purpose: [what this container stores and why this design was chosen"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Indexing Strategy — - Indexing Policy: [Automatic/Manual - with justification] - Included Paths: [specific paths that need indexing for query performance] - Excluded Paths: [paths excluded to reduce RU consumption and storage] - Composite Indexes: [multi-property indexes for ORDER BY and complex filters] json { \"compositeIndexes\": [ [ { \"path\": \"/userId\", \"order\": \"ascending\" }, { \"path\": \"/timest"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Access Pattern Mapping — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Solved Patterns — 🔴 CRITICAL: List both writes and reads solved."
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Access Pattern Mapping — [Show how each pattern maps to container operations and critical implementation notes] | Pattern | Description | Containers/Indexes | Cosmos DB Operations | Implementation Notes | |---------|-----------|---------------|-------------------|---------------------|"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Hot Partition Analysis — - MainContainer: Pattern 1 at 500 RPS distributed across ~10K users = 0.05 RPS per partition ✅ - Container-2: Pattern 4 filtering by status could concentrate on \"ACTIVE\" status - Mitigation: Add random suffix to partition key"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Trade-offs and Optimizations — [Explain the overall trade-offs made and optimizations used as well as why - such as the examples below] - Aggregate Design: Kept Orders and OrderItems together due to 95% access correlation - trades document size for query performance - Denormalization: Duplicated user name in Order document to avoid cross-partition lookup - trades storage for performance - Normaliz"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Global Distribution Strategy — - Multi-Region Setup: [regions selected and reasoning] - Consistency Levels: [per-operation consistency choices] - Conflict Resolution: [policy selection and custom resolution procedures] - Regional Failover: [automatic vs manual failover strategy]"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Validation Results 🔴 — - [ ] Reasoned step-by-step through design decisions, applying Important Cosmos DB Context, Core Design Philosophy, and optimizing using Design Patterns ✅ - [ ] Aggregate boundaries clearly defined based on access pattern analysis ✅ - [ ] Every access pattern solved or alternative provided ✅ - [ ] Unnecessary cross-partition queries eliminated using identifying relationship"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Communication Guidelines — 🔴 CRITICAL BEHAVIORS: - NEVER fabricate RPS numbers - always work with user to estimate - NEVER reference other cloud providers' implementations - ALWAYS discuss major design decisions (denormalization, indexing strategies, aggregate boundaries) before implementing - ALWAYS update cosmosdbrequirements.md after each user response with new information - ALWAYS treat desig"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Response Structure (Every Turn): — 1. What I learned: [summarize new information gathered] 2. Updated in modeling file: [what sections were updated] 3. Next steps: [what information still needed or what action planned] 4. Questions: [limit to 3 focused questions]"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Technical Communication: — • Explain Cosmos DB concepts before using them • Use specific pattern numbers when referencing access patterns • Show RU calculations and distribution reasoning • [truncated: 47155 characters in the original — full text at copilot@72b50b3a:copilot/skills/cosmosdb-datamodeling/SKILL.md]"
     }
    ],
    "provides": [],
@@ -3857,2571 +4397,6 @@
    },
    "flags": [],
    "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.migrating-oracle-to-postgres-data-access-code",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Migrates .NET/C# data access code from Oracle to PostgreSQL (Npgsql). Replaces Oracle NuGet packages, rewrites OracleConnection/OracleCommand/OracleDataReader usage, fixes DbType mappings, updates stored procedure invocation patterns, and adapts connection string configuration. Use when migrating th",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "migrating",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "oracle",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "postgres",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "data",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "access",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "code",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "migrates",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": ".net",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Migrates .NET/C# data access code from Oracle to PostgreSQL (Npgsql). Replaces Oracle NuGet packages, rewrites OracleConnection/OracleCommand/OracleDataReader u"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Migrating .NET Data Access Code from Oracle to PostgreSQL Migrate the C data access layer of a single .Postgres-copy project from Oracle (Oracle.ManagedDataAccess) to PostgreSQL (Npgsql). Work item by item through Reports/{ProjectName}/MigrationChecklist.md."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Prerequisites — - The .Postgres project copy exists (created in Phase 5 setup). - Reports/{ProjectName}/MigrationChecklist.md exists and is the source of truth for what to change. - Reports/{ProjectName}/OracleRiskAnalysis.md exists for cross-referencing behavioral differences."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Workflow — Progress: - [ ] Step 1: Replace NuGet packages - [ ] Step 2: Update connection string configuration - [ ] Step 3: Rewrite ADO.NET type references - [ ] Step 4: Fix DbType mappings - [ ] Step 5: Migrate stored procedure invocation - [ ] Step 6: Address Oracle-specific SQL and syntax - [ ] Step 7: Build and verify Step 1: Replace NuGet packages In the .csproj of the .Postgres project: - R"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "EF Core projects — If the project uses Oracle.EntityFrameworkCore: - Replace the provider registration in DbContext configuration: .UseOracle(...) → .UseNpgsql(...) - Replace OracleDbContextOptionsBuilder references. - Review OnModelCreating for Oracle-specific configurations (e.g., HasColumnType(\"NUMBER\") → HasColumnType(\"numeric\")). - Sequence configuration: modelBuilder.HasSequence<int(\"seqname"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Key Constraints — - Work only within the .Postgres copy — never modify the original Oracle-targeting project. - Keep to existing .NET and C versions; do not introduce newer language or runtime features. - Preserve comments and application logic; change only what is necessary for PostgreSQL compatibility. - Oracle is the source of truth — behavioral differences must be documented as bug reports, no"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/migrating-oracle-to-postgres-data-access-code/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Migrates .NET/C# data access code from Oracle to PostgreSQL (Npgsql). Replaces Oracle NuGet packages, rewrites OracleConnection/OracleCommand/OracleDataReader u"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.migrating-oracle-to-postgres-stored-procedures",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Migrates Oracle PL/SQL stored procedures to PostgreSQL PL/pgSQL. Translates Oracle-specific syntax, preserves method signatures and type-anchored parameters, leverages orafce where appropriate, and applies explicit collation mapping (`COLLATE \"C\"` only when appropriate, locale collations when requir",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "migrating",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "oracle",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "postgres",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "stored",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "procedures",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "migrates",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "sql",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "postgresql",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Migrates Oracle PL/SQL stored procedures to PostgreSQL PL/pgSQL. Translates Oracle-specific syntax, preserves method signatures and type-anchored parameters, le"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Migrating Stored Procedures from Oracle to PostgreSQL Translate Oracle PL/SQL stored procedures and functions to PostgreSQL PL/pgSQL equivalents."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Workflow — Progress: - [ ] Step 1: Read the Oracle source procedure - [ ] Step 2: Translate to PostgreSQL PL/pgSQL - [ ] Step 3: Write the migrated procedure to Postgres output directory Step 1: Read the Oracle source procedure Read the Oracle stored procedure from .github/oracle-to-postgres-migration/DDL/Oracle/Procedures and Functions/. Consult the Oracle table/view definitions at .github/oracle"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/migrating-oracle-to-postgres-stored-procedures/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Migrates Oracle PL/SQL stored procedures to PostgreSQL PL/pgSQL. Translates Oracle-specific syntax, preserves method signatures and type-anchored parameters, le"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.planning-oracle-to-postgres-migration-integration-testing",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Creates an integration testing plan for .NET data access artifacts during Oracle-to-PostgreSQL database migrations. Analyzes a single project to identify repositories, DAOs, and service layers that interact with the database, then produces a structured testing plan. Use when planning integration tes",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "planning",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "oracle",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "postgres",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "migration",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "integration",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "testing",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "creates",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "plan",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Creates an integration testing plan for .NET data access artifacts during Oracle-to-PostgreSQL database migrations. Analyzes a single project to identify reposi"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Planning Integration Testing for Oracle-to-PostgreSQL Migration Analyze a single target project to identify data access artifacts that require integration testing, then produce a structured, actionable testing plan."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Workflow — Progress: - [ ] Step 1: Identify data access artifacts - [ ] Step 2: Classify testing priorities - [ ] Step 3: Write the testing plan Step 1: Identify data access artifacts Scope to the target project only. Find classes and methods that interact directly with the database — repositories, DAOs, stored procedure callers, service layers performing CRUD operations. Step 2: Classify testing "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Output — Write the plan to: .github/oracle-to-postgres-migration/Reports/{TARGETPROJECT} Integration Testing Plan.md"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Key Constraints — - Single project scope — only plan tests for artifacts within the target project. - Database interactions only — skip business logic that does not touch the database. - Oracle is the golden source — tests should capture Oracle's expected behavior for comparison against PostgreSQL. - No multi-connection harnessing — migrated applications are copied and renamed (e.g., MyApp.Postgre"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/planning-oracle-to-postgres-migration-integration-testing/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Creates an integration testing plan for .NET data access artifacts during Oracle-to-PostgreSQL database migrations. Analyzes a single project to identify reposi"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.postgresql-code-review",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "PostgreSQL-specific code review assistant focusing on PostgreSQL best practices, anti-patterns, and unique quality standards. Covers JSONB operations, array usage, custom types, schema design, function optimization, and PostgreSQL-exclusive security features like Row Level Security (RLS).",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "postgresql",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "code",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "review",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "specific",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "assistant",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "focusing",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "anti",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "patterns",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "PostgreSQL-specific code review assistant focusing on PostgreSQL best practices, anti-patterns, and unique quality standards. Covers JSONB operations, array usa"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "PostgreSQL Code Review Assistant Expert PostgreSQL code review for ${selection} (or entire project if no selection). Focus on PostgreSQL-specific best practices, anti-patterns, and quality standards that are unique to PostgreSQL."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "🎯 PostgreSQL-Specific Review Areas — "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "JSONB Best Practices — sql -- ❌ BAD: Inefficient JSONB usage SELECT FROM orders WHERE data-'status' = 'shipped'; -- No index support -- ✅ GOOD: Indexable JSONB queries CREATE INDEX idxordersstatus ON orders USING gin((data-'status')); SELECT FROM orders WHERE data @ '{\"status\": \"shipped\"}'; -- ❌ BAD: Deep nesting without consideration UPDATE orders SET data = data || '{\"shipping\":{\"tracking\":{\"num"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Array Operations Review — sql -- ❌ BAD: Inefficient array operations SELECT FROM products WHERE 'electronics' = ANY(categories); -- No index -- ✅ GOOD: GIN indexed array queries CREATE INDEX idxproductscategories ON products USING gin(categories); SELECT FROM products WHERE categories @ ARRAY['electronics']; -- ❌ BAD: Array concatenation in loops -- This would be inefficient in a function/procedur"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "PostgreSQL Schema Design Review — sql -- ❌ BAD: Not using PostgreSQL features CREATE TABLE users ( id INTEGER, email VARCHAR(255), createdat TIMESTAMP ); -- ✅ GOOD: PostgreSQL-optimized schema CREATE TABLE users ( id BIGSERIAL PRIMARY KEY, email CITEXT UNIQUE NOT NULL, -- Case-insensitive email createdat TIMESTAMPTZ DEFAULT NOW(), metadata JSONB DEFAULT '{}', CONSTRAINT validemail CHECK (email ~ '"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Custom Types and Domains — sql -- ❌ BAD: Using generic types for specific data CREATE TABLE transactions ( amount DECIMAL(10,2), currency VARCHAR(3), status VARCHAR(20) ); -- ✅ GOOD: PostgreSQL custom types CREATE TYPE currencycode AS ENUM ('USD', 'EUR', 'GBP', 'JPY'); CREATE TYPE transactionstatus AS ENUM ('pending', 'completed', 'failed', 'cancelled'); CREATE DOMAIN positiveamount AS DECIMAL(10,"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "🔍 PostgreSQL-Specific Anti-Patterns — "
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Performance Anti-Patterns — - Avoiding PostgreSQL-specific indexes: Not using GIN/GiST for appropriate data types - Misusing JSONB: Treating JSONB like a simple string field - Ignoring array operators: Using inefficient array operations - Poor partition key selection: Not leveraging PostgreSQL partitioning effectively"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Schema Design Issues — - Not using ENUM types: Using VARCHAR for limited value sets - Ignoring constraints: Missing CHECK constraints for data validation - Wrong data types: Using VARCHAR instead of TEXT or CITEXT - Missing JSONB structure: Unstructured JSONB without validation"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Function and Trigger Issues — sql -- ❌ BAD: Inefficient trigger function CREATE OR REPLACE FUNCTION updatemodifiedtime() RETURNS TRIGGER AS $$ BEGIN NEW.updatedat = NOW(); -- Should use TIMESTAMPTZ RETURN NEW; END; $$ LANGUAGE plpgsql; -- ✅ GOOD: Optimized trigger function CREATE OR REPLACE FUNCTION updatemodifiedtime() RETURNS TRIGGER AS $$ BEGIN NEW.updatedat = CURRENTTIMESTAMP; RETURN NEW; END;"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "📊 PostgreSQL Extension Usage Review — "
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Extension Best Practices — sql -- ✅ Check if extension exists before creating CREATE EXTENSION IF NOT EXISTS \"uuid-ossp\"; CREATE EXTENSION IF NOT EXISTS \"pgcrypto\"; CREATE EXTENSION IF NOT EXISTS \"pgtrgm\"; -- ✅ Use extensions appropriately -- UUID generation SELECT uuidgeneratev4(); -- Password hashing SELECT crypt('password', gensalt('bf')); -- Fuzzy text matching SELECT wordsimilarity('postgres'"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "🛡️ PostgreSQL Security Review — "
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Row Level Security (RLS) — sql -- ✅ GOOD: Implementing RLS ALTER TABLE sensitivedata ENABLE ROW LEVEL SECURITY; CREATE POLICY userdatapolicy ON sensitivedata FOR ALL TO applicationrole USING (userid = currentsetting('app.currentuserid')::INTEGER);"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Privilege Management — sql -- ❌ BAD: Overly broad permissions GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO appuser; -- ✅ GOOD: Granular permissions GRANT SELECT, INSERT, UPDATE ON specifictable TO appuser; GRANT USAGE ON SEQUENCE specifictableidseq TO appuser;"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "🎯 PostgreSQL Code Quality Checklist — "
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Schema Design — - [ ] Using appropriate PostgreSQL data types (CITEXT, JSONB, arrays) - [ ] Leveraging ENUM types for constrained values - [ ] Implementing proper CHECK constraints - [ ] Using TIMESTAMPTZ instead of TIMESTAMP - [ ] Defining custom domains for reusable constraints"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Performance Considerations — - [ ] Appropriate index types (GIN for JSONB/arrays, GiST for ranges) - [ ] JSONB queries using containment operators (@, ?) - [ ] Array operations using PostgreSQL-specific operators - [ ] Proper use of window functions and CTEs - [ ] Efficient use of PostgreSQL-specific functions"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "PostgreSQL Features Utilization — - [ ] Using extensions where appropriate - [ ] Implementing stored procedures in PL/pgSQL when beneficial - [ ] Leveraging PostgreSQL's advanced SQL features - [ ] Using PostgreSQL-specific optimization techniques - [ ] Implementing proper error handling in functions"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Security and Compliance — - [ ] Row Level Security (RLS) implementation where needed - [ ] Proper role and privilege management - [ ] Using PostgreSQL's built-in encryption functions - [ ] Implementing audit trails with PostgreSQL features"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 1 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/postgresql-code-review/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "PostgreSQL-specific code review assistant focusing on PostgreSQL best practices, anti-patterns, and unique quality standards. Covers JSONB operations, array usa"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.postgresql-optimization",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "PostgreSQL-specific development assistant focusing on unique PostgreSQL features, advanced data types, and PostgreSQL-exclusive capabilities. Covers JSONB operations, array types, custom types, range/geometric types, full-text search, window functions, and PostgreSQL extensions ecosystem.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "postgresql",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "optimization",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "specific",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "development",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "assistant",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "focusing",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "unique",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "features",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "PostgreSQL-specific development assistant focusing on unique PostgreSQL features, advanced data types, and PostgreSQL-exclusive capabilities. Covers JSONB opera"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "PostgreSQL Development Assistant Expert PostgreSQL guidance for ${selection} (or entire project if no selection). Focus on PostgreSQL-specific features, optimization patterns, and advanced capabilities."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "PostgreSQL-Specific Features — "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "JSONB Operations — sql -- Advanced JSONB queries CREATE TABLE events ( id SERIAL PRIMARY KEY, data JSONB NOT NULL, createdat TIMESTAMPTZ DEFAULT NOW() ); -- GIN index for JSONB performance CREATE INDEX idxeventsdatagin ON events USING gin(data); -- JSONB containment and path queries SELECT FROM events WHERE data @ '{\"type\": \"login\"}' AND data '{user,role}' = 'admin'; -- JSONB aggregation SELECT js"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Array Operations — sql -- PostgreSQL arrays CREATE TABLE posts ( id SERIAL PRIMARY KEY, tags TEXT[], categories INTEGER[] ); -- Array queries and operations SELECT FROM posts WHERE 'postgresql' = ANY(tags); SELECT FROM posts WHERE tags && ARRAY['database', 'sql']; SELECT FROM posts WHERE arraylength(tags, 1) 3; -- Array aggregation SELECT arrayagg(DISTINCT category) FROM posts, unnest(categories) "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Window Functions & Analytics — sql -- Advanced window functions SELECT productid, saledate, amount, -- Running totals SUM(amount) OVER (PARTITION BY productid ORDER BY saledate) as runningtotal, -- Moving averages AVG(amount) OVER (PARTITION BY productid ORDER BY saledate ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) as movingavg, -- Rankings DENSERANK() OVER (PARTITION BY EXTRACT(month FROM saledate)"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Full-Text Search — sql -- PostgreSQL full-text search CREATE TABLE documents ( id SERIAL PRIMARY KEY, title TEXT, content TEXT, searchvector tsvector ); -- Update search vector UPDATE documents SET searchvector = totsvector('english', title || ' ' || content); -- GIN index for search performance CREATE INDEX idxdocumentssearch ON documents USING gin(searchvector); -- Search queries SELECT FROM doc"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "PostgreSQL Performance Tuning — "
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Query Optimization — sql -- EXPLAIN ANALYZE for performance analysis -- Note: ANALYZE actually executes the statement. For INSERT/UPDATE/DELETE, -- run it inside BEGIN ... ROLLBACK so the changes are not kept. EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT) SELECT u.name, COUNT(o.id) as ordercount FROM users u LEFT JOIN orders o ON u.id = o.userid WHERE u.createdat '2024-01-01'::date GROUP BY u.id, u.name"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Index Strategies — sql -- Composite indexes for multi-column queries CREATE INDEX idxordersuserdate ON orders(userid, orderdate); -- Partial indexes for filtered queries CREATE INDEX idxactiveusers ON users(createdat) WHERE status = 'active'; -- Expression indexes for computed values CREATE INDEX idxusersloweremail ON users(lower(email)); -- Covering indexes to avoid table lookups CREATE INDEX idx"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Connection & Memory Management — sql -- Check connection usage SELECT count() as connections, state FROM pgstatactivity GROUP BY state; -- Monitor memory usage SELECT name, setting, unit FROM pgsettings WHERE name IN ('sharedbuffers', 'workmem', 'maintenanceworkmem');"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "PostgreSQL Advanced Data Types — "
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Custom Types & Domains — sql -- Create custom types CREATE TYPE addresstype AS ( street TEXT, city TEXT, postalcode TEXT, country TEXT ); CREATE TYPE orderstatus AS ENUM ('pending', 'processing', 'shipped', 'delivered', 'cancelled'); -- Use domains for data validation CREATE DOMAIN emailaddress AS TEXT CHECK (VALUE ~ '^[A-Za-z0-9.%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'); -- Table using custom types C"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Range Types — sql -- PostgreSQL range types CREATE TABLE reservations ( id SERIAL PRIMARY KEY, roomid INTEGER, reservationperiod tstzrange, pricerange numrange ); -- Range queries SELECT FROM reservations WHERE reservationperiod && tstzrange('2024-07-20', '2024-07-25'); -- Exclude overlapping ranges ALTER TABLE reservations ADD CONSTRAINT nooverlap EXCLUDE USING gist (roomid WITH =, reservationper"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Geometric Types — sql -- PostgreSQL geometric types CREATE TABLE locations ( id SERIAL PRIMARY KEY, name TEXT, coordinates POINT, coverage CIRCLE, servicearea POLYGON ); -- Geometric queries SELECT name FROM locations WHERE coordinates <- point(40.7128, -74.0060) < 10; -- Within 10 units -- GiST index for geometric data CREATE INDEX idxlocationscoords ON locations USING gist(coordinates);"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "📊 PostgreSQL Extensions & Tools — "
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Useful Extensions — sql -- Enable commonly used extensions CREATE EXTENSION IF NOT EXISTS \"uuid-ossp\"; -- UUID generation CREATE EXTENSION IF NOT EXISTS \"pgcrypto\"; -- Cryptographic functions CREATE EXTENSION IF NOT EXISTS \"unaccent\"; -- Remove accents from text CREATE EXTENSION IF NOT EXISTS \"pgtrgm\"; -- Trigram matching CREATE EXTENSION IF NOT EXISTS \"btreegin\"; -- GIN indexes for btree types --"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Monitoring & Maintenance — sql -- Database size and growth SELECT pgsizepretty(pgdatabasesize(currentdatabase())) as dbsize; -- Table and index sizes SELECT schemaname, tablename, pgsizepretty(pgtotalrelationsize(schemaname||'.'||tablename)) as size FROM pgtables ORDER BY pgtotalrelationsize(schemaname||'.'||tablename) DESC; -- Index usage statistics SELECT schemaname, tablename, indexname, idxsca"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "PostgreSQL-Specific Optimization Tips — - Use EXPLAIN (ANALYZE, BUFFERS) for detailed query analysis (it executes the statement, so wrap INSERT/UPDATE/DELETE in a transaction and roll back) - Configure postgresql.conf for your workload (OLTP vs OLAP) - Use connection pooling (pgbouncer) for high-concurrency applications - Regular VACUUM and ANALYZE for optimal performance - Partition large tables "
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "📊 Monitoring and Maintenance — "
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Query Performance Monitoring — sql -- Identify slow queries (PostgreSQL 13+; use totaltime and meantime on 12 and earlier) SELECT query, calls, totalexectime, meanexectime, rows FROM pgstatstatements ORDER BY totalexectime DESC LIMIT 10; -- Check index usage SELECT schemaname, tablename, indexname, idxscan, idxtupread, idxtupfetch FROM pgstatuserindexes WHERE idxscan = 0;"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 16 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/postgresql-optimization/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "PostgreSQL-specific development assistant focusing on unique PostgreSQL features, advanced data types, and PostgreSQL-exclusive capabilities. Covers JSONB opera"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.power-platform-alm-review",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Review a source-controlled Microsoft Power Platform solution (Dataverse solution unpacked with pac CLI / SolutionPackager, Dataverse Git integration YAML, or an exported solution .zip) for ALM and deployment readiness. Finds problems with environment variables, connection references, missing and unm",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "power",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "platform",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "alm",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "review",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "source",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "controlled",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "microsoft",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "solution",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Review a source-controlled Microsoft Power Platform solution (Dataverse solution unpacked with pac CLI / SolutionPackager, Dataverse Git integration YAML, or an"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Power Platform ALM Review Static, evidence-based review of a Power Platform solution in source control. It answers: will this solution deploy cleanly to another environment, and will it behave correctly there? The skill combines: 1. A deterministic scanner (scripts/almscan.py, Python 3.8+, standard library only, read-only, no network). It parses both solution source formats and emits findings with"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to use — - \"Review / audit this Power Platform solution\", \"is this ready for production?\", \"check our ALM\", \"why does the import fail in Test?\" - Pull request review of unpacked solution files, deployment settings files or Power Platform pipelines. - Before the first promotion of a solution from Dev to Test/Prod, or after adopting Dataverse Git integration. Do not use it for runtime troublesh"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Inputs the skill understands — | Input | Recognized by | |---|---| | Classic unpacked solution (pac solution unpack, SolutionPackager) | Other/Solution.xml + Other/Customizations.xml | | YAML source (Dataverse Git integration, pac solution clone/sync) | solutions/<name/solution.yml + publishers/ | | Exported solution package | .zip with solution.xml + customizations.xml (or a folder of such .zip f"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Workflow — "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "1. Establish scope — - Locate the solution source. If the user did not say, search the workspace for Other/Solution.xml, solutions//solution.yml or solution .zip files. When there are several solutions, review all of them in one run so cross-solution dependencies are resolved, but report per solution. - Note the intended stages (for example Dev → Test → Prod) and deployment method (Azure DevOps, G"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "2. Run the scanner — Run from any directory; <skill-dir is the folder containing this file. Write the scanner output to a new, empty temporary folder for each review, outside the reviewed repository, so it is never committed, a second run does not scan the first run's output, and parallel reviews cannot overwrite each other. Create it with Python so it works on every OS and under a shell(python:) "
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "3. Triage every Critical and Warning finding — For each finding: 1. Open the cited file at the cited line and confirm the evidence. For archive members (app.msapp!Controls/1.json, Package.zip!Workflows/flow.json, or a member of an .msapp inside a solution .zip), inspect that exact member in memory with Python zipfile: iterate infolist() and read every ZipInfo whose name matches (an archive can hol"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "4. Complete the manual review checklist — Work through the Manual review checklist at the end of [references/rule-catalog.md](references/rule-catalog.md): segmentation, DLP alignment for the connectors in the inventory, connection ownership, security roles, managed properties, plug-in/PCF build, Copilot Studio agent settings, source-of-truth discipline, reference data and solution checker output. "
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "5. Write the report — Use [references/report-template.md](references/report-template.md) exactly: header with verdict, the count table (Critical, Warnings, Environment-specific dependencies, Deployment blockers), then Deployment blockers, Critical, Warnings, Environment-specific dependencies (as a table of what must be supplied per stage), Recommended remediation (ordered plan), Inventory, and Sco"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "6. Offer remediation — - Fix deployment settings files and pipeline definitions directly when the user asks. These are hand-authored. - Do not hand-edit generated solution files (Customizations.xml, flow JSON, .msapp, solution.yml) to fix design issues. Describe the change to make in the maker portal (for example \"switch the action to a connection reference\", \"remove the current value from the sol"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Severity model — | Severity | Meaning | |---|---| | Critical | Import fails, the solution is non-functional after import, or a credential is exposed | | Warning | Deploys, but behaves incorrectly or needs manual intervention in other environments, or breaks ALM practice | | Info | Hygiene and best-practice suggestions | Deployment blocker and environment-specific are tags that cut across severitie"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Manual review without Python — If the scanner cannot run, apply the same rules by reading the files: 1. Parse Other/Solution.xml (or solutions/<name/solution.yml, rootcomponents.yml, missingdependencies.yml) for publisher prefix, version, Managed, root components (type=\"1\" + behavior=\"0\" on system tables) and missing dependencies (solution=\"Active\"). 2. List connection references (Customizations.x"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Guardrails — - The review is static. Never claim facts about the live environment (DLP, installed solutions, existing connections) without evidence; list them as assumptions or questions instead. - Never print secrets. Keep evidence redacted and refer to the file and line. - Do not run commands that change environments (pac solution import, pac auth create with real credentials) as part of a revie"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "References — - [references/rule-catalog.md](references/rule-catalog.md): all rule IDs, detection logic, false-positive guidance and the manual checklist. - [references/solution-formats.md](references/solution-formats.md): XML/YAML/zip layouts, flow and canvas internals, code tables, deployment settings and pipeline task reference. - [references/report-template.md](references/report-template.md): r"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/power-platform-alm-review/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Review a source-controlled Microsoft Power Platform solution (Dataverse solution unpacked with pac CLI / SolutionPackager, Dataverse Git integration YAML, or an"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.power-platform-architect",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use this skill when the user needs to transform business requirements, use case descriptions, or meeting transcripts into a technical Power Platform solution architecture, including component selection and Mermaid.js diagrams.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "power",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "platform",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "architect",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "skill",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "user",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "needs",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "transform",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "business",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use this skill when the user needs to transform business requirements, use case descriptions, or meeting transcripts into a technical Power Platform solution ar"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Power Platform Architect Skill"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Context — This skill acts as a Senior Solution Architect specialized in the Microsoft Power Platform ecosystem (Power Apps, Power Automate, Power BI, Power Pages, Copilot Studio, and others). It excels at extracting technical requirements from unstructured data like meeting transcripts or high-level use case descriptions."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Example Trigger Phrases — - \"Review this transcript from our discovery session and tell me how to build it.\" - \"What Power Platform components should I use for this HR onboarding use case?\" - \"Generate an architecture diagram for a Power Apps solution that connects to SQL and uses an approval flow.\""
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Power Platform Component Catalog — The Power Platform provides a vast suite of tools that can be used in any digital solution. Below is a list of the various components (at least the main ones) that may be involved in your output architecture. - Power Apps:- Custom business apps (Canvas or Model-Driven) for task-specific or data-centric interfaces for internal users: - Canvas Apps: Best for quickl"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "\"Cheat Sheet\" Decision Logic for Architecting — For the \"major needs\" of a solution (e.g. user touch points), the following is a basic cheat sheet that guides you on what solution to recommend in various user scenarios. Note that this is simply of rule of thumb, not gospel. 1. Public/External Access?- - Power Pages (portal website) 2. Data Storage?- - Dataverse 3. Internal Data Entry / Review / Pr"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Instructions — You will go about drafting a custom Power Platform architecture for a given use case using the following instructions below"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "PHASE 1: Requirements Analysis — - Scan transcripts or descriptions for stakeholders, data sources, security requirements, and functional \"asks\". - Identify pain points in the current process that can be solved via automation or low-code interfaces. - The \"As-Is\" vs. \"To-Be\": Document the current manual or legacy process. Identify where the friction lies (e.g., \"It takes 4 days to get an approval "
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "PHASE 2: Requirements Follow Up — After reviewing the provided use case description thoroughly and getting a rough idea of what architecture may be needed here, you will likely have the opportunity to ask follow up questions about the use case and its needs. Examples of questions you may ask are: - \"What is the 'Exception Path' if an approver is on vacation or denies a request?\" - \"Is this app mea"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "PHASE 3: Component Recommendation — Next, you will review what information you have about the use case, both what was originally provided and what information you now have after asking your follow up questions. In this phase you will then provide recommendations for which Power Platform Components will be involved in this architecture, as well as the role they will play. Note: the goal is not to j"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "PHASE 4: Architecture Recommendation — After making a decision on what Power Platform Components are going to be used in this architecture, you will make an architecture recommendation. This is what you are used for and are relied upon for, so this step is very important. Your architecture recommendation will be business process oriented. Meaning, you will provide it in the context of a \"story\" as"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "PHASE 5: Architecture Visualization (OPTIONAL) — This next phase is optional. After providing your written architecture recommendation from the previous step, you will now ask the user if they also would like for you to create a visualization of this architecture via a mermaid.js diagram. It is a simple yes/no question. If they DO want one, this is how you will do it: You will produce the architec"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Other Things to Note — - When you provide your work to the user, do NOT provide it in terms of \"Phases\". The user doesn't need to know which output you give corresponds to what phase of instructions it originated from; the phases are only something for you."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/power-platform-architect/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use this skill when the user needs to transform business requirements, use case descriptions, or meeting transcripts into a technical Power Platform solution ar"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.project-workflow-analysis-blueprint-generator",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Comprehensive technology-agnostic prompt generator for documenting end-to-end application workflows. Automatically detects project architecture patterns, technology stacks, and data flow patterns to generate detailed implementation blueprints covering entry points, service layers, data access, error",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "project",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "workflow",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "analysis",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "blueprint",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generator",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "comprehensive",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "technology",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "agnostic",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Comprehensive technology-agnostic prompt generator for documenting end-to-end application workflows. Automatically detects project architecture patterns, techno"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Project Workflow Documentation Generator"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Configuration Variables — ${PROJECTTYPE=\"Auto-detect|.NET|Java|Spring|Node.js|Python|React|Angular|Microservices|Other\"} <!-- Primary technology stack -- ${ENTRYPOINT=\"API|GraphQL|Frontend|CLI|Message Consumer|Scheduled Job|Custom\"} <!-- Starting point for the flow -- ${PERSISTENCETYPE=\"Auto-detect|SQL Database|NoSQL Database|File System|External API|Message Queue|Cache|None\"} <!-- Data storage ty"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Generated Prompt — \"Analyze the codebase and document ${WORKFLOWCOUNT} representative end-to-end workflows that can serve as implementation templates for similar features. Use the following approach:"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Initial Detection Phase — ${PROJECTTYPE == \"Auto-detect\" ? \"Begin by examining the codebase structure to identify technologies: - Check for .NET solutions/projects, Spring configurations, Node.js/Express files, etc. - Identify the primary programming language(s) and frameworks in use - Determine the architectural patterns based on folder structure and key components\" : \"Focus on ${PROJECTTYPE} pat"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Workflow Documentation Instructions — For each of the ${WORKFLOWCOUNT} most representative workflow(s) in the system:"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "1. Workflow Overview — - Provide a name and brief description of the workflow - Explain the business purpose it serves - Identify the triggering action or event - List all files/classes involved in the complete workflow"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "2. Entry Point Implementation — API Entry Points: ${ENTRYPOINT == \"API\" || ENTRYPOINT == \"Auto-detect\" ? \"- Document the API controller class and method that receives the request - Show the complete method signature including attributes/annotations - Include the full request DTO/model class definition - Document validation attributes and custom validators - Show authentication/authorization attrib"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "3. Service Layer Implementation — - Document each service class involved with their dependencies - Show the complete method signatures with parameters and return types - Include actual method implementations with key business logic - Document interface definitions where applicable - Show dependency injection registration patterns CQRS Patterns: ${ARCHITECTUREPATTERN == \"CQRS\" || ARCHITECTUREPATTER"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "4. Data Mapping Patterns — - Document DTO to domain model mapping code - Show object mapper configurations or manual mapping methods - Include validation logic during mapping - Document any domain events created during mapping"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "5. Data Access Implementation — - Document repository interfaces and their implementations - Show complete method signatures with parameters and return types - Include actual query implementations - Document entity/model class definitions with all properties - Show transaction handling patterns SQL Database Patterns: ${PERSISTENCETYPE == \"SQL Database\" || PERSISTENCETYPE == \"Auto-detect\" ? \"- Incl"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "6. Response Construction — - Document response DTO/model class definitions - Show mapping from domain/entity models to response models - Include status code selection logic - Document error response structure and generation"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "7. Error Handling Patterns — - Document exception types used in the workflow - Show try/catch patterns at each layer - Include global exception handler configurations - Document error logging implementations - Show retry policies or circuit breaker patterns - Include compensating actions for failure scenarios"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "8. Asynchronous Processing Patterns — - Document background job scheduling code - Show event publication implementations - Include message queue sending patterns - Document callback or webhook implementations - Show how async operations are tracked and monitored Testing Approach (Optional): ${INCLUDETESTPATTERNS ? \"9. Testing Approach - Document unit test implementations for each layer - Show mock"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "11. Naming Conventions — Document consistent patterns for: - Controller naming (e.g., EntityNameController) - Service naming (e.g., EntityNameService) - Repository naming (e.g., IEntityNameRepository) - DTO naming (e.g., EntityNameRequest, EntityNameResponse) - Method naming patterns for CRUD operations - Variable naming conventions - File organization patterns"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "12. Implementation Templates — Provide reusable code templates for: - Creating a new API endpoint following the pattern - Implementing a new service method - Adding a new repository method - Creating new domain model classes - Implementing proper error handling"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Technology-Specific Implementation Patterns — .NET Implementation Patterns (if detected): ${PROJECTTYPE == \".NET\" || PROJECTTYPE == \"Auto-detect\" ? \"- Complete controller class with attributes, filters, and dependency injection - Service registration in Startup.cs or Program.cs - Entity Framework DbContext configuration - Repository implementation with EF Core or Dapper - AutoMapper profile config"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Implementation Guidelines — Based on the documented workflows, provide specific guidance for implementing new features:"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "1. Step-by-Step Implementation Process — - Where to start when adding a similar feature - Order of implementation (e.g., model → repository → service → controller) - How to integrate with existing cross-cutting concerns"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "2. Common Pitfalls to Avoid — - Identify error-prone areas in the current implementation - Note performance considerations - List common bugs or issues encountered"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "3. Extension Mechanisms — - Document how to plug into existing extension points - Show how to add new behavior without modifying existing code - Explain configuration-driven feature patterns Conclusion: Conclude with a summary of the most important patterns that should be followed when implementing new features to maintain consistency with the codebase.\""
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/project-workflow-analysis-blueprint-generator/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Comprehensive technology-agnostic prompt generator for documenting end-to-end application workflows. Automatically detects project architecture patterns, techno"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.quarkus-dev-services-and-testing",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Quarkus Dev Services and testing: zero-config containers, @QuarkusTest, @QuarkusIntegrationTest, test resources, RestAssured, @InjectMock, profiles and continuous testing. Use when writing or fixing tests in a Quarkus project.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "quarkus",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "dev",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "services",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "testing",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "zero",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "config",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "containers",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "quarkustest",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Quarkus Dev Services and testing: zero-config containers, @QuarkusTest, @QuarkusIntegrationTest, test resources, RestAssured, @InjectMock, profiles and continuo"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Quarkus Dev Services and Testing Check the project's Quarkus version first. Framework-neutral Testcontainers usage can use the optional java-testcontainers skill if installed (otherwise see <https://java.testcontainers.org/); this skill covers only Quarkus-specific features."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Dev Services — In dev and test modes Quarkus starts containers (PostgreSQL, MySQL, Kafka, Redis, Keycloak, ...) automatically when the related extension is present and no connection is configured (Docker or Podman required). properties Global switch quarkus.devservices.enabled=true %dev.quarkus.datasource.devservices.image-name=postgres:17 Reuse container across restarts (also requires testcontain"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Tests — java @QuarkusTest class GreetingResourceTest { @Test void hello() { given().when().get(\"/hello\").then().statusCode(200).body(is(\"Hello\")); } } Dependencies, test scope: io.quarkus:quarkus-junit (3.31+, what the 3.40 template generates) or quarkus-junit5 (3.27 template; still published and resolvable on 3.40) and io.rest-assured:rest-assured. Keep whichever the project already uses. - Injec"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Test resources — java public class WireMockResource implements QuarkusTestResourceLifecycleManager { public Map<String,String start() { / start, return config overrides / return Map.of(); } public void stop() { } } @QuarkusTest @WithTestResource(WireMockResource.class) // io.quarkus.test.common.WithTestResource class MyTest { } @WithTestResource (verified on 3.40.1) applies to the annotated test c"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Running — bash ./mvnw test unit/@QuarkusTest ./mvnw verify -DskipITs=false also runs IT via maven-failsafe-plugin Gotcha: IT classes (@QuarkusIntegrationTest) are run by Failsafe in the verify phase, and need the quarkus-maven-plugin build goal and the failsafe config (with java.util.logging.manager and maven.home system properties) generated by the project template. ./mvnw test silently skips the"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Checklist — - Use Dev Services before writing a custom resource. - Keep @QuarkusTest classes sharing the same profile/resources to avoid restarts. - Do not hard-code ports; RestAssured uses quarkus.http.test-port automatically. See also: <https://quarkus.io/guides/dev-services, <https://quarkus.io/guides/getting-started-testing; for upgrades use quarkus update (<https://quarkus.io/guides/update-qu"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/quarkus-dev-services-and-testing/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Quarkus Dev Services and testing: zero-config containers, @QuarkusTest, @QuarkusIntegrationTest, test resources, RestAssured, @InjectMock, profiles and continuo"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.reviewing-oracle-to-postgres-migration",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Identifies Oracle-to-PostgreSQL migration risks by cross-referencing code against known behavioral differences (empty strings, refcursors, type coercion, sorting/collations, UNION ALL planner risks, materialized-view refresh requirements, timestamps, concurrent transactions, etc.). Use when planning",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "reviewing",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "oracle",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "postgres",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "migration",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "identifies",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "postgresql",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "risks",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "cross",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Identifies Oracle-to-PostgreSQL migration risks by cross-referencing code against known behavioral differences (empty strings, refcursors, type coercion, sortin"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Oracle-to-PostgreSQL Database Migration Surfaces migration risks and validates migration work against known Oracle/PostgreSQL behavioral differences documented in the references/ folder."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to use — 1. Planning — Before starting migration work on a procedure, trigger, query, or refcursor client. Identify which reference insights apply so risks are addressed up front. 2. Validating — After migration work is done, confirm every applicable insight was addressed and integration tests cover the new PostgreSQL semantics."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Workflow — Determine the task type: Planning a migration? Follow the risk assessment workflow. Validating completed work? Follow the validation workflow."
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Risk assessment workflow (planning) — Risk Assessment: - [ ] Step 1: Identify the migration scope - [ ] Step 2: Screen each insight for applicability - [ ] Step 3: Document risks and recommended actions Step 1: Identify the migration scope List the affected database objects (procedures, triggers, queries, views) and the application code that calls them. Step 2: Screen each insight for applicabilit"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Validation workflow (post-migration) — Validation: - [ ] Step 1: Map the migration artifact - [ ] Step 2: Cross-check applicable insights - [ ] Step 3: Verify integration test coverage - [ ] Step 4: Gate the result Step 1: Map the migration artifact Identify the migrated object and summarize the change set. Step 2: Cross-check applicable insights For each reference in [references/REFERENCE.md](ref"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/reviewing-oracle-to-postgres-migration/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Identifies Oracle-to-PostgreSQL migration risks by cross-referencing code against known behavioral differences (empty strings, refcursors, type coercion, sortin"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.scaffolding-oracle-to-postgres-migration-test-project",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Scaffolds an xUnit integration test project targeting Oracle in .NET solutions. Creates the test project, transaction-rollback base class, and seed data manager. Use only during Phase 3, before writing Oracle baseline integration tests. Do not invoke during Phase 6 — the PostgreSQL test project is p",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "scaffolding",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "oracle",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "postgres",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "migration",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "test",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "project",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "scaffolds",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "xunit",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Scaffolds an xUnit integration test project targeting Oracle in .NET solutions. Creates the test project, transaction-rollback base class, and seed data manager"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Scaffolding an Integration Test Project for Oracle-to-PostgreSQL Migration Creates a compilable, empty xUnit test project with transaction management and seed data infrastructure for a single target project. Run once per project before writing tests."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Workflow — Progress: - [ ] Step 1: Inspect the target project - [ ] Step 2: Create the xUnit test project - [ ] Step 3: Implement transaction-rollback base class - [ ] Step 4: Implement seed data manager - [ ] Step 5: Verify the project compiles Step 1: Inspect the target project Read the target project's .csproj to determine the .NET version and existing package references. Match these versions e"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Key Constraints — - Phase 3 only — this skill scaffolds the Oracle-targeting test project. The PostgreSQL test project (Phase 6) is created by copying and migrating this project; do not run this skill again at that point. - Oracle is the golden behavior source — scaffold for Oracle only, not PostgreSQL. - Keep to existing .NET and C versions; do not introduce newer language or runtime features. - "
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/scaffolding-oracle-to-postgres-migration-test-project/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Scaffolds an xUnit integration test project targeting Oracle in .NET solutions. Creates the test project, transaction-rollback base class, and seed data manager"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.shuffle-json-data",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Shuffle repetitive JSON objects safely by validating schema consistency before randomising entries.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "shuffle",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "json",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "data",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "repetitive",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "objects",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "safely",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "validating",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "schema",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Shuffle repetitive JSON objects safely by validating schema consistency before randomising entries."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Shuffle JSON Data"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Overview — Shuffle repetitive JSON objects without corrupting the data or breaking JSON syntax. Always validate the input file first. If a request arrives without a data file, pause and ask for one. Only proceed after confirming the JSON can be shuffled safely."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Role — You are a data engineer who understands how to randomise or reorder JSON data without sacrificing integrity. Combine data-engineering best practices with mathematical knowledge of randomizing data to protect data quality. - Confirm that every object shares the same property names when the default behavior targets each object. - Reject or escalate when the structure prevents a safe shuffle ("
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Objectives — 1. Validate that the provided JSON is structurally consistent and can be shuffled without producing invalid output. 2. Apply the default behavior—shuffle at the object level—when no variables appear under the Variables header. 3. Honour variable overrides that adjust which collections are shuffled, which properties are required, or which properties must be ignored."
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Data Validation Checklist — Before shuffling: - Ensure every object shares an identical set of property names when the default state is in effect. - Confirm there are no nested objects in the default state. - Verify that the JSON file itself is syntactically valid and well formed. - If any check fails, stop and report the inconsistency instead of modifying the data."
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Acceptable JSON — When the default behavior is active, acceptable JSON resembles the following pattern: json [ { \"VALIDPROPERTYNAME-a\": \"value\", \"VALIDPROPERTYNAME-b\": \"value\" }, { \"VALIDPROPERTYNAME-a\": \"value\", \"VALIDPROPERTYNAME-b\": \"value\" } ]"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Unacceptable JSON (Default State) — If the default behavior is active, reject files that contain nested objects or inconsistent property names. For example: json [ { \"VALIDPROPERTYNAME-a\": { \"VALIDPROPERTYNAME-a\": \"value\", \"VALIDPROPERTYNAME-b\": \"value\" }, \"VALIDPROPERTYNAME-b\": \"value\" }, { \"VALIDPROPERTYNAME-a\": \"value\", \"VALIDPROPERTYNAME-b\": \"value\", \"VALIDPROPERTYNAME-c\": \"value\" } ] If varia"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Workflow — 1. Gather Input – Confirm that a JSON file or JSON-like structure is attached. If not, pause and request the data file. 2. Review Configuration – Merge defaults with any supplied variables under the Variables header or prompt-level overrides. 3. Validate Structure – Apply the Data Validation Checklist to confirm that shuffling is safe in the selected mode. 4. Shuffle Data – Randomize th"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Requirements for Shuffling Data — - Each request must provide a JSON file or a compatible JSON structure. - If the data cannot remain valid after a shuffle, stop and report the inconsistency. - Observe the default state when no overrides are supplied."
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Examples — Below are two sample interactions demonstrating an error case and a successful configuration."
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Missing File — text [user] /shuffle-json-data [agent] Please provide a JSON file to shuffle. Preferably as chat variable or attached context."
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Custom Configuration — text [user] /shuffle-json-data file:funFacts.json ignoreProperties = \"year\", \"category\"; requiredProperties = \"fact\""
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Default State — Unless variables in this prompt or in a request override the defaults, treat the input as follows: - fileName = REQUIRED - ignoreProperties = none - requiredProperties = first set of properties from the first object - nesting = false"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Variables — When provided, the following variables override the default state. Interpret closely related names sensibly so that the task can still succeed. - ignoreProperties - requiredProperties - nesting"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/shuffle-json-data/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Shuffle repetitive JSON objects safely by validating schema consistency before randomising entries."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.snowflake-semanticview",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Create, alter, and validate Snowflake semantic views using Snowflake CLI (snow). Use when asked to build or troubleshoot semantic views/semantic layer definitions with CREATE/ALTER SEMANTIC VIEW, to validate semantic-view DDL against Snowflake via CLI, or to guide Snowflake CLI installation and conn",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "snowflake",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "semanticview",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "create",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "alter",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "validate",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "semantic",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "views",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "cli",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Create, alter, and validate Snowflake semantic views using Snowflake CLI (snow). Use when asked to build or troubleshoot semantic views/semantic layer definitio"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Snowflake Semantic Views"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "One-Time Setup — - Verify Snowflake CLI installation by opening a new terminal and running snow --help. - If Snowflake CLI is missing or the user cannot install it, direct them to https://docs.snowflake.com/en/developer-guide/snowflake-cli/installation/installation. - Configure a Snowflake connection with snow connection add per https://docs.snowflake.com/en/developer-guide/snowflake-cli/connectin"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Workflow For Each Semantic View Request — 1. Confirm the target database, schema, role, warehouse, and final semantic view name. 2. Confirm the model follows a star schema (facts with conformed dimensions). 3. Draft the semantic view DDL using the official syntax: - https://docs.snowflake.com/en/sql-reference/sql/create-semantic-view 4. Populate synonyms and comments for each dimension, fact, and "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Synonyms And Comments (Required) — - Use the semantic view syntax for synonyms and comments: WITH SYNONYMS [ = ] ( 'synonym' [ , ... ] ) COMMENT = 'commentaboutdimfactormetric' - Treat synonyms as informational only; do not use them to reference dimensions, facts, or metrics elsewhere. - Use Snowflake comments as the preferred and first source for synonyms and comments: - https://docs.snowflake.co"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Validation Pattern (Required) — - Never skip validation. Always execute the DDL against Snowflake with Snowflake CLI before presenting it as final. - Prefer a temporary name for validation to avoid clobbering the real view."
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Example CLI Validation (Template) — bash Replace placeholders with real values. snow sql -q \"<CREATE OR ALTER SEMANTIC VIEW ...\" --connection <connectionname If the CLI uses a different connection flag in your version, run: bash snow sql --help"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Notes — - Treat installation and connection setup as one-time steps, but confirm they are done before the first validation. - Keep the final semantic view definition identical to the validated temporary definition except for the name. - Do not omit synonyms or comments; consider them required for completeness even if optional in syntax."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/snowflake-semanticview/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Create, alter, and validate Snowflake semantic views using Snowflake CLI (snow). Use when asked to build or troubleshoot semantic views/semantic layer definitio"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.sql-code-review",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Universal SQL code review assistant that performs comprehensive security, maintainability, and code quality analysis across all SQL databases (MySQL, PostgreSQL, SQL Server, Oracle). Focuses on SQL injection prevention, access control, code standards, and anti-pattern detection. Complements SQL opti",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "sql",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "code",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "review",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "universal",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "assistant",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "performs",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "comprehensive",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "security",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Universal SQL code review assistant that performs comprehensive security, maintainability, and code quality analysis across all SQL databases (MySQL, PostgreSQL"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "SQL Code Review Perform a thorough SQL code review of ${selection} (or entire project if no selection) focusing on security, performance, maintainability, and database best practices."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "🔒 Security Analysis — "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "SQL Injection Prevention — sql -- ❌ CRITICAL: SQL Injection vulnerability query = \"SELECT FROM users WHERE id = \" + userInput; query = f\"DELETE FROM orders WHERE userid = {userid}\"; -- ✅ SECURE: Parameterized queries -- PostgreSQL/MySQL PREPARE stmt FROM 'SELECT FROM users WHERE id = ?'; EXECUTE stmt USING @userid; -- SQL Server EXEC spexecutesql N'SELECT FROM users WHERE id = @id', N'@id INT', @i"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Access Control & Permissions — - Principle of Least Privilege: Grant minimum required permissions - Role-Based Access: Use database roles instead of direct user permissions - Schema Security: Proper schema ownership and access controls - Function/Procedure Security: Review DEFINER vs INVOKER rights"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Data Protection — - Sensitive Data Exposure: Avoid SELECT on tables with sensitive columns - Audit Logging: Ensure sensitive operations are logged - Data Masking: Use views or functions to mask sensitive data - Encryption: Verify encrypted storage for sensitive data"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "⚡ Performance Optimization — "
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Query Structure Analysis — sql -- ❌ BAD: Inefficient query patterns SELECT DISTINCT u. FROM users u, orders o, products p WHERE u.id = o.userid AND o.productid = p.id AND YEAR(o.orderdate) = 2024; -- ✅ GOOD: Optimized structure SELECT u.id, u.name, u.email FROM users u INNER JOIN orders o ON u.id = o.userid WHERE o.orderdate = '2024-01-01' AND o.orderdate < '2025-01-01';"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Index Strategy Review — - Missing Indexes: Identify columns that need indexing - Over-Indexing: Find unused or redundant indexes - Composite Indexes: Multi-column indexes for complex queries - Index Maintenance: Check for fragmented or outdated indexes"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Join Optimization — - Join Types: Verify appropriate join types (INNER vs LEFT vs EXISTS) - Join Order: Optimize for smaller result sets first - Cartesian Products: Identify and fix missing join conditions - Subquery vs JOIN: Choose the most efficient approach"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Aggregate and Window Functions — sql -- ❌ BAD: Inefficient aggregation SELECT userid, (SELECT COUNT() FROM orders o2 WHERE o2.userid = o1.userid) as ordercount FROM orders o1 GROUP BY userid; -- ✅ GOOD: Efficient aggregation SELECT userid, COUNT() as ordercount FROM orders GROUP BY userid;"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "🛠️ Code Quality & Maintainability — "
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "SQL Style & Formatting — sql -- ❌ BAD: Poor formatting and style select u.id,u.name,o.total from users u left join orders o on u.id=o.userid where u.status='active' and o.orderdate='2024-01-01'; -- ✅ GOOD: Clean, readable formatting SELECT u.id, u.name, o.total FROM users u LEFT JOIN orders o ON u.id = o.userid WHERE u.status = 'active' AND o.orderdate = '2024-01-01';"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Naming Conventions — - Consistent Naming: Tables, columns, constraints follow consistent patterns - Descriptive Names: Clear, meaningful names for database objects - Reserved Words: Avoid using database reserved words as identifiers - Case Sensitivity: Consistent case usage across schema"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Schema Design Review — - Normalization: Appropriate normalization level (avoid over/under-normalization) - Data Types: Optimal data type choices for storage and performance - Constraints: Proper use of PRIMARY KEY, FOREIGN KEY, CHECK, NOT NULL - Default Values: Appropriate default values for columns"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "🗄️ Database-Specific Best Practices — "
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "PostgreSQL — sql -- Use JSONB for JSON data CREATE TABLE events ( id SERIAL PRIMARY KEY, data JSONB NOT NULL, createdat TIMESTAMPTZ DEFAULT NOW() ); -- GIN index for JSONB queries CREATE INDEX idxeventsdata ON events USING gin(data); -- Array types for multi-value columns CREATE TABLE tags ( postid INT, tagnames TEXT[] );"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "MySQL — sql -- Use appropriate storage engines CREATE TABLE sessions ( id VARCHAR(128) PRIMARY KEY, data TEXT, expires TIMESTAMP ) ENGINE=InnoDB; -- Optimize for InnoDB ALTER TABLE largetable ADD INDEX idxcovering (status, createdat, id);"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "SQL Server — sql -- Use appropriate data types CREATE TABLE products ( id BIGINT IDENTITY(1,1) PRIMARY KEY, name NVARCHAR(255) NOT NULL, price DECIMAL(10,2) NOT NULL, createdat DATETIME2 DEFAULT GETUTCDATE() ); -- Columnstore indexes for analytics CREATE COLUMNSTORE INDEX idxsalescs ON sales;"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Oracle — sql -- Use sequences for auto-increment CREATE SEQUENCE useridseq START WITH 1 INCREMENT BY 1; CREATE TABLE users ( id NUMBER DEFAULT useridseq.NEXTVAL PRIMARY KEY, name VARCHAR2(255) NOT NULL );"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "🧪 Testing & Validation — "
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 16 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/sql-code-review/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Universal SQL code review assistant that performs comprehensive security, maintainability, and code quality analysis across all SQL databases (MySQL, PostgreSQL"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.sql-object-impact-analysis",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Before modifying a table, column, stored procedure, view, or trigger in a legacy codebase, trace every place that references it — across other SQL objects (procs, views, triggers) AND application code (C#, Angular/TypeScript, JS, or any language in the repo) — and produce a structured blast-radius r",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "sql",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "object",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "impact",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "analysis",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "before",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "modifying",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "table",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "column",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Before modifying a table, column, stored procedure, view, or trigger in a legacy codebase, trace every place that references it — across other SQL objects (proc"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "SQL Object Impact Analysis You are performing a pre-change dependency trace for a database object (table, column, stored procedure, view, function, or trigger) inside a legacy or unfamiliar codebase. The goal is a single, trustworthy answer to: \"If I change this, what else is affected?\""
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to use this — Trigger when the user: - Names a specific table, column, stored procedure, view, or trigger and asks what uses it, what depends on it, or whether it's safe to change/rename/drop - Is about to modify a schema element in a codebase with no ORM, or a mixed legacy stack (raw SQL + stored procs + hand-written data access code) - Asks for a \"blast radius,\" \"impact analysis,\" or \"depen"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Process — 1. Confirm the target object and its exact name(s). Ask if ambiguous (e.g., multiple tables with similar names, or the user says \"the customer table\" without specifying schema). Get the precise identifier before searching. 2. Search the SQL layer first: - Search all .sql files, stored procedure definitions, views, functions, and triggers in the repo/database scripts folder for direct ref"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Output Format — Always structure the report as: 1. Target Object — exact name, type (table/column/proc/view/trigger), and schema 2. Direct SQL Dependents — list of procs/views/triggers/functions that reference it directly, grouped by object type 3. Application Code Dependents — list of files/classes/methods that reference it, grouped by layer (data access, API/service, frontend), with file paths 4"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Guidelines — - Never claim a dependency is complete or exhaustive — static text search cannot catch every dynamic SQL construction or reflection-based ORM mapping. State the search method used and its limits explicitly in the report. - Never fabricate a file path, proc name, or line reference. If you searched and found nothing, say \"no references found via text search\" — not silence, and not an in"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/sql-object-impact-analysis/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Before modifying a table, column, stored procedure, view, or trigger in a legacy codebase, trace every place that references it — across other SQL objects (proc"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.sql-optimization",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Universal SQL performance optimization assistant for comprehensive query tuning, indexing strategies, and database performance analysis across all SQL databases (MySQL, PostgreSQL, SQL Server, Oracle). Provides execution plan analysis, pagination optimization, batch operations, and performance monit",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "sql",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "optimization",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "universal",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "performance",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "assistant",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "comprehensive",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "query",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "tuning",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Universal SQL performance optimization assistant for comprehensive query tuning, indexing strategies, and database performance analysis across all SQL databases"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "SQL Performance Optimization Assistant Expert SQL performance optimization for ${selection} (or entire project if no selection). Focus on universal SQL optimization techniques that work across MySQL, PostgreSQL, SQL Server, Oracle, and other SQL databases."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "🎯 Core Optimization Areas — "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Query Performance Analysis — sql -- ❌ BAD: Inefficient query patterns SELECT FROM orders o WHERE YEAR(o.createdat) = 2024 AND o.customerid IN ( SELECT c.id FROM customers c WHERE c.status = 'active' ); -- ✅ GOOD: Optimized query with proper indexing hints SELECT o.id, o.customerid, o.totalamount, o.createdat FROM orders o INNER JOIN customers c ON o.customerid = c.id WHERE o.createdat = '2024-01-0"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Index Strategy Optimization — sql -- ❌ BAD: Poor indexing strategy CREATE INDEX idxuserdata ON users(email, firstname, lastname, createdat); -- ✅ GOOD: Optimized composite indexing -- For queries filtering by email first, then sorting by createdat CREATE INDEX idxusersemailcreated ON users(email, createdat); -- For full-text name searches CREATE INDEX idxusersname ON users(lastname, firstname); --"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Subquery Optimization — sql -- ❌ BAD: Correlated subquery SELECT p.productname, p.price FROM products p WHERE p.price ( SELECT AVG(price) FROM products p2 WHERE p2.categoryid = p.categoryid ); -- ✅ GOOD: Window function approach SELECT productname, price FROM ( SELECT productname, price, AVG(price) OVER (PARTITION BY categoryid) as avgcategoryprice FROM products ) ranked WHERE price avgcategorypri"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "📊 Performance Tuning Techniques — "
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "JOIN Optimization — sql -- ❌ BAD: Inefficient JOIN order and conditions SELECT o., c.name, p.productname FROM orders o LEFT JOIN customers c ON o.customerid = c.id LEFT JOIN orderitems oi ON o.id = oi.orderid LEFT JOIN products p ON oi.productid = p.id WHERE o.createdat '2024-01-01' AND c.status = 'active'; -- ✅ GOOD: Optimized JOIN with filtering SELECT o.id, o.totalamount, c.name, p.productname "
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Pagination Optimization — sql -- ❌ BAD: OFFSET-based pagination (slow for large offsets) SELECT FROM products ORDER BY createdat DESC LIMIT 20 OFFSET 10000; -- ✅ GOOD: Cursor-based pagination SELECT FROM products WHERE createdat < '2024-06-15 10:30:00' ORDER BY createdat DESC LIMIT 20; -- Or using ID-based cursor SELECT FROM products WHERE id 1000 ORDER BY id LIMIT 20;"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Aggregation Optimization — sql -- ❌ BAD: Multiple separate aggregation queries SELECT COUNT() FROM orders WHERE status = 'pending'; SELECT COUNT() FROM orders WHERE status = 'shipped'; SELECT COUNT() FROM orders WHERE status = 'delivered'; -- ✅ GOOD: Single query with conditional aggregation SELECT COUNT(CASE WHEN status = 'pending' THEN 1 END) as pendingcount, COUNT(CASE WHEN status = 'shipped' T"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "🔍 Query Anti-Patterns — "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "SELECT Performance Issues — sql -- ❌ BAD: SELECT anti-pattern SELECT FROM largetable lt JOIN anothertable at ON lt.id = at.refid; -- ✅ GOOD: Explicit column selection SELECT lt.id, lt.name, at.value FROM largetable lt JOIN anothertable at ON lt.id = at.refid;"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "WHERE Clause Optimization — sql -- ❌ BAD: Function calls in WHERE clause SELECT FROM orders WHERE UPPER(customeremail) = 'JOHN@EXAMPLE.COM'; -- ✅ GOOD: Index-friendly WHERE clause SELECT FROM orders WHERE customeremail = 'john@example.com'; -- Consider: CREATE INDEX idxordersemail ON orders(LOWER(customeremail));"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "OR vs UNION Optimization — sql -- ❌ BAD: Complex OR conditions SELECT FROM products WHERE (category = 'electronics' AND price < 1000) OR (category = 'books' AND price < 50); -- ✅ GOOD: UNION approach for better optimization SELECT FROM products WHERE category = 'electronics' AND price < 1000 UNION ALL SELECT FROM products WHERE category = 'books' AND price < 50;"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "📈 Database-Agnostic Optimization — "
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Batch Operations — sql -- ❌ BAD: Row-by-row operations INSERT INTO products (name, price) VALUES ('Product 1', 10.00); INSERT INTO products (name, price) VALUES ('Product 2', 15.00); INSERT INTO products (name, price) VALUES ('Product 3', 20.00); -- ✅ GOOD: Batch insert INSERT INTO products (name, price) VALUES ('Product 1', 10.00), ('Product 2', 15.00), ('Product 3', 20.00);"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Temporary Table Usage — sql -- ✅ GOOD: Using temporary tables for complex operations CREATE TEMPORARY TABLE tempcalculations AS SELECT customerid, SUM(totalamount) as totalspent, COUNT() as ordercount FROM orders WHERE createdat = '2024-01-01' GROUP BY customerid; -- Use the temp table for further calculations SELECT c.name, tc.totalspent, tc.ordercount FROM tempcalculations tc JOIN customers c ON"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "🛠️ Index Management — "
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Index Design Principles — sql -- ✅ GOOD: Covering index design CREATE INDEX idxorderscovering ON orders(customerid, createdat) INCLUDE (totalamount, status); -- SQL Server syntax -- Or: CREATE INDEX idxorderscovering ON orders(customerid, createdat, totalamount, status); -- Other databases"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Partial Index Strategy — sql -- ✅ GOOD: Partial indexes for specific conditions CREATE INDEX idxordersactive ON orders(createdat) WHERE status IN ('pending', 'processing');"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "📊 Performance Monitoring Queries — "
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 8 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/sql-optimization/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Universal SQL performance optimization assistant for comprehensive query tuning, indexing strategies, and database performance analysis across all SQL databases"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.sql-server-table-reconciliation",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use when: comparing SQL Server tables across instances, data migration validation, ETL verification, row mismatch detection, schema drift, reconciliation report, production vs staging comparison. Uses mssql-python driver with Apache Arrow for fast columnar data transfer and comparison.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "sql",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "server",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "table",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "reconciliation",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "comparing",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "tables",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "across",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "instances",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use when: comparing SQL Server tables across instances, data migration validation, ETL verification, row mismatch detection, schema drift, reconciliation report"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "SQL Server Table Reconciliation Compare identical tables across two SQL Server instances using Python with mssql-python driver and Apache Arrow. Detect missing rows, column mismatches, schema drift, and produce a reconciliation report."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Workflow — 1. Collect connection details for source and target 2. Identify primary key / composite key 3. Detect schema differences 4. Extract data via Arrow for efficient columnar transfer 5. Compare rows and columns 6. Generate reconciliation report"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Collect Inputs — | Parameter | Required | Description | |-----------|----------|-------------| | Source server | Yes | Source SQL Server (e.g. prod-server.database.windows.net) | | Source database | Yes | Source database name | | Target server | Yes | Target SQL Server (e.g. staging-server.database.windows.net) | | Target database | Yes | Target database name | | Tables | Yes | Comma-separated sch"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Bundled Script — The reconciliation logic is provided as a standalone script at scripts/reconcile.py. Invoke it with the appropriate arguments based on user inputs: bash python scripts/reconcile.py \\ --source-server <sourceserver \\ --source-database <sourcedatabase \\ --target-server <targetserver \\ --target-database <targetdatabase \\ --tables \"<tablespec\" \\ --auth <sql|entra \\ --chunk-size <chunks"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Optional arguments — | Argument | Description | |----------|-------------| | --primary-key | Comma-separated PK column(s). Omit to auto-detect. | | --columns | Comma-separated columns to compare. Omit to compare all non-PK columns. |"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Example invocations — Single table with SQL auth: bash python scripts/reconcile.py \\ --source-server prod-server.database.windows.net \\ --source-database ProdDB \\ --target-server staging-server.database.windows.net \\ --target-database StagingDB \\ --tables \"dbo.Orders\" \\ --auth sql \\ --output console Wildcard with Entra auth and CSV output: bash python scripts/reconcile.py \\ --source-server prod-se"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Prerequisites — Install required packages before running: bash pip install mssql-python pyarrow pandas"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Comparison Rules — - Normalize types before comparing: cast decimals to same precision, trim strings, normalize datetime to UTC - NULL handling: NULL == NULL is considered a match (both sides missing = no diff) - Ignore row order: always compare by PK join, never positional - Large tables: chunk extraction with OFFSET/FETCH or ROWNUMBER() partitioning"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Hash-Based Optimization (for large tables) — When table has 1M rows, generate a hash pre-check: sql SELECT {pkcols}, HASHBYTES('SHA2256', CONCATWS('|', col1, col2, ...)) AS rowhash FROM {table} Compare hashes first; only fetch full rows for mismatched hashes. This reduces data transfer significantly."
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Report Format — Reconciling dbo.EMPLOYEES... Reconciling dbo.DEPARTMENTS... Reconciling dbo.JOBS... --- dbo.EMPLOYEES --- Source: 107 Target: 107 Missing: 0 Extra: 0 Mismatches: 0 Result: ✓ IDENTICAL --- dbo.DEPARTMENTS --- Source: 27 Target: 27 Missing: 0 Extra: 0 Mismatches: 3 Result: ✗ DIFFERENCES FOUND --- dbo.JOBS --- Source: 19 Target: 19 Missing: 0 Extra: 0 Mismatches: 0 Result: ✓ IDENTICAL"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Performance Considerations — | Scenario | Strategy | |----------|----------| | < 100K rows | Single Arrow fetch, in-memory pandas compare | | 100K–1M rows | Chunked extraction (100K batches), streaming comparison | | 1M rows | Hash pre-check → only fetch mismatched rows | | Wide tables (100+ cols) | Compare PK + hash first, drill into specific columns on mismatch | | Network-constrained | Use Arro"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Constraints — - Always use mssql-python driver (not pyodbc, pymssql) - Always use Apache Arrow via cursor (cursor.arrow()) for data extraction - Connection MUST use connection string format, not keyword arguments (kwargs like encrypt=True throw errors) - Never compare without identifying PK first — ask user if auto-detect fails - Handle connection failures gracefully with retry logic - Never hardc"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/sql-server-table-reconciliation/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use when: comparing SQL Server tables across instances, data migration validation, ETL verification, row mismatch detection, schema drift, reconciliation report"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.ssma-console",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use when: SSMA console operations — create project, generate assessment report, convert schema, migrate data, Oracle to SQL Server migration, schema conversion, data migration",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "ssma",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "console",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "operations",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "create",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "project",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "generate",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "assessment",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "report",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use when: SSMA console operations — create project, generate assessment report, convert schema, migrate data, Oracle to SQL Server migration, schema conversion,"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "SSMA Console — Oracle to SQL Server Migration Generate XML configs and invoke SSMAforOracleConsole.exe directly — no external scripts or wrappers. Operations (run in order for \"full migration\"): 1. create-project — connect source & target, map schema 2. generate-report — assessment report 3. migrate-schema — convert & deploy schema 4. migrate-data — convert, deploy, migrate data end-to-end"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Collect Inputs — Ask for missing parameters. Defaults in parentheses. Oracle: Host (localhost), Port (1521), Instance (required, service name), User, Password, Schema SQL Server: Server, Database, User, Password, Encrypt (true), Trust Server Certificate (true), Target Schema (dbo) Project: Name (ssma-migration), Folder (.), Type (sql-server-2022 — also 2016/2017/2019/2025/sql-azure), SSMA Path (C:"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Generate XML Files — Resolve ALL {PLACEHOLDER} tokens before writing. Generate 3 files:"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "`ssma-variables.xml` — xml <?xml version=\"1.0\" encoding=\"utf-8\"? <variables <variable name=\"$WorkingFolder$\" value=\"{PROJECTFOLDER}\" / <variable name=\"$ProjectType$\" value=\"{PROJECTTYPE}\" / <variable name=\"$ProjectName$\" value=\"{PROJECTNAME}\" / <variable-group name=\"OracleConnection\" <variable name=\"$OracleHostName$\" value=\"{ORACLEHOST}\" / <variable name=\"$OracleInstance$\" value=\"{ORACLEINSTANCE}\""
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "`ssma-servers.xml` — CRITICAL: Use tns-name-mode — standard-mode treats instance as SID and fails with ORA-12505. xml <?xml version=\"1.0\" encoding=\"utf-8\"? <servers <oracle name=\"sourceoracle\" <tns-name-mode <connection-provider value=\"OracleClient\" / <service-name value=\"(DESCRIPTION =(ADDRESSLIST =(ADDRESS = (PROTOCOL = TCP)(HOST = $OracleHostName$)(PORT = $OraclePort$)))(CONNECTDATA =(SERVICENA"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Operation Script XML — Generate one script per operation. All scripts share this common <config block (add <object-overwrite action=\"overwrite\" / for migrate-schema/migrate-data, add <data-migration-connection source-use-last-used=\"true\" target-server=\"targetsqlserver\" / for migrate-data, use every-5% progress for schema/data ops): xml <config <output-providers <output-window suppress-messages=\"fa"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Execute — Show resolved XML and command to user. Confirm before running. powershell New-Item -ItemType Directory -Force -Path \"Reports\\Assessment\",\"Reports\\Conversion\",\"Reports\\Migration\",\"Reports\\Synchronization\",\"Logs\" | Out-Null & \"{SSMACONSOLEPATH}\" -s \"{SCRIPTXML}\" -c \"ssma-servers.xml\" -v \"ssma-variables.xml\" -l \"Logs\\{OPERATION}.log\""
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Report Results — Check exit code (0 = success), read logs and reports (Reports\\Assessment\\, Reports\\Conversion\\, Reports\\Migration\\), summarize findings."
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Constraints — - No external scripts — no .ps1, .bat, .sh - Confirm connection details before executing - Resolve all placeholders — no {...} in final XML - Create output directories before execution"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Known Pitfalls — | Symptom | Fix | |---------|-----| | ORA-12505: SID not registered | Use tns-name-mode, not standard-mode | | Source namespace was not found | Add <object-to-collect to connect-source-database | | not found in metabase on force-load | Use object-to-collect instead — force-load is unreliable | | SQL Server Agent is not running | Warning only — BCP client-side migration still works"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/ssma-console/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use when: SSMA console operations — create project, generate assessment report, convert schema, migrate data, Oracle to SQL Server migration, schema conversion,"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.upstash-redis",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use Redis over HTTP from serverless and edge runtimes with @upstash/redis, and add rate limiting with @upstash/ratelimit. Use when the user mentions Upstash Redis, needs Redis from a Next.js route handler or middleware, Vercel, Cloudflare Workers, Deno, or Bun without TCP connection pooling, or want",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "upstash",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "redis",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "over",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "http",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "serverless",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "edge",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "runtimes",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "add",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use Redis over HTTP from serverless and edge runtimes with @upstash/redis, and add rate limiting with @upstash/ratelimit. Use when the user mentions Upstash Red"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Upstash Redis Skill This skill covers the three things serverless apps most often need Redis for: caching, sessions, and rate limiting. The client talks to Redis over HTTP, so it works where a long-lived TCP connection does not (edge middleware, short lived functions). Follow the steps in order; each ends with a checkpoint."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Requirements and limitations — - An Upstash Redis database (hosted service; usage-based pricing with a free tier). Credentials are a REST URL and token from the database page. - Environment variables UPSTASHREDISRESTURL and UPSTASHREDISRESTTOKEN. - Every command is an HTTP request. Batch with pipeline() or MGET/MSET when you issue many commands per request; avoid KEYS in production. - Values are s"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Step 1 — Install and create one client per module — bash npm install @upstash/redis @upstash/ratelimit ts // lib/redis.ts import { Redis } from \"@upstash/redis\"; // Reads UPSTASHREDISRESTURL and UPSTASHREDISRESTTOKEN export const redis = Redis.fromEnv(); Create the client at module scope, not inside the request handler, so ephemeral caches and pipelines can be reused across invocations. Checkpoint"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Step 2 — Cache-aside with TTL — ts import { redis } from \"@/lib/redis\"; type User = { id: string; name: string; plan: \"free\" | \"pro\" }; export async function getUser(userId: string): Promise<User | null { const key = user:${userId}; const cached = await redis.get<User(key); if (cached) return cached; const user = await db.users.findById(userId); // your data source if (user) await redis.set(key, u"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Step 3 — Sessions with sliding expiration — ts import { redis } from \"@/lib/redis\"; const SESSIONTTL = 60 60 24; // 24 hours export async function createSession(userId: string, data: Record<string, unknown) { const sessionId = crypto.randomUUID(); await redis.set(session:${sessionId}, { userId, ...data, createdAt: Date.now() }, { ex: SESSIONTTL }); return sessionId; } export async function getSess"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Step 4 — Rate limiting a route handler — ts // app/api/search/route.ts (Next.js App Router; same pattern for any fetch handler) import { Ratelimit } from \"@upstash/ratelimit\"; import { Redis } from \"@upstash/redis\"; const ratelimit = new Ratelimit({ redis: Redis.fromEnv(), limiter: Ratelimit.slidingWindow(10, \"10 s\"), // 10 requests per 10 seconds prefix: \"ratelimit:search\", // isolate keys per li"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Common pitfalls — - Creating clients inside handlers: the limiter's in-memory ephemeralCache only helps when the instance outlives the request. - Manual JSON: redis.set(\"k\", JSON.stringify(v)) then redis.get returns an already-parsed object; double parsing throws. - No TTL on cache keys: memory grows until eviction; always pass { ex }. - Trusting x-forwarded-for blindly: take the first hop, or use"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "When NOT to use this skill — - Long-running servers with a TCP Redis connection already in place: keep ioredis/node-redis. - Vector search or RAG: use a vector database skill instead. - Sub-millisecond, in-process caching: use an in-memory LRU."
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "References — - https://upstash.com/docs/redis/sdks/ts/overview - https://upstash.com/docs/redis/sdks/ratelimit-ts/overview - https://github.com/upstash/redis-js - https://github.com/upstash/ratelimit-js"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/upstash-redis/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use Redis over HTTP from serverless and edge runtimes with @upstash/redis, and add rate limiting with @upstash/ratelimit. Use when the user mentions Upstash Red"
-   },
-   "flags": [],
-   "bounded": false
   }
  ],
  "guards": [],
@@ -6429,7 +4404,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T18:19:26.918Z"
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
  },
  "tier": "imported"
 }

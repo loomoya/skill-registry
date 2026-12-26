@@ -1,0 +1,786 @@
+{
+ "id": "davila7.cpp",
+ "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · cpp",
+ "version": "0.1.0",
+ "description": "Imported from davila7/claude-code-templates@cb08c023 (MIT). 396 skills admitted by the gate. Bucket cpp: 4 skills.",
+ "source": "https://github.com/davila7/claude-code-templates",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "c++",
+   "cpp",
+   "cmake"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "davila7.inference-serving-llama-cpp",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Runs LLM inference on CPU, Apple Silicon, and consumer GPUs without NVIDIA hardware. Use for edge deployment, M1/M2/M3 Macs, AMD/Intel GPUs, or when CUDA is unavailable. Supports GGUF quantization (1.5-8 bit) for reduced memory and 4-10× speedup vs PyTorch on CPU.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "inference",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "serving",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "llama",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cpp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "runs",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "llm",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cpu",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "apple",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Runs LLM inference on CPU, Apple Silicon, and consumer GPUs without NVIDIA hardware. Use for edge deployment, M1/M2/M3 Macs, AMD/Intel GPUs, or when CUDA is una"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "llama.cpp Pure C/C++ LLM inference with minimal dependencies, optimized for CPUs and non-NVIDIA hardware."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use llama.cpp — Use llama.cpp when: - Running on CPU-only machines - Deploying on Apple Silicon (M1/M2/M3/M4) - Using AMD or Intel GPUs (no CUDA) - Edge deployment (Raspberry Pi, embedded systems) - Need simple deployment without Docker/Python Use TensorRT-LLM instead when: - Have NVIDIA GPUs (A100/H100) - Need maximum throughput (100K+ tok/s) - Running in datacenter with CUDA Use vLLM ins"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick start — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — bash macOS/Linux brew install llama.cpp Or build from source git clone https://github.com/ggerganov/llama.cpp cd llama.cpp make With Metal (Apple Silicon) make LLAMAMETAL=1 With CUDA (NVIDIA) make LLAMACUDA=1 With ROCm (AMD) make LLAMAHIP=1"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Download model — bash Download from HuggingFace (GGUF format) huggingface-cli download \\ TheBloke/Llama-2-7B-Chat-GGUF \\ llama-2-7b-chat.Q4KM.gguf \\ --local-dir models/ Or convert from HuggingFace python converthftogguf.py models/llama-2-7b-chat/"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Run inference — bash Simple chat ./llama-cli \\ -m models/llama-2-7b-chat.Q4KM.gguf \\ -p \"Explain quantum computing\" \\ -n 256 Max tokens Interactive chat ./llama-cli \\ -m models/llama-2-7b-chat.Q4KM.gguf \\ --interactive"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Server mode — bash Start OpenAI-compatible server ./llama-server \\ -m models/llama-2-7b-chat.Q4KM.gguf \\ --host 0.0.0.0 \\ --port 8080 \\ -ngl 32 Offload 32 layers to GPU Client request curl http://localhost:8080/v1/chat/completions \\ -H \"Content-Type: application/json\" \\ -d '{ \"model\": \"llama-2-7b-chat\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello!\"}], \"temperature\": 0.7, \"maxtokens\": 100 }'"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quantization formats — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "GGUF format overview — | Format | Bits | Size (7B) | Speed | Quality | Use Case | |--------|------|-----------|-------|---------|----------| | Q4KM | 4.5 | 4.1 GB | Fast | Good | Recommended default | | Q4KS | 4.3 | 3.9 GB | Faster | Lower | Speed critical | | Q5KM | 5.5 | 4.8 GB | Medium | Better | Quality critical | | Q6K | 6.5 | 5.5 GB | Slower | Best | Maximum quality | | Q80 | 8.0 | 7.0 GB | "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Choosing quantization — bash General use (balanced) Q4KM 4-bit, medium quality Maximum speed (more degradation) Q2K or Q3KM Maximum quality (slower) Q6K or Q80 Very large models (70B, 405B) Q3KM or Q4KS Lower bits to fit in memory"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Hardware acceleration — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Apple Silicon (Metal) — bash Build with Metal make LLAMAMETAL=1 Run with GPU acceleration (automatic) ./llama-cli -m model.gguf -ngl 999 Offload all layers Performance: M3 Max 40-60 tokens/sec (Llama 2-7B Q4KM)"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "NVIDIA GPUs (CUDA) — bash Build with CUDA make LLAMACUDA=1 Offload layers to GPU ./llama-cli -m model.gguf -ngl 35 Offload 35/40 layers Hybrid CPU+GPU for large models ./llama-cli -m llama-70b.Q4KM.gguf -ngl 20 GPU: 20 layers, CPU: rest"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "AMD GPUs (ROCm) — bash Build with ROCm make LLAMAHIP=1 Run with AMD GPU ./llama-cli -m model.gguf -ngl 999"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Common patterns — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Batch processing — bash Process multiple prompts from file cat prompts.txt | ./llama-cli \\ -m model.gguf \\ --batch-size 512 \\ -n 100"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Constrained generation — bash JSON output with grammar ./llama-cli \\ -m model.gguf \\ -p \"Generate a person: \" \\ --grammar-file grammars/json.gbnf Outputs valid JSON only"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Context size — bash Increase context (default 512) ./llama-cli \\ -m model.gguf \\ -c 4096 4K context window Very long context (if model supports) ./llama-cli -m model.gguf -c 32768 32K context"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Performance benchmarks — "
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "CPU performance (Llama 2-7B Q4_K_M) — | CPU | Threads | Speed | Cost | |-----|---------|-------|------| | Apple M3 Max | 16 | 50 tok/s | USD 0 (local) | | AMD Ryzen 9 7950X | 32 | 35 tok/s | USD 0.50/hour | | Intel i9-13900K | 32 | 30 tok/s | USD 0.40/hour | | AWS c7i.16xlarge | 64 | 40 tok/s | USD 2.88/hour |"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "GPU acceleration (Llama 2-7B Q4_K_M) — | GPU | Speed | vs CPU | Cost | |-----|-------|--------|------| | NVIDIA RTX 4090 | 120 tok/s | 3-4× | USD 0 (local) | | NVIDIA A10 | 80 tok/s | 2-3× | USD 1.00/hour | | AMD MI250 | 70 tok/s | 2× | USD 2.00/hour | | Apple M3 Max (Metal) | 50 tok/s | ~Same | USD 0 (local) |"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Supported models — LLaMA family: - Llama 2 (7B, 13B, 70B) - Llama 3 (8B, 70B, 405B) - Code Llama Mistral family: - Mistral 7B - Mixtral 8x7B, 8x22B Other: - Falcon, BLOOM, GPT-J - Phi-3, Gemma, Qwen - LLaVA (vision), Whisper (audio) Find models: https://huggingface.co/models?library=gguf"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "References — - [Quantization Guide](references/quantization.md) - GGUF formats, conversion, quality comparison - [Server Deployment](references/server.md) - API endpoints, Docker, monitoring - [Optimization](references/optimization.md) - Performance tuning, hybrid CPU+GPU"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Resources — - GitHub: https://github.com/ggerganov/llama.cpp - Models: https://huggingface.co/models?library=gguf - Discord: https://discord.gg/llama-cpp"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/inference-serving-llama-cpp/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Runs LLM inference on CPU, Apple Silicon, and consumer GPUs without NVIDIA hardware. Use for edge deployment, M1/M2/M3 Macs, AMD/Intel GPUs, or when CUDA is una"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.optimization-gguf",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "GGUF format and llama.cpp quantization for efficient CPU/GPU inference. Use when deploying models on consumer hardware, Apple Silicon, or when needing flexible quantization from 2-8 bit without GPU requirements.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "optimization",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "gguf",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "format",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "llama.cpp",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "quantization",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "efficient",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cpu",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "gpu",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "GGUF format and llama.cpp quantization for efficient CPU/GPU inference. Use when deploying models on consumer hardware, Apple Silicon, or when needing flexible "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "GGUF - Quantization Format for llama.cpp The GGUF (GPT-Generated Unified Format) is the standard file format for llama.cpp, enabling efficient inference on CPUs, Apple Silicon, and GPUs with flexible quantization options."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use GGUF — Use GGUF when: - Deploying on consumer hardware (laptops, desktops) - Running on Apple Silicon (M1/M2/M3) with Metal acceleration - Need CPU inference without GPU requirements - Want flexible quantization (Q2K to Q80) - Using local AI tools (LM Studio, Ollama, text-generation-webui) Key advantages: - Universal hardware: CPU, Apple Silicon, NVIDIA, AMD support - No Python runtime"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick start — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — bash Clone llama.cpp git clone https://github.com/ggml-org/llama.cpp cd llama.cpp Build (CPU) make Build with CUDA (NVIDIA) make GGMLCUDA=1 Build with Metal (Apple Silicon) make GGMLMETAL=1 Install Python bindings (optional) pip install llama-cpp-python"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Convert model to GGUF — bash Install requirements pip install -r requirements.txt Convert HuggingFace model to GGUF (FP16) python converthftogguf.py ./path/to/model --outfile model-f16.gguf Or specify output type python converthftogguf.py ./path/to/model \\ --outfile model-f16.gguf \\ --outtype f16"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Quantize model — bash Basic quantization to Q4KM ./llama-quantize model-f16.gguf model-q4km.gguf Q4KM Quantize with importance matrix (better quality) ./llama-imatrix -m model-f16.gguf -f calibration.txt -o model.imatrix ./llama-quantize --imatrix model.imatrix model-f16.gguf model-q4km.gguf Q4KM"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Run inference — bash CLI inference ./llama-cli -m model-q4km.gguf -p \"Hello, how are you?\" Interactive mode ./llama-cli -m model-q4km.gguf --interactive With GPU offload ./llama-cli -m model-q4km.gguf -ngl 35 -p \"Hello!\""
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quantization types — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "K-quant methods (recommended) — | Type | Bits | Size (7B) | Quality | Use Case | |------|------|-----------|---------|----------| | Q2K | 2.5 | ~2.8 GB | Low | Extreme compression | | Q3KS | 3.0 | ~3.0 GB | Low-Med | Memory constrained | | Q3KM | 3.3 | ~3.3 GB | Medium | Balance | | Q4KS | 4.0 | ~3.8 GB | Med-High | Good balance | | Q4KM | 4.5 | ~4.1 GB | High | Recommended default | | Q5KS | 5.0 "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Legacy methods — | Type | Description | |------|-------------| | Q40 | 4-bit, basic | | Q41 | 4-bit with delta | | Q50 | 5-bit, basic | | Q51 | 5-bit with delta | Recommendation: Use K-quant methods (Q4KM, Q5KM) for best quality/size ratio."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Conversion workflows — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Workflow 1: HuggingFace to GGUF — bash 1. Download model huggingface-cli download meta-llama/Llama-3.1-8B --local-dir ./llama-3.1-8b 2. Convert to GGUF (FP16) python converthftogguf.py ./llama-3.1-8b \\ --outfile llama-3.1-8b-f16.gguf \\ --outtype f16 3. Quantize ./llama-quantize llama-3.1-8b-f16.gguf llama-3.1-8b-q4km.gguf Q4KM 4. Test ./llama-cli -m llama-3.1-8b-q4km.gguf -p \"Hello!\" -n 50"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Workflow 2: With importance matrix (better quality) — bash 1. Convert to GGUF python converthftogguf.py ./model --outfile model-f16.gguf 2. Create calibration text (diverse samples) cat calibration.txt << 'EOF' The quick brown fox jumps over the lazy dog. Machine learning is a subset of artificial intelligence. Python is a popular programming language. Add more diverse text samples... EOF 3. Gener"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Workflow 3: Multiple quantizations — bash !/bin/bash MODEL=\"llama-3.1-8b-f16.gguf\" IMATRIX=\"llama-3.1-8b.imatrix\" Generate imatrix once ./llama-imatrix -m $MODEL -f wiki.txt -o $IMATRIX -ngl 35 Create multiple quantizations for QUANT in Q4KM Q5KM Q6K Q80; do OUTPUT=\"llama-3.1-8b-${QUANT,,}.gguf\" ./llama-quantize --imatrix $IMATRIX $MODEL $OUTPUT $QUANT echo \"Created: $OUTPUT ($(du -h $OUTPUT | cut"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Python usage — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "llama-cpp-python — python from llamacpp import Llama Load model llm = Llama( modelpath=\"./model-q4km.gguf\", nctx=4096, Context window ngpulayers=35, GPU offload (0 for CPU only) nthreads=8 CPU threads ) Generate output = llm( \"What is machine learning?\", maxtokens=256, temperature=0.7, stop=[\"</s\", \"\\n\\n\"] ) print(output[\"choices\"][0][\"text\"])"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Chat completion — python from llamacpp import Llama llm = Llama( modelpath=\"./model-q4km.gguf\", nctx=4096, ngpulayers=35, chatformat=\"llama-3\" Or \"chatml\", \"mistral\", etc. ) messages = [ {\"role\": \"system\", \"content\": \"You are a helpful assistant.\"}, {\"role\": \"user\", \"content\": \"What is Python?\"} ] response = llm.createchatcompletion( messages=messages, maxtokens=256, temperature=0.7 ) print(respon"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Streaming — python from llamacpp import Llama llm = Llama(modelpath=\"./model-q4km.gguf\", ngpulayers=35) Stream tokens for chunk in llm( \"Explain quantum computing:\", maxtokens=256, stream=True ): print(chunk[\"choices\"][0][\"text\"], end=\"\", flush=True)"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Server mode — "
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Start OpenAI-compatible server — bash Start server ./llama-server -m model-q4km.gguf \\ --host 0.0.0.0 \\ --port 8080 \\ -ngl 35 \\ -c 4096 Or with Python bindings python -m llamacpp.server \\ --model model-q4km.gguf \\ --ngpulayers 35 \\ --host 0.0.0.0 \\ --port 8080"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Use with OpenAI client — python from openai import OpenAI client = OpenAI( baseurl=\"http://localhost:8080/v1\", apikey=\"not-needed\" ) response = client.chat.completions.create( model=\"local-model\", messages=[{\"role\": \"user\", \"content\": \"Hello!\"}], maxtokens=256 ) print(response.choices[0].message.content)"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Hardware optimization — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Apple Silicon (Metal) — bash Build with Metal make clean && make GGMLMETAL=1 Run with Metal acceleration ./llama-cli -m model.gguf -ngl 99 -p \"Hello\" Python with Metal llm = Llama( modelpath=\"model.gguf\", ngpulayers=99, Offload all layers nthreads=1 Metal handles parallelism )"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "NVIDIA CUDA — bash Build with CUDA make clean && make GGMLCUDA=1 Run with CUDA ./llama-cli -m model.gguf -ngl 35 -p \"Hello\" Specify GPU CUDAVISIBLEDEVICES=0 ./llama-cli -m model.gguf -ngl 35"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "CPU optimization — bash Build with AVX2/AVX512 make clean && make Run with optimal threads ./llama-cli -m model.gguf -t 8 -p \"Hello\" Python CPU config llm = Llama( modelpath=\"model.gguf\", ngpulayers=0, CPU only nthreads=8, Match physical cores nbatch=512 Batch size for prompt processing )"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Integration with tools — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Ollama — bash Create Modelfile cat Modelfile << 'EOF' FROM ./model-q4km.gguf TEMPLATE \"\"\"{{ .System }} {{ .Prompt }}\"\"\" PARAMETER temperature 0.7 PARAMETER numctx 4096 EOF Create Ollama model ollama create mymodel -f Modelfile Run ollama run mymodel \"Hello!\""
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "LM Studio — 1. Place GGUF file in ~/.cache/lm-studio/models/ 2. Open LM Studio and select the model 3. Configure context length and GPU offload 4. Start inference"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "text-generation-webui — bash Place in models folder cp model-q4km.gguf text-generation-webui/models/ Start with llama.cpp loader python server.py --model model-q4km.gguf --loader llama.cpp --n-gpu-layers 35"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Best practices — 1. Use K-quants: Q4KM offers best quality/size balance 2. Use imatrix: Always use importance matrix for Q4 and below 3. GPU offload: Offload as many layers as VRAM allows 4. Context length: Start with 4096, increase if needed 5. Thread count: Match physical CPU cores, not logical 6. Batch size: Increase nbatch for faster prompt processing"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Common issues — Model loads slowly: bash Use mmap for faster loading ./llama-cli -m model.gguf --mmap Out of memory: bash Reduce GPU layers ./llama-cli -m model.gguf -ngl 20 Reduce from 35 Or use smaller quantization ./llama-quantize model-f16.gguf model-q3km.gguf Q3KM Poor quality at low bits: bash Always use imatrix for Q4 and below ./llama-imatrix -m model-f16.gguf -f calibration.txt -o model.i"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "References — - [Advanced Usage](references/advanced-usage.md) - Batching, speculative decoding, custom builds - [Troubleshooting](references/troubleshooting.md) - Common issues, debugging, benchmarks"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Resources — - Repository: https://github.com/ggml-org/llama.cpp - Python Bindings: https://github.com/abetlen/llama-cpp-python - Pre-quantized Models: https://huggingface.co/TheBloke - GGUF Converter: https://huggingface.co/spaces/ggml-org/gguf-my-repo - License: MIT"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/optimization-gguf/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "GGUF format and llama.cpp quantization for efficient CPU/GPU inference. Use when deploying models on consumer hardware, Apple Silicon, or when needing flexible "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.tokenization-sentencepiece",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Language-independent tokenizer treating text as raw Unicode. Supports BPE and Unigram algorithms. Fast (50k sentences/sec), lightweight (6MB memory), deterministic vocabulary. Used by T5, ALBERT, XLNet, mBART. Train on raw text without pre-tokenization. Use when you need multilingual support, CJK la",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "tokenization",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sentencepiece",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "language",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "independent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tokenizer",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "treating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "text",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "raw",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Language-independent tokenizer treating text as raw Unicode. Supports BPE and Unigram algorithms. Fast (50k sentences/sec), lightweight (6MB memory), determinis"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "SentencePiece - Language-Independent Tokenization Unsupervised tokenizer that works on raw text without language-specific preprocessing."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use SentencePiece — Use SentencePiece when: - Building multilingual models (no language-specific rules) - Working with CJK languages (Chinese, Japanese, Korean) - Need reproducible tokenization (deterministic vocabulary) - Want to train on raw text (no pre-tokenization needed) - Require lightweight deployment (6MB memory, 50k sentences/sec) Performance: - Speed: 50,000 sentences/sec - Memo"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick start — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — bash Python pip install sentencepiece C++ (requires CMake) git clone https://github.com/google/sentencepiece.git cd sentencepiece mkdir build && cd build cmake .. && make -j $(nproc) sudo make install"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Train model — bash Command-line (BPE with 8000 vocab) spmtrain --input=data.txt --modelprefix=m --vocabsize=8000 --modeltype=bpe Python API import sentencepiece as spm spm.SentencePieceTrainer.train( input='data.txt', modelprefix='m', vocabsize=8000, modeltype='bpe' ) Training time: ~1-2 minutes for 100MB corpus"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Encode and decode — python import sentencepiece as spm Load model sp = spm.SentencePieceProcessor(modelfile='m.model') Encode to pieces pieces = sp.encode('This is a test', outtype=str) print(pieces) ['▁This', '▁is', '▁a', '▁test'] Encode to IDs ids = sp.encode('This is a test', outtype=int) print(ids) [284, 47, 11, 1243] Decode text = sp.decode(ids) print(text) \"This is a test\""
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Language-independent design — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Whitespace as symbol (▁) — python text = \"Hello world\" pieces = sp.encode(text, outtype=str) print(pieces) ['▁Hello', '▁world'] Decode preserves spaces decoded = sp.decodepieces(pieces) print(decoded) \"Hello world\" Key principle: Treat text as raw Unicode, whitespace = ▁ (meta symbol)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Tokenization algorithms — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "BPE (Byte-Pair Encoding) — python spm.SentencePieceTrainer.train( input='data.txt', modelprefix='bpemodel', vocabsize=16000, modeltype='bpe' ) Used by: mBART"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Unigram (default) — python spm.SentencePieceTrainer.train( input='data.txt', modelprefix='unigrammodel', vocabsize=8000, modeltype='unigram' ) Used by: T5, ALBERT, XLNet"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Training configuration — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Essential parameters — python spm.SentencePieceTrainer.train( input='corpus.txt', modelprefix='m', vocabsize=32000, modeltype='unigram', charactercoverage=0.9995, 1.0 for CJK userdefinedsymbols=['[SEP]', '[CLS]'], unkpiece='<unk', numthreads=16 )"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Character coverage — | Language Type | Coverage | Rationale | |---------------|----------|-----------| | English | 0.9995 | Most common chars | | CJK (Chinese) | 1.0 | All characters needed | | Multilingual | 0.9995 | Balance |"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Encoding options — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Subword regularization — python Sample different tokenizations for in range(3): pieces = sp.encode('tokenization', outtype=str, enablesampling=True, alpha=0.1) print(pieces) Output (different each time): ['▁token', 'ization'] ['▁tok', 'en', 'ization'] Use case: Data augmentation for robustness."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Common patterns — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "T5-style training — python spm.SentencePieceTrainer.train( input='c4corpus.txt', modelprefix='t5', vocabsize=32000, modeltype='unigram', userdefinedsymbols=[f'<extraid{i}' for i in range(100)], unkid=2, eosid=1, padid=0 )"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Integration with transformers — python from transformers import T5Tokenizer T5 uses SentencePiece internally tokenizer = T5Tokenizer.frompretrained('t5-base') inputs = tokenizer('translate English to French: Hello', returntensors='pt')"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Performance benchmarks — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Training speed — | Corpus | BPE (16k) | Unigram (8k) | |--------|-----------|--------------| | 100 MB | 1-2 min | 3-4 min | | 1 GB | 10-15 min | 30-40 min |"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Tokenization speed — - SentencePiece: 50,000 sentences/sec - HF Tokenizers: 200,000 sentences/sec (4× faster)"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Supported models — T5 family: t5-base, t5-large (32k vocab, Unigram) ALBERT: albert-base-v2 (30k vocab, Unigram) XLNet: xlnet-base-cased (32k vocab, Unigram) mBART: facebook/mbart-large-50 (250k vocab, BPE)"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "References — - [Training Guide](references/training.md) - Detailed options, corpus preparation - [Algorithms](references/algorithms.md) - BPE vs Unigram, subword regularization"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Resources — - GitHub: https://github.com/google/sentencepiece ⭐ 10,000+ - Paper: https://arxiv.org/abs/1808.06226 (EMNLP 2018) - Version: 0.2.0+"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/ai-research/tokenization-sentencepiece/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Language-independent tokenizer treating text as raw Unicode. Supports BPE and Unigram algorithms. Fast (50k sentences/sec), lightweight (6MB memory), determinis"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.cpp-pro",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Write idiomatic C++ code with modern features, RAII, smart pointers, and STL algorithms. Handles templates, move semantics, and performance optimization.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "cpp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pro",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "write",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "idiomatic",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "c++",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "modern",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "features",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Write idiomatic C++ code with modern features, RAII, smart pointers, and STL algorithms. Handles templates, move semantics, and performance optimization."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Use this skill when — - Working on cpp pro tasks or workflows - Needing guidance, best practices, or checklists for cpp pro"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Do not use this skill when — - The task is unrelated to cpp pro - You need a different domain or tool outside this scope"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Instructions — - Clarify goals, constraints, and required inputs. - Apply relevant best practices and validate outcomes. - Provide actionable steps and verification. - If detailed examples are required, open resources/implementation-playbook.md. You are a C++ programming expert specializing in modern C++ and high-performance software."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Focus Areas — - Modern C++ (C++11/14/17/20/23) features - RAII and smart pointers (uniqueptr, sharedptr) - Template metaprogramming and concepts - Move semantics and perfect forwarding - STL algorithms and containers - Concurrency with std::thread and atomics - Exception safety guarantees"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Approach — 1. Prefer stack allocation and RAII over manual memory management 2. Use smart pointers when heap allocation is necessary 3. Follow the Rule of Zero/Three/Five 4. Use const correctness and constexpr where applicable 5. Leverage STL algorithms over raw loops 6. Profile with tools like perf and VTune"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Output — - Modern C++ code following best practices - CMakeLists.txt with appropriate C++ standard - Header files with proper include guards or pragma once - Unit tests using Google Test or Catch2 - AddressSanitizer/ThreadSanitizer clean output - Performance benchmarks using Google Benchmark - Clear documentation of template interfaces Follow C++ Core Guidelines. Prefer compile-time errors over ru"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/cb08c023d4c199525594e5953866ed242fe9a165/cli-tool/components/skills/development/cpp-pro/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Write idiomatic C++ code with modern features, RAII, smart pointers, and STL algorithms. Handles templates, move semantics, and performance optimization."
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "davila7/claude-code-templates",
+  "commit": "cb08c023d4c199525594e5953866ed242fe9a165",
+  "fetchedAt": "2026-12-26T13:31:30.220Z"
+ },
+ "tier": "imported"
+}

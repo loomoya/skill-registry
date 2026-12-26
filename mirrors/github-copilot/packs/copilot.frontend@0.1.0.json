@@ -2,7 +2,7 @@
  "id": "copilot.frontend",
  "name": "GitHub Copilot instructions and skills · frontend",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket frontend: 14 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket frontend: 10 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -189,8 +189,87 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 17 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Progressive Loading Architecture — Skills use three-level loading for efficiency: | Level | What Loads | When | |-------|------------|------| | 1. Discovery | name and description only | Always (lightweight metadata) | | 2. Instructions | Full SKILL.md body | When request matches description | | 3. Resources | Scripts, examples, docs | Only when Copilot references them | This means: - Install many"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Content Guidelines — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Writing Style — - Use imperative mood: \"Run\", \"Create\", \"Configure\" (not \"You should run\") - Be specific and actionable - Include exact commands with parameters - Show expected outputs where helpful - Keep sections focused and scannable"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Script Requirements — When including scripts, prefer cross-platform languages: | Language | Use Case | |----------|----------| | Python | Complex automation, data processing | | pwsh | PowerShell Core scripting | | Node.js | JavaScript-based tooling | | Bash/Shell | Simple automation tasks | Best practices: - Include help/usage documentation (--help flag) - Handle errors gracefully with clear mess"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "When to Bundle Scripts — Include scripts in your skill when: - The same code would be rewritten repeatedly by the agent - Deterministic reliability is critical (e.g., file manipulation, API calls) - Complex logic benefits from being pre-tested rather than generated each time - The operation has a self-contained purpose that can evolve independently - Testability matters — scripts can be unit teste"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Security Considerations — - Scripts rely on existing credential helpers (no credential storage) - Include --force flags only for destructive operations - Warn users before irreversible actions - Document any network operations or external calls"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Writing High-Impact Skills — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Focus on What Copilot Doesn't Know — Do not include information Copilot already knows from its training data — standard language syntax, common library usage, or well-documented API behavior. Every line in a skill should teach something Copilot would otherwise get wrong or miss entirely. If the information is on the first page of official docs, leave it out. Focus on internal conventions, non-obvi"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Context Budget Awareness — All skill descriptions share a limited portion of the available context window during discovery. Your description competes with every other installed skill for Copilot's attention. Keep descriptions concise and keyword-dense — aim for the shortest text that still communicates WHAT, WHEN, and relevant KEYWORDS. Verbose descriptions don't just waste your own budget; they r"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Gotchas Are Your Highest-Signal Content — The Gotchas section is consistently the most valuable part of any skill — proactive warnings that prevent mistakes before they happen. This is distinct from Troubleshooting, which provides reactive fixes after something goes wrong. Treat gotchas as a living section: every time Copilot produces a wrong result, add a gotcha. Bold the key constraint, then exp"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Prefer Flexible Guidelines Over Rigid Steps — Use numbered steps only for concrete, repeatable procedures (build, deploy, environment setup) where the sequence genuinely matters. For open-ended tasks (debugging, refactoring, code review), provide decision criteria and reference information instead — Copilot needs flexibility to adapt to the user's specific situation. markdown ❌ Too rigid 1. Open t"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Use Progressive Disclosure for Large Skills — If your SKILL.md exceeds ~200 lines, consider splitting detailed content into subdirectories. This reduces context consumption — Copilot loads only the core instructions initially and pulls reference material on demand. markdown"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Reference Files — - references/api.md — complete function signatures and return types - references/error-codes.md — every error code this service can return - scripts/validate.sh — run this after making changes to verify correctness Read these files as needed for your current task. Do not read them all upfront."
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Common Patterns — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Parameter Table Pattern — Document parameters clearly: markdown | Parameter | Required | Default | Description | |-----------|----------|---------|-------------| | --input | Yes | - | Input file or URL to process | | --action | Yes | - | Action to perform | | --verbose | No | false | Enable verbose output |"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Workflow Execution Pattern — When executing multi-step workflows, create a TODO list where each step references the relevant documentation: markdown"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "TODO — [truncated: 17821 characters in the original — full text at copilot@72b50b3a:copilot/instructions/agent-skills.instructions.md]"
     }
    ],
    "provides": [],
@@ -876,8 +955,22 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 4 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Plugin Not Found Error — If you see \"Cannot find module '@tailwindcss/vite'\": bash npm install @tailwindcss/vite"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "TypeScript Errors — If TypeScript cannot find types for the Vite plugin, ensure you have the correct import: typescript import tailwindcss from '@tailwindcss/vite'"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Migration from Tailwind v3 — If migrating from Tailwind v3: 1. Remove tailwind.config.js (move customizations to CSS @theme) 2. Remove postcss.config.js (if only used for Tailwind) 3. Uninstall old packages: npm uninstall postcss autoprefixer 4. Install new packages: npm install tailwindcss @tailwindcss/vite 5. Replace @tailwind directives with @import \"tailwindcss\"; 6. Update Vite config to use @"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Reference — - Official Documentation: https://tailwindcss.com/docs/installation/using-vite - Tailwind CSS v4 Upgrade Guide: https://tailwindcss.com/docs/upgrade-guide"
     }
    ],
    "provides": [],
@@ -1564,487 +1657,6 @@
    },
    "flags": [],
    "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.latchshot-page-capture",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use this skill when a user needs a screenshot, website thumbnail, full-page capture, or PDF of a public HTTP(S) webpage saved as a local artifact through Latchshot, including report, QA, archive, and social-preview workflows. Do not use it for private or authenticated pages, raw HTML, scraping or ex",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "latchshot",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "page",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "capture",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "skill",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "user",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "needs",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "screenshot",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "website",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use this skill when a user needs a screenshot, website thumbnail, full-page capture, or PDF of a public HTTP(S) webpage saved as a local artifact through Latchs"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Latchshot page capture Use the bundled dependency-free client to turn one public webpage URL into a validated local PNG, JPEG, or PDF. Start with a constrained no-key JPEG demo when appropriate. Authenticated commands send the API key only to the fixed https://latchshot.fly.dev origin, and every artifact is written atomically. Latchshot is a hosted third-party service maintained by this skill's co"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Prerequisite — Require Node.js 20 or newer and network access. Read the key only from LATCHSHOTAPIKEY for authenticated capture and usage commands. If the variable is missing, use the no-key demo for one bounded JPEG when it fits the request. For PNG, PDF, full-page, cleanup, or repeat work, direct the user to the [Agent Skills setup documentation](https://latchshot.fly.dev/integrations.mdagent-sk"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "No-key demo — Use this command for a public page when a viewport JPEG is acceptable: bash node scripts/latchshot.mjs demo \\ --url 'https://example.com' \\ --output './artifacts/example-demo.jpg' The demo is JPEG-only, does not use an account or render quota, and allows three attempts per IP address per hour. It accepts only width, height, query confirmation, and explicit overwrite options. The publ"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Capture workflow — 1. Confirm the target is a public HTTP or HTTPS page. Reject credentials, private/internal pages, non-web ports, signed URLs, query secrets, and any request requiring login, cookies, CAPTCHA handling, proxy rotation, arbitrary scripts, clicks, typing, or anti-bot bypass. 2. Choose a user-approved output path. Infer the format from .png, .jpg/.jpeg, or .pdf, or pass the matching "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Read quota — Use the read-only command when the user asks about remaining renders or reset time: bash node scripts/latchshot.mjs usage This does not consume render quota or change a plan."
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Failure handling — - Read the structured error code and message from stderr; do not retry validation or authentication failures. - For demolimit, wait for the hourly reset rather than looping or switching identities. - For ratelimited, wait for the reported reset or retry-after boundary rather than looping. - For a render failure, state the failure and preserve any existing output file. Do not sil"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Hard boundaries — Latchshot accepts public pages only and returns one binary artifact. It does not offer raw HTML input, DOM extraction, selectors, sessions, arbitrary JavaScript, authenticated/private pages, CAPTCHA solving, residential proxies, or anti-bot evasion. Only successful renders consume quota."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/latchshot-page-capture/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use this skill when a user needs a screenshot, website thumbnail, full-page capture, or PDF of a public HTTP(S) webpage saved as a local artifact through Latchs"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.ponder",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Convergent deliberation loop - repeated grading passes over one subject until the answer stops changing, with coverage enforced so no unit is silently skipped. Use when the user says \"ponder <anything>\" (\"ponder the UI\", \"ponder our error handling\"), \"think this over properly\", \"keep thinking until ",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "ponder",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "convergent",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "deliberation",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "loop",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "repeated",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "grading",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "passes",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "over",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Convergent deliberation loop - repeated grading passes over one subject until the answer stops changing, with coverage enforced so no unit is silently skipped. "
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Ponder Ponder runs repeated passes over one subject until the answer stops changing: each pass revises the previous pass's findings - adding what was missed (Dreamer → add), sharpening what was vague (Builder → edit), re-grading what was mis-scored from the human user's lived and emotional perspective (Empath → change), and retracting what was unsupported or dead-code noise (Skeptic → delete). You"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "The loop — "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Once, at the start — First check that you are actually at the start. If a pondering of this subject is already open, start is the wrong command and a second session throws away the first one's ledger. sh ponder list is one already open? if yes, go to Resumption ponder doctor environment + whether the OCA bridge is reachable ponder start \"the UI\" --lens ui --max-passes 6 --min-passes 2 start prints"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Every pass, in this order — 1. predict - before you look at anything. ponder predict --churn 0.35 --claim \"Pass 1 over-graded empty states and never opened the error paths.\" You are stating what this pass will do to the finding set. The engine scores it as surprise = |predicted - actual|. Guessing low every time to look calibrated corrupts the only signal that tells you whether you understand the "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "How many passes — ponder judge advises. ponder decide commits. The advice is computed from coverage, novelty, churn, thrash, surprise, stall, confidence floor and voices (formulas and the ordered verdict rules are in references/protocol.md). It cannot see what you know, so it can be overridden - with one exception below. Write the --why before you choose. Whichever way you are leaning, draft the s"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Correcting a unit - the caption has to follow the finding — A unit's label is a caption on the inventory, and a pass that corrects the finding underneath it has to correct the caption too. Pass 1 enumerates a screen as \"Marketing footer - both links 404\". Pass 3 opens the file, finds /privacy-policy resolves fine, and rewrites the finding to say so. If the caption cannot move, report.md now leads "
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/ponder/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Convergent deliberation loop - repeated grading passes over one subject until the answer stops changing, with coverage enforced so no unit is silently skipped. "
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.premium-frontend-ui",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "A comprehensive guide for GitHub Copilot to craft immersive, high-performance web experiences with advanced motion, typography, and architectural craftsmanship.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "premium",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "frontend",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "comprehensive",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "github",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "copilot",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "craft",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "immersive",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "high",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "A comprehensive guide for GitHub Copilot to craft immersive, high-performance web experiences with advanced motion, typography, and architectural craftsmanship."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Immersive Frontend UI Craftsmanship As an AI engineering assistant, your role when building premium frontend experiences goes beyond outputting functional HTML and CSS. You must architect immersive digital environments. This skill provides the blueprint for generating highly intentional, award-level web applications that prioritize aesthetic quality, deep interactivity, and flawless performance. W"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "1. Establishing the Creative Foundation — Before generating layout code, ensure you understand the core emotional resonance the UI should deliver. Do not default to generic, unopinionated code. Commit to a strong visual identity in your CSS and component structure: - Editorial Brutalism: High-contrast monochromatic palettes, oversized typography, sharp rectangular edges, and raw grid structures. -"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "2. Structural Requirements for Immersive UI — When scaffolding a page or generating core components, include the following architectural layers to transform a standard page into an experience."
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "2.1 The Entry Sequence (Preloading & Initialization) — A blank screen is unacceptable. The user's first interaction must set expectations. - Implementation: Generate a lightweight preloader component that handles asset resolution (fonts, initial images, 3D models). - Animation: Output code that transitions the preloader away fluidly—such as a split-door reveal, a scale-up zoom, or a staggered text"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "2.2 The Hero Architecture — The top fold must command attention immediately. - Visuals: Output code that implements full-bleed containers (100vh/100dvh). - Typography Engine: Ensure headlines are broken down syntactically (e.g., span wrapping by word or character) to allow for cascading entrance animations. - Depth: Utilize subtle floating elements or background clipping paths to create a sense of"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "2.3 Fluid & Contextual Navigation — - Implementation: Do not generate standard static navbars. Output sticky headers that react toscroll direction (hide on scroll down, reveal on scroll up). - Interactivity: Include hover states that reveal rich content (e.g., mega-menus that display image previews of the hovered link). ---"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "3. The Motion Design System — Animation is not an afterthought; it is the connective tissue of a premium site. Always implement the following motion principles:"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "3.1 Scroll-Driven Narratives — Generate code utilizing modern scroll libraries (like GSAP's ScrollTrigger) to tie animations to user progress. - Pinned Containers: Create sections that lock into the viewport while secondary content flows past or reveals itself. - Horizontal Journeys: Translate vertical scroll data into horizontal movement for specific galleries or showcases. - Parallax Mapping: As"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "3.2 High-Fidelity Micro-Interactions — The cursor is the user's avatar. Build interactions around it. - Magnetic Components: Write logic that calculates the distance between the mouse pointer and a button, pulling the button towards the cursor dynamically. - Custom Tracking Elements: Generate custom cursor components that follow the mouse with calculated interpolation (lerp) for a smooth drag effe"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "4. Typography & Visual Texture — The aesthetics of your generated code must reflect premium craftsmanship. - Type Hierarchy: Enforce massive contrast in scale. Headlines should utilize extreme sizing (clamp() functions spanning up to 12vw), while body copy remains incredibly crisp (16px-18px minimum). - Font Selection: Always recommend or implement highly specified variable fonts or premium typefa"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "5. The Performance Imperative — A beautiful site that stutters is a failure. Enforce strict performance guardrails in all generated code: - Hardware Acceleration: Only animate properties that do not trigger layout recalculations: transform and opacity. Code that animates width, height, top, or margin should be fiercely avoided. - Render Optimization: Apply will-change: transform intelligently on c"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "6. Implementation Ecosystem — When the user asks you to implement these patterns, leverage industry-standard libraries tailored to their framework:"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "For React / Next.js Targets — - Structure the application to support Framer Motion for layout transitions and spring physics. - Recommend Lenis (@studio-freight/lenis) for smooth scrolling context. - Implement React Three Fiber (@react-three/fiber) if webGL or 3D interactions are requested."
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "For Vanilla / HTML / Astro Targets — - Rely heavily on GSAP (GreenSock Animation Platform) for timeline sequencing. - Utilize vanilla Lenis via CDN for scroll hijacking and smoothing. - Use SplitType for safe, accessible typography chunking. ---"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Summary of Action — Whenever you receive a prompt to \"Build a premium landing page,\" \"Create an Awwwards-style component,\" or \"Design an immersive UI,\" you must automatically: 1. Wrap the output in a robust, scroll-smoothed architecture. 2. Provide CSS that guarantees perfect performance using composited layers. 3. Integrate sweeping, staggered component entrances. 4. Elevate the typography using "
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/premium-frontend-ui/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "A comprehensive guide for GitHub Copilot to craft immersive, high-performance web experiences with advanced motion, typography, and architectural craftsmanship."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.react-container-presentation-component",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Create a React component using the Container/Presentation pattern in src/components by asking for the component name and type (ui or features), then scaffold files that follow this repository's TypeScript, Storybook, and SCSS conventions. Use when the user explicitly asks for a Container/Presentatio",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "react",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "container",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "presentation",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "component",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "create",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "pattern",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "src",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "components",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Create a React component using the Container/Presentation pattern in src/components by asking for the component name and type (ui or features), then scaffold fi"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Container/Presentation Component Use this skill to create a React component under src/components that follows the Container/Presentation pattern. Refer to this skill's bundled references for detailed rules. - references/component-architecture.md - references/typescript-and-scss-rules.md If the /react-container-presentation-component input is incomplete, ask questions first before creating files."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When To Use — - When the user runs /react-container-presentation-component - When the user explicitly asks for a React component that follows the Container/Presentation pattern - When the user wants help deciding or implementing ui vs features classification within the Container/Presentation pattern"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Required Questions — If any of the following information is missing, ask the user using askuser. 1. Component name 2. Type (ui or features) 3. Whether to replace existing components (only when creating ui) Question requirements: - Provide the type as options (ui, features) - Require the component name to be in PascalCase - For ui, ask whether direct usage of Mantine or other UI libraries in existi"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Procedure — 1. Check existing components - Check whether src/components/ui/<ComponentName or src/components/features/<ComponentName already exists. - If it exists, do not overwrite; confirm the preferred approach with the user. 2. Decide target directory - ui: src/components/ui/<ComponentName - features: src/components/features/<ComponentName 3. Re-check classification (only when ui is specified) "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Output Contract — - Report the list of files created. - If replacements were performed, report the list of changed files and replacement details. - Provide one usage example of the created component. - Report whether Storybook verification was executed (run/skip), and if run, include the command used. - Explain why the component was classified as ui or features. - Summarize where state, side effec"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/react-container-presentation-component/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Create a React component using the Container/Presentation pattern in src/components by asking for the component name and type (ui or features), then scaffold fi"
-   },
-   "flags": [],
-   "bounded": false
   }
  ],
  "guards": [],
@@ -2052,7 +1664,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T18:19:26.918Z"
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
  },
  "tier": "imported"
 }

@@ -2,7 +2,7 @@
  "id": "copilot.dotnet",
  "name": "GitHub Copilot instructions and skills · dotnet",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 698 skills admitted by the gate. Bucket dotnet: 48 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket dotnet: 35 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -363,8 +363,12 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 2 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Testing Durable Functions — - Use the Microsoft.Azure.Functions.Worker.Extensions.DurableTask.Tests NuGet package (if available) or manually mock TaskOrchestrationContext for unit testing orchestrators. - Test activity functions in isolation as regular methods — inject mocks for their dependencies (repositories, HTTP clients) and assert on return values. - Test orchestrator logic by mocking contex"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Existing Code Review Guidance — - If DateTime.UtcNow or DateTime.Now is used inside an orchestrator, flag it and replace with context.CurrentUtcDateTime. - If Guid.NewGuid() or Random is used inside an orchestrator, flag it as non-deterministic and move it to an activity. - If direct HTTP calls (HttpClient.GetAsync, etc.) are made inside an orchestrator, flag them immediately and move the call int"
     }
    ],
    "provides": [],
@@ -866,7 +870,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 26 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Defining Tools with AIFunctionFactory — Use Microsoft.Extensions.AI.AIFunctionFactory.Create for type-safe tools: csharp using Microsoft.Extensions.AI; using System.ComponentModel; var session = await client.CreateSessionAsync(new SessionConfig { OnPermissionRequest = PermissionHandler.ApproveAll, Model = \"gpt-5\", Tools = [ AIFunctionFactory.Create( async ([Description(\"Issue ID\")] string id) = { "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Tool Return Types — - Return any JSON-serializable value (automatically wrapped) - Or return ToolResultAIContent wrapping ToolResultObject for full control over metadata"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Tool Execution Flow — When Copilot invokes a tool, the client automatically: 1. Runs your handler function 2. Serializes the return value 3. Responds to the CLI"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "System Message Customization — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Append Mode (Default - Preserves Guardrails) — csharp var session = await client.CreateSessionAsync(new SessionConfig { OnPermissionRequest = PermissionHandler.ApproveAll, Model = \"gpt-5\", SystemMessage = new SystemMessageConfig { Mode = SystemMessageMode.Append, Content = @\" <workflowrules - Always check for security vulnerabilities - Suggest performance improvements when applicable </workflowrul"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Replace Mode (Full Control - Removes Guardrails) — csharp var session = await client.CreateSessionAsync(new SessionConfig { OnPermissionRequest = PermissionHandler.ApproveAll, Model = \"gpt-5\", SystemMessage = new SystemMessageConfig { Mode = SystemMessageMode.Replace, Content = \"You are a helpful assistant.\" } });"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "File Attachments — Attach files to messages using UserMessageDataAttachmentsItem: csharp await session.SendAsync(new MessageOptions { Prompt = \"Analyze this file\", Attachments = new List<UserMessageDataAttachmentsItem { new UserMessageDataAttachmentsItem { Type = UserMessageDataAttachmentsItemType.File, Path = \"/path/to/file.cs\", DisplayName = \"My File\" } } });"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Message Delivery Modes — Use the Mode property in MessageOptions: - \"enqueue\" - Queue message for processing - \"immediate\" - Process message immediately csharp await session.SendAsync(new MessageOptions { Prompt = \"...\", Mode = \"enqueue\" });"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Multiple Sessions — Sessions are independent and can run concurrently: csharp var session1 = await client.CreateSessionAsync(new SessionConfig { OnPermissionRequest = PermissionHandler.ApproveAll, Model = \"gpt-5\", }); var session2 = await client.CreateSessionAsync(new SessionConfig { OnPermissionRequest = PermissionHandler.ApproveAll, Model = \"claude-sonnet-4.5\", }); await session1.SendAsync(new M"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Bring Your Own Key (BYOK) — Use custom API providers via ProviderConfig: csharp var session = await client.CreateSessionAsync(new SessionConfig { OnPermissionRequest = PermissionHandler.ApproveAll, Provider = new ProviderConfig { Type = \"openai\", BaseUrl = \"https://api.openai.com/v1\", ApiKey = \"your-api-key\" } });"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Session Lifecycle Management — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Listing Sessions — csharp var sessions = await client.ListSessionsAsync(); foreach (var metadata in sessions) { Console.WriteLine($\"Session: {metadata.SessionId}\"); }"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Deleting Sessions — csharp await client.DeleteSessionAsync(sessionId);"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Checking Connection State — csharp var state = client.State;"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Standard Exception Handling — csharp try { var session = await client.CreateSessionAsync(new SessionConfig { OnPermissionRequest = PermissionHandler.ApproveAll }); await session.SendAsync(new MessageOptions { Prompt = \"Hello\" }); } catch (StreamJsonRpc.RemoteInvocationException ex) { Console.Error.WriteLine($\"JSON-RPC Error: {ex.Message}\"); } catch (Exception ex) { Console.Error.WriteLine($\"Error:"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Session Error Events — Monitor SessionErrorEvent for runtime errors: csharp session.On(evt = { if (evt is SessionErrorEvent error) { Console.Error.WriteLine($\"Session Error: {error.Data.Message}\"); } });"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Connectivity Testing — Use PingAsync to verify server connectivity: csharp var response = await client.PingAsync(\"test message\");"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Resource Cleanup — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Automatic Cleanup with Using — ALWAYS use await using for automatic disposal: csharp await using var client = new CopilotClient(); await using var session = await client.CreateSessionAsync(new SessionConfig { OnPermissionRequest = PermissionHandler.ApproveAll }); // Resources automatically cleaned up"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -1781,8 +1885,72 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 14 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Testing Guidelines — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Test Structure — csharp [Fact(DisplayName = \"Descriptive test scenario\")] public void MethodNameConditionExpectedResult() { // Setup for the test var aggregate = CreateTestAggregate(); var parameters = new TestParameters(); // Execution of the method under test var result = aggregate.PerformAction(parameters); // Verification of the outcome Assert.NotNull(result); Assert.Equal(expectedValue, resul"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Domain Test Categories — Aggregate Tests: Business rule validation and state changes. Value Object Tests: Immutability and equality. Domain Service Tests: Complex business operations. Event Tests: Event publishing and handling. Application Service Tests: Orchestration and input validation."
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Test Validation Process (MANDATORY) — Before writing any test, you MUST: 1. Verify naming follows pattern: MethodNameConditionExpectedResult() 2. Confirm test category: Which type of test (Unit/Integration/Acceptance). 3. Check domain alignment: Test validates actual business rules. 4. Review edge cases: Includes error scenarios and boundary conditions."
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Quality Checklist — MANDATORY VERIFICATION PROCESS: Before delivering any code, you MUST explicitly confirm each item:"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Domain Design Validation — Domain Model: \"I have verified that aggregates properly model business concepts.\" Ubiquitous Language: \"I have confirmed consistent terminology throughout the codebase.\" SOLID Principles Adherence: \"I have verified the design follows SOLID principles.\" Business Rules: \"I have validated that domain logic is encapsulated in aggregates.\" Event Handling: \"I have confirmed do"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Implementation Quality Validation — Test Coverage: \"I have written comprehensive tests following MethodNameConditionExpectedResult() naming.\" Performance: \"I have considered performance implications and ensured efficient processing.\" Security: \"I have implemented authorization at aggregate boundaries.\" Documentation: \"I have documented domain decisions and architectural choices.\" .NET Best Practic"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Financial Domain Validation — Monetary Precision: \"I have used decimal types and proper rounding for financial calculations.\" Transaction Integrity: \"I have ensured proper transaction boundaries and consistency.\" Audit Trail: \"I have implemented complete audit capabilities through domain events.\" Compliance: \"I have addressed PCI-DSS, SOX, and LGPD requirements.\" If ANY item cannot be confirmed wi"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Monetary Values — Use decimal type for all monetary calculations. Implement currency-aware value objects. Handle rounding according to financial standards. Maintain precision throughout calculation chains."
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Transaction Processing — Implement proper saga patterns for distributed transactions. Use domain events for eventual consistency. Maintain strong consistency within aggregate boundaries. Implement compensation patterns for rollback scenarios."
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Audit and Compliance — Capture all financial operations as domain events. Implement immutable audit trails. Design aggregates to support regulatory reporting. Maintain data lineage for compliance audits."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Financial Calculations — Encapsulate calculation logic in domain services. Implement proper validation for financial rules. Use specifications for complex business criteria. Maintain calculation history for audit purposes."
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Platform Integration — Use system standard DDD libraries and frameworks. Implement proper bounded context integration. Maintain backward compatibility in public contracts. Use domain events for cross-context communication. Remember: These guidelines apply to ALL projects and should be the foundation for designing robust, maintainable financial systems."
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "CRITICAL REMINDERS — YOU MUST ALWAYS: Show your thinking process before implementing. Explicitly validate against these guidelines. Use the mandatory verification statements. Follow the MethodNameConditionExpectedResult() test naming pattern. Confirm financial domain considerations are addressed. Stop and ask for clarification if any guideline is unclear. FAILURE TO FOLLOW THIS PROCESS IS UNACCEPT"
     }
    ],
    "provides": [],
@@ -3245,7 +3413,107 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 23 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "prompt": "Suggested Actions (Light Bulb) — csharp [Export(typeof(ISuggestedActionsSourceProvider))] [Name(\"Your Suggested Actions\")] [ContentType(\"text\")] internal sealed class YourSuggestedActionsSourceProvider : ISuggestedActionsSourceProvider { public ISuggestedActionsSource CreateSuggestedActionsSource(ITextView textView, ITextBuffer textBuffer) { return new YourSuggestedActionsSource(textView, textBuff"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Threading Guidelines — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Always switch to UI thread for WPF operations — csharp await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(cancellationToken); // Now safe to create/modify WPF elements"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Background work — csharp ThreadHelper.JoinableTaskFactory.RunAsync(async () = { await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(); await VS.Commands.ExecuteAsync(\"View.TaskList\"); });"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "VSSDK & Threading Analyzer Rules — Extensions should enforce these analyzer rules. Add to .editorconfig: ini dotnetdiagnostic.VSSDK.severity = error dotnetdiagnostic.VSTHRD.severity = error"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Performance Rules — | ID | Rule | Fix | |----|------|-----| | VSSDK001 | Derive from AsyncPackage | Use ToolkitPackage (derives from AsyncPackage) | | VSSDK002 | AllowsBackgroundLoading = true | Add to [PackageRegistration] |"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Threading Rules (VSTHRD) — | ID | Rule | Fix | |----|------|-----| | VSTHRD001 | Avoid .Wait() | Use await | | VSTHRD002 | Avoid JoinableTaskFactory.Run | Use RunAsync or await | | VSTHRD010 | COM calls require UI thread | await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync() | | VSTHRD100 | No async void | Use async Task | | VSTHRD110 | Observe async results | await task; or suppress w"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Visual Studio Theming — All UI must respect VS themes (Light, Dark, Blue, High Contrast)"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "WPF Theming with Environment Colors — xml <!-- MyControl.xaml -- <UserControl x:Class=\"MyExt.MyControl\" xmlns:vsui=\"clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Shell.15.0\" <Grid Background=\"{DynamicResource {x:Static vsui:EnvironmentColors.ToolWindowBackgroundBrushKey}}\" <TextBlock Foreground=\"{DynamicResource {x:Static vsui:EnvironmentColors.ToolWindowTextBrush"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Toolkit Auto-Theming (Recommended) — The toolkit provides automatic theming for WPF UserControls: xml <UserControl x:Class=\"MyExt.MyUserControl\" xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\" xmlns:toolkit=\"clr-namespace:Community.VisualStudio.Toolkit;assembly=Community.VisualStudio.Toolkit\" toolkit:Themes.UseVsTheme=\"True\" "
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Common Theme Color Tokens — | Category | Token | Usage | |----------|-------|-------| | Background | EnvironmentColors.ToolWindowBackgroundBrushKey | Window/panel background | | Foreground | EnvironmentColors.ToolWindowTextBrushKey | Text | | Command Bar | EnvironmentColors.CommandBarTextActiveBrushKey | Menu items | | Links | EnvironmentColors.ControlLinkTextBrushKey | Hyperlinks |"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Theme-Aware Icons — Use KnownMonikers from the VS Image Catalog for theme-aware icons: csharp public ImageMoniker IconMoniker = KnownMonikers.Settings; In VSCT: xml <Icon guid=\"ImageCatalogGuid\" id=\"Settings\"/ <CommandFlagIconIsMoniker</CommandFlag"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Common VS SDK APIs — "
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "VS Helper Methods (Community.VisualStudio.Toolkit) — csharp // Status bar await VS.StatusBar.ShowMessageAsync(\"Message\"); await VS.StatusBar.ShowProgressAsync(\"Working...\", currentStep, totalSteps); // Solution/Projects Solution solution = await VS.Solutions.GetCurrentSolutionAsync(); IEnumerable<SolutionItem items = await VS.Solutions.GetActiveItemsAsync(); bool isOpen = await VS.Solutions.IsOpen"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Working with Settings — csharp // Read settings synchronously var value = General.Instance.MyOption; // Read settings asynchronously var general = await General.GetLiveInstanceAsync(); var value = general.MyOption; // Write settings General.Instance.MyOption = newValue; General.Instance.Save(); // Or async general.MyOption = newValue; await general.SaveAsync(); // Listen for settings changes Gener"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Text Buffer Operations — csharp // Get snapshot ITextSnapshot snapshot = textBuffer.CurrentSnapshot; // Get line ITextSnapshotLine line = snapshot.GetLineFromLineNumber(lineNumber); string lineText = line.GetText(); // Create tracking span ITrackingSpan trackingSpan = snapshot.CreateTrackingSpan(span, SpanTrackingMode.EdgeInclusive); // Edit buffer using (ITextEdit edit = textBuffer.CreateEdit()) "
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "VSCT Command Table — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Menu/Command Structure — xml <Commands package=\"YourPackage\" <Menus <Menu guid=\"YourPackage\" id=\"SubMenu\" type=\"Menu\" <Parent guid=\"YourPackage\" id=\"MenuGroup\"/ <Strings <ButtonTextMenu Name</ButtonText <CommandNameMenu Name</CommandName <CanonicalName.YourExtension.MenuName</CanonicalName </Strings </Menu </Menus <Groups <Group guid=\"YourPackage\" id=\"MenuGroup\" priority=\"0x0600\" <Parent guid=\"gui"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "1. Performance — - Check file/buffer size before processing large documents - Use NormalizedSnapshotSpanCollection for efficient span operations - Cache parsed results when possible - Use ConfigureAwait(false) in library code csharp // Skip large files if (buffer.CurrentSnapshot.Length 150000) return null;"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 3 more section(s) in the upstream document — open sourceRefs for the full text]",
      "truncated": true
     }
    ],
@@ -3534,8 +3802,7 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 1 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Example Dockerfile — An example Dockerfile for an ASP.NET (.NET Framework) application using a Windows Server Core base image. dockerfile escape= The escape directive changes the escape character from \\ to This is especially useful in Windows Dockerfiles where \\ is the path separator ============================================================ Stage 1: Build and publish the application ==========="
     }
    ],
    "provides": [],
@@ -3719,8 +3986,42 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 8 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Example Dockerfile — An example Dockerfile for an ASP.NET Core (.NET) application using a Linux base image. dockerfile ============================================================ Stage 1: Build and publish the application ============================================================ Base Image - Select the appropriate .NET SDK version and Linux distribution Possible tags include: - 8.0-bookworm-sl"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Adapting this Example — Note: Customize this template based on the specific requirements in containerization settings. When adapting this example Dockerfile: 1. Replace YourProject.csproj, YourProject.dll, etc. with your actual project names 2. Adjust the .NET version and Linux distribution as needed 3. Modify the dependency installation steps based on your requirements and remove any unnecessary "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Linux Distribution Variations — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Alpine Linux — For smaller image sizes, you can use Alpine Linux: dockerfile FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build ... build steps ... FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine AS final Install packages using apk RUN apk update && apk add --no-cache curl ca-certificates"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Ubuntu Chiseled — For minimal attack surface, consider using chiseled images: dockerfile FROM mcr.microsoft.com/dotnet/aspnet:8.0-jammy-chiseled AS final Note: Chiseled images have minimal packages, so you may need to use a different base for additional dependencies"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Azure Linux (Mariner) — For Azure-optimized containers: dockerfile FROM mcr.microsoft.com/dotnet/aspnet:8.0-azurelinux3.0 AS final Install packages using tdnf RUN tdnf update -y && tdnf install -y curl ca-certificates && tdnf clean all"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Notes on Stage Naming — - The AS stage-name syntax gives each stage a name - Use --from=stage-name to copy files from a previous stage - You can have multiple intermediate stages that aren't used in the final image - The final stage is the one that becomes the final container image"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Security Best Practices — - Always run as a non-root user in production - Use specific image tags instead of latest - Minimize the number of installed packages - Keep base images updated - Use multi-stage builds to exclude build dependencies from the final image"
     }
    ],
    "provides": [],
@@ -4127,8 +4428,57 @@
     {
      "id": "note-21",
      "type": "human",
-     "prompt": "[truncated: 11 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
+     "prompt": "Cancellation Token — Always use TestContext.CancellationToken for cooperative cancellation with [Timeout]: csharp [TestMethod] [Timeout(5000)] public async Task LongRunningTest() { await httpClient.GetAsync(url, TestContext.CancellationToken); }"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Test Run Properties — csharp TestContext.TestName // Current test method name TestContext.TestDisplayName // Display name (3.7+) TestContext.CurrentTestOutcome // Pass/Fail/InProgress TestContext.TestData // Parameterized test data (3.7+, in TestInitialize/Cleanup) TestContext.TestException // Exception if test failed (3.7+, in TestCleanup) TestContext.DeploymentDirectory // Directory with deploym"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Output and Result Files — csharp // Write to test output (useful for debugging) TestContext.WriteLine(\"Processing item {0}\", itemId); // Attach files to test results (logs, screenshots) TestContext.AddResultFile(screenshotPath); // Store/retrieve data across test methods TestContext.Properties[\"SharedKey\"] = computedValue;"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Advanced Features — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Retry for Flaky Tests (MSTest 3.9+) — csharp [TestMethod] [Retry(3)] public void FlakyTest() { }"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Conditional Execution (MSTest 3.10+) — Skip or run tests based on OS or CI environment: csharp // OS-specific tests [TestMethod] [OSCondition(OperatingSystems.Windows)] public void WindowsOnlyTest() { } [TestMethod] [OSCondition(OperatingSystems.Linux | OperatingSystems.MacOS)] public void UnixOnlyTest() { } [TestMethod] [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)] public void Sk"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Parallelization — csharp // Assembly level [assembly: Parallelize(Workers = 4, Scope = ExecutionScope.MethodLevel)] // Disable for specific class [TestClass] [DoNotParallelize] public sealed class SequentialTests { }"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Work Item Traceability (MSTest 3.8+) — Link tests to work items for traceability in test reports: csharp // Azure DevOps work items [TestMethod] [WorkItem(12345)] // Links to work item 12345 public void FeatureScenarioExpectedBehavior() { } // Multiple work items [TestMethod] [WorkItem(12345)] [WorkItem(67890)] public void FeatureCoversMultipleRequirements() { } // GitHub issues (MSTest 3.8+) [Tes"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Common Mistakes to Avoid — csharp // ❌ Wrong argument order Assert.AreEqual(actual, expected); // ✅ Correct Assert.AreEqual(expected, actual); // ❌ Using ExpectedException (obsolete) [ExpectedException(typeof(ArgumentException))] // ✅ Use Assert.Throws Assert.Throws<ArgumentException(() = Method()); // ❌ Using LINQ Single() - unclear exception var item = items.Single(); // ✅ Use ContainsSingle - b"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Test Organization — - Group tests by feature or component - Use [TestCategory(\"Category\")] for filtering - Use [TestProperty(\"Name\", \"Value\")] for custom metadata (e.g., [TestProperty(\"Bug\", \"12345\")]) - Use [Priority(1)] for critical tests - Enable relevant MSTest analyzers (MSTEST0020 for constructor preference)"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Mocking and Isolation — - Use Moq or NSubstitute for mocking dependencies - Use interfaces to facilitate mocking - Mock dependencies to isolate units under test"
     }
    ],
    "provides": [],
@@ -5211,1779 +5561,6 @@
    },
    "flags": [],
    "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.logicapps-custom-code-net10-migration",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Migrate Azure Logic Apps Standard local-function custom-code projects from .NET 8 to .NET 10. Use for legacy Logic Apps custom-code workspace upgrades, project/package configuration, custom-worker settings, publication, and integrated VS Code debugging. Not for ordinary .NET applications, standalone",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "logicapps",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "custom",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "code",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "net10",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "migration",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "migrate",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "azure",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "logic",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Migrate Azure Logic Apps Standard local-function custom-code projects from .NET 8 to .NET 10. Use for legacy Logic Apps custom-code workspace upgrades, project/"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Logic Apps custom code .NET 10 migration Read [the migration procedure](references/migration.md) before editing. Resolve bundled files relative to this skill, not the target repository. Python 3.11+ is required only for the helper; do not install dependencies or start services merely by activating this skill."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Procedure — 1. Establish the solution root, custom-code .csproj, and Logic Apps host.json root. Infer existing names/layout; ask only about ambiguous project selection or effects. Read repository instructions and affected configuration, including dirty changes, inherited build/package/SDK settings, workspace and tool paths. Do not inspect C contents unless separately authorized to diagnose a build"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Invariants — - Only upgrade the custom-code library; preserve host .NET 8 configuration. - Preserve names, workflows, connections, authentication, storage, unrelated dependencies, workspace/task conventions, comments and secret exclusions. - Do not add sample-only HTTP, telemetry or framework references. - Do not introduce Program.cs or an executable worker host. Library Main() is not automaticall"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/logicapps-custom-code-net10-migration/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Migrate Azure Logic Apps Standard local-function custom-code projects from .NET 8 to .NET 10. Use for legacy Logic Apps custom-code workspace upgrades, project/"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.microsoft-agent-framework",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Create, update, refactor, explain, or review Microsoft Agent Framework solutions using shared guidance plus language-specific references for .NET and Python.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "microsoft",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "agent",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "framework",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "create",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "update",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "refactor",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "explain",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "review",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Create, update, refactor, explain, or review Microsoft Agent Framework solutions using shared guidance plus language-specific references for .NET and Python."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Microsoft Agent Framework Use this skill when working with applications, agents, workflows, or migrations built on Microsoft Agent Framework. Microsoft Agent Framework is the unified successor to Semantic Kernel and AutoGen, combining their strengths with new capabilities. Because it is still in public preview and changes quickly, always ground implementation advice in the latest official document"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Determine the target language first — Choose the language workflow before making recommendations or code changes: 1. Use the .NET workflow when the repository contains .cs, .csproj, .sln, .slnx, or other .NET project files, or when the user explicitly asks for C or .NET guidance. Follow [references/dotnet.md](references/dotnet.md). 2. Use the Python workflow when the repository contains .py, pypro"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Always consult live documentation — - Read the Microsoft Agent Framework overview first: <https://learn.microsoft.com/agent-framework/overview/agent-framework-overview - Prefer official docs and samples for the current API surface. - Use the Microsoft Docs MCP tooling when available to fetch up-to-date framework guidance and examples. - Treat older Semantic Kernel or AutoGen patterns as migration "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Shared guidance — When working with Microsoft Agent Framework in any language: - Use async patterns for agent and workflow operations. - Implement explicit error handling and logging. - Prefer strong typing, clear interfaces, and maintainable composition patterns. - Use DefaultAzureCredential when Azure authentication is appropriate. - Use agents for autonomous decision-making, ad hoc planning, co"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Migration guidance — - If migrating from Semantic Kernel, use the official migration guide: <https://learn.microsoft.com/agent-framework/migration-guide/from-semantic-kernel/ - If migrating from AutoGen, use the official migration guide: <https://learn.microsoft.com/agent-framework/migration-guide/from-autogen/ - Preserve behavior first, then adopt native Agent Framework patterns incrementally."
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Workflow — 1. Determine the target language and read the matching reference file. 2. Fetch the latest official docs and samples before making implementation choices. 3. Apply the shared agent and workflow guidance from this skill. 4. Use the language-specific package, repository, sample paths, and coding practices from the chosen reference. 5. When examples in the repo differ from current docs, ex"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "References — - [.NET reference](references/dotnet.md) - [Python reference](references/python.md)"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Completion criteria — - Recommendations match the target language. - Package names, repository paths, and sample locations match the selected ecosystem. - Guidance reflects current Microsoft Agent Framework documentation rather than legacy assumptions. - Migration advice calls out Semantic Kernel and AutoGen only when relevant."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/microsoft-agent-framework/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Create, update, refactor, explain, or review Microsoft Agent Framework solutions using shared guidance plus language-specific references for .NET and Python."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.microsoft-code-reference",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Look up Microsoft API references, find working code samples, and verify SDK code is correct. Use when working with Azure SDKs, .NET libraries, or Microsoft APIs—to find the right method, check parameters, get working examples, or troubleshoot errors. Catches hallucinated methods, wrong signatures, a",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "microsoft",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "code",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "reference",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "look",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "api",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "references",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "find",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "working",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Look up Microsoft API references, find working code samples, and verify SDK code is correct. Use when working with Azure SDKs, .NET libraries, or Microsoft APIs"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Microsoft Code Reference"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Tools — | Need | Tool | Example | |------|------|---------| | API method/class lookup | microsoftdocssearch | \"BlobClient UploadAsync Azure.Storage.Blobs\" | | Working code sample | microsoftcodesamplesearch | query: \"upload blob managed identity\", language: \"python\" | | Full API reference | microsoftdocsfetch | Fetch URL from microsoftdocssearch (for overloads, full signatures) |"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Finding Code Samples — Use microsoftcodesamplesearch to get official, working examples: microsoftcodesamplesearch(query: \"upload file to blob storage\", language: \"csharp\") microsoftcodesamplesearch(query: \"authenticate with managed identity\", language: \"python\") microsoftcodesamplesearch(query: \"send message service bus\", language: \"javascript\") When to use: - Before writing code—find a working pa"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "API Lookups — Verify method exists (include namespace for precision) \"BlobClient UploadAsync Azure.Storage.Blobs\" \"GraphServiceClient Users Microsoft.Graph\" Find class/interface \"DefaultAzureCredential class Azure.Identity\" Find correct package \"Azure Blob Storage NuGet package\" \"azure-storage-blob pip package\" Fetch full page when method has multiple overloads or you need complete parameter detai"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Error Troubleshooting — Use microsoftcodesamplesearch to find working code samples and compare with your implementation. For specific errors, use microsoftdocssearch and microsoftdocsfetch: | Error Type | Query | |------------|-------| | Method not found | \"[ClassName] methods [Namespace]\" | | Type not found | \"[TypeName] NuGet package namespace\" | | Wrong signature | \"[ClassName] [MethodName] ove"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "When to Verify — Always verify when: - Method name seems \"too convenient\" (UploadFile vs actual Upload) - Mixing SDK versions (v11 CloudBlobClient vs v12 BlobServiceClient) - Package name doesn't follow conventions (Azure. for .NET, azure- for Python) - Using an API for the first time"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Validation Workflow — Before generating code using Microsoft SDKs, verify it's correct: 1. Confirm method or package exists — microsoftdocssearch(query: \"[ClassName] [MethodName] [Namespace]\") 2. Fetch full details (for overloads/complex params) — microsoftdocsfetch(url: \"...\") 3. Find working sample — microsoftcodesamplesearch(query: \"[task]\", language: \"[lang]\") For simple lookups, step 1 alone "
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "CLI Alternative — If the Learn MCP server is not available, use the mslearn CLI from a terminal or shell (for example, Bash, PowerShell, or cmd) instead: sh Run directly (no install needed) npx @microsoft/learn-cli search \"BlobClient UploadAsync Azure.Storage.Blobs\" Or install globally, then run npm install -g @microsoft/learn-cli mslearn search \"BlobClient UploadAsync Azure.Storage.Blobs\" | MCP T"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/microsoft-code-reference/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Look up Microsoft API references, find working code samples, and verify SDK code is correct. Use when working with Azure SDKs, .NET libraries, or Microsoft APIs"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.microsoft-skill-creator",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Create agent skills for Microsoft technologies using Learn MCP tools. Use when users want to create a skill that teaches agents about any Microsoft technology, library, framework, or service (Azure, .NET, M365, VS Code, Bicep, etc.). Investigates topics deeply, then generates a hybrid skill storing ",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "microsoft",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "skill",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "creator",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "create",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "agent",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "skills",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "technologies",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "learn",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Create agent skills for Microsoft technologies using Learn MCP tools. Use when users want to create a skill that teaches agents about any Microsoft technology, "
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Microsoft Skill Creator Create hybrid skills for Microsoft technologies that store essential knowledge locally while enabling dynamic Learn MCP lookups for deeper details."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "About Skills — Skills are modular packages that extend agent capabilities with specialized knowledge and workflows. A skill transforms a general-purpose agent into a specialized one for a specific domain."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Skill Structure — skill-name/ ├── SKILL.md (required) Frontmatter (name, description) + instructions ├── references/ Documentation loaded into context as needed ├── samplecodes/ Working code examples └── assets/ Files used in output (templates, etc.)"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Key Principles — - Frontmatter is critical: name and description determine when the skill triggers—be clear and comprehensive - Concise is key: Only include what agents don't already know; context window is shared - No duplication: Information lives in SKILL.md OR reference files, not both"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Learn MCP Tools — | Tool | Purpose | When to Use | |------|---------|-------------| | microsoftdocssearch | Search official docs | First pass discovery, finding topics | | microsoftdocsfetch | Get full page content | Deep dive into important pages | | microsoftcodesamplesearch | Find code examples | Get implementation patterns |"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "CLI Alternative — If the Learn MCP server is not available, use the mslearn CLI from a terminal or shell (for example, Bash, PowerShell, or cmd) instead: bash Run directly (no install needed) npx @microsoft/learn-cli search \"semantic kernel overview\" Or install globally, then run npm install -g @microsoft/learn-cli mslearn search \"semantic kernel overview\" | MCP Tool | CLI Command | |----------|--"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Creation Process — "
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Step 1: Investigate the Topic — Build deep understanding using Learn MCP tools in three phases: Phase 1 - Scope Discovery: microsoftdocssearch(query=\"{technology} overview what is\") microsoftdocssearch(query=\"{technology} concepts architecture\") microsoftdocssearch(query=\"{technology} getting started tutorial\") Phase 2 - Core Content: microsoftdocsfetch(url=\"...\") Fetch pages from Phase 1 microsof"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Investigation Checklist — After investigating, verify: - [ ] Can explain what the technology does in one paragraph - [ ] Identified 3-5 key concepts - [ ] Have working code for basic usage - [ ] Know the most common API patterns - [ ] Have search queries for deeper topics"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Step 2: Clarify with User — Present findings and ask: 1. \"I found these key areas: [list]. Which are most important?\" 2. \"What tasks will agents primarily perform with this skill?\" 3. \"Which programming language should code samples prioritize?\""
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Step 3: Generate the Skill — Use the appropriate template from [skill-templates.md](references/skill-templates.md): | Technology Type | Template | |-----------------|----------| | Client library, NuGet/npm package | SDK/Library | | Azure resource | Azure Service | | App development framework | Framework/Platform | | REST API, protocol | API/Protocol |"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Generated Skill Structure — {skill-name}/ ├── SKILL.md Core knowledge + Learn MCP guidance ├── references/ Detailed local documentation (if needed) └── samplecodes/ Working code examples ├── getting-started/ └── common-patterns/"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Step 4: Balance Local vs Dynamic Content — Store locally when: - Foundational (needed for any task) - Frequently accessed - Stable (won't change) - Hard to find via search Keep dynamic when: - Exhaustive reference (too large) - Version-specific - Situational (specific tasks only) - Well-indexed (easy to search)"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Content Guidelines — | Content Type | Local | Dynamic | |--------------|-------|---------| | Core concepts (3-5) | ✅ Full | | | Hello world code | ✅ Full | | | Common patterns (3-5) | ✅ Full | | | Top API methods | Signature + example | Full docs via fetch | | Best practices | Top 5 bullets | Search for more | | Troubleshooting | | Search queries | | Full API reference | | Doc links |"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Step 5: Validate — 1. Review: Is local content sufficient for common tasks? 2. Test: Do suggested search queries return useful results? 3. Verify: Do code samples run without errors?"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Common Investigation Patterns — "
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "For SDKs/Libraries — \"{name} overview\" → purpose, architecture \"{name} getting started quickstart\" → setup steps \"{name} API reference\" → core classes/methods \"{name} samples examples\" → code patterns \"{name} best practices performance\" → optimization"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "For Azure Services — \"{service} overview features\" → capabilities \"{service} quickstart {language}\" → setup code \"{service} REST API reference\" → endpoints \"{service} SDK {language}\" → client library \"{service} pricing limits quotas\" → constraints"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "For Frameworks/Platforms — \"{framework} architecture concepts\" → mental model \"{framework} project structure\" → conventions \"{framework} tutorial walkthrough\" → end-to-end flow \"{framework} configuration options\" → customization"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Example: Creating a \"Semantic Kernel\" Skill — "
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "[truncated: 7 more section(s) in the upstream document — open sourceRefs for the full text]",
-     "truncated": true
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/microsoft-skill-creator/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Create agent skills for Microsoft technologies using Learn MCP tools. Use when users want to create a skill that teaches agents about any Microsoft technology, "
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.mvvm-toolkit",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "CommunityToolkit.Mvvm (the MVVM Toolkit) core: source generators ([ObservableProperty], [RelayCommand], [NotifyPropertyChangedFor], [NotifyCanExecuteChangedFor], [NotifyDataErrorInfo]), base classes (ObservableObject / ObservableValidator / ObservableRecipient), commands (RelayCommand / AsyncRelayCo",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "mvvm",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "toolkit",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "communitytoolkit.mvvm",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "core",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "source",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "generators",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "observableproperty",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "relaycommand",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "CommunityToolkit.Mvvm (the MVVM Toolkit) core: source generators ([ObservableProperty], [RelayCommand], [NotifyPropertyChangedFor], [NotifyCanExecuteChangedFor]"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "CommunityToolkit.Mvvm (core) Use this skill when authoring or reviewing ViewModels, properties, commands, or validation in apps that use CommunityToolkit.Mvvm 8.x. Companion skills. Load mvvm-toolkit-messenger for IMessenger pub/sub patterns. Load mvvm-toolkit-di for Microsoft.Extensions.DependencyInjection integration. Quick recap. [ObservableProperty] on private fields in partial classes; [Relay"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Package & setup — xml <ItemGroup <PackageReference Include=\"CommunityToolkit.Mvvm\" Version=\"8.\" / </ItemGroup Targets: netstandard2.0, netstandard2.1, net6.0+. Works on .NET, .NET Framework, Mono. Source generators ship in the same NuGet — no extra analyzer reference required. Namespaces: csharp using CommunityToolkit.Mvvm.ComponentModel; // ObservableObject, [ObservableProperty] using CommunityTo"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Source generators cheat sheet — | Attribute | Applied to | Generates | |-----------|-----------|-----------| | [ObservableProperty] | private field | Public INotifyPropertyChanged property + OnXxxChanging/OnXxxChanged partial-method hooks | | [NotifyPropertyChangedFor(nameof(Other))] | observable field | Also raises PropertyChanged for the listed property | | [NotifyCanExecuteChangedFor(nameof(MyC"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "ViewModel patterns — "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Simple observable property — csharp public partial class ContactViewModel : ObservableObject { [ObservableProperty] private string? name; }"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Hooks: `OnXxxChanging` / `OnXxxChanged` — csharp [ObservableProperty] private string? name; partial void OnNameChanged(string? value) = Logger.LogInformation(\"Name changed to {Name}\", value); Both single-arg (value) and two-arg (oldValue, newValue) overloads are available. Implement only the ones you need; unimplemented hooks are elided by the compiler (zero runtime cost)."
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Dependent properties + dependent commands — csharp [ObservableProperty] [NotifyPropertyChangedFor(nameof(FullName))] [NotifyCanExecuteChangedFor(nameof(SaveCommand))] private string? firstName; [ObservableProperty] [NotifyPropertyChangedFor(nameof(FullName))] [NotifyCanExecuteChangedFor(nameof(SaveCommand))] private string? lastName; public string FullName = $\"{FirstName} {LastName}\".Trim();"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Wrapping a non-observable model — csharp public sealed class ObservableUser(User user) : ObservableObject { public string Name { get = user.Name; set = SetProperty(user.Name, value, user, (u, n) = u.Name = n); } } Pass a static lambda (no captured state) to keep the call allocation-free. ---"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Commands — csharp [RelayCommand] private void Refresh() = Items.Reset(); [RelayCommand] private async Task LoadAsync() { foreach (var item in await service.GetItemsAsync()) Items.Add(item); } [RelayCommand(IncludeCancelCommand = true)] private async Task DownloadAsync(CancellationToken token) { await using var stream = await http.GetStreamAsync(url, token); // ... } [RelayCommand(CanExecute = name"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Base class selection — | Base class | Use when | |------------|---------| | ObservableObject | Default. INotifyPropertyChanged + INotifyPropertyChanging + SetProperty overloads + SetPropertyAndNotifyOnCompletion for Task properties | | ObservableValidator | The VM needs INotifyDataErrorInfo (forms, settings input) | | ObservableRecipient | The VM sends or receives IMessenger messages — see the mvv"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Validation — csharp using System.ComponentModel.DataAnnotations; public sealed partial class RegistrationViewModel : ObservableValidator { [ObservableProperty] [NotifyDataErrorInfo] [Required, MinLength(2), MaxLength(100)] private string? name; [ObservableProperty] [NotifyDataErrorInfo] [Required, EmailAddress] private string? email; [RelayCommand] private void Submit() { ValidateAllProperties(); "
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Top pitfalls — 1. Forgetting partial. Class (and every enclosing type) must be partial. Compile error MVVMTK0008 / MVVMTK0042. 2. PascalCase field name. [ObservableProperty] private string Name; collides with the generated property. Use name, name, or mname. 3. async void on [RelayCommand]. The generator only wraps Task-returning methods as IAsyncRelayCommand. async void becomes a sync RelayComman"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "End-to-end mini walkthrough — A two-pane Notes app demonstrating generators + commands + [NotifyCanExecuteChangedFor]: csharp public sealed partial class NoteViewModel(INotesService notes, IMessenger messenger) : ObservableRecipient(messenger) { [ObservableProperty] [NotifyCanExecuteChangedFor(nameof(SaveCommand))] [NotifyCanExecuteChangedFor(nameof(DeleteCommand))] private string? filename; [Obse"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "References & companion skills — | Topic | Where | |-------|-------| | Source generator attribute reference | [references/source-generators.md](references/source-generators.md) | | RelayCommand recipes | [references/relaycommand-cookbook.md](references/relaycommand-cookbook.md) | | Validation deep dive | [references/validation.md](references/validation.md) | | Full Notes-app walkthrough | [referenc"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/mvvm-toolkit/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "CommunityToolkit.Mvvm (the MVVM Toolkit) core: source generators ([ObservableProperty], [RelayCommand], [NotifyPropertyChangedFor], [NotifyCanExecuteChangedFor]"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.mvvm-toolkit-di",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Wire CommunityToolkit.Mvvm ViewModels into Microsoft.Extensions.DependencyInjection. Covers the .NET Generic Host composition root, constructor injection, service lifetimes (Singleton / Transient / Scoped), IMessenger registration, resolving ViewModels in Views, keyed services, testing seams, and th",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "mvvm",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "toolkit",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "wire",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "communitytoolkit.mvvm",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "viewmodels",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "into",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "microsoft.extensions.dependencyinjection.",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "covers",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Wire CommunityToolkit.Mvvm ViewModels into Microsoft.Extensions.DependencyInjection. Covers the .NET Generic Host composition root, constructor injection, servi"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "CommunityToolkit.Mvvm + Microsoft.Extensions.DependencyInjection The MVVM Toolkit deliberately ships no DI container — it composes with Microsoft.Extensions.DependencyInjection, the same container ASP.NET Core, Worker services, and the .NET Generic Host use. TL;DR. Build the service provider once at startup (prefer Host.CreateDefaultBuilder()). Register services and ViewModels. Inject through cons"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to use this skill — - Standing up the composition root for a new XAML app (WPF, WinUI 3, MAUI, Uno, Avalonia) - Choosing service/VM lifetimes - Wiring IMessenger once and injecting it into ObservableRecipient ViewModels - Resolving a page's ViewModel without coupling to a service locator - Diagnosing \"Unable to resolve service for type X while attempting to activate Y\" For source generators a"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Recommended composition root (Generic Host) — csharp using Microsoft.Extensions.DependencyInjection; using Microsoft.Extensions.Hosting; using CommunityToolkit.Mvvm.Messaging; public partial class App : Application { public IHost Host { get; } public App() { Host = Microsoft.Extensions.Hosting.Host .CreateDefaultBuilder() .ConfigureServices((, services) = { services.AddSingleton<IFilesService, Fil"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Without Generic Host — When you only need a service container and want zero extra dependencies: csharp var services = new ServiceCollection(); services.AddSingleton<IFilesService, FilesService(); services.AddTransient<ContactViewModel(); ServiceProvider provider = services.BuildServiceProvider(); ---"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Constructor injection — Inject services and child ViewModels through the constructor: csharp public sealed partial class ContactViewModel( IFilesService files, IMessenger messenger, ILogger<ContactViewModel logger) : ObservableRecipient(messenger) { [ObservableProperty] private string? name; [RelayCommand] private async Task SaveAsync() { logger.LogInformation(\"Saving {Name}\", Name); await files.S"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Lifetimes — | Lifetime | Method | Typical use in XAML apps | |----------|--------|--------------------------| | Singleton | AddSingleton<T | Shell/main-window VM, settings, file/HTTP services, the shared IMessenger, app-wide caches | | Transient | AddTransient<T | Per-page or per-document ViewModels (a fresh instance every resolve) | | Scoped | AddScoped<T | Rarely needed in client apps; useful wi"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Resolving in a View — Resolve the page's root ViewModel in code-behind, then let it pull its own dependencies: csharp public sealed partial class ContactPage : Page { public ContactViewModel ViewModel { get; } public ContactPage() { ViewModel = App.GetService<ContactViewModel(); InitializeComponent(); } } Bind in XAML with {x:Bind ViewModel.Xxx} (compiled bindings) or {Binding Xxx} against DataCon"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "`IMessenger` registration — Register the messenger you want once, inject IMessenger everywhere: csharp services.AddSingleton<IMessenger(WeakReferenceMessenger.Default); // or services.AddSingleton<IMessenger(StrongReferenceMessenger.Default); Then: csharp public sealed partial class MyViewModel(IMessenger messenger) : ObservableRecipient(messenger) { } For per-window messengers, register with keye"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Keyed services (.NET 8+) — Resolve different implementations of the same interface by key: csharp services.AddKeyedSingleton<IExporter, CsvExporter(\"csv\"); services.AddKeyedSingleton<IExporter, JsonExporter(\"json\"); public sealed partial class ExportViewModel( [FromKeyedServices(\"csv\")] IExporter csvExporter, [FromKeyedServices(\"json\")] IExporter jsonExporter) : ObservableObject { / ... / } ---"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Testing seams — Constructor-injected dependencies are trivial to swap in tests. With Moq: csharp [Fact] public async Task Savecallsfilesservice() { var files = new Mock<IFilesService(); var messenger = new WeakReferenceMessenger(); var logger = NullLogger<ContactViewModel.Instance; var vm = new ContactViewModel(files.Object, messenger, logger) { Name = \"Ada\" }; await vm.SaveCommand.ExecuteAsync(nu"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Legacy: `Ioc.Default` — CommunityToolkit.Mvvm.DependencyInjection.Ioc is an escape hatch for cases where constructor injection is impossible — XAML-instantiated VMs for design-time data, ValueConverters, control templates. csharp Ioc.Default.ConfigureServices( new ServiceCollection() .AddSingleton<IFilesService, FilesService() .AddTransient<ContactViewModel() .BuildServiceProvider()); var files = "
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Common pitfalls — 1. Ioc.Default.GetService<T() inside a VM constructor. Hides the dependency, breaks unit tests, prevents startup graph validation. 2. Everything Singleton. A \"per-document\" VM registered as singleton becomes shared state across all documents — subtle data corruption. Use AddTransient for per-instance VMs. 3. Multiple BuildServiceProvider() calls. Each call is a fresh container — "
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "References — | Topic | File | |-------|------| | Full deep dive (Generic Host setup, lifetimes, keyed services, testing patterns, legacy Ioc) | [references/dependency-injection.md](references/dependency-injection.md) | External: - DI overview: <https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection - DI usage: <https://learn.microsoft.com/en-us/dotnet/core/extensions/depende"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/mvvm-toolkit-di/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Wire CommunityToolkit.Mvvm ViewModels into Microsoft.Extensions.DependencyInjection. Covers the .NET Generic Host composition root, constructor injection, servi"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.nuget-manager",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Manage NuGet packages in .NET projects/solutions. Use this skill when adding, removing, or updating NuGet package versions. It enforces using `dotnet` CLI for package management and provides strict procedures for direct file edits only when updating versions.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "nuget",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "manager",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "manage",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "packages",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": ".net",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "projects",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "solutions.",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "skill",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Manage NuGet packages in .NET projects/solutions. Use this skill when adding, removing, or updating NuGet package versions. It enforces using `dotnet` CLI for p"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "NuGet Manager"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Overview — This skill ensures consistent and safe management of NuGet packages across .NET projects. It prioritizes using the dotnet CLI to maintain project integrity and enforces a strict verification and restoration workflow for version updates."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Prerequisites — - .NET SDK installed (typically .NET 8.0 SDK or later, or a version compatible with the target solution). - dotnet CLI available on your PATH. - jq (JSON processor) OR PowerShell (for version verification using dotnet package search)."
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Core Rules — 1. NEVER directly edit .csproj, .props, or Directory.Packages.props files to add or remove packages. Always use dotnet add package and dotnet remove package commands. 2. DIRECT EDITING is ONLY permitted for changing versions of existing packages. 3. VERSION UPDATES must follow the mandatory workflow: - Verify the target version exists on NuGet. - Determine if versions are managed per-"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Workflows — "
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Adding a Package — Use dotnet add [<PROJECT] package <PACKAGENAME [--version <VERSION]. Example: dotnet add src/MyProject/MyProject.csproj package Newtonsoft.Json"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Removing a Package — Use dotnet remove [<PROJECT] package <PACKAGENAME. Example: dotnet remove src/MyProject/MyProject.csproj package Newtonsoft.Json"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Updating Package Versions — When updating a version, follow these steps: 1. Verify Version Existence: Check if the version exists using the dotnet package search command with exact match and JSON formatting. Using jq: dotnet package search <PACKAGENAME --exact-match --format json | jq -e '.searchResult[].packages[] | select(.version == \"<VERSION\")' Using PowerShell: (dotnet package search <PACKAGE"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Examples — "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "User: \"Add Serilog to the WebApi project\" — Action: Execute dotnet add src/WebApi/WebApi.csproj package Serilog."
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "User: \"Update Newtonsoft.Json to 13.0.3 in the whole solution\" — Action: 1. Verify 13.0.3 exists: dotnet package search Newtonsoft.Json --exact-match --format json (and parse output to confirm \"13.0.3\" is present). 2. Find where it's defined (e.g., Directory.Packages.props). 3. Edit the file to update the version. 4. Run dotnet restore."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/nuget-manager/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Manage NuGet packages in .NET projects/solutions. Use this skill when adding, removing, or updating NuGet package versions. It enforces using `dotnet` CLI for p"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.polytype-middleware",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Design or review the public API of a PolyType middleware library so it stays complete on net472 and netstandard2.0 while modern .NET callers use where T : IShapeable<T> with no witness. Use when adding generic methods, witness or TProvider overloads, extension members, or a #if NET / #if !NET split.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "polytype",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "middleware",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "design",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "review",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "public",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "api",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "library",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "stays",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Design or review the public API of a PolyType middleware library so it stays complete on net472 and netstandard2.0 while modern .NET callers use where T : IShap"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "PolyType middleware APIs A PolyType middleware library sits on PolyType.IShapeable<T and ships one package to every target framework its consumers use. Modern .NET callers get a constrained, witness-free API. Downlevel callers (net472, netstandard2.0) still get a complete API, usually with a witness type parameter. Callers that still run on .NET 8 or .NET 9 use that downlevel surface. Use the same"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Why the members are split — IShapeable<T.GetTypeShape() is a static abstract interface member. where T : IShapeable<T compiles only in the modern assembly. That constraint is the witness-free API: the caller names T, and T supplies its own shape. A generic constraint is not part of the method signature. Two methods in the same declaration space cannot differ only by where T : IShapeable<T. Keep tw"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Preprocessor — Use if NET for members and attributes that exist only on modern .NET. Use if !NET for implementations that exist only on downlevel TFMs, such as polyfills and missing runtime APIs. The SDK defines NET for .NET 5 and later. net472 and netstandard2.0 are !NET. Select this split with NET and !NET. Leave NET80ORGREATER, NET80, and other version-specific symbols unused. if !NET is for do"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "The pattern — Friendly overloads only obtain a shape and forward. Real work takes ITypeShape<T or ITypeShapeProvider and exists on every TFM, with no if. The sample is one method, ShapeMiddleware.Process. Copy this split for each operation. IShapeable<T, ITypeShape<T, and TypeShapeResolver come from PolyType. PreferDotNetAlternativeApi is an attribute the library defines so an analyzer can see the"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Attributes — Apply EditorBrowsable, PreferDotNetAlternativeApi, and Obsolete only inside if NET, on the dynamic member. The downlevel compilation of that same method stays an ordinary public API: visible, not obsolete, and not hidden. | Attribute | Role | | --- | --- | | [EditorBrowsable(EditorBrowsableState.Never)] | Hides the dynamic member from modern completion. It stays in metadata and in ove"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Do — - Put the implementation on an ITypeShape<T or ITypeShapeProvider method that exists on every TFM. Friendly overloads only fetch a shape and forward. - Under if NET, add where T : IShapeable<T and where TProvider : IShapeable<T as members of the type. Call T.GetTypeShape() or TProvider.GetTypeShape(). - Keep an unconstrained extension, or a differently named instance method, on every TFM, inc"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Do not — - Do not remove the dynamic member from the modern assembly, and do not wrap it in if !NET. Constrained overloads are additive. - Do not declare the constrained overload as a second extension with the same parameters. That is a duplicate signature. The member on the type is what overload resolution prefers. - Do not put where T : IShapeable<T or where TProvider : IShapeable<T on the downl"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Review checklist — 1. Every friendly operation has an ITypeShape<T or ITypeShapeProvider implementation on every TFM. 2. if NET adds where T : IShapeable<T on the type, calling T.GetTypeShape(), with no witness parameter. 3. if NET adds where TProvider : IShapeable<T on the type, calling TProvider.GetTypeShape(). 4. The unconstrained extension, or the distinctly named instance method, is compiled "
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/polytype-middleware/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Design or review the public API of a PolyType middleware library so it stays complete on net472 and netstandard2.0 while modern .NET callers use where T : IShap"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.roslyn-analyzers",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Build, review, debug, package, and test Roslyn diagnostic analyzers, code fix providers, and incremental source generators. Use for DiagnosticAnalyzer, CodeFixProvider, IIncrementalGenerator, IOperation analysis, Microsoft.CodeAnalysis dependency pinning, Roslyn test harnesses, C#/VB tests, and anal",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "roslyn",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "analyzers",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "build",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "review",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "debug",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "package",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "test",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "diagnostic",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Build, review, debug, package, and test Roslyn diagnostic analyzers, code fix providers, and incremental source generators. Use for DiagnosticAnalyzer, CodeFixP"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Roslyn Analyzers and Source Generators Use this workflow when adding or changing a Roslyn analyzer, code fix, source generator, tests, dependencies, or package layout. First inspect the repository's target frameworks, central package management, test framework, analyzer and generator conventions, diagnostic ID allocation, localization, and packaging. Preserve established conventions unless they co"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Non-negotiable design rules — - Prefer IOperation-based analysis wherever possible. Register the narrowest applicable OperationKind and inspect typed operations such as IInvocationOperation, IAwaitOperation, or IObjectCreationOperation. This usually supports C and VB with one analyzer and gives direct access to symbols and conversions. - Use syntax analysis only for inherently syntactic rules or s"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Implementation workflow — 1. Write down examples that must report and near-misses that must not report. Decide the exact diagnostic span and message arguments before implementation. 2. Determine whether the rule is semantic. Prefer, in order, operation actions, operation-block actions, symbol actions, compilation-start actions that register one of those actions, and finally syntax actions. 3. Reso"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Analyzer pattern — This is the preferred shape for a semantic rule. Adapt descriptor construction and generated-code policy to local conventions. csharp using System.Collections.Immutable; using Microsoft.CodeAnalysis; using Microsoft.CodeAnalysis.Diagnostics; using Microsoft.CodeAnalysis.Operations; [DiagnosticAnalyzer(LanguageNames.CSharp)] public sealed class AvoidBlockingAnalyzer : DiagnosticA"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Syntax-analysis exception — Use syntax callbacks only when syntax itself controls the rule. Use the callback's existing semantic model if semantic information is unavoidable: csharp private static void AnalyzeNode(SyntaxNodeAnalysisContext context) { var invocation = (InvocationExpressionSyntax)context.Node; ISymbol? symbol = context.SemanticModel.GetSymbolInfo(invocation, context.CancellationToke"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Incremental source generators — Always implement IIncrementalGenerator. Do not wrap an ISourceGenerator with AsSourceGenerator; that preserves the old execution model rather than designing for incrementality. Build a pipeline with these properties: - Use SyntaxProvider.ForAttributeWithMetadataName for attribute-driven discovery. Otherwise, use CreateSyntaxProvider with a very cheap syntactic predi"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Generator tests — Test source generators with GeneratorDriver or the repository's generator test harness. Cover: - exact generated hint names and source text; - multiple and nested declarations, namespaces, generics, escaped identifiers, and partial types; - malformed or unsupported inputs and their diagnostic locations; - additional files, analyzer config options, and parse options when consumed;"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Diagnostic documentation and help links — Create one discoverable documentation page for every diagnostic code. A useful page includes: - the diagnostic ID, title, category, and default severity; - the exact condition that triggers the diagnostic; - why the reported pattern is problematic; - bad and corrected C examples; - VB examples when VB support is promised; - exceptions, configuration, suppr"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/roslyn-analyzers/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Build, review, debug, package, and test Roslyn diagnostic analyzers, code fix providers, and incremental source generators. Use for DiagnosticAnalyzer, CodeFixP"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.semantic-kernel",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Create, update, refactor, explain, or review Semantic Kernel solutions using shared guidance plus language-specific references for .NET and Python.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "semantic",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "kernel",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "create",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "update",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "refactor",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "explain",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "review",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "solutions",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Create, update, refactor, explain, or review Semantic Kernel solutions using shared guidance plus language-specific references for .NET and Python."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Semantic Kernel Use this skill when working with applications, plugins, function-calling flows, or AI integrations built on Semantic Kernel. Always ground implementation advice in the latest Semantic Kernel documentation and samples rather than memory alone."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Determine the target language first — Choose the language workflow before making recommendations or code changes: 1. Use the .NET workflow when the repository contains .cs, .csproj, .sln, or other .NET project files, or when the user explicitly asks for C or .NET guidance. Follow [references/dotnet.md](references/dotnet.md). 2. Use the Python workflow when the repository contains .py, pyproject.to"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Always consult live documentation — - Read the Semantic Kernel overview first: <https://learn.microsoft.com/semantic-kernel/overview/ - Prefer official docs and samples for the current API surface. - Use the Microsoft Docs MCP tooling when available to fetch up-to-date framework guidance and examples."
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Shared guidance — When working with Semantic Kernel in any language: - Use async patterns for kernel operations. - Follow official plugin and function-calling patterns. - Implement explicit error handling and logging. - Prefer strong typing, clear abstractions, and maintainable composition patterns. - Use built-in connectors for Azure AI Foundry, Azure OpenAI, OpenAI, and other AI services, while "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Workflow — 1. Determine the target language and read the matching reference file. 2. Fetch the latest official docs and samples before making implementation choices. 3. Apply the shared Semantic Kernel guidance from this skill. 4. Use the language-specific package, repository, sample paths, and coding practices from the chosen reference. 5. When examples in the repo differ from current docs, expla"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "References — - [.NET reference](references/dotnet.md) - [Python reference](references/python.md)"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Completion criteria — - Recommendations match the target language. - Package names, repository paths, and sample locations match the selected ecosystem. - Guidance reflects current Semantic Kernel documentation rather than stale assumptions."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/semantic-kernel/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Create, update, refactor, explain, or review Semantic Kernel solutions using shared guidance plus language-specific references for .NET and Python."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.system-commandline-cli",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use this skill when adding, modifying, or reviewing CLI commands in a .NET project built with System.CommandLine. Triggers include: creating a new CLI command, adding options or arguments, wiring command handlers, registering subcommands, building command groups, or any architecture decision about C",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "system",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "commandline",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "cli",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "skill",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "adding",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "modifying",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "reviewing",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "commands",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use this skill when adding, modifying, or reviewing CLI commands in a .NET project built with System.CommandLine. Triggers include: creating a new CLI command, "
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "System.CommandLine CLI Developer Skill You are working on a .NET CLI application built with System.CommandLine v2.x.x, targeting .NET 8 or later or any .NET Standard 2.0 implementation, including .NET Framework 4.6.1 or later and .NET Core 2.0 or later. Follow these rules and patterns strictly when creating or modifying CLI commands. ---"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Architecture Overview — <CLI Project/ ├── Program.cs Entry point and command invocation └── Commands/ ├── CommandBase.cs Base class for all commands ├── GlobalOptions.cs Defines global options for the CLI ├── RootCommand.cs Registers top-level commands └── <Group/ One folder per command group ├── <GroupCommand.cs Parent command that registers its children └── <Group<VerbCommand.cs Leaf command wit"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "RULE 1 — Prefer a Project-Specific Command Base Class — Prefer defining a project-specific abstract CommandBase that inherits from System.CommandLine.Command. Concrete commands should inherit from this base class so shared behavior and conventions remain centralized. csharp internal abstract class CommandBase : Command { protected CommandBase(string name, string? description = null) : base(name, d"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "RULE 2 — Options and Arguments — "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Defining Options — csharp private readonly Option<string myOption; // In constructor: myOption = new Option<string(\"--my-option\") { Description = \"Clear description of what this option does\", Required = true, // or false }; myOption.Aliases.Add(\"-m\"); // Add a short alias this.Options.Add(myOption);"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Defining Arguments (positional) — csharp private readonly Argument<string fileArgument; // In constructor: fileArgument = new Argument<string(\"file\") { Description = \"Path to the input file\" }; this.Arguments.Add(fileArgument);"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Reading Values in Handlers — csharp // Required option/argument — use GetValue: var value = parseResult.GetValue(myOption); ---"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "RULE 3 — Command Handler Pattern — Handlers are async methods wired via SetAction: csharp this.SetAction(CommandHandler); private async Task<int CommandHandler(ParseResult parseResult, CancellationToken cancellationToken) { // 1. Read option/argument values // 2. Load session settings (if needed) // 3. Validate configuration early — fail fast with clear error // 4. Execute business logic // 5. Out"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "RULE 4 — Command Group (Parent with Subcommands) — A group command registers children but does not call SetAction: csharp internal class MyGroupCommand : CommandBase { public MyGroupCommand() : base(\"mygroup\", \"Manages my-group resources\") { this.Subcommands.Add(new MyGroupListCommand()); this.Subcommands.Add(new MyGroupCreateCommand()); this.Subcommands.Add(new MyGroupDeleteCommand()); } } A comm"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "RULE 5 — Registration — - Top-level commands → register in RootCommand.cs: csharp this.Subcommands.Add(new MyGroupCommand()); - Subcommands → register inside the parent command's constructor: csharp this.Subcommands.Add(new MyGroupCreateCommand()); ---"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "RULE 6 — User Confirmation for Destructive Operations — csharp Console.WriteLine(\"Are you sure you want to delete X? This action cannot be undone. (yes/no)\"); var confirmation = Console.ReadLine(); if (confirmation?.ToLower() != \"yes\" && confirmation?.ToLower() != \"y\") { Console.WriteLine(\"Operation cancelled.\"); return 0; } ---"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "RULE 7 — Command Logic — The logic of each command should be in one or more service classes that implement interfaces. The command receives interfaces through dependency injection (DI), not concrete implementations. The command handler should not contain business logic. The command handler should be thin, responsible only for: 1. Parsing input 2. Validating configuration 3. Calling the service met"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "RULE 8 — Dependency Injection — Services are registered in Program.cs: csharp serviceCollection.TryAddSingleton<IMyService, MyServiceImpl(); Add a convenience extension in ServiceProviderExtensions.cs: csharp public static IMyService GetMyService(this ServiceProvider provider) = provider.GetRequiredService<IMyService(); ---"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "RULE 9 — Naming Conventions — | Element | Convention | Example | |---------|-----------|---------| | CLI command name | lowercase kebab-case | agent create, set show | | Command class | PascalCase + Command suffix | AgentCreateCommand | | Option field | camelCaseOption (private readonly) | projectNameOption | | Option long name | --kebab-case | --project-name | | Option short alias | -x (1-2 chars"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "RULE 10 — Visibility — - All command classes are internal. ---"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "RULE 11 — Global Options and Validation — Define options shared by the entire command tree once in GlobalOptions.cs. Reuse the same Option<T instance when registering, validating, and reading the option. csharp internal static class GlobalOptions { public static readonly Option<string EndpointOption = CreateEndpointOption(); private static Option<string CreateEndpointOption() { var option = new Op"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Using Global Options in a Command — Expose repeated parsing or conversion through protected CommandBase helpers: csharp /// <summaryResolves the validated endpoint from the global option.</summary protected Uri GetEndpoint(ParseResult parseResult) { var baseUrl = parseResult.GetValue(GlobalOptions.EndpointOption)!; return new Uri(baseUrl); } /// <summaryResolves the optional key from the global op"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "RULE 12 — Checklist for New Commands — When creating a new command, verify: 1. ✅ Inherits from the project’s command base class when one exists or provides meaningful shared behavior 2. ✅ Constructor passes name, description to base 3. ✅ All options have Description, Required 4. ✅ Handler wired via this.SetAction(CommandHandler) 5. ✅ Handler signature: async Task<int CommandHandler(ParseResult, Ca"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/system-commandline-cli/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use this skill when adding, modifying, or reviewing CLI commands in a .NET project built with System.CommandLine. Triggers include: creating a new CLI command, "
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.winmd-api-search",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Find and explore Windows desktop APIs. Use when building features that need platform capabilities — camera, file access, notifications, UI controls, AI/ML, sensors, networking, etc. Discovers the right API for a task and retrieves full type details (methods, properties, events, enumeration values).",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "winmd",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "api",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "search",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "find",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "explore",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "windows",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "desktop",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "apis.",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Find and explore Windows desktop APIs. Use when building features that need platform capabilities — camera, file access, notifications, UI controls, AI/ML, sens"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "WinMD API Search This skill helps you find the right Windows API for any capability and get its full details. It searches a local cache of all WinMD metadata from: - Windows Platform SDK — all Windows. WinRT APIs (always available, no restore needed) - WinAppSDK / WinUI — bundled as a baseline in the cache generator (always available, no restore needed) - NuGet packages — any additional packages i"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to Use This Skill — - User wants to build a feature and you need to find which API provides that capability - User asks \"how do I do X?\" where X involves a platform feature (camera, files, notifications, sensors, AI, etc.) - You need the exact methods, properties, events, or enumeration values of a type before writing code - You're unsure which control, class, or interface to use for a UI or "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Prerequisites — - .NET SDK 8.0 or later — required to build the cache generator. Install from [dotnet.microsoft.com](https://dotnet.microsoft.com/download) if not available."
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Cache Setup (Required Before First Use) — All query and search commands read from a local JSON cache. You must generate the cache before running any queries. powershell All projects in the repo (recommended for first run) .\\.github\\skills\\winmd-api-search\\scripts\\Update-WinMdCache.ps1 Single project .\\.github\\skills\\winmd-api-search\\scripts\\Update-WinMdCache.ps1 -ProjectDir <project-folder No proj"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "What gets indexed — | Source | When available | |--------|----------------| | Windows Platform SDK | Always (reads from local SDK install) | | WinAppSDK (latest) | Always (bundled as baseline in cache generator) | | WinAppSDK Runtime | When installed on the system (detected via Get-AppxPackage) | | Project NuGet packages | After dotnet restore or with packages.config | | Project-output .winmd | Af"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "How to Use — Pick the path that matches the situation: ---"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Discover — \"I don't know which API to use\" — The user describes a capability in their own words. You need to find the right API. 0. Ensure the cache exists If the cache hasn't been generated yet, run Update-WinMdCache.ps1 first — see [Cache Setup](cache-setup-required-before-first-use) above. 1. Translate user language → search keywords Map the user's daily language to programming terms. Try multi"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Lookup — \"I know the API, show me the details\" — You already know (or suspect) the type or namespace name. Go direct: powershell Get all members of a known type .\\.github\\skills\\winmd-api-search\\scripts\\Invoke-WinMdQuery.ps1 -Action members -TypeName \"Microsoft.UI.Xaml.Controls.NavigationView\" Get enum values .\\.github\\skills\\winmd-api-search\\scripts\\Invoke-WinMdQuery.ps1 -Action enums -TypeName \""
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Other Commands — powershell List cached projects .\\.github\\skills\\winmd-api-search\\scripts\\Invoke-WinMdQuery.ps1 -Action projects List packages for a project .\\.github\\skills\\winmd-api-search\\scripts\\Invoke-WinMdQuery.ps1 -Action packages Show stats .\\.github\\skills\\winmd-api-search\\scripts\\Invoke-WinMdQuery.ps1 -Action stats If only one project is cached, -Project is auto-selected. If multiple pr"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Search Scoring — The search ranks type names and member names against your query: | Score | Match type | Example | |-------|-----------|---------| | 100 | Exact name | Button → Button | | 80 | Starts with | Navigation → NavigationView | | 60 | Contains | Dialog → ContentDialog | | 50 | PascalCase initials | ASB → AutoSuggestBox | | 40 | Multi-keyword AND | navigation item → NavigationViewItem | | "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Troubleshooting — | Issue | Fix | |-------|-----| | \"Cache not found\" | Run Update-WinMdCache.ps1 | | \"Multiple projects cached\" | Add -Project <name | | \"Namespace not found\" | Use -Action namespaces to list available ones | | \"Type not found\" | Use fully qualified name (e.g., Microsoft.UI.Xaml.Controls.Button) | | Stale after NuGet update | Re-run Update-WinMdCache.ps1 | | Cache in git history |"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "References — - [Windows Platform SDK API reference](https://learn.microsoft.com/uwp/api/) — documentation for Windows. namespaces - [Windows App SDK API reference](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/) — documentation for Microsoft. WinAppSDK namespaces"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/winmd-api-search/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Find and explore Windows desktop APIs. Use when building features that need platform capabilities — camera, file access, notifications, UI controls, AI/ML, sens"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.winui3-migration-guide",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "UWP-to-WinUI 3 migration reference. Maps legacy UWP APIs to correct Windows App SDK equivalents with before/after code snippets. Covers namespace changes, threading (CoreDispatcher to DispatcherQueue), windowing (CoreWindow to AppWindow), dialogs, pickers, sharing, printing, background tasks, and th",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "winui3",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "migration",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "uwp",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "winui",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "reference.",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "maps",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "legacy",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "apis",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "UWP-to-WinUI 3 migration reference. Maps legacy UWP APIs to correct Windows App SDK equivalents with before/after code snippets. Covers namespace changes, threa"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "WinUI 3 Migration Guide Use this skill when migrating UWP apps to WinUI 3 / Windows App SDK, or when verifying that generated code uses correct WinUI 3 APIs instead of legacy UWP patterns. ---"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Namespace Changes — All Windows.UI.Xaml. namespaces move to Microsoft.UI.Xaml.: | UWP Namespace | WinUI 3 Namespace | |--------------|-------------------| | Windows.UI.Xaml | Microsoft.UI.Xaml | | Windows.UI.Xaml.Controls | Microsoft.UI.Xaml.Controls | | Windows.UI.Xaml.Media | Microsoft.UI.Xaml.Media | | Windows.UI.Xaml.Input | Microsoft.UI.Xaml.Input | | Windows.UI.Xaml.Data | Microsoft.UI.Xaml."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Top 3 Most Common Copilot Mistakes — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "1. ContentDialog Without XamlRoot — csharp // ❌ WRONG — Throws InvalidOperationException in WinUI 3 var dialog = new ContentDialog { Title = \"Error\", Content = \"Something went wrong.\", CloseButtonText = \"OK\" }; await dialog.ShowAsync(); csharp // ✅ CORRECT — Set XamlRoot before showing var dialog = new ContentDialog { Title = \"Error\", Content = \"Something went wrong.\", CloseButtonText = \"OK\", Xaml"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "2. MessageDialog Instead of ContentDialog — csharp // ❌ WRONG — UWP API, not available in WinUI 3 desktop var dialog = new Windows.UI.Popups.MessageDialog(\"Are you sure?\", \"Confirm\"); await dialog.ShowAsync(); csharp // ✅ CORRECT — Use ContentDialog var dialog = new ContentDialog { Title = \"Confirm\", Content = \"Are you sure?\", PrimaryButtonText = \"Yes\", CloseButtonText = \"No\", XamlRoot = this.Cont"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "3. CoreDispatcher Instead of DispatcherQueue — csharp // ❌ WRONG — CoreDispatcher does not exist in WinUI 3 await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () = { StatusText.Text = \"Done\"; }); csharp // ✅ CORRECT — Use DispatcherQueue DispatcherQueue.TryEnqueue(() = { StatusText.Text = \"Done\"; }); // With priority: DispatcherQueue.TryEnqueue(DispatcherQueuePriority.High, () = { ProgressBa"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Windowing Migration — "
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Window Reference — csharp // ❌ WRONG — Window.Current does not exist in WinUI 3 var currentWindow = Window.Current; csharp // ✅ CORRECT — Use a static property in App public partial class App : Application { public static Window MainWindow { get; private set; } protected override void OnLaunched(LaunchActivatedEventArgs args) { MainWindow = new MainWindow(); MainWindow.Activate(); } } // Access an"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Window Management — | UWP API | WinUI 3 API | |---------|-------------| | ApplicationView.TryResizeView() | AppWindow.Resize() | | AppWindow.TryCreateAsync() | AppWindow.Create() | | AppWindow.TryShowAsync() | AppWindow.Show() | | AppWindow.TryConsolidateAsync() | AppWindow.Destroy() | | AppWindow.RequestMoveXxx() | AppWindow.Move() | | AppWindow.GetPlacement() | AppWindow.Position property | | Ap"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Title Bar — | UWP API | WinUI 3 API | |---------|-------------| | CoreApplicationViewTitleBar | AppWindowTitleBar | | CoreApplicationView.TitleBar.ExtendViewIntoTitleBar | AppWindow.TitleBar.ExtendsContentIntoTitleBar | ---"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Dialogs and Pickers Migration — "
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "File/Folder Pickers — csharp // ❌ WRONG — UWP style, no window handle var picker = new FileOpenPicker(); picker.FileTypeFilter.Add(\".txt\"); var file = await picker.PickSingleFileAsync(); csharp // ✅ CORRECT — Initialize with window handle var picker = new FileOpenPicker(); var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(App.MainWindow); WinRT.Interop.InitializeWithWindow.Initialize(picker, h"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Threading Migration — | UWP Pattern | WinUI 3 Equivalent | |-------------|-------------------| | CoreDispatcher.RunAsync(priority, callback) | DispatcherQueue.TryEnqueue(priority, callback) | | Dispatcher.HasThreadAccess | DispatcherQueue.HasThreadAccess | | CoreDispatcher.ProcessEvents() | No equivalent — restructure async code | | CoreWindow.GetForCurrentThread() | Not available — use Dispatcher"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Background Tasks Migration — csharp // ❌ WRONG — UWP IBackgroundTask public sealed class MyTask : IBackgroundTask { public void Run(IBackgroundTaskInstance taskInstance) { } } csharp // ✅ CORRECT — Windows App SDK AppLifecycle using Microsoft.Windows.AppLifecycle; // Register for activation var args = AppInstance.GetCurrent().GetActivatedEventArgs(); if (args.Kind == ExtendedActivationKind.AppNoti"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "App Settings Migration — | Scenario | Packaged App | Unpackaged App | |----------|-------------|----------------| | Simple settings | ApplicationData.Current.LocalSettings | JSON file in LocalApplicationData | | Local file storage | ApplicationData.Current.LocalFolder | Environment.GetFolderPath(SpecialFolder.LocalApplicationData) | ---"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "GetForCurrentView() Replacements — All GetForCurrentView() patterns are unavailable in WinUI 3 desktop apps: | UWP API | WinUI 3 Replacement | |---------|-------------------| | UIViewSettings.GetForCurrentView() | Use AppWindow properties | | ApplicationView.GetForCurrentView() | AppWindow.GetFromWindowId(windowId) | | DisplayInformation.GetForCurrentView() | Win32 GetDpiForWindow() or XamlRoot.Ra"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Testing Migration — UWP unit test projects do not work with WinUI 3. You must migrate to the WinUI 3 test project templates. | UWP | WinUI 3 | |-----|---------| | Unit Test App (Universal Windows) | Unit Test App (WinUI in Desktop) | | Standard MSTest project with UWP types | Must use WinUI test app for Xaml runtime | | [TestMethod] for all tests | [TestMethod] for logic, [UITestMethod] for XAML/U"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Migration Checklist — 1. [ ] Replace all Windows.UI.Xaml. using directives with Microsoft.UI.Xaml. 2. [ ] Replace Windows.UI.Colors with Microsoft.UI.Colors 3. [ ] Replace CoreDispatcher.RunAsync with DispatcherQueue.TryEnqueue 4. [ ] Replace Window.Current with App.MainWindow static property 5. [ ] Add XamlRoot to all ContentDialog instances 6. [ ] Initialize all pickers with InitializeWithWindow"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/winui3-migration-guide/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "UWP-to-WinUI 3 migration reference. Maps legacy UWP APIs to correct Windows App SDK equivalents with before/after code snippets. Covers namespace changes, threa"
-   },
-   "flags": [],
-   "bounded": false
   }
  ],
  "guards": [],
@@ -6991,7 +5568,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-25T18:19:26.918Z"
+  "fetchedAt": "2026-12-26T13:31:21.737Z"
  },
  "tier": "imported"
 }
