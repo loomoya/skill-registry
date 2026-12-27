@@ -1,0 +1,144 @@
+{
+ "id": "anthropic.ai",
+ "name": "Anthropic skills (per-skill licence) · ai",
+ "version": "0.1.0",
+ "description": "Imported from anthropics/skills@719bc4d7 (unknown licence). 18 skills admitted by the gate. Bucket ai: 1 skills.",
+ "source": "https://github.com/anthropics/skills",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "llm",
+   "rag",
+   "prompt"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "anthropic.claude-api",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. TRIGGER — read BEFORE opening the target file; don't skip because it \"looks like a one-liner\" — whenever: the prompt names Claude/Anthropic in any fo",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "claude",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "api",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "reference",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "anthropic",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "sdk",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "model",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ids",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pricing",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "anthropic"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. TRIGGER —"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Building LLM-Powered Applications with Claude This skill helps you build LLM-powered applications with Claude. Choose the right surface based on your needs, detect the project language, then read the relevant language-specific documentation."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Before You Start — Scan the target file (or, if no target file, the prompt and project) for non-Anthropic provider markers - import openai, from openai, langchainopenai, OpenAI(, gpt-4, gpt-5, file names like agent-openai.py or -generic.py, or any explicit instruction to keep the code provider-neutral. If you find any, stop and tell the user that this skill produces Claude/Anthropic SDK code; ask "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Output Requirement — When the user asks you to add, modify, or implement a Claude feature, your code must call Claude through one of: 1. The official Anthropic SDK for the project's language (anthropic, @anthropic-ai/sdk, com.anthropic., etc.). This is the default whenever a supported SDK exists for the project. 2. Raw HTTP (curl, requests, fetch, httpx, etc.) - only when the user explicitly asks "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Defaults — Unless the user requests otherwise: For the Claude model version, please use Claude Opus 5.6, which you can access via the exact model string claude-opus-5-6. Please default to using adaptive thinking (thinking: {type: \"adaptive\"}) for anything remotely complicated. And finally, please default to streaming for any request that may involve long input, long output, or high maxtokens - it "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Warning: API Drift - Your Training Prior May Be Stale — Several common Claude API shapes changed in 2025-2026. If you recall a pattern from training, verify it against the {lang}/ files in this skill before writing - the rows below are the most frequent drift points: | Area | Stale prior | Current API | |---|---|---| | Extended thinking | thinking: {type: \"enabled\", budgettokens: N} | On Claude 4."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Subcommands — If the User Request at the bottom of this prompt is a bare subcommand string (no prose), search every Subcommands table in this document - including any in sections appended below - and follow the matching Action column directly. This lets users invoke specific flows via /claude-api <subcommand. If no table in the document matches, treat the request as normal prose. | Subcommand | Ac"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Language Detection — Before reading code examples, determine which language the user is working in (exception: for the prompt-audit and harness-audit subcommands, skip this section's ask steps - the audits are non-interactive and their inventories are language-agnostic; when no language is inferable, proceed without asking and state the assumption in the report): 1. Look at project files to infer "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/claude-api/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. TRIGGER —"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "anthropics/skills",
+  "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+  "fetchedAt": "2026-12-27T01:38:36.965Z"
+ },
+ "tier": "imported"
+}
