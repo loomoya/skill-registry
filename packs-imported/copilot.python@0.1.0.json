@@ -2,7 +2,7 @@
  "id": "copilot.python",
  "name": "GitHub Copilot instructions and skills · python",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket python: 34 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket python: 25 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -2194,6 +2194,255 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.copilot-instructions-dataverse-python-performance-optimizati",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Based on official Microsoft Dataverse and Azure SDK performance guidance.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "dataverse",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sdk",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "performance",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "optimization",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "based",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "official",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "microsoft",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Based on official Microsoft Dataverse and Azure SDK performance guidance."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Dataverse SDK for Python — Performance & Optimization Guide Based on official Microsoft Dataverse and Azure SDK performance guidance."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "1. Performance Overview — The Dataverse SDK for Python is optimized for Python developers but has some limitations in preview: - Minimal retry policy: Only network errors are retried by default - No DeleteMultiple: Use individual deletes or update status instead - Limited OData batching: General-purpose OData batching not supported - SQL limitations: No JOINs, limited WHERE/TOP/ORDER BY Workaround"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "2. Query Optimization — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Use Select to Limit Columns — python ❌ SLOW - Retrieves all columns accounts = client.get(\"account\", top=100) ✅ FAST - Only retrieve needed columns accounts = client.get( \"account\", select=[\"accountid\", \"name\", \"telephone1\", \"creditlimit\"], top=100 ) Impact: Reduces payload size and memory usage by 30-50%. ---"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Use Filters Efficiently — python ❌ SLOW - Fetch all, filter in Python allaccounts = client.get(\"account\") activeaccounts = [a for a in allaccounts if a.get(\"statecode\") == 0] ✅ FAST - Filter server-side accounts = client.get( \"account\", filter=\"statecode eq 0\", top=100 ) OData filter examples: python Equals filter=\"statecode eq 0\" String contains filter=\"contains(name, 'Acme')\" Multiple conditions"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Order by for Predictable Paging — python Ensure consistent order for pagination accounts = client.get( \"account\", orderby=[\"createdon desc\", \"name asc\"], pagesize=100 ) for page in accounts: processpage(page) ---"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Pagination Best Practices — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Lazy Pagination (Recommended) — python ✅ BEST - Generator yields one page at a time pages = client.get( \"account\", top=5000, Total limit pagesize=200 Per-page size (hint) ) for page in pages: Each iteration fetches one page for record in page: processrecord(record) Process immediately Benefits: - Memory efficient (pages loaded on-demand) - Fast time-to-first-result - Can stop early if needed"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Avoid Loading Everything into Memory — python ❌ SLOW - Loads all 100,000 records at once allrecords = list(client.get(\"account\", top=100000)) process(allrecords) ✅ FAST - Process as you go for page in client.get(\"account\", top=100000, pagesize=5000): process(page) ---"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "4. Batch Operations — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Bulk Create (Recommended) — python ✅ BEST - Single call with multiple records payloads = [ {\"name\": f\"Account {i}\", \"telephone1\": f\"555-{i:04d}\"} for i in range(1000) ] ids = client.create(\"account\", payloads) One API call for many records"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Bulk Update - Broadcast Mode — python ✅ FAST - Same update applied to many records accountids = [\"id1\", \"id2\", \"id3\", \"...\"] client.update(\"account\", accountids, {\"statecode\": 1}) One call"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Bulk Update - Per-Record Mode — python ✅ ACCEPTABLE - Different updates for each record accountids = [\"id1\", \"id2\", \"id3\"] updates = [ {\"telephone1\": \"555-0100\"}, {\"telephone1\": \"555-0200\"}, {\"telephone1\": \"555-0300\"}, ] client.update(\"account\", accountids, updates)"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Batch Size Tuning — Based on table complexity (per Microsoft guidance): | Table Type | Batch Size | Max Threads | |------------|-----------|-------------| | OOB (Account, Contact, Lead) | 200-300 | 30 | | Simple (few lookups) | ≤10 | 50 | | Moderately complex | ≤100 | 30 | | Large/complex (100 cols, 20 lookups) | 10-20 | 10-20 | python def bulkcreateoptimized(client, tablename, payloads, batchsize"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "5. Connection Management — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Reuse Client Instance — python ❌ BAD - Creates new connection each time def processbatch(): for batch in batches: client = DataverseClient(...) Expensive! client.create(\"account\", batch) ✅ GOOD - Reuse connection client = DataverseClient(...) Create once def processbatch(): for batch in batches: client.create(\"account\", batch) Reuse"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Global Client Instance — python singletonclient.py from azure.identity import DefaultAzureCredential from PowerPlatform.Dataverse.client import DataverseClient client = None def getclient(): global client if client is None: client = DataverseClient( baseurl=\"https://myorg.crm.dynamics.com\", credential=DefaultAzureCredential() ) return client main.py from singletonclient import getclient client = g"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Connection Timeout Configuration — python from PowerPlatform.Dataverse.core.config import DataverseConfig cfg = DataverseConfig() cfg.httptimeout = 30 Request timeout cfg.connectiontimeout = 5 Connection timeout client = DataverseClient( baseurl=\"https://myorg.crm.dynamics.com\", credential=credential, config=cfg ) ---"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "6. Async Operations (Future Capability) — Currently synchronous, but prepare for async: python Recommended pattern for future async support import asyncio async def getaccountsasync(client): \"\"\"Pattern for future async SDK.\"\"\" When SDK supports async: accounts = await client.get(\"account\") For now, use sync with executor loop = asyncio.geteventloop() accounts = await loop.runinexecutor( None, lamb"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "7. File Upload Optimization — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Small Files (<128 MB) — python ✅ FAST - Single request client.uploadfile( tablename=\"account\", recordid=recordid, columnname=\"documentcolumn\", filepath=\"smallfile.pdf\" )"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Large Files (>128 MB) — python ✅ OPTIMIZED - Chunked upload client.uploadfile( tablename=\"account\", recordid=recordid, columnname=\"documentcolumn\", filepath=\"largefile.pdf\", mode='chunk', ifnonematch=True ) SDK automatically: 1. Splits file into 4MB chunks 2. Uploads chunks in parallel 3. Assembles on server ---"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "8. OData Query Optimization — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "SQL Alternative (Simple Queries) — python ✅ SOMETIMES FASTER - Direct SQL for SELECT only Limited support: single SELECT, optional WHERE/TOP/ORDER BY records = client.get( \"account\", sql=\"SELECT accountid, name FROM account WHERE statecode = 0 ORDER BY name\" )"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Complex Queries — python ❌ NOT SUPPORTED - JOINs, complex WHERE sql=\"SELECT a.accountid, c.fullname FROM account a JOIN contact c ON a.accountid = c.parentcustomerid\" ✅ WORKAROUND - Get accounts, then contacts for each accounts = client.get(\"account\", select=[\"accountid\", \"name\"]) for account in accounts: contacts = client.get( \"contact\", filter=f\"parentcustomerid eq '{account['accountid']}'\" ) pr"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "9. Memory Management — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Process Large Datasets Incrementally — python import gc def processlargetable(client, tablename): \"\"\"Process millions of records without memory issues.\"\"\" for page in client.get(tablename, pagesize=5000): for record in page: result = processrecord(record) saveresult(result) Force garbage collection between pages gc.collect()"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "DataFrame Integration with Chunking — python import pandas as pd def loadtodataframechunked(client, tablename, chunksize=10000): \"\"\"Load data to DataFrame in chunks.\"\"\" dfs = [] for page in client.get(tablename, pagesize=1000): dfchunk = pd.DataFrame(page) dfs.append(dfchunk) Combine when chunk threshold reached if len(dfs) = chunksize // 1000: df = pd.concat(dfs, ignoreindex=True) processchunk(df"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "10. Rate Limiting Handling — SDK has minimal retry support - implement manually: python import time from PowerPlatform.Dataverse.core.errors import DataverseError def callwithbackoff(func, maxretries=3): \"\"\"Call function with exponential backoff for rate limits.\"\"\" for attempt in range(maxretries): try: return func() except DataverseError as e: if e.statuscode == 429: Too Many Requests if attempt "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "11. Transaction Consistency (Known Limitation) — SDK doesn't have transactional guarantees: python ⚠️ If bulk operation partially fails, some records may be created def createwithconsistencycheck(client, tablename, payloads): \"\"\"Create records and verify all succeeded.\"\"\" try: ids = client.create(tablename, payloads) Verify all records created created = client.get( tablename, filter=f\"isof(Microso"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "12. Monitoring Performance — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Log Operation Duration — python import time import logging logger = logging.getLogger(\"dataverse\") def monitoredoperation(operationname): \"\"\"Decorator to monitor operation performance.\"\"\" def decorator(func): def wrapper(args, kwargs): start = time.time() try: result = func(args, kwargs) duration = time.time() - start logger.info(f\"{operationname}: {duration:.2f}s\") return result except Exception "
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "13. Performance Checklist — | Item | Status | Notes | |------|--------|-------| | Reuse client instance | ☐ | Create once, reuse | | Use select to limit columns | ☐ | Only retrieve needed data | | Filter server-side with OData | ☐ | Don't fetch all and filter | | Use pagination with pagesize | ☐ | Process incrementally | | Batch operations | ☐ | Use create/update for multiple | | Tune batch size b"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "14. See Also — - [Dataverse Web API Performance](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/optimize-performance-create-update) - [OData Query Options](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/query-data-web-api) - [SDK Working with Data](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/sdk-python/work-data)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/dataverse-python-performance-optimization.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Based on official Microsoft Dataverse and Azure SDK performance guidance."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.copilot-instructions-dataverse-python-real-world-usecases",
    "version": "0.1.0",
    "status": "active",
@@ -2994,14 +3243,24 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.copilot-instructions-playwright-python",
+   "id": "copilot.copilot-instructions-microsoft-foundry",
    "version": "0.1.0",
    "status": "active",
-   "description": "Playwright Python AI test generation instructions based on official documentation.",
+   "description": "Build agents with the Microsoft Foundry SDK (azure-ai-projects v2) in Python: versioned agents, the Responses/Conversations model, tools, and the SDK mistakes Copilot makes by default.",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "playwright",
+     "value": "microsoft",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "foundry",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "agents",
      "weight": 3
     },
     {
@@ -3011,33 +3270,28 @@
     },
     {
      "kind": "keyword",
-     "value": "test",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generation",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
      "value": "instructions",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "based",
+     "value": "build",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "official",
+     "value": "sdk",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "documentation.",
+     "value": "azure",
      "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.py",
+     "glob": "**/*.py"
     },
     {
      "kind": "domain",
@@ -3049,7 +3303,7 @@
     },
     {
      "kind": "example",
-     "value": "Playwright Python AI test generation instructions based on official documentation."
+     "value": "Build agents with the Microsoft Foundry SDK (azure-ai-projects v2) in Python: versioned agents, the Responses/Conversations model, tools, and the SDK mistakes C"
     }
    ],
    "inputs": [],
@@ -3058,42 +3312,67 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Playwright Python Test Generation Instructions"
+     "prompt": "Microsoft Foundry Agents (Python) Instructions Guidance for building agents against Microsoft Foundry using the azure-ai-projects Python SDK (v2, part of the Microsoft Foundry SDK). This SDK was substantially reshaped in v2; models trained on older azure-ai-projects 1.x or the azure-ai-agents thread/run API generate code that no longer works. When these instructions conflict with your training dat"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Test Writing Guidelines — "
+     "prompt": "Authentication: Local dev vs. production — Entra ID is the only supported auth. Use azure.identity.DefaultAzureCredential for local development (it tries multiple credential sources including environment variables, workload identity, managed identity, and developer tool credentials like CLI/PowerShell); use ManagedIdentityCredential for deployed workloads on Azure (App Service, Container Apps, Fun"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Code Quality Standards — - Locators: Prioritize user-facing, role-based locators (getbyrole, getbylabel, getbytext) for resilience and accessibility. - Assertions: Use auto-retrying web-first assertions via the expect API (e.g., expect(page).tohavetitle(...)). Avoid expect(locator).tobevisible() unless specifically testing for a change in an element's visibility, as more specific assertions are ge"
+     "prompt": "Local development — python from azure.identity import DefaultAzureCredential with ( DefaultAzureCredential() as credential, AIProjectClient(endpoint=endpoint, credential=credential) as projectclient, ): ... use projectclient Optional: run az login if using Azure CLI for authentication. DefaultAzureCredential will find and use your CLI credentials, environment variables, or other available develope"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Test Structure — - Imports: Every test file should begin with from playwright.syncapi import Page, expect. - Fixtures: Use the page: Page fixture as an argument in your test functions to interact with the browser page. - Setup: Place navigation steps like page.goto() at the beginning of each test function. For setup actions shared across multiple tests, use standard Pytest fixtures."
+     "prompt": "Deployed to Azure (App Service, Container Apps, Functions) — For system-assigned identity (default): python from azure.identity import ManagedIdentityCredential with ( ManagedIdentityCredential() as credential, AIProjectClient(endpoint=endpoint, credential=credential) as projectclient, ): ... use projectclient For user-assigned identity, pass the client ID: python from azure.identity import Manage"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "File Organization — - Location: Store test files in a dedicated tests/ directory or follow the existing project structure. - Naming: Test files must follow the test<feature-or-page.py naming convention to be discovered by Pytest. - Scope: Aim for one test file per major application feature or page."
+     "prompt": "Deployed to AKS (workload identity) — For AKS pods configured with Microsoft Entra Workload ID, use WorkloadIdentityCredential instead: python from azure.identity import WorkloadIdentityCredential with ( WorkloadIdentityCredential() as credential, AIProjectClient(endpoint=endpoint, credential=credential) as projectclient, ): ... use projectclient Requires: the AKS pod has the workload-identity ann"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Assertion Best Practices — - Element Counts: Use expect(locator).tohavecount() to assert the number of elements found by a locator. - Text Content: Use expect(locator).tohavetext() for exact text matches and expect(locator).tocontaintext() for partial matches. - Navigation: Use expect(page).tohaveurl() to verify the page URL. - Assertion Style: Prefer expect over assert for more reliable UI tests."
+     "prompt": "Package and versions — - Install: pip install \"azure-ai-projects=2.3.0\" (async also needs pip install aiohttp). Use 2.3.0+ — the documented flow below relies on APIs added across the 2.x line (agentname on getopenaiclient in 2.1.0; force on deleteversion and AgentEndpointConfig in 2.2.0). A 2.0.x install will make some of this code fail. - The endpoint is a project endpoint of the form https://<ac"
     },
     {
      "id": "note-7",
      "type": "human",
-     "prompt": "Example — python import re import pytest from playwright.syncapi import Page, expect @pytest.fixture(scope=\"function\", autouse=True) def beforeeachaftereach(page: Page): Go to the starting url before each test. page.goto(\"https://playwright.dev/\") def testmainnavigation(page: Page): expect(page).tohaveurl(\"https://playwright.dev/\") def testhastitle(page: Page): Expect a title \"to contain\" a substr"
+     "prompt": "The #1 mistake: the old thread/run API is gone — ❌ Do NOT generate this (v1 / azure-ai-agents style — no longer valid): python WRONG — these methods do not exist in azure-ai-projects v2 agent = client.agents.createagent(name=\"x\", model=\"gpt-4o\", instructions=\"...\") thread = client.threads.create() client.messages.create(threadid=thread.id, role=\"user\", content=\"Hi\") run = client.runs.createandproc"
     },
     {
      "id": "note-8",
      "type": "human",
-     "prompt": "Test Execution Strategy — 1. Execution: Tests are run from the terminal using the pytest command. 2. Debug Failures: Analyze test failures and identify root causes"
+     "prompt": "Multi-turn: Conversations, not threads — For stateful multi-turn chat, create a conversation and pass its id — do not rebuild a message list yourself. python with projectclient.getopenaiclient(agentname=agentname) as openaiclient: conversation = openaiclient.conversations.create( items=[{\"type\": \"message\", \"role\": \"user\", \"content\": \"What is the size of France in square miles?\"}], ) response = ope"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Tools: attach in the definition, don't register at runtime — Tools live on the PromptAgentDefinition, passed as a tools=[...] list. Import tool classes from azure.ai.projects.models. (The same create-version + endpoint-routing steps shown above apply before you invoke a tool-enabled agent.)"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Code Interpreter — python from azure.ai.projects.models import PromptAgentDefinition, CodeInterpreterTool definition = PromptAgentDefinition( model=os.environ[\"FOUNDRYMODELNAME\"], instructions=\"You are a helpful assistant.\", tools=[CodeInterpreterTool()], ) ... createversion(...), configure the endpoint, then: response = openaiclient.responses.create( conversation=conversation.id, input=\"Generate "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Function tools (client-side execution loop) — FunctionTool declares a JSON schema; you execute the call and feed the result back. The model emits a functioncall item in response.output; you return a FunctionCallOutput and call responses.create again with previousresponseid. python import json from openai.types.responses.responseinputparam import FunctionCallOutput, ResponseInputParam from azure.ai"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Preview features — This is a stable package that also surfaces preview features. Preview features exposed through stable methods require allowpreview=True when constructing the client; other preview operations live under projectclient.beta. (e.g. beta.memorystores, beta.evaluators, beta.redteams). Don't assume a beta operation is GA."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Lifecycle & production notes — - Wrap creation in try/finally and clean up with agents.deleteversion(agentname=..., agentversion=..., force=True) in tests/samples to avoid orphaned versions. When you temporarily re-route an agent's endpoint, restore its prior AgentEndpointConfig in the same finally block. - Route traffic across versions with AgentEndpointConfig + VersionSelector / FixedRatioVersio"
     }
    ],
    "provides": [],
@@ -3102,14 +3381,14 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/playwright-python.instructions.md"
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/microsoft-foundry.instructions.md"
     }
    ],
    "fixtures": {
-    "exampleQuery": "Playwright Python AI test generation instructions based on official documentation."
+    "exampleQuery": "Build agents with the Microsoft Foundry SDK (azure-ai-projects v2) in Python: versioned agents, the Responses/Conversations model, tools, and the SDK mistakes C"
    },
    "flags": [],
-   "bounded": false
+   "bounded": true
   },
   {
    "kind": "skill",
@@ -3274,160 +3553,6 @@
    },
    "flags": [],
    "bounded": true
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.agent-governance",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Patterns and techniques for adding governance, safety, and trust controls to AI agent systems. Use this skill when: - Building AI agents that call external tools (APIs, databases, file systems) - Implementing policy-based access controls for agent tool usage - Adding semantic intent classification t",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "agent",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "governance",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "patterns",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "techniques",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "adding",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "safety",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "trust",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "controls",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Patterns and techniques for adding governance, safety, and trust controls to AI agent systems. Use this skill when: - Building AI agents that call external tool"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Agent Governance Patterns Patterns for adding safety, trust, and policy enforcement to AI agent systems."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Overview — Governance patterns ensure AI agents operate within defined boundaries — controlling which tools they can call, what content they can process, how much they can do, and maintaining accountability through audit trails. User Request → Intent Classification → Policy Check → Tool Execution → Audit Log ↓ ↓ ↓ Threat Detection Allow/Deny Trust Update"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "When to Use — - Agents with tool access: Any agent that calls external tools (APIs, databases, shell commands) - Multi-agent systems: Agents delegating to other agents need trust boundaries - Production deployments: Compliance, audit, and safety requirements - Sensitive operations: Financial transactions, data access, infrastructure management ---"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Pattern 1: Governance Policy — Define what an agent is allowed to do as a composable, serializable policy object. python from dataclasses import dataclass, field from enum import Enum from typing import Optional import re class PolicyAction(Enum): ALLOW = \"allow\" DENY = \"deny\" REVIEW = \"review\" flag for human review @dataclass class GovernancePolicy: \"\"\"Declarative policy controlling agent behavio"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Policy Composition — Combine multiple policies (e.g., org-wide + team + agent-specific): python def composepolicies(policies: GovernancePolicy) - GovernancePolicy: \"\"\"Merge policies with most-restrictive-wins semantics.\"\"\" combined = GovernancePolicy(name=\"composed\") for policy in policies: combined.blockedtools.extend(policy.blockedtools) combined.blockedpatterns.extend(policy.blockedpatterns) co"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Policy as YAML — Store policies as configuration, not code: yaml governance-policy.yaml name: production-agent allowedtools: - searchdocuments - querydatabase - sendemail blockedtools: - shellexec - deleterecord blockedpatterns: - \"(?i)(api[-]?key|secret|password)\\\\s[:=]\" - \"(?i)(drop|truncate|delete from)\\\\s+\\\\w+\" maxcallsperrequest: 25 requirehumanapproval: - sendemail python import yaml def loa"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Pattern 2: Semantic Intent Classification — Detect dangerous intent in prompts before they reach the agent, using pattern-based signals. python from dataclasses import dataclass @dataclass class IntentSignal: category: str e.g., \"dataexfiltration\", \"privilegeescalation\" confidence: float 0.0 to 1.0 evidence: str what triggered the detection Weighted signal patterns for threat detection THREATSIGNA"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Pattern 3: Tool-Level Governance Decorator — Wrap individual tool functions with governance checks: python import functools import time from collections import defaultdict callcounters: dict[str, int] = defaultdict(int) def govern(policy: GovernancePolicy, audittrail=None): \"\"\"Decorator that enforces governance policy on a tool function.\"\"\" def decorator(func): @functools.wraps(func) async def wra"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Pattern 4: Trust Scoring — Track agent reliability over time with decay-based trust scores: python from dataclasses import dataclass, field import math import time @dataclass class TrustScore: \"\"\"Trust score with temporal decay.\"\"\" score: float = 0.5 0.0 (untrusted) to 1.0 (fully trusted) successes: int = 0 failures: int = 0 lastupdated: float = field(defaultfactory=time.time) def recordsuccess(se"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Pattern 5: Audit Trail — Append-only audit log for all agent actions — critical for compliance and debugging: python from dataclasses import dataclass, field import json import time @dataclass class AuditEntry: timestamp: float agentid: str toolname: str action: str \"allowed\", \"denied\", \"error\" policyname: str details: dict = field(defaultfactory=dict) class AuditTrail: \"\"\"Append-only audit trail "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Pattern 6: Framework Integration — "
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "PydanticAI — python from pydanticai import Agent policy = GovernancePolicy( name=\"support-bot\", allowedtools=[\"searchdocs\", \"createticket\"], blockedpatterns=[r\"(?i)(ssn|social\\s+security|credit\\s+card)\"], maxcallsperrequest=20 ) agent = Agent(\"openai:gpt-4o\", systemprompt=\"You are a support assistant.\") @agent.tool @govern(policy) async def searchdocs(ctx, query: str) - str: \"\"\"Search knowledge ba"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "CrewAI — python from crewai import Agent, Task, Crew policy = GovernancePolicy( name=\"research-crew\", allowedtools=[\"search\", \"analyze\"], maxcallsperrequest=30 ) Apply governance at the crew level def governedcrewrun(crew: Crew, policy: GovernancePolicy): \"\"\"Wrap crew execution with governance checks.\"\"\" audit = AuditTrail() for agent in crew.agents: for tool in agent.tools: original = tool.func t"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "OpenAI Agents SDK — python from agents import Agent, functiontool policy = GovernancePolicy( name=\"coding-agent\", allowedtools=[\"readfile\", \"writefile\", \"runtests\"], blockedtools=[\"shellexec\"], maxcallsperrequest=50 ) @functiontool @govern(policy) async def readfile(path: str) - str: \"\"\"Read file contents — governed.\"\"\" import os safepath = os.path.realpath(path) if not safepath.startswith(os.path"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Governance Levels — Match governance strictness to risk level: | Level | Controls | Use Case | |-------|----------|----------| | Open | Audit only, no restrictions | Internal dev/testing | | Standard | Tool allowlist + content filters | General production agents | | Strict | All controls + human approval for sensitive ops | Financial, healthcare, legal | | Locked | Allowlist only, no dy [truncated"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/agent-governance/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Patterns and techniques for adding governance, safety, and trust controls to AI agent systems. Use this skill when: - Building AI agents that call external tool"
-   },
-   "flags": [],
-   "bounded": false
   },
   {
    "kind": "skill",
@@ -3832,487 +3957,6 @@
    ],
    "fixtures": {
     "exampleQuery": "Transform this Python script into a polished, beginner-friendly project by refactoring the code, adding clear instructional comments, and generating a complete "
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.convert-excel-to-md",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Converts Excel (.xlsx) workbooks into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the user shares, references, or asks about a .xlsx file — even if they don''t say \"convert\" or \"markdown\" explicitly. This includes requests t",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "convert",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "excel",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "converts",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": ".xlsx",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "workbooks",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "into",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "markdown",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "their",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Converts Excel (.xlsx) workbooks into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever th"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Convert Excel to Markdown"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to use this skill — Trigger this skill any time there is a .xlsx file that needs to be understood or processed — for example, a user attaches a spreadsheet and asks questions about it, wants a summary of the data, wants specific rows or values pulled out, or wants multiple workbooks in a folder processed together. Excel's native .xlsx format is a zipped XML bundle that is not reliably readabl"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Setup (once per environment) — Before the first conversion in a given environment, follow [references/setup.md](references/setup.md) step by step to ensure Python, pip, and the markitdown package are installed. Do this proactively rather than guessing whether the environment is ready — the script itself will also fail with a clear pointer back to that file if markitdown turns out to be missing, so"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Usage — The conversion script lives at scripts/convertexceltomd.py. Output structure: MarkItDown's XLSX converter renders each sheet as its own <SheetName Markdown table — it has no support for embedded images at all. This script separately extracts real embedded images (raster pictures, not charts) and maps them to the sheet they belong to, writing a self-contained folder per document: <name/ img"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Deciding where output goes — Default — always output next to the source file. The <name/ folder is created in the same directory as the source .xlsx. This is the required default for every case. Do NOT override it unless the user explicitly asks for a different location. Only use -o when the user explicitly provides an output path (e.g., \"save the output to C:\\output\", \"put the results in D:\\work\""
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Troubleshooting — | Symptom | Likely cause | Fix | |---|---|---| | ModuleNotFoundError: No module named 'markitdown' / exit code 2 | MarkItDown not installed | Follow references/setup.md | | ERROR: Unsupported file type '.xls' / exit code 3 | Legacy .xls, not .xlsx | Ask the user to re-save as .xlsx | | ERROR: Input path not found / exit code 3 | Wrong path, or file moved | Confirm the correct pat"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/convert-excel-to-md/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Converts Excel (.xlsx) workbooks into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever th"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.convert-pdf-to-md",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Converts PDF (.pdf) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the user shares, references, or asks about a .pdf file — even if they don''t say \"convert\" or \"markdown\" explicitly. This includes requests to \"r",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "convert",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "pdf",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "converts",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": ".pdf",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "documents",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "into",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "markdown",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "their",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Converts PDF (.pdf) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the u"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Convert PDF to Markdown"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to use this skill — Trigger this skill any time there is a .pdf file that needs to be understood or processed — for example, a user attaches a PDF and asks questions about it, wants a summary, wants specific data or tables pulled out, or wants multiple PDFs in a folder processed together. PDF is a layout/print format, not reliably readable as plain text, so always convert it to Markdown first"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Setup (once per environment) — Before the first conversion in a given environment, follow [references/setup.md](references/setup.md) step by step to ensure Python, pip, markitdown, and pymupdf (for image extraction) are installed. Do this proactively rather than guessing whether the environment is ready — the script itself will also fail with a clear pointer back to that file if a dependency turns"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Usage — The conversion script lives at scripts/convertpdftomd.py. Output structure: MarkItDown's PDF converter extracts text and tables only — it has no concept of embedded images at all. This script separately extracts real embedded images via PyMuPDF and writes a self-contained folder per document: <name/ img/ page001img001.<ext page002img001.<ext ... <name.md Because MarkItDown's PDF text does "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Deciding where output goes — Default — always output next to the source file. The <name/ folder is created in the same directory as the source .pdf. This is the required default for every case. Do NOT override it unless the user explicitly asks for a different location. Only use -o when the user explicitly provides an output path (e.g., \"save the output to C:\\output\", \"put the results in D:\\work\")"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Troubleshooting — | Symptom | Likely cause | Fix | |---|---|---| | ModuleNotFoundError: No module named 'markitdown' or 'fitz' / exit code 2 | MarkItDown or PyMuPDF not installed | Follow references/setup.md | | ERROR: Unsupported file type '...' / exit code 3 | Not a .pdf file | Ask the user for the correct file, or if it's .doc/.docx/.xlsx, use the matching sibling skill instead | | ERROR: Input"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/convert-pdf-to-md/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Converts PDF (.pdf) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the u"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.convert-word-to-md",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Converts Word (.docx) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the user shares, references, or asks about a .docx file — even if they don''t say \"convert\" or \"markdown\" explicitly. This includes requests to",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "convert",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "word",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "converts",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": ".docx",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "documents",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "into",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "markdown",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "their",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Converts Word (.docx) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Convert Word to Markdown"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to use this skill — Trigger this skill any time there is a .docx file that needs to be understood or processed — for example, a user attaches a Word document and asks questions about it, wants a summary, wants specific data pulled out, or wants multiple Word documents in a folder processed together. Word's native .docx format is a zipped XML bundle that is not reliably readable as plain text,"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Setup (once per environment) — Before the first conversion in a given environment, follow [references/setup.md](references/setup.md) step by step to ensure Python, pip, and the markitdown package are installed. Do this proactively rather than guessing whether the environment is ready — the script itself will also fail with a clear pointer back to that file if markitdown turns out to be missing, so"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Usage — The conversion script lives at scripts/convertwordtomd.py. Output structure: MarkItDown embeds images as a truncated data:image/png;base64... URI placeholder (not real image data), so the script extracts real images directly from the .docx and writes a self-contained folder per document instead of a single loose .md file: <name/ img/ img001.<ext img002.<ext ... <name.md (image references a"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Deciding where output goes — Default — always output next to the source file. The <name/ folder is created in the same directory as the source .docx. This is the required default for every case. Do NOT override it unless the user explicitly asks for a different location. Only use -o when the user explicitly provides an output path (e.g., \"save the output to C:\\output\", \"put the results in D:\\work\""
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Troubleshooting — | Symptom | Likely cause | Fix | |---|---|---| | ModuleNotFoundError: No module named 'markitdown' / exit code 2 | MarkItDown not installed | Follow references/setup.md | | ERROR: Unsupported file type '.doc' / exit code 3 | Legacy .doc, not .docx | Ask the user to re-save as .docx | | ERROR: Input path not found / exit code 3 | Wrong path, or file moved | Confirm the correct pat"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/convert-word-to-md/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Converts Word (.docx) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.datanalysis-credit-risk",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Credit risk data cleaning and variable screening pipeline for pre-loan modeling. Use when working with raw credit data that needs quality assessment,  missing value analysis, or variable selection before modeling. it covers data loading and formatting, abnormal period filtering, missing rate calcula",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "datanalysis",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "credit",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "risk",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "data",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "cleaning",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "variable",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "screening",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "pipeline",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Credit risk data cleaning and variable screening pipeline for pre-loan modeling. Use when working with raw credit data that needs quality assessment,  missing v"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Data Cleaning and Variable Screening"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Quick Start — bash Run the complete data cleaning pipeline python \".github/skills/datanalysis-credit-risk/scripts/example.py\""
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Complete Process Description — The data cleaning pipeline consists of the following 11 steps, each executed independently without deleting the original data: 1. Get Data - Load and format raw data 2. Organization Sample Analysis - Statistics of sample count and bad sample rate for each organization 3. Separate OOS Data - Separate out-of-sample (OOS) samples from modeling samples 4. Filter Abnormal"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Core Functions — | Function | Purpose | Module | |------|------|----------| | getdataset() | Load and format data | references.func | | organalysis() | Organization sample analysis | references.func | | missingcheck() | Calculate missing rate | references.func | | dropabnormalym() | Filter abnormal months | references.analysis | | drophighmissfeatures() | Drop high missing rate features | referenc"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Parameter Description — "
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Data Loading Parameters — - DATAPATH: Data file path (best are parquet format) - DATECOL: Date column name - YCOL: Label column name - ORGCOL: Organization column name - KEYCOLS: Primary key column name list"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "OOS Organization Configuration — - OOSORGS: Out-of-sample organization list"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Abnormal Month Filtering Parameters — - minymbadsample: Minimum bad sample count per month (default 10) - minymsample: Minimum total sample count per month (default 500)"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Missing Rate Parameters — - missingratio: Overall missing rate threshold (default 0.6)"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "IV Parameters — - overallivthreshold: Overall IV threshold (default 0.1) - orgivthreshold: Single organization IV threshold (default 0.1) - maxorgthreshold: Maximum tolerated low IV organization count (default 2)"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "PSI Parameters — - psithreshold: PSI threshold (default 0.1) - maxmonthsratio: Maximum unstable month ratio (default 1/3) - maxorgs: Maximum unstable organization count (default 6)"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Null Importance Parameters — - nestimators: Number of trees (default 100) - maxdepth: Maximum tree depth (default 5) - gainthreshold: Gain difference threshold (default 50)"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "High Correlation Parameters — - maxcorr: Correlation threshold (default 0.9) - topnkeep: Keep top N features by original gain ranking (default 20)"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Output Report — The generated Excel report contains the following sheets: 1. 汇总 - Summary information of all steps, including operation results and conditions 2. 机构样本统计 - Sample count and bad sample rate for each organization 3. 分离OOS数据 - OOS sample and modeling sample counts 4. Step4-异常月份处理 - Abnormal months that were removed 5. 缺失率明细 - Overall and organization-level missing rates for each featur"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Features — - Interactive Input: Parameters can be input before each step execution, with default values supported - Independent Execution: Each step is executed independently without deleting original data, facilitating comparative analysis - Complete Report: Generate complete Excel report containing details, statistics, and distributions - Multi-process Support: IV and PSI calculations support mu"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/datanalysis-credit-risk/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Credit risk data cleaning and variable screening pipeline for pre-loan modeling. Use when working with raw credit data that needs quality assessment,  missing v"
    },
    "flags": [],
    "bounded": false
@@ -4784,781 +4428,6 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.draw-io-diagram-generator",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use when creating, editing, or generating draw.io diagram files (.drawio, .drawio.svg, .drawio.png). Covers mxGraph XML authoring, shape libraries, style strings, flowcharts, system architecture, sequence diagrams, ER diagrams, UML class diagrams, network topology, layout strategy, the hediet.vscode",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "draw",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "diagram",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generator",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "creating",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "editing",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "generating",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "draw.io",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "files",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use when creating, editing, or generating draw.io diagram files (.drawio, .drawio.svg, .drawio.png). Covers mxGraph XML authoring, shape libraries, style string"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Draw.io Diagram Generator This skill enables you to generate, edit, and validate draw.io (.drawio) diagram files with correct mxGraph XML structure. All generated files open immediately in the [Draw.io VS Code extension](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio) (hediet.vscode-drawio) without any manual fixes required. You can also open the files in the draw.io web "
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "1. When to Use This Skill — Trigger phrases (load this skill when you see these) - \"create a diagram\", \"draw a flowchart\", \"generate an architecture diagram\" - \"design a sequence diagram\", \"make a UML class diagram\", \"build an ER diagram\" - \"add a .drawio file\", \"update the diagram\", \"visualise the flow\" - \"document the architecture\", \"show the data model\", \"diagram the service interactions\" - Any"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "2. Prerequisites — - If running with VS Code integration enabled, Install the drawio extension: draw.io VS Code extension — hediet.vscode-drawio (extension id). Install with: ext install hediet.vscode-drawio - Supported file extensions: .drawio, .drawio.svg, .drawio.png - Python 3.8+ (optional) — for the validation and shape-insertion scripts in scripts/ ---"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "3. Step-by-Step Agent Workflow — Follow these steps in order for every diagram generation task."
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Step 1 — Understand the Request — Ask or infer: 1. Diagram type — What kind of diagram? (flowchart, architecture, UML, ER, sequence, network...) 2. Entities / actors — What are the main components, actors, classes, or tables? 3. Relationships — How are they connected? What direction? What cardinality? 4. Output path — Where should the .drawio file be saved? 5. Existing file — Are we creating new o"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Step 2 — Select a Template or Start Fresh — - Use a template when the diagram type matches one in assets/templates/. Copy the template structure and replace placeholder values. - Start fresh for novel layouts. Begin with the minimal valid skeleton: xml <!-- Set modified=\"\" to the current ISO 8601 timestamp when generating a new file -- <mxfile host=\"Electron\" modified=\"\" version=\"26.0.0\" <diagram "
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Step 3 — Plan the Layout — Before generating XML, sketch the logical placement: - Organise into rows or tiers (use swimlanes for layers) - Horizontal spacing: 40–60px between same-row shapes - Vertical spacing: 80–120px between tier rows - Standard shape size: 120x60 px for process boxes, 160x80 px for swimlanes - Default canvas: A4 landscape = 1169 x 827 px"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Step 4 — Generate the mxGraph XML — Vertex cell (every shape): xml <mxCell id=\"unique-id\" value=\"Label\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=dae8fc;strokeColor=6c8ebf;\" vertex=\"1\" parent=\"1\" <mxGeometry x=\"100\" y=\"100\" width=\"120\" height=\"60\" as=\"geometry\" / </mxCell Edge cell (every connector): xml <mxCell id=\"edge-id\" value=\"Label (optional)\" style=\"edgeStyle=orthogonalEdgeStyle;htm"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Step 5 — Apply Correct Styles — Use the standard semantic color palette for consistency: | Purpose | fillColor | strokeColor | |---|---|---| | Primary / Info | dae8fc | 6c8ebf | | Success / Start | d5e8d4 | 82b366 | | Warning / Decision | fff2cc | d6b656 | | Error / End | f8cecc | b85450 | | Neutral | f5f5f5 | 666666 | | External / Partner | e1d5e7 | 9673a6 | Common style strings by diagram type: "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Step 6 — Save and Validate — 1. Write the file to the requested path with .drawio extension 2. Run the validator (optional but recommended): bash python .github/skills/draw-io-diagram-generator/scripts/validate-drawio.py <path-to-file.drawio 3. Tell the user how to open the file: \"Open <filename in VS Code — it will render automatically with the draw.io extension. You can use draw.io's web app or "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "4. Diagram-Type Recipes — "
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Flowchart — Key elements: Start (ellipse) = Process (rounded rectangle) = Decision (diamond) = End (ellipse) xml <!-- Start node -- <mxCell id=\"start\" value=\"Start\" style=\"ellipse;whiteSpace=wrap;html=1;fillColor=d5e8d4;strokeColor=82b366;\" vertex=\"1\" parent=\"1\" <mxGeometry x=\"500\" y=\"80\" width=\"120\" height=\"60\" as=\"geometry\" / </mxCell <!-- Process -- <mxCell id=\"p1\" value=\"Process Step\" style=\"r"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Architecture Diagram (3-tier) — Use swimlane containers for each tier. All service boxes are children of their swimlane. xml <!-- Tier swimlane -- <mxCell id=\"tier1\" value=\"Client Layer\" style=\"swimlane;startSize=30;fillColor=dae8fc;strokeColor=6c8ebf;fontStyle=1;\" vertex=\"1\" parent=\"1\" <mxGeometry x=\"60\" y=\"100\" width=\"1050\" height=\"130\" as=\"geometry\" / </mxCell <!-- Service inside tier (parent=\""
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Sequence Diagram — Key elements: Actors (top), Lifelines (dashed vertical lines), Activation boxes, Message arrows. - Lifelines: edge=\"1\" with endArrow=none and dashed=1, no source/target — use sourcePoint/targetPoint in geometry - Synchronous message: endArrow=block;endFill=1 - Return message: endArrow=open;endFill=0;dashed=1 - Self-call: loop the edge via two Array points to the right and back M"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "ER Diagram — Use shape=table containers with childLayout=tableLayout. Rows are shape=tableRow cells with portConstraint=eastwest. Columns inside each row are shape=partialRectangle. Relationship arrows use edgeStyle=entityRelationEdgeStyle: - One-to-One: startArrow=ERone;endArrow=ERone - One-to-Many: startArrow=ERone;endArrow=ERmany - Many-to-Many: startArrow=ERmany;endArrow=ERmany - Mandatory: ER"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "UML Class Diagram — Class boxes are swimlane containers. Attributes and methods are plain text cells. Dividers are zero-height swimlane children. Arrow styles by relationship type: | Relationship | Style String | |---|---| | Inheritance (extends) | edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0; | | Realization (implements) | edgeStyle=orthogonalEdgeStyle;dashed=1;html=1;endArrow=bl"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "5. Multi-Page Diagrams — Add multiple <diagram elements for complex systems: xml <mxfile host=\"Electron\" version=\"26.0.0\" <diagram id=\"overview\" name=\"Overview\" <!-- overview mxGraphModel -- </diagram <diagram id=\"detail\" name=\"Detail View\" <!-- detail mxGraphModel -- </diagram </mxfile Each page has its own independent cell id namespace. The same id value can appear in different pages without con"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "6. Editing Existing Diagrams — When modifying an existing .drawio file: 1. Read the file first to understand existing cell ids, positions, and parent hierarchy 2. Identify the target diagram page — by index or name attribute 3. Assign new unique ids that do not collide with existing ids 4. Respect the container hierarchy — children of a swimlane use coordinates relative to their parent 5. Verify e"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "7. Best Practices — Layout - Align shapes to the 10px grid (all coordinates divisible by 10) - Group related shapes inside swimlane containers - One diagram topic per page; use multi-page files for complex systems - Aim for 40 or fewer cells per page for readability Labels - Add a title text cell (text;strokeColor=none;fillColor=none;fontSize=18;fontStyle=1) at top of every page - Always set white"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "8. Troubleshooting — | Problem | Likely Cause | Fix | |---|---|---| | File opens blank in VS Code | Missing id=0 or id=1 cell | Add both root cells before any other cells | | Shape at wrong position | Child inside container — coords are relative | Check parent; adjust x/y relative to container | | Edge not visible | source or target id does not match any vertex | Verify both ids exist exactly as w"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/draw-io-diagram-generator/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use when creating, editing, or generating draw.io diagram files (.drawio, .drawio.svg, .drawio.png). Covers mxGraph XML authoring, shape libraries, style string"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.eval-driven-dev",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate application runs, analyze results, and produce a concrete action plan for improvements. ALWAYS USE THIS SKILL when the user asks to set up QA, add ",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "eval",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "driven",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "dev",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "improve",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "application",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "evaluation",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "development.",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "define",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate applica"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Eval-Driven Development for Python LLM Applications You're building an automated evaluation pipeline that tests a Python-based AI application end-to-end — running it the same way a real user would, with real inputs — then scoring the outputs using evaluators and producing pass/fail results via pixie test. What you're testing is the app itself — its request handling, context assembly (how it gather"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Before you start — First, activate the virtual environment. Identify the correct virtual environment for the project and activate it. After the virtual environment is active, run the setup.sh included in the skill's resources. The script updates the eval-driven-dev skill and pixie-qa python package to latest version, initialize the pixie working directory if it's not already initialized, and start"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "The workflow — Follow Steps 1–6 straight through without stopping. Do not ask the user for confirmation at intermediate steps — verify each step yourself and continue. How to work — read this before doing anything else: - One step at a time. Read only the current step's instructions. Do NOT read Steps 2–6 while working on Step 1. - Read references only when a step tells you to. Each step names a s"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Step 1: Understand the app and define eval criteria — First, check the user's prompt for specific requirements. Before reading app code, examine what the user asked for: - Referenced documents or specs: Does the prompt mention a file to follow (e.g., \"follow the spec in EVALSPEC.md\", \"use the methodology in REQUIREMENTS.md\")? If so, read that file first — it may specify datasets, evaluation dimens"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Sub-step 1a: Project analysis — Reference: Read references/1-a-project-analysis.md now. Before looking at code structure or entry points, understand what this software does in the real world — its purpose, its users, the complexity of real inputs, and where it fails. This understanding drives every downstream decision: which entry points matter most, what eval criteria to define, what trace inputs"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Sub-step 1b: Entry point & execution flow — Reference: Read references/1-b-entry-point.md now. Read the source code to understand how the app starts and how a real user invokes it. Use the capability inventory from pixieqa/00-project-analysis.md to prioritize entry points — focus on the entry point(s) that exercise the most valuable capabilities, not just the first one found. Write the detailed co"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Sub-step 1c: Eval criteria — Reference: Read references/1-c-eval-criteria.md now. Define the app's use cases and eval criteria. Derive use cases from the capability inventory in pixieqa/00-project-analysis.md. Derive eval criteria from the hard problems / failure modes — not generic quality dimensions. Use cases drive dataset creation (Step 4); eval criteria drive evaluator selection (Step 3). Wri"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Step 2: Instrument, run application, and capture a reference trace — Step 2 has three sub-steps. Each reads its own reference file. Complete each sub-step before starting the next."
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Sub-step 2a: Instrument with `wrap` — Reference: Read references/2a-instrumentation.md now. Add wrap() calls at the app's data boundaries so the eval harness can inject controlled inputs and capture outputs. This makes the app testable without changing its logic. Checkpoint: wrap() calls added at all data boundaries. Every eval criterion from pixieqa/02-eval-criteria.md has a corresponding data po"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Sub-step 2b: Implement the Runnable — Reference: Read references/2b-implement-runnable.md now. Write a Runnable class that lets the eval harness invoke the app exactly as a real user would. The Runnable should be simple — it just wires up the app's real entry point to the harness interface. If it's getting complicated, something is wrong. Checkpoint: pixieqa/runapp.py written. The Runnable calls t"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Sub-step 2c: Capture and verify a reference trace — Reference: Read references/2c-capture-and-verify-trace.md now. Run the app through the Runnable and capture a trace. The trace proves instrumentation and the Runnable are working correctly, and provides the data shapes needed for dataset creation in Step 4. Checkpoint: pixieqa/reference-trace.jsonl exists. All expected wrap entries and llmspan en"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Step 3: Define evaluators — Reference: Read references/3-define-evaluators.md now for the detailed sub-steps. Goal: Turn the qualitative eval criteria from Step 1c into concrete, runnable scoring functions. Each criterion maps to either a built-in evaluator, an agent evaluator (the default for any semantic or qualitative criterion), or a manual custom function (only for mechanical/deterministic ch"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Step 4: Build the dataset — Reference: Read references/4-build-dataset.md now for the detailed sub-steps. Goal: Create the test scenarios that tie everything together — the runnable (Step 2), the evaluators (Step 3), and the use cases (Step 1c). Each dataset entry defines what to send to the app, what data the app should see from external services, and how to score the result. Use the reference tr"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Step 5: Run `pixie test` and fix mechanical issues — Reference: Read references/5-run-tests.md now for the detailed sub-steps. Goal: Execute the full pipeline end-to-end and get it running without mechanical errors. This step is strictly about fixing setup and data issues in the pixie QA components (dataset, runnable, custom evaluators) — NOT about fixing the application itself or evaluating resul"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Step 6: Analyze outcomes — Reference: Read references/6-analyze-outcomes.md now — it has the complete three-phase analysis process, writing guidelines, and output format requirements. Goal: Analyze pixie test results in a structured, data-driven process to produce actionable insights on test case quality, evaluator quality, and application quality. This step completes pending evaluations, writes p"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/eval-driven-dev/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate applica"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.eyeball",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Document analysis with inline source screenshots. When you ask Copilot to analyze a document, Eyeball generates a Word doc where every factual claim includes a highlighted screenshot from the source material so you can verify it with your own eyes.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "eyeball",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "document",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "analysis",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "inline",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "source",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "screenshots.",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "you",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "ask",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Document analysis with inline source screenshots. When you ask Copilot to analyze a document, Eyeball generates a Word doc where every factual claim includes a "
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Eyeball Analyze documents with visual proof. When activated, Eyeball produces a Word document on the user's Desktop where every factual assertion includes an inline screenshot from the source material with the cited text highlighted in yellow."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Activation — When the user invokes this skill (e.g., \"use eyeball\", \"run eyeball on this\", \"eyeball this document\"), respond with: Eyeball is active. I'll analyze the document and produce a Word doc with inline source screenshots so you can verify every claim with your own eyes. Then follow the workflow below."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Supported Sources — - Local files: Word documents (.docx, .doc), PDFs (.pdf), RTF files - Web URLs: Any publicly accessible web page"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Tool Location — The Eyeball Python utility is located at: <plugindir/skills/eyeball/tools/eyeball.py To find the actual path, run: bash find ~/.copilot/installed-plugins -name \"eyeball.py\" -path \"/eyeball/\" 2/dev/null If not found there, check the project directory or the user's home directory for the eyeball repo."
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "First-Run Setup — Before first use, check that dependencies are installed: bash python3 <path-to/eyeball.py setup-check If anything is missing, install the required dependencies: bash pip3 install pymupdf pillow python-docx playwright python3 -m playwright install chromium On Windows, also install pywin32 for Word automation: bash pip install pywin32"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Workflow — Follow these steps exactly. The order matters."
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Step 1: Read the source text — Before writing any analysis, extract and read the full text of the source document: bash python3 <path-to/eyeball.py extract-text --source \"<path-or-url\" Read the output carefully. Identify actual section numbers, headings, page numbers, and key language. CRITICAL: Do not skip this step. Do not write analysis based on assumptions about how the document is structured."
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Step 2: Write analysis with exact citations — For each point in your analysis, you must: 1. Reference the correct section number as it appears in the document (e.g., \"Section 9\" not \"Section 8\" because you assumed the numbering). 2. Reference the correct page number where the section appears in the extracted text. 3. Select anchors that are verbatim phrases from the source that directly support yo"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Step 3: Select anchors correctly — This is the most important step. Anchors determine what gets highlighted in the screenshots. DO: - Use verbatim phrases from the source text that directly support your assertion - Use multiple anchors to span the full range of text the reader should see - Use specific, uncommon phrases that appear only where you intend DO NOT: - Use generic topic labels (e.g., \"C"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Step 4: Build the analysis document — Construct a JSON array of sections and call the build command: bash python3 <path-to/eyeball.py build \\ --source \"<path-or-url\" \\ --output ~/Desktop/<title.docx \\ --title \"Analysis Title\" \\ --subtitle \"Source description\" \\ --sections '[ { \"heading\": \"1. Section Title\", \"analysis\": \"Your analysis text here. Reference Section X on page Y...\", \"anchors\": [\"verba"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Step 5: Deliver the output — Save the output to the user's Desktop. Tell the user the filename and that they can open it to verify each claim against the highlighted source screenshots."
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Self-Check Before Delivery — Before saving the final document, mentally verify: 1. Does each section's analysis text reference the correct section number from the source? 2. Are the anchors verbatim phrases that appear on the target page? 3. Does each anchor directly support the claim in the analysis, not just relate to the same topic? 4. If the screenshot doesn't match the analysis, is the analys"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Notes — - The output document includes highlighted screenshots that are dynamically sized. If you provide multiple anchors, the screenshot expands to cover all of them. - When a search term is not found, the output document will note this. If this happens, the anchor was likely not verbatim enough. Adjust and rebuild. - For web pages, Playwright renders the page to PDF first. The resulting page nu"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/eyeball/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Document analysis with inline source screenshots. When you ask Copilot to analyze a document, Eyeball generates a Word doc where every factual claim includes a "
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.flowstudio-power-automate-build",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Build, scaffold, and deploy Power Automate cloud flows using the FlowStudio MCP server. Your agent constructs flow definitions, wires connections, deploys, and tests — all via MCP without opening the portal. Load this skill when asked to: create a flow, build a new flow, deploy a flow definition, sc",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "flowstudio",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "power",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "automate",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "build",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "scaffold",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "deploy",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "cloud",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "flows",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Build, scaffold, and deploy Power Automate cloud flows using the FlowStudio MCP server. Your agent constructs flow definitions, wires connections, deploys, and "
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Build & Deploy Power Automate Flows with FlowStudio MCP Step-by-step guide for constructing and deploying Power Automate cloud flows programmatically through the FlowStudio MCP server. Prerequisite: A FlowStudio MCP server must be reachable with a valid API key or sign-in. See the flowstudio-power-automate-mcp skill for connection setup. Subscribe at https://mcp.flowstudio.app Workflow: 1. Load cu"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Source of Truth — If this file disagrees with toolsearch or a real response, the server wins. ---"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Python Helper — python import json, time, urllib.request MCPURL = \"https://mcp.flowstudio.app/mcp\" MCPTOKEN = \"<YOURAPIKEY\" def mcp(tool, kwargs): payload = json.dumps({\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": tool, \"arguments\": kwargs}}).encode() req = urllib.request.Request(MCPURL, data=payload, headers={\"x-api-key\": MCPTOKEN, \"Content-Type\": \"application/json\", \"Use"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "0. Load the Current Build Tools — For a brand-new flow, load the server's create-flow bundle. For editing an existing flow, load build-flow; to put back an earlier version, flow-versions. python schemas = mcp(\"toolsearch\", query=\"skill:create-flow\") Includes listliveenvironments, listliveconnections, describeliveconnector, resolveliveparameters, updateliveflow. If you need a tool outside the bundl"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "1. Safety Check: Does the Flow Already Exist? — Always look before you build to avoid duplicates: python results = mcp(\"listliveflows\", environmentName=ENV, mode=\"owner\", search=\"My New Flow\", top=20) listliveflows returns { \"flows\": [...], \"mode\": \"...\", ... } matches = [f for f in results[\"flows\"] if \"My New Flow\".lower() in f[\"displayName\"].lower()] if len(matches) 0: Flow exists — modify rathe"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "2. Obtain Connection References — Every connector action needs a connectionName that points to a key in the flow's connectionReferences map. That key links to an authenticated connection in the environment. MANDATORY: You MUST call listliveconnections first — do NOT ask the user for connection names or GUIDs. The API returns the exact values you need. Only prompt the user if the API confirms that "
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "2a — Find active connections — python conns = mcp(\"listliveconnections\", environmentName=ENV) active = [c for c in conns[\"connections\"] if (c.get(\"statuses\") or [{}])[0].get(\"status\") == \"Connected\"] connmap = {c[\"connectorName\"]: c[\"id\"] for c in active} For a known connector, pass search to reduce output and get paste-ready connectionReferenceTemplate and hostTemplate values: python spconns = mc"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "2b — Determine which connectors the flow needs — Common connector API names: SharePoint sharedsharepointonline, Outlook sharedoffice365, Teams sharedteams, Approvals sharedapprovals, OneDrive sharedonedriveforbusiness, Excel sharedexcelonlinebusiness, Dataverse sharedcommondataserviceforapps, Forms sharedmicrosoftforms. Flows that need no connectors, such as Recurrence + Compose + HTTP only, can o"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "2c — If connections are missing, create them with the user — python connectorsneeded = [\"sharedsharepointonline\", \"sharedoffice365\"] adjust per flow missing = [c for c in connectorsneeded if c not in connmap] for connector in missing: Shows the person a sign-in card; they sign in, never you. Give them signInLink too (expires in about 10 minutes), then re-run Step 2a. new = mcp(\"createliveconnectio"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "2d — Build the connectionReferences block — python connectionreferences = {} for connector in connectorsneeded: c = next(c for c in active if c[\"connectorName\"] == connector) connectionreferences[connector] = { map key = inputs.host.connectionName \"connectionName\": c[\"id\"], the connection id \"id\": f\"/providers/Microsoft.PowerApps/apis/{connector}\", } In Step 3 action JSON, inputs.host.connectionNa"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "3. Build the Flow Definition — Construct the definition object. See [flow-schema.md](references/flow-schema.md) for the full schema and these action pattern references for copy-paste templates: - [action-patterns-core.md](references/action-patterns-core.md) — Variables, control flow, expressions - [action-patterns-data.md](references/action-patterns-data.md) — Array transforms, HTTP, parsing - [ac"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Discover connector operations before guessing JSON — For connector-backed triggers/actions, prefer the live connector describer over hand-written shapes. It returns authored hints, canonical examples, variant keys, inputs/outputs, and which inputs need live values. search=\"send email\" without connectorName searches across connectors. python op = mcp(\"describeliveconnector\", environmentName=ENV, co"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "4. Deploy (Create or Update) — updateliveflow handles both creation and updates in a single tool."
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Create a new flow (no existing flow) — Omit flowName — Power Automate creates the flow and assigns its id. Preview first with dryRun=True: it writes nothing and returns the flow it would create. python definition[\"description\"] = \"Weekly SharePoint → Teams notification flow, built by agent\" result = save( helper above: waits out a long save, raises on refusal environmentName=ENV, flowName omitted "
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Update an existing flow — To change one action, pass operations instead of a whole definition, and dryRun=True first to preview (writes nothing; changes shows before/after): python ops = [{\"op\": \"set\", \"path\": [\"actions\", \"SendEmail\", \"inputs\", \"parameters\", \"emailMessage/Subject\"], \"value\": \"Weekly report\"}] result = save(environmentName=ENV, flowName=FLOWID, operations=ops) path is a list of lit"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Common deployment errors — | Error message (contains) | Cause | Fix | |---|---|---| | missing from connectionReferences | An action's host.connectionName references a key that doesn't exist in the connectionReferences map | Ensure host.connectionName uses the key from connectionReferences (e.g. sharedteams), not the raw GUID | | ConnectionAuthorizationFailed / 403 | The connection GUID belongs to "
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "5. Verify the Deployment — python check = mcp(\"getliveflow\", environmentName=ENV, flowName=FLOWID) Confirm state print(\"State:\", check[\"properties\"][\"state\"]) Should be \"Started\" If state is \"Stopped\", use setliveflowstate — NOT updateliveflow mcp(\"setliveflowstate\", environmentName=ENV, flowName=FLOWID, state=\"Started\") Confirm the action we added is there acts = check[\"properties\"][\"definition\"]"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "6. Test the Flow — MANDATORY: Before triggering any test run, ask the user for confirmation. Running a flow has real side effects — it may send emails, post Teams messages, write to SharePoint, start approvals, or call external APIs. Explain what the flow will do and wait for explicit approval before calling triggerliveflow or resubmitliveflowrun."
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Updated flows (have prior runs) — ANY trigger type — Use resubmitliveflowrun first. It works for EVERY trigger type — Recurrence, SharePoint, connector webhooks, Button, and HTTP. It replays the original trigger payload. Do NOT ask the user to manually trigger the flow or wait for the next scheduled run. python runs = mcp(\"getliveflowruns\", environmentName=ENV, flowName=FLOWID, top=1)[\"runs\"] if r"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "HTTP, Button, PowerApps and Skills flows — custom test payload — Only use triggerliveflow when you need to send a different payload than the original run. For verifying a fix, resubmitliveflowrun is better because it uses the exact data that caused the failure. python defn = mcp(\"getliveflow\", environmentName=ENV, flowName=FLOWID) triggers = defn[\"properties\"][\"definition\"][\"triggers\"] manual = ne"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "Brand-new non-HTTP flows — A brand-new Recurrence flow needs no workaround: deploy it, then run it immediately with triggerliveflow and no body — same as the portal's \"Run flow\" button. A body is refused; scheduled triggers take no inputs. A brand-new connector-triggered flow (SharePoint, webhooks) has no prior runs and cannot fire without a real source event. Deploy with a temporary HTTP trigger,"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/flowstudio-power-automate-build/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Build, scaffold, and deploy Power Automate cloud flows using the FlowStudio MCP server. Your agent constructs flow definitions, wires connections, deploys, and "
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.foundry-agentic-loop",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Build agentic solutions on Microsoft Foundry, GitHub and Azure: hosted agents, toolbox tools and skills, Foundry IQ grounding and a React/FastAPI app. Three modes: rapid prototyping in an existing Foundry project; spec-driven development (SDD), where the foundry-agentic-loop-workflow runs Specify, I",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "foundry",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "agentic",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "loop",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "build",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "solutions",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "microsoft",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "github",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "azure",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Build agentic solutions on Microsoft Foundry, GitHub and Azure: hosted agents, toolbox tools and skills, Foundry IQ grounding and a React/FastAPI app. Three mod"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Foundry Agentic Loop Coordinate the solution and use microsoft-foundry for platform operations. Explicit user choices override defaults. Reuse known context, ask only for missing decisions, read only the references a step needs, and report decisions, blockers and endpoints concisely."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Bootstrap (once per session) — 1. Foundry skill. If microsoft-foundry is unavailable, ask, then install it (copilot plugin install azure@awesome-copilot, or gh skill install microsoft/azure-skills microsoft-foundry --agent github-copilot --scope project) and reload skills. 2. Canvas and workflow. This plugin ships foundry-agentic-loop-canvas and foundry-agentic-loop-workflow, listed as foundry-age"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Choose the mode — | Signal | Mode | | --- | --- | | Root AGENTS.md has an Agentic Loop section | Its mode. Switch only when the user confirms, then rewrite the section | | Canvas prompt or explicit choice | As stated | | Existing Foundry project selected or named; fast prototype; no deployment pipeline needed | Rapid prototyping: [rapid.md](references/rapid.md) | | Spec, new Foundry project, azd o"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Defaults — - Agents: [Foundry hosted agents](references/foundry-hosted-agent.md) exposing the Responses API, Python 3.13, code deployment. Create them through microsoft-foundry's foundry-agent/create/quick-start-hosted.md with the Basic sample, resolved through that skill, never a guessed URL. Use its advanced workflow only when quick-start cannot support a capability, keeping these defaults. Prom"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Workspace files — | File | Holds | | --- | --- | | AGENTS.md (root) | The mode lock and short-command routes; never Azure settings | | README.md (rapid) or docs/spec.md (SDD, from the [spec template](assets/spec-template.md)) | The contract | | .azure/deployment-plan.md | Every Azure setting, in both modes ([template](assets/deployment-plan-template.md)) | | .env (Git-ignored) | What the canvas re"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Working rules — - Contract first. Freeze service names, environment variables, protocols, endpoints, schemas, auth, streaming, errors and versions ([implementation-contract.md](references/implementation-contract.md)) before parallel work. - Integration first. Pass the [hosted integration checkpoint](references/hosted-integration-checkpoint.md) with a minimal agent before building full orchestratio"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Lessons — Right after a fix is verified (the failing probe or an equivalent boundary check reruns successfully; an edit, commit or deployment alone is not resolution), upsert a lesson in the workspace's docs/LOOP.md from the [template](assets/loop-template.md) before unrelated work, then read it back. Keep user notes, update matching lessons instead of duplicating them, and never include secrets, "
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/foundry-agentic-loop/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Build agentic solutions on Microsoft Foundry, GitHub and Azure: hosted agents, toolbox tools and skills, Foundry IQ grounding and a React/FastAPI app. Three mod"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
    "id": "copilot.freecad-scripts",
    "version": "0.1.0",
    "status": "active",
@@ -5747,7 +4616,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-27T01:38:35.979Z"
+  "fetchedAt": "2026-12-27T02:23:17.967Z"
  },
  "tier": "imported"
 }

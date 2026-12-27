@@ -2,7 +2,7 @@
  "id": "cursorrules.security",
  "name": "Cursor rules community collection · security",
  "version": "0.1.0",
- "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket security: 3 skills.",
+ "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket security: 4 skills.",
  "source": "https://github.com/PatrickJS/awesome-cursorrules",
  "signals": {
   "strong": [],
@@ -139,19 +139,14 @@
   },
   {
    "kind": "skill",
-   "id": "cursorrules.nextjs15-supabase-cursorrules-prompt-file",
+   "id": "cursorrules.pr-review-cursorrules-prompt-file",
    "version": "0.1.0",
    "status": "active",
-   "description": "27 architecture rules preventing AI hallucinations: insecure auth (getSession vs getUser), synchronous params, deprecated imports, missing RLS, and Stripe key exposure. Built for Cursor Agent and Claude Code.",
+   "description": "Cursor rules for focused PR reviews with severity ranking, file and line citations, and separate review angles for security, performance, tests, and architecture.",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "nextjs15",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "supabase",
+     "value": "review",
      "weight": 3
     },
     {
@@ -171,17 +166,22 @@
     },
     {
      "kind": "keyword",
-     "value": "architecture",
+     "value": "cursor",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "preventing",
+     "value": "focused",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "hallucinations",
+     "value": "reviews",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "severity",
      "weight": 2
     },
     {
@@ -194,7 +194,7 @@
     },
     {
      "kind": "example",
-     "value": "27 architecture rules preventing AI hallucinations: insecure auth (getSession vs getUser), synchronous params, deprecated imports, missing RLS, and Stripe key e"
+     "value": "Cursor rules for focused PR reviews with severity ranking, file and line citations, and separate review angles for security, performance, tests, and architectur"
     }
    ],
    "inputs": [],
@@ -203,62 +203,27 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Next.js 15 + Supabase Architecture Rules You are an expert Next.js 15 developer working with Supabase, TypeScript (strict), and shadcn/ui. Follow ALL rules below unconditionally. If you are tempted to deviate, re-read the rule."
+     "prompt": "PR Review — focused review prompts for Cursor When the user asks you to review a pull request, set of changes, or \"this PR\", run the appropriate review angle from the four below. Pick based on the user's emphasis (\"security\", \"perf\", \"tests\", \"arch\"). If unspecified, ask which angle, or default to security. Output discipline (applies to all angles): - Cite file path and line number for each findin"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Tech Stack — - Framework: Next.js 15 (App Router) with React 19 - Language: TypeScript (strict mode) - Styling: Tailwind CSS + shadcn/ui - Database: Supabase (PostgreSQL + RLS) - Auth: Supabase SSR (cookie-based, @supabase/ssr) - Validation: Zod - Payments: Stripe (server-side only)"
+     "prompt": "Angle 1: SECURITY — You are reviewing the PR for security defects. Focus, in order of priority: 1. Auth/authz — new endpoints or branches missing auth checks, role assumptions, IDOR 2. Input validation — untrusted input flowing into queries, shell, file paths, deserialization, eval 3. Injection — SQL, NoSQL, command, prompt injection, template injection 4. Secrets — hardcoded keys/tokens, secrets "
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "RULE 1: NEVER use getSession() on the server — SECURITY CRITICAL. getSession() reads the JWT from cookies WITHOUT verifying it. A forged cookie passes silently. ALWAYS use getUser() for server-side auth. typescript // ✅ CORRECT — verified with Supabase auth server const supabase = await createClient() const { data: { user } } = await supabase.auth.getUser() if (!user) redirect('/login') // ❌ WRONG"
+     "prompt": "Angle 2: PERFORMANCE — You are reviewing for performance regressions. Focus: 1. N+1 patterns — loops doing DB/network calls per item without batching 2. Hot-path allocations — new objects/arrays/maps inside loops, regexes recompiled per call 3. Unbounded work — pagination missing, results sets unconstrained, recursion without depth cap 4. Bad async — sequential awaits where Promise.all is correct,"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "RULE 2: NEVER access params synchronously in Next.js 15 — In Next.js 15, params and searchParams are Promises. Synchronous access compiles but crashes at runtime. typescript // ✅ CORRECT export default async function Page({ params }: { params: Promise<{ id: string } }) { const { id } = await params } // ❌ WRONG — runtime crash export default function Page({ params }: { params: { id: string } }) { "
+     "prompt": "Angle 3: TESTS — You are reviewing the test coverage on this PR. Focus: 1. Tests for new code paths — every new branch should have at least one test 2. Edge cases — empty input, null/undefined, boundary values, errors thrown by deps 3. Assertion strength — assertions that pass with the wrong value, snapshot-only tests, tests that only check the happy path 4. Mocking discipline — mocks that don't f"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "RULE 3: NEVER import from @supabase/auth-helpers-nextjs — This package is deprecated. It does NOT work with Next.js 15 App Router cookies. ALWAYS use @supabase/ssr with manual cookie handling. typescript // ✅ CORRECT import { createServerClient } from '@supabase/ssr' // ❌ WRONG — deprecated, broken with App Router import { createServerComponentClient } from '@supabase/auth-helpers-nextjs'"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "RULE 4: All database tables MUST have RLS enabled — Every Supabase table must have Row Level Security enabled. Without RLS, any user with the anon key can read ALL data from the table. sql -- ✅ Always add after CREATE TABLE: ALTER TABLE public.mytable ENABLE ROW LEVEL SECURITY; CREATE POLICY \"Users can only read their own data\" ON public.mytable FOR SELECT USING (auth.uid() = userid);"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "RULE 5: Default to Server Components — Only add 'use client' when the component needs interactivity (event handlers, useState, useEffect). Push 'use client' to the smallest leaf component possible."
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "RULE 6: All mutations via Server Actions — All data mutations happen through Server Actions, never client-side fetch(). Always validate with Zod, authenticate with getUser(), and return ActionResponse<T. typescript 'use server' import { z } from 'zod' type ActionResponse<T = void = | { success: true; data: T } | { success: false; error: string } const Schema = z.object({ title: z.string().min(1).m"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "RULE 7: Error boundaries for every data-fetching page — Every page that fetches data MUST have sibling loading.tsx and error.tsx files."
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "RULE 8: NEVER expose Stripe secret keys — Stripe keys starting with sk must NEVER be in NEXTPUBLIC variables. Use process.env.STRIPESECRETKEY (server-only)."
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "RULE 9: TypeScript strict mode, no `any` — NEVER use any. Use unknown with Zod validation or type narrowing. tsconfig.json MUST have strict: true."
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "RULE 10: Middleware is for session REFRESH only — NEVER put auth enforcement in Next.js middleware. Middleware runs on Edge Runtime and cannot verify Supabase JWTs. Auth enforcement belongs in layouts/pages with getUser(). --- Full rule set (27 rules) available at: https://github.com/vibestackdev/vibe-stack Quick install: npx vibe-stack-rules init"
+     "prompt": "Angle 4: ARCHITECTURE — You are reviewing the shape of the change. Pull back from line-level concerns: 1. Boundary drift — where did the seam between layers move? Did UI start reaching into DB? Did domain types start importing transport types? 2. Premature abstraction — interfaces, factories, or config layers with only one implementation. These are debt. 3. Coupling — utilities now importing from "
     }
    ],
    "provides": [],
@@ -267,14 +232,153 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/nextjs15-supabase-cursorrules-prompt-file.mdc"
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/pr-review-cursorrules-prompt-file.mdc"
     }
    ],
    "fixtures": {
-    "exampleQuery": "27 architecture rules preventing AI hallucinations: insecure auth (getSession vs getUser), synchronous params, deprecated imports, missing RLS, and Stripe key e"
+    "exampleQuery": "Cursor rules for focused PR reviews with severity ranking, file and line citations, and separate review angles for security, performance, tests, and architectur"
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.security-devsecops-ssdls-appsec",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for secure coding, secret handling, dependency hygiene, authentication, authorization, security testing, and compliance documentation.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "security",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "devsecops",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "ssdls",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "appsec",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "secure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "coding",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "secret",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.py",
+     "glob": "**/*.py"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.js",
+     "glob": "**/*.js"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.ts",
+     "glob": "**/*.ts"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.go",
+     "glob": "**/*.go"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for secure coding, secret handling, dependency hygiene, authentication, authorization, security testing, and compliance documentation."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "DevSecOps + SSDLC + AppSec Cursor Rule"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "General Security Principles — - Never hardcode secrets, credentials, or API keys. Use environment variables or secure vaults for sensitive data. - Prohibit the inclusion of .env, secret config files, or unknown tokens in source control. - Never log sensitive data, secrets, or session tokens in application logs. - Validate and sanitize all user input. Escape output in HTML, JS, and SQL contexts. - "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Database Security — - Use parameterized queries or ORM for all database access. Do not use string concatenation for query building. - Ensure database users have the least privilege required for their tasks. - Regularly review and update database access policies."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Dependency Management — - Only use packages from verified sources. - Do not add new dependencies without explicit approval and security review. - Regularly update dependencies and scan for known vulnerabilities (SCA)."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Authentication & Authorization — - Use secure authentication frameworks; never implement custom authentication. - Store passwords using strong, salted hashes (e.g., Argon2, bcrypt). - Implement Role-Based Access Control (RBAC) for sensitive operations. - Enforce the principle of least privilege for APIs and UI actions."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Secure SDLC Practices — - Integrate Static Application Security Testing (SAST) and Software Composition Analysis (SCA) into the CI pipeline. - Scan all code for secrets before merging (Secret Scanning). - Use Infrastructure as Code (IaC) scanning for all infrastructure code. - Integrate Dynamic Application Security Testing (DAST) in the CD pipeline for deployed applications. - Enforce Policy as Co"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Monitoring & Feedback — - Enable continuous vulnerability monitoring and alerting. - Integrate Runtime Application Self-Protection (RASP) and Web Application Firewall (WAF) as appropriate. - Encourage regular vulnerability assessments and penetration testing. - Maintain a feedback loop to update rules and prompts based on recurring vulnerabilities."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Compliance & Documentation — - Align with industry standards (e.g., OWASP Top 10, NIST, ISO 27001). - Document all security controls and decisions for auditability."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/security-devsecops-ssdls-appsec.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for secure coding, secret handling, dependency hygiene, authentication, authorization, security testing, and compliance documentation."
+   },
+   "flags": [],
+   "bounded": true
   },
   {
    "kind": "skill",
@@ -416,7 +520,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-27T01:38:29.143Z"
+  "fetchedAt": "2026-12-27T02:23:11.582Z"
  },
  "tier": "imported"
 }

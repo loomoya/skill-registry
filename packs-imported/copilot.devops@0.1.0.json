@@ -2,7 +2,7 @@
  "id": "copilot.devops",
  "name": "GitHub Copilot instructions and skills · devops",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket devops: 15 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket devops: 18 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -2113,6 +2113,250 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.codeql",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Comprehensive guide for setting up and configuring CodeQL code scanning via GitHub Actions workflows and the CodeQL CLI. This skill should be used when users need help with code scanning configuration, CodeQL workflow files, CodeQL CLI commands, SARIF output, security analysis setup, or troubleshoot",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "codeql",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "setting",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "configuring",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "scanning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "via",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Comprehensive guide for setting up and configuring CodeQL code scanning via GitHub Actions workflows and the CodeQL CLI. This skill should be used when users ne"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "CodeQL Code Scanning This skill provides procedural guidance for configuring and running CodeQL code scanning — both through GitHub Actions workflows and the standalone CodeQL CLI."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use this skill when the request involves: - Creating or customizing a codeql.yml GitHub Actions workflow - Choosing between default setup and advanced setup for code scanning - Configuring CodeQL language matrix, build modes, or query suites - Running CodeQL CLI locally (codeql database create, database analyze, github upload-results) - Understanding or interpreting SARIF "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Supported Languages — CodeQL supports the following language identifiers: | Language | Identifier | Alternatives | |---|---|---| | C/C++ | c-cpp | c, cpp | | C | csharp | — | | Go | go | — | | Java/Kotlin | java-kotlin | java, kotlin | | JavaScript/TypeScript | javascript-typescript | javascript, typescript | | Python | python | — | | Ruby | ruby | — | | Rust | rust | — | | Swift | swift | — | | G"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core Workflow — GitHub Actions — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 1: Choose Setup Type — - Default setup — Enable from repository Settings → Advanced Security → CodeQL analysis. Best for getting started quickly. Uses none build mode for most languages. - Advanced setup — Create a .github/workflows/codeql.yml file for full control over triggers, build modes, query suites, and matrix strategies. To switch from default to advanced: disable default setup first,"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 2: Configure Workflow Triggers — Define when scanning runs: yaml on: push: branches: [main, protected] pullrequest: branches: [main] schedule: - cron: '30 6 1' Weekly Monday 6:30 UTC - push — scans on every push to specified branches; results appear in Security tab - pullrequest — scans PR merge commits; results appear as PR check annotations - schedule — periodic scans of the default branch "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 3: Configure Permissions — Set least-privilege permissions: yaml permissions: security-events: write Required to upload SARIF results contents: read Required to checkout code actions: read Required for private repos using codeql-action"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Step 4: Configure Language Matrix — Use a matrix strategy to analyze each language in parallel: yaml jobs: analyze: name: Analyze (${{ matrix.language }}) runs-on: ubuntu-latest strategy: fail-fast: false matrix: include: - language: javascript-typescript build-mode: none - language: python build-mode: none For compiled languages, set the appropriate build-mode: - none — no build required (support"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Step 5: Configure CodeQL Init and Analysis — yaml steps: - name: Checkout repository uses: actions/checkout@v4 - name: Initialize CodeQL uses: github/codeql-action/init@v4 with: languages: ${{ matrix.language }} build-mode: ${{ matrix.build-mode }} queries: security-extended dependency-caching: true - name: Perform CodeQL Analysis uses: github/codeql-action/analyze@v4 with: category: \"/language:${"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Step 6: Monorepo Configuration — For monorepos with multiple components, use the category parameter to separate SARIF results: yaml category: \"/language:${{ matrix.language }}/component:frontend\" To restrict analysis to specific directories, use a CodeQL configuration file (.github/codeql/codeql-config.yml): yaml paths: - apps/ - services/ paths-ignore: - nodemodules/ - '/test/' Reference it in th"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Step 7: Manual Build Steps (Compiled Languages) — If autobuild fails or custom build commands are needed: yaml - language: c-cpp build-mode: manual Then add explicit build steps between init and analyze: yaml - if: matrix.build-mode == 'manual' name: Build run: | make bootstrap make release"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Core Workflow — CodeQL CLI — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Step 1: Install the CodeQL CLI — Download the CodeQL bundle (includes CLI + precompiled queries): bash Download from https://github.com/github/codeql-action/releases Extract and add to PATH export PATH=\"$HOME/codeql:$PATH\" Verify installation codeql resolve packs codeql resolve languages Always use the CodeQL bundle, not a standalone CLI download. The bundle ensures query compatibility and provide"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Step 2: Create a CodeQL Database — bash Single language codeql database create codeql-db \\ --language=javascript-typescript \\ --source-root=src Multiple languages (cluster mode) codeql database create codeql-dbs \\ --db-cluster \\ --language=java,python \\ --command=./build.sh \\ --source-root=src For compiled languages, provide the build command via --command."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Step 3: Analyze the Database — bash codeql database analyze codeql-db \\ javascript-code-scanning.qls \\ --format=sarif-latest \\ --sarif-category=javascript \\ --output=results.sarif Common query suites: <language-code-scanning.qls, <language-security-extended.qls, <language-security-and-quality.qls."
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Step 4: Upload Results to GitHub — bash codeql github upload-results \\ --repository=owner/repo \\ --ref=refs/heads/main \\ --commit=<commit-sha \\ --sarif=results.sarif Requires GITHUBTOKEN environment variable with security-events: write permission."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "CLI Server Mode — To avoid repeated JVM initialization when running multiple commands: bash codeql execute cli-server For detailed CLI command reference, search references/cli-commands.md."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Alert Management — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Severity Levels — Alerts have two severity dimensions: - Standard severity: Error, Warning, Note - Security severity: Critical, High, Medium, Low (derived from CVSS scores; takes display precedence)"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Copilot Autofix — GitHub Copilot Autofix generates fix suggestions for CodeQL alerts in pull requests automatically — no Copilot subscription required. Review suggestions carefully before committing."
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Alert Triage in PRs — - Alerts appear as check annotations on changed lines - Check fails by default for error/critical/high severity alerts - Configure merge protection rulesets to customize the threshold - Dismiss false positives with a documented reason for audit trail For detailed alert management guidance, search references/alert-management.md."
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Custom Queries and Packs — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Using Custom Query Packs — yaml - uses: github/codeql-action/init@v4 with: packs: | my-org/my-security-queries@1.0.0 codeql/javascript-queries:AlertSuppression.ql"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Creating Custom Query Packs — Use the CodeQL CLI to create and publish packs: bash Initialize a new pack codeql pack init my-org/my-queries Install dependencies codeql pack install Publish to GitHub Container Registry codeql pack publish"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "CodeQL Configuration File — For advanced query and path configuration, create .github/codeql/codeql-config.yml: yaml paths: - apps/ - services/ paths-ignore: - '/test/' - nodemodules/ queries: - uses: security-extended packs: javascript-typescript: - my-org/my-custom-queries"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Code Scanning Logs — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Summary Metrics — Workflow logs include key metrics: - Lines of code in codebase — baseline before extraction - Lines extracted — including external libraries and auto-generated files - Extraction errors/warnings — files that failed or produced warnings during extraction"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Debug Logging — To enable detailed diagnostics: - GitHub Actions: re-run the workflow with \"Enable debug logging\" checked - CodeQL CLI: use --verbosity=progress++ and --logdir=codeql-logs"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Troubleshooting — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Common Issues — | Problem | Solution | |---|---| | Workflow not triggering | Verify on: triggers match event; check paths/branches filters; ensure workflow exists on target branch | | Resource not accessible error | Add security-events: write and contents: read permissions | | Autobuild failure | Switch to build-mode: manual and add explicit build commands | | No source code seen | Verify --source"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Hardware Requirements (Self-Hosted Runners) — | Codebase Size | RAM | CPU | |---|---|---| | Small (<100K LOC) | 8 GB+ | 2 cores | | Medium (100K–1M LOC) | 16 GB+ | 4–8 cores | | Large (1M LOC) | 64 GB+ | 8 cores | All sizes: SSD with ≥14 GB free disk space."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Action Versioning — Pin CodeQL actions to a specific major version: yaml uses: github/codeql-action/init@v4 Recommended uses: github/codeql-action/autobuild@v4 uses: github/codeql-action/analyze@v4 For maximum security, pin to a full commit SHA instead of a version tag."
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Reference Files — For detailed documentation, load the following reference files as needed: - references/workflow-configuration.md — Full workflow trigger, runner, and configuration options - Search patterns: trigger, schedule, paths-ignore, db-location, model packs, alert severity, merge protection, concurrency, config file - references/cli-commands.md — Complete CodeQL CLI command reference - Se"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/codeql/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Comprehensive guide for setting up and configuring CodeQL code scanning via GitHub Actions workflows and the CodeQL CLI. This skill should be used when users ne"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.create-github-action-workflow-specification",
    "version": "0.1.0",
    "status": "active",
@@ -2392,6 +2636,445 @@
    ],
    "fixtures": {
     "exampleQuery": "Create a formal specification for an existing GitHub Actions CI/CD workflow, optimized for AI consumption and workflow maintenance."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.datanalysis-credit-risk",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Credit risk data cleaning and variable screening pipeline for pre-loan modeling. Use when working with raw credit data that needs quality assessment,  missing value analysis, or variable selection before modeling. it covers data loading and formatting, abnormal period filtering, missing rate calcula",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "datanalysis",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "credit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "risk",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "data",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cleaning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "variable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "screening",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pipeline",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Credit risk data cleaning and variable screening pipeline for pre-loan modeling. Use when working with raw credit data that needs quality assessment,  missing v"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Data Cleaning and Variable Screening"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Quick Start — bash Run the complete data cleaning pipeline python \".github/skills/datanalysis-credit-risk/scripts/example.py\""
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Complete Process Description — The data cleaning pipeline consists of the following 11 steps, each executed independently without deleting the original data: 1. Get Data - Load and format raw data 2. Organization Sample Analysis - Statistics of sample count and bad sample rate for each organization 3. Separate OOS Data - Separate out-of-sample (OOS) samples from modeling samples 4. Filter Abnormal"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core Functions — | Function | Purpose | Module | |------|------|----------| | getdataset() | Load and format data | references.func | | organalysis() | Organization sample analysis | references.func | | missingcheck() | Calculate missing rate | references.func | | dropabnormalym() | Filter abnormal months | references.analysis | | drophighmissfeatures() | Drop high missing rate features | referenc"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Parameter Description — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Data Loading Parameters — - DATAPATH: Data file path (best are parquet format) - DATECOL: Date column name - YCOL: Label column name - ORGCOL: Organization column name - KEYCOLS: Primary key column name list"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "OOS Organization Configuration — - OOSORGS: Out-of-sample organization list"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Abnormal Month Filtering Parameters — - minymbadsample: Minimum bad sample count per month (default 10) - minymsample: Minimum total sample count per month (default 500)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Missing Rate Parameters — - missingratio: Overall missing rate threshold (default 0.6)"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "IV Parameters — - overallivthreshold: Overall IV threshold (default 0.1) - orgivthreshold: Single organization IV threshold (default 0.1) - maxorgthreshold: Maximum tolerated low IV organization count (default 2)"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "PSI Parameters — - psithreshold: PSI threshold (default 0.1) - maxmonthsratio: Maximum unstable month ratio (default 1/3) - maxorgs: Maximum unstable organization count (default 6)"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Null Importance Parameters — - nestimators: Number of trees (default 100) - maxdepth: Maximum tree depth (default 5) - gainthreshold: Gain difference threshold (default 50)"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "High Correlation Parameters — - maxcorr: Correlation threshold (default 0.9) - topnkeep: Keep top N features by original gain ranking (default 20)"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Output Report — The generated Excel report contains the following sheets: 1. 汇总 - Summary information of all steps, including operation results and conditions 2. 机构样本统计 - Sample count and bad sample rate for each organization 3. 分离OOS数据 - OOS sample and modeling sample counts 4. Step4-异常月份处理 - Abnormal months that were removed 5. 缺失率明细 - Overall and organization-level missing rates for each featur"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Features — - Interactive Input: Parameters can be input before each step execution, with default values supported - Independent Execution: Each step is executed independently without deleting original data, facilitating comparative analysis - Complete Report: Generate complete Excel report containing details, statistics, and distributions - Multi-process Support: IV and PSI calculations support mu"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/datanalysis-credit-risk/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Credit risk data cleaning and variable screening pipeline for pre-loan modeling. Use when working with raw credit data that needs quality assessment,  missing v"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.dependabot",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Comprehensive guide for configuring and managing GitHub Dependabot. Use this skill when users ask about creating or optimizing dependabot.yml files, managing Dependabot pull requests, configuring dependency update strategies, setting up grouped updates, monorepo patterns, multi-ecosystem groups, sec",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "dependabot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "configuring",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "managing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dependabot.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "users",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Comprehensive guide for configuring and managing GitHub Dependabot. Use this skill when users ask about creating or optimizing dependabot.yml files, managing De"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Dependabot Configuration & Management"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Dependabot is GitHub's built-in dependency management tool with three core capabilities: 1. Dependabot Alerts — Notify when dependencies have known vulnerabilities (CVEs) 2. Dependabot Security Updates — Auto-create PRs to fix vulnerable dependencies 3. Dependabot Version Updates — Auto-create PRs to keep dependencies current All configuration lives in a single file: .github/dependabot."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Configuration Workflow — Follow this process when creating or optimizing a dependabot.yml:"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 1: Detect All Ecosystems — Scan the repository for dependency manifests. Look for: | Ecosystem | YAML Value | Manifest Files | |---|---|---| | npm/pnpm/yarn | npm | package.json, package-lock.json, pnpm-lock.yaml, yarn.lock | | pip/pipenv/poetry | pip | requirements.txt, Pipfile, pyproject.toml, setup.py | | uv | uv | pyproject.toml, uv.lock | | Docker | docker | Dockerfile | | Docker Compose"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 2: Map Directory Locations — For each ecosystem, identify where manifests live. Use directories (plural) with glob patterns for monorepos: yaml directories: - \"/\" root - \"/apps/\" all app subdirs - \"/packages/\" all package subdirs - \"/lib-\" dirs starting with lib- - \"/\" recursive (all subdirs) Important: directory (singular) does NOT support globs. Use directories (plural) for wildcards."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 3: Configure Each Ecosystem Entry — Every entry needs at minimum: yaml - package-ecosystem: \"npm\" directory: \"/\" schedule: interval: \"weekly\""
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 4: Optimize with Grouping, Labels, and Scheduling — See sections below for each optimization technique."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Monorepo Strategies — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Glob Patterns for Workspace Coverage — For monorepos with many packages, use glob patterns to avoid listing each directory: yaml - package-ecosystem: \"npm\" directories: - \"/\" - \"/apps/\" - \"/packages/\" - \"/services/\" schedule: interval: \"weekly\""
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Cross-Directory Grouping — Use group-by: dependency-name to create a single PR when the same dependency updates across multiple directories: yaml groups: monorepo-deps: group-by: dependency-name This creates one PR per dependency across all specified directories, reducing CI costs and review burden. Limitations: - All directories must use the same package ecosystem - Applies to version updates onl"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Standalone Packages Outside Workspaces — If a directory has its own lockfile and is NOT part of the workspace (e.g., scripts in .github/), create a separate ecosystem entry for it."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Dependency Grouping — Reduce PR noise by grouping related dependencies into single PRs."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "By Dependency Type — yaml groups: dev-dependencies: dependency-type: \"development\" update-types: [\"minor\", \"patch\"] production-dependencies: dependency-type: \"production\" update-types: [\"minor\", \"patch\"]"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "By Name Pattern — yaml groups: angular: patterns: [\"@angular\"] update-types: [\"minor\", \"patch\"] testing: patterns: [\"jest\", \"@testing-library\", \"ts-jest\"]"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "For Security Updates — yaml groups: security-patches: applies-to: security-updates patterns: [\"\"] update-types: [\"patch\", \"minor\"] Key behaviors: - Dependencies matching multiple groups go to the first match - applies-to defaults to version-updates when absent - Ungrouped dependencies get individual PRs"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Multi-Ecosystem Groups — Combine updates across different package ecosystems into a single PR: yaml version: 2 multi-ecosystem-groups: infrastructure: schedule: interval: \"weekly\" labels: [\"infrastructure\", \"dependencies\"] updates: - package-ecosystem: \"docker\" directory: \"/\" patterns: [\"nginx\", \"redis\"] multi-ecosystem-group: \"infrastructure\" - package-ecosystem: \"terraform\" directory: \"/\" patter"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "PR Customization — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Labels — yaml labels: - \"dependencies\" - \"npm\" Set labels: [] to disable all labels including defaults. SemVer labels (major, minor, patch) are always applied if present in the repo."
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Commit Messages — yaml commit-message: prefix: \"deps\" prefix-development: \"deps-dev\" include: \"scope\" adds deps/deps-dev scope after prefix"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Assignees and Milestones — yaml assignees: [\"security-team-lead\"] milestone: 4 numeric ID from milestone URL"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Branch Name Separator — yaml pull-request-branch-name: separator: \"-\" default is /"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Target Branch — yaml target-branch: \"develop\" PRs target this instead of default branch Note: When target-branch is set, security updates still target the default branch; all ecosystem config only applies to version updates."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Schedule Optimization — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Intervals — Supported: daily, weekly, monthly, quarterly, semiannually, yearly, cron yaml schedule: interval: \"weekly\" day: \"monday\" for weekly only time: \"09:00\" HH:MM format timezone: \"America/NewYork\""
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Cron Expressions — yaml schedule: interval: \"cron\" cronjob: \"0 9 1\" Every Monday at 9 AM"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Cooldown Periods — Delay updates for newly released versions to avoid early-adopter issues: yaml cooldown: default-days: 5 semver-major-days: 30 semver-minor-days: 7 semver-patch-days: 3 include: [\"\"] exclude: [\"critical-lib\"] Cooldown applies to version updates only, not security updates."
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Security Updates Configuration — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Enable via Repository Settings — Settings → Advanced Security → Enable Dependabot alerts, security updates, and grouped security updates."
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Group Security Updates in YAML — yaml groups: security-patches: applies-to: security-updates patterns: [\"\"] update-types: [\"patch\", \"minor\"]"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Disable Version Updates (Security Only) — yaml open-pull-requests-limit: 0 disables version update PRs"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Auto-Triage Rules — GitHub presets auto-dismiss low-impact alerts for development dependencies. Custom rules can filter by severity, package name, CWE, and more. Configure in repository Settings → Advanced Security."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "PR Comment Commands — Interact with Dependabot PRs using @dependabot comments. Note: As of January 2026, merge/close/reopen commands have been deprecated. Use GitHub's native UI, CLI (gh pr merge), or auto-merge instead. | Command | Effect | |---|---| | @dependabot rebase | Rebase the PR | | @dependabot recreate | Recreate the PR from scratch | | @dependabot ignore this dependency | Close and neve"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Ignore and Allow Rules — "
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Ignore Specific Dependencies — yaml ignore: - dependency-name: \"lodash\" - dependency-name: \"@types/node\" update-types: [\"version-update:semver-patch\"] - dependency-name: \"express\" versions: [\"5.x\"]"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Allow Only Specific Types — yaml allow: - dependency-type: \"production\" - dependency-name: \"express\" Rule: If a dependency matches both allow and ignore, it is ignored."
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Exclude Paths — yaml exclude-paths: - \"vendor/\" - \"test/fixtures/\""
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Advanced Options — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Versioning Strategy — Controls how Dependabot edits version constraints: | Value | Behavior | |---|---| | auto | Default — increase for apps, widen for libraries | | increase | Always increase minimum version | | increase-if-necessary | Only change if current range excludes new version | | lockfile-only | Only update lockfiles, ignore manifests | | widen | Widen range to include both old and new v"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Rebase Strategy — yaml rebase-strategy: \"disabled\" stop auto-rebasing Dependabot stops rebasing a PR once anyone else pushes a commit to its branch. A [dependabot skip] in that commit's message lifts that stop (it does not override rebase-strategy: \"disabled\"): the next rebase force-pushes over the branch, which discards the commit. Leave the marker out to keep your commit."
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Open PR Limit — yaml open-pull-requests-limit: 10 default is 5 for version, 10 for security Set to 0 to disable version updates entirely."
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 4 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/dependabot/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Comprehensive guide for configuring and managing GitHub Dependabot. Use this skill when users ask about creating or optimizing dependabot.yml files, managing De"
    },
    "flags": [],
    "bounded": false
@@ -2785,7 +3468,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-27T01:38:35.979Z"
+  "fetchedAt": "2026-12-27T02:23:17.967Z"
  },
  "tier": "imported"
 }

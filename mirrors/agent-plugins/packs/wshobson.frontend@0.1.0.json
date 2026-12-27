@@ -2,7 +2,7 @@
  "id": "wshobson.frontend",
  "name": "Agent plugins with bundled skills (186 SKILL.md) · frontend",
  "version": "0.1.0",
- "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket frontend: 8 skills.",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket frontend: 7 skills.",
  "source": "https://github.com/wshobson/agents",
  "signals": {
   "strong": [],
@@ -193,344 +193,6 @@
    ],
    "fixtures": {
     "exampleQuery": "Coordinate parallel code reviews across multiple quality dimensions with finding deduplication, severity calibration, and consolidated reporting. Use this skill"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "wshobson.task-coordination-strategies",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Decompose complex tasks, design dependency graphs, and coordinate multi-agent work with proper task descriptions and workload balancing. Use this skill when breaking down work for agent teams, managing task dependencies, or monitoring team progress.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "task",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "coordination",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "strategies",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "decompose",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "complex",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "tasks",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "design",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "dependency",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "wshobson"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Decompose complex tasks, design dependency graphs, and coordinate multi-agent work with proper task descriptions and workload balancing. Use this skill when bre"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Task Coordination Strategies Strategies for decomposing complex tasks into parallelizable units, designing dependency graphs, writing effective task descriptions, and monitoring workload across agent teams."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to Use This Skill — - Breaking down a complex task for parallel execution - Designing task dependency relationships (blockedBy/blocks) - Writing task descriptions with clear acceptance criteria - Monitoring and rebalancing workload across teammates - Identifying the critical path in a multi-task workflow"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Task Decomposition Strategies — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "By Layer — Split work by architectural layer: - Frontend components - Backend API endpoints - Database migrations/models - Test suites Best for: Full-stack features, vertical slices"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "By Component — Split work by functional component: - Authentication module - User profile module - Notification module Best for: Microservices, modular architectures"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "By Concern — Split work by cross-cutting concern: - Security review - Performance review - Architecture review Best for: Code reviews, audits"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "By File Ownership — Split work by file/directory boundaries: - src/components/ — Implementer 1 - src/api/ — Implementer 2 - src/utils/ — Implementer 3 Best for: Parallel implementation, conflict avoidance"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Dependency Graph Design — "
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Principles — 1. Minimize chain depth — Prefer wide, shallow graphs over deep chains 2. Identify the critical path — The longest chain determines minimum completion time 3. Use blockedBy sparingly — Only add dependencies that are truly required 4. Avoid circular dependencies — Task A blocks B blocks A is a deadlock"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Patterns — Independent (Best parallelism): Task A ─┐ Task B ─┼─→ Integration Task C ─┘ Sequential (Necessary dependencies): Task A → Task B → Task C Diamond (Mixed): ┌→ Task B ─┐ Task A ─┤ ├→ Task D └→ Task C ─┘"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Using blockedBy/blocks — TaskCreate: { subject: \"Build API endpoints\" } → Task 1 TaskCreate: { subject: \"Build frontend components\" } → Task 2 TaskCreate: { subject: \"Integration testing\" } → Task 3 TaskUpdate: { taskId: \"3\", addBlockedBy: [\"1\", \"2\"] } → 3 waits for 1 and 2"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Task Description Best Practices — Every task should include: 1. Objective — What needs to be accomplished (1-2 sentences) 2. Owned Files — Explicit list of files/directories this teammate may modify 3. Requirements — Specific deliverables or behaviors expected 4. Interface Contracts — How this work connects to other teammates' work 5. Acceptance Criteria — How to verify the task is done correctly "
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Template — "
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Objective — Build the user authentication API endpoints."
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Owned Files — - src/api/auth.ts - src/api/middleware/auth-middleware.ts - src/types/auth.ts (shared — read only, do not modify)"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Requirements — - POST /api/login — accepts email/password, returns JWT - POST /api/register — creates new user, returns JWT - GET /api/me — returns current user profile (requires auth)"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Interface Contract — - Import User type from src/types/auth.ts (owned by implementer-1) - Export AuthResponse type for frontend consumption"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Acceptance Criteria — - All endpoints return proper HTTP status codes - JWT tokens expire after 24 hours - Passwords are hashed with bcrypt"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Out of Scope — - OAuth/social login - Password reset flow - Rate limiting"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Workload Monitoring — "
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "Indicators of Imbalance — | Signal | Meaning | Action | | -------------------------- | ------------------- | --------------------------- | | Teammate idle, others busy | Uneven distribution | Reassign pending tasks | | Teammate stuck on one task | Possible blocker | Check in, offer help | | All tasks blocked | Dependency issue | Resolve critical path first | | One teammate has 3x others | Overload"
-    },
-    {
-     "id": "note-22",
-     "type": "human",
-     "prompt": "Rebalancing Steps — 1. Call TaskList to assess current state 2. Identify idle or overloaded teammates 3. Use TaskUpdate to reassign tasks 4. Use SendMessage to notify affected teammates 5. Monitor for improved throughput"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/agent-teams/skills/task-coordination-strategies/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Decompose complex tasks, design dependency graphs, and coordinate multi-agent work with proper task descriptions and workload balancing. Use this skill when bre"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "wshobson.team-communication-protocols",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Structured messaging protocols for agent team communication including message type selection, plan approval, shutdown procedures, and anti-patterns to avoid. Use this skill when establishing communication norms for a newly spawned team, when deciding whether to send a direct message or a broadcast, ",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "team",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "communication",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "protocols",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "structured",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "messaging",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "agent",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "including",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "message",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "wshobson"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Structured messaging protocols for agent team communication including message type selection, plan approval, shutdown procedures, and anti-patterns to avoid. Us"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Team Communication Protocols Protocols for effective communication between agent teammates, including message type selection, plan approval workflows, shutdown procedures, and common anti-patterns to avoid."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to Use This Skill — - Establishing communication norms for a new team - Choosing between message types (message, broadcast, shutdownrequest) - Handling plan approval workflows - Managing graceful team shutdown - Discovering teammate identities and capabilities"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Message Type Selection — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "`message` (Direct Message) — Default Choice — Send to a single specific teammate: json { \"type\": \"message\", \"recipient\": \"implementer-1\", \"content\": \"Your API endpoint is ready. You can now build the frontend form.\", \"summary\": \"API endpoint ready for frontend\" } Use for: Task updates, coordination, questions, integration notifications."
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "`broadcast` — Use Sparingly — Send to ALL teammates simultaneously: json { \"type\": \"broadcast\", \"content\": \"Critical: shared types file has been updated. Pull latest before continuing.\", \"summary\": \"Shared types updated\" } Use ONLY for: Critical blockers affecting everyone, major changes to shared resources. Why sparingly?: Each broadcast sends N separate messages (one per teammate), consuming API"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "`shutdown_request` — Graceful Termination — Request a teammate to shut down: json { \"type\": \"shutdownrequest\", \"recipient\": \"reviewer-1\", \"content\": \"Review complete, shutting down team.\" } The teammate responds with shutdownresponse (approve or reject with reason)."
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Communication Anti-Patterns — | Anti-Pattern | Problem | Better Approach | | --------------------------------------- | ---------------------------------------- | -------------------------------------- | | Broadcasting routine updates | Wastes resources, noise | Direct message to affected teammate | | Sending JSON status messages | Not designed for structured data | Use TaskUpdate to update task st"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Plan Approval Workflow — When a teammate is spawned with planmoderequired: 1. Teammate creates a plan using read-only exploration tools 2. Teammate calls ExitPlanMode which sends a planapprovalrequest to the lead 3. Lead reviews the plan 4. Lead responds with planapprovalresponse: Approve: json { \"type\": \"planapprovalresponse\", \"requestid\": \"abc-123\", \"recipient\": \"implementer-1\", \"approve\": true "
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Shutdown Protocol — "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Graceful Shutdown Sequence — 1. Lead sends shutdownrequest to each teammate 2. Teammate receives request as a JSON message with type: \"shutdownrequest\" 3. Teammate responds with shutdownresponse: - approve: true — Teammate saves state and exits - approve: false + reason — Teammate continues working 4. Lead handles rejections — Wait for teammate to finish, then retry 5. After all teammates shut dow"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Handling Rejections — If a teammate rejects shutdown: - Check their reason (usually \"still working on task\") - Wait for their current task to complete - Retry shutdown request - If urgent, user can force shutdown"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Teammate Discovery — Find team members by reading the config file: Location: ~/.claude/teams/{team-name}/config.json Structure: json { \"members\": [ { \"name\": \"security-reviewer\", \"agentId\": \"uuid-here\", \"agentType\": \"team-reviewer\" }, { \"name\": \"perf-reviewer\", \"agentId\": \"uuid-here\", \"agentType\": \"team-reviewer\" } ] } Always use name for messaging and task assignment. Never use agentId, role name"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Troubleshooting — A teammate is not responding to messages. Check the teammate's task status. If it is idle, it may have completed its task and is waiting to be assigned new work or shut down. If it is still active, it may be mid-execution and will process messages once the current operation finishes. A teammate says it cannot see SendMessage. Check the teammate agent's tools: frontmatter. Agent T"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Related Skills — - [team-composition-patterns](../team-composition-patterns/SKILL.md) — Select agent types and team size before establishing communication norms - [parallel-feature-development](../parallel-feature-development/SKILL.md) — Use communication protocols to coordinate integration handoffs between parallel implementers"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/agent-teams/skills/team-communication-protocols/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Structured messaging protocols for agent team communication including message type selection, plan approval, shutdown procedures, and anti-patterns to avoid. Us"
    },
    "flags": [],
    "bounded": false
@@ -764,6 +426,140 @@
    ],
    "fixtures": {
     "exampleQuery": "Use when making UI/frontend changes guided by visual context, when the user selects elements visually, draws annotations, or provides screenshots alongside chan"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.design-system-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build scalable design systems with design tokens, theming infrastructure, and component architecture patterns. Use when creating design tokens, implementing theme switching, building component libraries, or establishing design system foundations.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "system",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "scalable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "systems",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tokens",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "theming",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build scalable design systems with design tokens, theming infrastructure, and component architecture patterns. Use when creating design tokens, implementing the"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Design System Patterns Master design system architecture to create consistent, maintainable, and scalable UI foundations across web and mobile applications."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Creating design tokens for colors, typography, spacing, and shadows - Implementing light/dark theme switching with CSS custom properties - Building multi-brand theming systems - Architecting component libraries with consistent APIs - Establishing design-to-code workflows with Figma tokens - Creating semantic token hierarchies (primitive, semantic, component) - Setting up"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Capabilities — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Design Tokens — - Primitive tokens (raw values: colors, sizes, fonts) - Semantic tokens (contextual meaning: text-primary, surface-elevated) - Component tokens (specific usage: button-bg, card-border) - Token naming conventions and organization - Multi-platform token generation (CSS, iOS, Android)"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Theming Infrastructure — - CSS custom properties architecture - Theme context providers in React - Dynamic theme switching - System preference detection (prefers-color-scheme) - Persistent theme storage - Reduced motion and high contrast modes"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Component Architecture — - Compound component patterns - Polymorphic components (as prop) - Variant and size systems - Slot-based composition - Headless UI patterns - Style props and responsive variants"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Token Pipeline — - Figma to code synchronization - Style Dictionary configuration - Token transformation and formatting - CI/CD integration for token updates"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — typescript // Design tokens with CSS custom properties const tokens = { colors: { // Primitive tokens gray: { 50: \"fafafa\", 100: \"f5f5f5\", 900: \"171717\", }, blue: { 500: \"3b82f6\", 600: \"2563eb\", }, }, // Semantic tokens (reference primitives) semantic: { light: { \"text-primary\": \"var(--color-gray-900)\", \"text-secondary\": \"var(--color-gray-600)\", \"surface-default\": \"var(--color-white)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Best Practices — 1. Name Tokens by Purpose: Use semantic names (text-primary) not visual descriptions (dark-gray) 2. Maintain Token Hierarchy: Primitives Semantic Component tokens 3. Document Token Usage: Include usage guidelines with token definitions 4. Version Tokens: Treat token changes as API changes with semver 5. Test Theme Combinations: Verify all themes work with all components 6. Automat"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Common Issues — - Token Sprawl: Too many tokens without clear hierarchy - Inconsistent Naming: Mixed conventions (camelCase vs kebab-case) - Missing Dark Mode: Tokens that don't adapt to theme changes - Hardcoded Values: Using raw values instead of tokens - Circular References: Tokens referencing each other in loops - Platform Gaps: Tokens missing for some platforms (web but not mobile)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/design-system-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build scalable design systems with design tokens, theming infrastructure, and component architecture patterns. Use when creating design tokens, implementing the"
    },
    "flags": [],
    "bounded": false
@@ -1196,7 +992,7 @@
  "upstream": {
   "repo": "wshobson/agents",
   "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
-  "fetchedAt": "2026-12-27T01:38:46.321Z"
+  "fetchedAt": "2026-12-27T02:23:26.800Z"
  },
  "tier": "imported"
 }

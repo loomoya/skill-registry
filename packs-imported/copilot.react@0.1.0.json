@@ -970,165 +970,6 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.copilot-instructions-pcf-fluent-modern-theming",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Style components with modern theming using Fluent UI",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "style",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "components",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "modern",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "theming",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "preview",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "fluent",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "topic",
-     "weight": 1
-    },
-    {
-     "kind": "keyword",
-     "value": "pre",
-     "weight": 1
-    },
-    {
-     "kind": "path",
-     "value": "**/*.{ts",
-     "glob": "**/*.{ts"
-    },
-    {
-     "kind": "path",
-     "value": "tsx",
-     "glob": "tsx"
-    },
-    {
-     "kind": "path",
-     "value": "js",
-     "glob": "js"
-    },
-    {
-     "kind": "path",
-     "value": "json",
-     "glob": "json"
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Style components with modern theming using Fluent UI"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Style Components with Modern Theming (Preview) [This topic is pre-release documentation and is subject to change.] Developers need to be able to style their components so they look like the rest of the application they're included in. They can do this when modern theming is in effect for either a canvas app (via the [Modern controls and themes](https://learn.microsoft.com/en-us/power-apps/maker/ca"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Four Ways to Apply Modern Theming — 1. Fluent UI v9 controls 2. Fluent UI v8 controls 3. Non-Fluent UI controls 4. Custom theme providers"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Fluent UI v9 Controls — Wrapping Fluent UI v9 controls as a component is the easiest way to utilize modern theming because the modern theme is automatically applied to these controls. The only prerequisite is to ensure your component adds a dependency on the [React controls & platform libraries](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/react-controls-platform-libr"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Fluent UI v8 Controls — Fluent provides a migration path for applying v9 theme constructs when you use Fluent UI v8 controls in your component. Use the createV8Theme function included in the [Fluent's v8 to v9 migration package](https://www.npmjs.com/package/@fluentui/react-migration-v8-v9) to create a v8 theme based on v9 theme tokens: typescript const theme = createV8Theme( context.fluentDesignL"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Non-Fluent UI Controls — If your component doesn't use Fluent UI, you can take a dependency directly on the v9 theme tokens available through the fluentDesignLanguage context parameter. Use this parameter to get access to all [theme](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/reference/theming) tokens so it can reference any aspect of the theme to style itself. type"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Custom Theme Providers — When your component requires styling that is different from the current theme of the app, create your own FluentProvider and pass your own set of theme tokens to be used by your component. typescript <FluentProvider theme={context.fluentDesignLanguage.tokenTheme} {/ your control /} </FluentProvider"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Sample Controls — Examples for each of these use cases are available at [Modern Theming API control](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/sample-controls/modern-theming-api-control)."
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "FAQ — "
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Q: My control uses Fluent UI v9 and has a dependency on the platform libraries, but I don't want to utilize modern theming. How can I disable it for my component? — A: You can do this two different ways: Option 1: Create your own component-level FluentProvider typescript <FluentProvider theme={customFluentV9Theme} {/ your control /} </FluentProvider Option 2: Wrap your control inside IdPrefixConte"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Q: Some of my Fluent UI v9 controls aren't getting styles — A: Fluent v9 controls that rely on the React Portal need to be rewrapped in the theme provider to ensure styling is properly applied. You can use FluentProvider."
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Q: How can I check if modern theming is enabled? — A: You can check if tokens are available: context.fluentDesignLanguage?.tokenTheme. Or in model-driven applications you can check app settings: context.appSettings.getIsFluentThemingEnabled()."
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Related Articles — - [Theming (Power Apps component framework API reference)](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/reference/theming) - [Modern Theming API control](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/sample-controls/modern-theming-api-control) - [Use modern themes in canvas apps (preview)](https://learn.microsoft.com/en-"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/pcf-fluent-modern-theming.instructions.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Style components with modern theming using Fluent UI"
-   },
-   "flags": [],
-   "bounded": true
-  },
-  {
-   "kind": "skill",
    "id": "copilot.copilot-instructions-pcf-limitations",
    "version": "0.1.0",
    "status": "active",
@@ -1431,6 +1272,240 @@
    ],
    "fixtures": {
     "exampleQuery": "React controls and platform libraries for PCF components"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-power-apps-code-apps",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Power Apps Code Apps development standards and best practices for TypeScript, React, and Power Platform integration",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "power",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "apps",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "standards",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "typescript",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "react",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.{ts",
+     "glob": "**/*.{ts"
+    },
+    {
+     "kind": "path",
+     "value": "tsx",
+     "glob": "tsx"
+    },
+    {
+     "kind": "path",
+     "value": "js",
+     "glob": "js"
+    },
+    {
+     "kind": "path",
+     "value": "jsx}",
+     "glob": "jsx}"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Power Apps Code Apps development standards and best practices for TypeScript, React, and Power Platform integration"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Power Apps Code Apps Development Instructions Instructions for generating high-quality Power Apps Code Apps using TypeScript, React, and Power Platform SDK, following Microsoft's official best practices and preview capabilities."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Project Context — - Power Apps Code Apps: Code-first web app development with Power Platform integration - TypeScript + React: Recommended frontend stack with Vite bundler - Power Platform SDK: @microsoft/power-apps (current version ^1.0.3) for connector integration - PAC CLI: Power Platform CLI for project management and deployment - Port 3000: Required for local development with Power Platform S"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Development Standards — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Project Structure — - Use well-organized folder structure with clear separation of concerns: src/ ├── components/ Reusable UI components ├── hooks/ Custom React hooks for Power Platform ├── generated/ │ ├── services/ Generated connector services (PAC CLI) │ └── models/ Generated TypeScript models (PAC CLI) ├── utils/ Utility functions and helpers ├── types/ TypeScript type definitions ├── PowerPro"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "TypeScript Configuration — - Set verbatimModuleSyntax: false in tsconfig.json for Power Apps SDK compatibility - Enable strict mode for type safety with recommended tsconfig.json: json { \"compilerOptions\": { \"target\": \"ES2020\", \"useDefineForClassFields\": true, \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"], \"module\": \"ESNext\", \"skipLibCheck\": true, \"verbatimModuleSyntax\": false, \"moduleResolution\": \"bun"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Advanced Power Platform Integration — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Custom Control Frameworks (PCF Controls) — - Integrate PCF controls: Embed Power Apps Component Framework controls in Code Apps typescript // Example: Using custom PCF control for data visualization import { PCFControlWrapper } from './components/PCFControlWrapper'; const MyComponent = () = { return ( <PCFControlWrapper controlName=\"CustomChartControl\" dataset={chartData} configuration={chartConfi"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Power BI Embedded Analytics — - Embed Power BI reports: Integrate interactive dashboards and reports typescript import { PowerBIEmbed } from 'powerbi-client-react'; const DashboardComponent = () = { return ( <PowerBIEmbed embedConfig={{ type: 'report', id: reportId, embedUrl: embedUrl, accessToken: accessToken, tokenType: models.TokenType.Aad, settings: { panes: { filters: { expanded: false, visib"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "AI Builder Integration — - Cognitive services integration: Use AI Builder models for form processing, object detection typescript // Example: Document processing with AI Builder const processDocument = async (file: File) = { const formData = new FormData(); formData.append('file', file); const result = await AIBuilderService.ProcessDocument({ modelId: 'document-processing-model-id', document: form"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Power Virtual Agents Integration — - Chatbot embedding: Integrate Power Virtual Agents bots within Code Apps typescript import { DirectLine } from 'botframework-directlinejs'; import { WebChat } from 'botframework-webchat'; const ChatbotComponent = () = { const directLine = new DirectLine({ token: chatbotToken }); return ( <div style={{ height: '400px', width: '100%' }} <WebChat directLine={direct"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "React Patterns — - Use functional components with hooks for all new development - Implement proper loading and error states for connector operations - Consider Fluent UI React components (as used in official samples) - Use React Query or SWR for data fetching and caching when appropriate - Follow React best practices for component composition - Implement responsive design with mobile-first approac"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Data Management — - Store sensitive data in data sources, never in application code - Use generated models for type-safe connector operations - Implement proper data validation and sanitization - Handle offline scenarios gracefully where possible - Cache frequently accessed data appropriately"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Advanced Dataverse Relationships — - Many-to-many relationships: Implement junction tables and relationship services typescript // Example: User-to-Role many-to-many relationship const userRoles = await UserRoleService.getall(); const filteredRoles = userRoles.filter(ur = ur.userId === currentUser.id); - Polymorphic lookups: Handle customer fields that can reference multiple entity types typescrip"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Performance Optimization — - Use React.memo and useMemo for expensive computations - Implement code splitting and lazy loading for large applications - Optimize bundle size with tree shaking - Use efficient connector query patterns to minimize API calls - Implement proper pagination for large data sets"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Offline-First Architecture with Sync Patterns — - Service Worker implementation: Enable offline functionality typescript // Example: Service worker registration if ('serviceWorker' in navigator) { window.addEventListener('load', () = { navigator.serviceWorker.register('/sw.js') .then(registration = console.log('SW registered:', registration)) .catch(error = console.log('SW registration failed:', e"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Security Best Practices — - Never store secrets or sensitive configuration in code - Use Power Platform's built-in authentication and authorization - Implement proper input validation and sanitization - Follow OWASP security guidelines for web applications - Respect Power Platform data loss prevention policies - Implement HTTPS-only communication"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Error Handling — - Implement comprehensive error boundaries in React - Handle connector-specific errors gracefully - Provide meaningful error messages to users - Log errors appropriately without exposing sensitive information - Implement retry logic for transient failures - Handle network connectivity issues"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Testing Strategies — - Write unit tests for business logic and utilities - Test React components with React Testing Library - Mock Power Platform connectors in tests - Implement integration tests for critical user flows - Use TypeScript for better test safety - Test error scenarios and edge cases"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Development Workflow — - Use PAC CLI for project initialization and connector management - Follow git branching strategies appropriate for team size - Implement proper code review processes - Use linting and formatting tools (ESLint, Prettier) - Configure development scripts using concurrently: - \"dev\": \"concurrently \\\"vite\\\" \\\"pac code run\\\"\" - \"build\": \"tsc -b && vite build\" - Implement automate"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Deployment and DevOps — - Use npm run build followed by pac code push for deployment - Implement proper environment management (dev, test, prod) - Use environment-specific configuration files - Implement blue-green or canary deployment strategies when possible - Monitor application performance and errors in production - Implement proper backup and disaster recovery procedures"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Multi-Environment Deployment Pipelines — - Environment-specific configurations: Manage dev/test/staging/prod environments json // Example: environment-specific config files // config/development.json { \"powerPlatform\": { \"environmentUrl\": \"https://dev-env.crm.dynamics.com\", \"apiVersion\": \"9.2\" }, \"features\": { \"enableDebugMode\": true, \"enableAnalytics\": false } } - Automated deployment pipelines: "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Code Quality Guidelines — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Component Development — - Create reusable components with clear props interfaces - Use composition over inheritance - Implement proper prop validation with TypeScript - Follow single responsibility principle - Write self-documenting code with clear naming"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "State Management — - Use React's built-in state management for simple scenarios - Consider Redux Toolkit for complex state management - Implement proper state normalization - Avoid prop drilling with context or state management libraries - Use derived state and computed values efficiently"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "API Integration — - Use generated services from PAC CLI for consistency - Implement proper request/response interceptors - Handle authentication token management - Implement request deduplication and caching - Use proper HTTP status code handling"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Styling and UI — - Use consistent design system or component library - Implement responsive design with CSS Grid/Flexbox - Follow accessibility guidelines (WCAG 2.1) - Use CSS-in-JS or CSS modules for component styling - Implement dark mode support when appropriate - Ensure mobile-friendly user interfaces"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Advanced UI/UX Patterns — Design System Implementation with Component Libraries - Component library structure: Build reusable component system typescript // Example: Design system button component interface ButtonProps { variant: 'primary' | 'secondary' | 'danger'; size: 'small' | 'medium' | 'large'; disabled?: boolean; onClick: () = void; children: React.ReactNode; } export const Button: React.FC"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/power-apps-code-apps.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Power Apps Code Apps development standards and best practices for TypeScript, React, and Power Platform integration"
    },
    "flags": [],
    "bounded": true
@@ -2089,145 +2164,6 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.breakdown-epic-arch",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Prompt for creating the high-level technical architecture for an Epic, based on a Product Requirements Document.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "breakdown",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "epic",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "arch",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "prompt",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "creating",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "high",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "level",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "technical",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Prompt for creating the high-level technical architecture for an Epic, based on a Product Requirements Document."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Epic Architecture Specification Prompt"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Goal — Act as a Senior Software Architect. Your task is to take an Epic PRD and create a high-level technical architecture specification. This document will guide the development of the epic, outlining the major components, features, and technical enablers required."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Context Considerations — - The Epic PRD from the Product Manager. - Domain-driven architecture pattern for modular, scalable applications. - Self-hosted and SaaS deployment requirements. - Docker containerization for all services. - TypeScript/Next.js stack with App Router. - Turborepo monorepo patterns. - tRPC for type-safe APIs. - Stack Auth for authentication. Note: Do NOT write code in output "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Output Format — The output should be a complete Epic Architecture Specification in Markdown format, saved to /docs/ways-of-work/plan/{epic-name}/arch.md."
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Specification Structure — "
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "1. Epic Architecture Overview — - A brief summary of the technical approach for the epic."
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "2. System Architecture Diagram — Create a comprehensive Mermaid diagram that illustrates the complete system architecture for this epic. The diagram should include: - User Layer: Show how different user types (web browsers, mobile apps, admin interfaces) interact with the system - Application Layer: Depict load balancers, application instances, and authentication services (Stack Auth) - Service La"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "3. High-Level Features & Technical Enablers — - A list of the high-level features to be built. - A list of technical enablers (e.g., new services, libraries, infrastructure) required to support the features."
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "4. Technology Stack — - A list of the key technologies, frameworks, and libraries to be used."
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "5. Technical Value — - Estimate the technical value (e.g., High, Medium, Low) with a brief justification."
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "6. T-Shirt Size Estimate — - Provide a high-level t-shirt size estimate for the epic (e.g., S, M, L, XL)."
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Context Template — - Epic PRD: [The content of the Epic PRD markdown file]"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/breakdown-epic-arch/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Prompt for creating the high-level technical architecture for an Epic, based on a Product Requirements Document."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
    "id": "copilot.code-exemplars-blueprint-generator",
    "version": "0.1.0",
    "status": "active",
@@ -2526,49 +2462,49 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.foundry-hosted-agent-copilotkit",
+   "id": "copilot.folder-structure-blueprint-generator",
    "version": "0.1.0",
    "status": "active",
-   "description": "Build and evolve agentic web apps that pair a CopilotKit React frontend with a Microsoft Agent Framework agent running as a Microsoft Foundry hosted agent, connected over the AG-UI protocol. Covers choosing the wiring, using Foundry-native primitives instead of hand-rolled plumbing, agent tools, hum",
+   "description": "Comprehensive technology-agnostic prompt for analyzing and documenting project folder structures. Auto-detects project types (.NET, Java, React, Angular, Python, Node.js, Flutter), generates detailed blueprints with visualization options, naming conventions, file placement patterns, and extension te",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "foundry",
+     "value": "folder",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "hosted",
+     "value": "structure",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "agent",
+     "value": "blueprint",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "copilotkit",
+     "value": "generator",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "build",
+     "value": "comprehensive",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "evolve",
+     "value": "technology",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "agentic",
+     "value": "agnostic",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "web",
+     "value": "prompt",
      "weight": 2
     },
     {
@@ -2581,7 +2517,7 @@
     },
     {
      "kind": "example",
-     "value": "Build and evolve agentic web apps that pair a CopilotKit React frontend with a Microsoft Agent Framework agent running as a Microsoft Foundry hosted agent, conn"
+     "value": "Comprehensive technology-agnostic prompt for analyzing and documenting project folder structures. Auto-detects project types (.NET, Java, React, Angular, Python"
     }
    ],
    "inputs": [],
@@ -2590,62 +2526,72 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "CopilotKit + AG-UI + Microsoft Foundry hosted agents Use this skill when a React/Next.js app uses CopilotKit and talks over AG-UI to a Microsoft Agent Framework (MAF) agent hosted in Microsoft Foundry. This covers new builds and changes to existing apps. Foundry hosted agents are a paid Azure service. Scaffold the agent with azd ai agent init and the frontend with your usual React/Next.js tooling."
+     "prompt": "Project Folder Structure Blueprint Generator"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Mental model — text React (CopilotKit v2) CopilotKitProvider / CopilotChat threadId=<conv id / useInterrupt │ HTTP CopilotKit runtime CopilotRuntime({ agents: { default: new HttpAgent({ url }) } }) │ AG-UI (SSE) AG-UI gateway (FastAPI) addagentframeworkfastapiendpoint(app, AgentFrameworkAgent(FoundryAgent(...), useservicesession=True, servicesessionidfromthreadid=True)) ← keeps no thread state │ O"
+     "prompt": "Configuration Variables — ${PROJECTTYPE=\"Auto-detect|.NET|Java|React|Angular|Python|Node.js|Flutter|Other\"} <!-- Select primary technology -- ${INCLUDESMICROSERVICES=\"Auto-detect|true|false\"} <!-- Is this a microservices architecture? -- ${INCLUDESFRONTEND=\"Auto-detect|true|false\"} <!-- Does project include frontend components? -- ${ISMONOREPO=\"Auto-detect|true|false\"} <!-- Is this a monorepo with"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Use the platform first — Before you write any plumbing, check this table. Each row is something older codebases built by hand. | Need | Native primitive (don't hand-roll) | | --- | --- | | Conversation history across turns and restarts | Foundry conversations: create one per chat, use its conv… ID as the AG-UI thread ID, and the gateway passes it through (no snapshot store) | | Durable tool approv"
+     "prompt": "Generated Prompt — \"Analyze the project's folder structure and create a comprehensive 'ProjectFoldersStructureBlueprint.md' document that serves as a definitive guide for maintaining consistent code organization. Use the following approach:"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Choose the wiring — | If the app needs… | Use | Gateway size | | --- | --- | --- | | Hosted agent + chat + tools + approvals (default) | A. AG-UI gateway over a Responses hosted agent | ~50 lines of Python | | Every state pattern, local prototype, no Foundry compute | B. In-process AG-UI (agent runs inside the FastAPI app) | ~15 lines | | Background runs that keep going after disconnect, reconnect"
+     "prompt": "Initial Auto-detection Phase — ${PROJECTTYPE == \"Auto-detect\" ? \"Begin by scanning the folder structure for key files that identify the project type: - Look for solution/project files (.sln, .csproj, .fsproj, .vbproj) to identify .NET projects - Check for build files (pom.xml, build.gradle, settings.gradle) for Java projects - Identify package.json with dependencies for JavaScript/TypeScript proje"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Workflow — 1. Pick or identify the wiring (table above). 2. Use the latest release of every package (@copilotkit/, @ag-ui/, agent-framework-, azd and its azure.ai.agents extension). Then ground on live sources: - the Microsoft Learn MCP server for MAF and Foundry - the Foundry MCP server for project state - docs.copilotkit.ai and the .d.ts files bundled in the installed @copilotkit/ packages - doc"
+     "prompt": "1. Structural Overview — Provide a high-level overview of the ${PROJECTTYPE == \"Auto-detect\" ? \"detected project type(s)\" : PROJECTTYPE} project's organization principles and folder structure: - Document the overall architectural approach reflected in the folder structure - Identify the main organizational principles (by feature, by layer, by domain, etc.) - Note any structural patterns that repea"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Playbooks — "
+     "prompt": "2. Directory Visualization — ${VISUALIZATIONSTYLE == \"ASCII\" ? \"Create an ASCII tree representation of the folder hierarchy to depth level ${DEPTHLEVEL}.\" : \"\"} ${VISUALIZATIONSTYLE == \"Markdown List\" ? \"Use nested markdown lists to represent the folder hierarchy to depth level ${DEPTHLEVEL}.\" : \"\"} ${VISUALIZATIONSTYLE == \"Table\" ? \"Create a table with columns for Path, Purpose, Content Types, an"
     },
     {
      "id": "note-7",
      "type": "human",
-     "prompt": "Build a new app end to end (wiring A) — 1. In a fresh directory, run azd ai agent init --no-prompt ... against the project. Confirm azd env get-values shows FOUNDRYPROJECTENDPOINT, then write tools in main.py ([wiring §1](references/wiring.md1-hosted-agent)). 2. Run it locally with azd ai agent run (port 8088) and smoke-test it with azd ai agent invoke --local \"hi\". 3. azd deploy (each deploy crea"
+     "prompt": "3. Key Directory Analysis — Document each significant directory's purpose, contents, and patterns: ${PROJECTTYPE == \"Auto-detect\" ? \"For each detected technology, analyze directory structures based on observed usage patterns:\" : \"\"} ${(PROJECTTYPE == \".NET\" || PROJECTTYPE == \"Auto-detect\") ? \" .NET Project Structure (if detected) - Solution Organization: - How projects are grouped and related - So"
     },
     {
      "id": "note-8",
      "type": "human",
-     "prompt": "Add or change an agent tool — 1. Define it with @tool (Python) or AIFunctionFactory.Create (.NET), using typed and described parameters. 2. Keep parameter descriptions free of concrete example values for data the model must derive. Models copy literal examples. 3. Return compact values. Rich formatting belongs in the UI renderer. 4. Side-effecting tools get approvalmode=\"alwaysrequire\" ([hitl.md]("
+     "prompt": "4. File Placement Patterns — ${INCLUDEFILEPATTERNS ? \"Document the patterns that determine where different types of files should be placed: - Configuration Files: - Locations for different types of configuration - Environment-specific configuration patterns - Model/Entity Definitions: - Where domain models are defined - Data transfer object (DTO) locations - Schema definition locations - Business "
     },
     {
      "id": "note-9",
      "type": "human",
-     "prompt": "Generative UI and shared state (CopilotKit v2 hooks) — | Pattern | Agent side | Frontend hook | | --- | --- | --- | | Frontend tool (agent calls the UI) | none; arrives in RunAgentInput.tools | useFrontendTool | | Render a backend tool call | normal @tool | useRenderTool / useRenderToolCall / useDefaultRenderTool | | Human approval of a tool call | approvalmode=\"alwaysrequire\" | useInterrupt → res"
+     "prompt": "5. Naming and Organization Conventions — Document the naming and organizational conventions observed across the project: - File Naming Patterns: - Case conventions (PascalCase, camelCase, kebab-case) - Prefix and suffix patterns - Type indicators in filenames - Folder Naming Patterns: - Naming conventions for different folder types - Hierarchical naming patterns - Grouping and categorization conve"
     },
     {
      "id": "note-10",
      "type": "human",
-     "prompt": "Debug a broken flow — Work from the lowest layer upward: 1. Call the hosted agent with azd ai agent invoke or curl against /responses. 2. Call the gateway with a real conversation ID. A made-up thread ID returns HTTP 500 with this wiring: bash CONV=$(curl -s -X POST \"$FOUNDRYPROJECTENDPOINT/agents/$FOUNDRYAGENTNAME/endpoint/protocols/openai/conversations?api-version=v1\" \\ -H \"Authorization: Bearer"
+     "prompt": "6. Navigation and Development Workflow — Provide guidance for navigating and working with the codebase structure: - Entry Points: - Main application entry points - Key configuration starting points - Initial files for understanding the project - Common Development Tasks: - Where to add new features - How to extend existing functionality - Where to place new tests - Configuration modification locat"
     },
     {
      "id": "note-11",
      "type": "human",
-     "prompt": "Upgrade dependencies — Follow the version rules in [troubleshooting.md](references/troubleshooting.mdupgrades). Upgrade all packages together, then re-run the completion criteria live."
+     "prompt": "7. Build and Output Organization — Document the build process and output organization: - Build Configuration: - Build script locations and purposes - Build pipeline organization - Build task definitions - Output Structure: - Compiled/built output locations - Output organization patterns - Distribution package structure - Environment-Specific Builds: - Development vs. production differences - Envir"
     },
     {
      "id": "note-12",
      "type": "human",
-     "prompt": "Completion criteria — A change is done only when all of these hold: 1. The chat path works through the real UI, not only through curl. 2. Every approval-gated tool was tested both ways: - Approve: the tool runs once on the server and the side effect is observable. - Reject: the tool does not run, and the agent acknowledges it. 3. After an approval, a follow-up turn in the same thread does not re-r"
+     "prompt": "8. Technology-Specific Organization — ${(PROJECTTYPE == \".NET\" || PROJECTTYPE == \"Auto-detect\") ? \" .NET-Specific Structure Patterns (if detected) - Project File Organization: - Project file structure and patterns - Target framework configuration - Property group organization - Item group patterns - Assembly Organization: - Assembly naming patterns - Multi-assembly architecture - Assembly referenc"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "9. Extension and Evolution — Document how the project structure is designed to be extended: - Extension Points: - How to add new modules/features while maintaining conventions - Plugin/extension folder patterns - Customization directory structures - Scalability Patterns: - How the structure scales for larger features - Approach for breaking down large modules - Code splitting strategies - Refactor"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "${INCLUDE_TEMPLATES ? \"11\" : \"10\"}. Structure Enforcement — Document how the project structure is maintained and enforced: - Structure Validation: - Tools/scripts that enforce structure - Build checks for structural compliance - Linting rules related to structure - Documentation Practices: - How structural changes are documented - Where architectural decisions are recorded - Structure evolution hi"
     }
    ],
    "provides": [],
@@ -2654,11 +2600,125 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/foundry-hosted-agent-copilotkit/SKILL.md"
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/folder-structure-blueprint-generator/SKILL.md"
     }
    ],
    "fixtures": {
-    "exampleQuery": "Build and evolve agentic web apps that pair a CopilotKit React frontend with a Microsoft Agent Framework agent running as a Microsoft Foundry hosted agent, conn"
+    "exampleQuery": "Comprehensive technology-agnostic prompt for analyzing and documenting project folder structures. Auto-detects project types (.NET, Java, React, Angular, Python"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.foundry-agentic-loop",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build agentic solutions on Microsoft Foundry, GitHub and Azure: hosted agents, toolbox tools and skills, Foundry IQ grounding and a React/FastAPI app. Three modes: rapid prototyping in an existing Foundry project; spec-driven development (SDD), where the foundry-agentic-loop-workflow runs Specify, I",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "foundry",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "agentic",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "loop",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "solutions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "microsoft",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "azure",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build agentic solutions on Microsoft Foundry, GitHub and Azure: hosted agents, toolbox tools and skills, Foundry IQ grounding and a React/FastAPI app. Three mod"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Foundry Agentic Loop Coordinate the solution and use microsoft-foundry for platform operations. Explicit user choices override defaults. Reuse known context, ask only for missing decisions, read only the references a step needs, and report decisions, blockers and endpoints concisely."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Bootstrap (once per session) — 1. Foundry skill. If microsoft-foundry is unavailable, ask, then install it (copilot plugin install azure@awesome-copilot, or gh skill install microsoft/azure-skills microsoft-foundry --agent github-copilot --scope project) and reload skills. 2. Canvas and workflow. This plugin ships foundry-agentic-loop-canvas and foundry-agentic-loop-workflow, listed as foundry-age"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Choose the mode — | Signal | Mode | | --- | --- | | Root AGENTS.md has an Agentic Loop section | Its mode. Switch only when the user confirms, then rewrite the section | | Canvas prompt or explicit choice | As stated | | Existing Foundry project selected or named; fast prototype; no deployment pipeline needed | Rapid prototyping: [rapid.md](references/rapid.md) | | Spec, new Foundry project, azd o"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Defaults — - Agents: [Foundry hosted agents](references/foundry-hosted-agent.md) exposing the Responses API, Python 3.13, code deployment. Create them through microsoft-foundry's foundry-agent/create/quick-start-hosted.md with the Basic sample, resolved through that skill, never a guessed URL. Use its advanced workflow only when quick-start cannot support a capability, keeping these defaults. Prom"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Workspace files — | File | Holds | | --- | --- | | AGENTS.md (root) | The mode lock and short-command routes; never Azure settings | | README.md (rapid) or docs/spec.md (SDD, from the [spec template](assets/spec-template.md)) | The contract | | .azure/deployment-plan.md | Every Azure setting, in both modes ([template](assets/deployment-plan-template.md)) | | .env (Git-ignored) | What the canvas re"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Working rules — - Contract first. Freeze service names, environment variables, protocols, endpoints, schemas, auth, streaming, errors and versions ([implementation-contract.md](references/implementation-contract.md)) before parallel work. - Integration first. Pass the [hosted integration checkpoint](references/hosted-integration-checkpoint.md) with a minimal agent before building full orchestratio"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Lessons — Right after a fix is verified (the failing probe or an equivalent boundary check reruns successfully; an edit, commit or deployment alone is not resolution), upsert a lesson in the workspace's docs/LOOP.md from the [template](assets/loop-template.md) before unrelated work, then read it back. Keep user notes, update matching lessons instead of duplicating them, and never include secrets, "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/foundry-agentic-loop/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build agentic solutions on Microsoft Foundry, GitHub and Azure: hosted agents, toolbox tools and skills, Foundry IQ grounding and a React/FastAPI app. Three mod"
    },
    "flags": [],
    "bounded": false
@@ -2669,7 +2729,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-27T01:38:35.979Z"
+  "fetchedAt": "2026-12-27T02:23:17.967Z"
  },
  "tier": "imported"
 }

@@ -2,7 +2,7 @@
  "id": "copilot.backend",
  "name": "GitHub Copilot instructions and skills · backend",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket backend: 8 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket backend: 12 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -972,6 +972,399 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.copilot-instructions-quarkus-mcp-server-sse",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Quarkus MCP Server development standards and instructions, with Streamable HTTP (preferred) and legacy HTTP SSE transports",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "quarkus",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "server",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "standards",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "streamable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "http",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.java",
+     "glob": "**/*.java"
+    },
+    {
+     "kind": "path",
+     "value": "**/application*.properties",
+     "glob": "**/application*.properties"
+    },
+    {
+     "kind": "path",
+     "value": "**/application*.yml",
+     "glob": "**/application*.yml"
+    },
+    {
+     "kind": "path",
+     "value": "**/application*.yaml",
+     "glob": "**/application*.yaml"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Quarkus MCP Server development standards and instructions, with Streamable HTTP (preferred) and legacy HTTP SSE transports"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Quarkus MCP Server Apply these instructions only when the project uses a Quarkus MCP Server extension (mcp-server-http, or the legacy mcp-server-sse). Build MCP servers with Java 21, Quarkus, and Streamable HTTP transport (legacy HTTP SSE is also supported)."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Stack — - Java 21 with Quarkus Framework - MCP Server Extension: mcp-server-http (io.quarkiverse.mcp:quarkus-mcp-server-http), which serves both transports: legacy HTTP/SSE at http://localhost:8080/mcp/sse and Streamable HTTP (preferred; SSE is deprecated in the MCP spec) at http://localhost:8080/mcp - mcp-server-sse is not managed by recent Quarkus platform BOMs (verified: absent from 3.40.1); th"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Start — bash quarkus create app --no-code -x rest-client-jackson,qute,mcp-server-http your-domain-mcp-server"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Structure — - Use standard Java naming conventions (PascalCase classes, camelCase methods) - Organize in packages: model, repository, service, mcp - Use Record types for immutable data models - State management for immutable data must be managed by repository layer - Add Javadoc for public methods"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "MCP Tools — - Must be public methods in @ApplicationScoped CDI beans - Use @Tool(name=\"toolname\", description=\"clear description\") - Never return null - return error messages instead - Always validate parameters and handle errors gracefully"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Architecture — - Separate concerns: MCP tools → Service layer → Repository - Use constructor injection (@Inject is optional on a single constructor) - Make data operations thread-safe - Use Optional<T to avoid null pointer exceptions"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Common Issues — - Don't put business logic in MCP tools (use service layer) - For expected business errors throw io.quarkiverse.mcp.server.ToolCallException (its message becomes a failed tool result); don't let other unhandled exceptions escape, as they are reported as generic internal errors - Don't forget to validate input parameters - Test with edge cases (null, empty inputs)"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/quarkus-mcp-server-sse.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Quarkus MCP Server development standards and instructions, with Streamable HTTP (preferred) and legacy HTTP SSE transports"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-security-and-owasp",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Comprehensive secure coding standards based on OWASP Top 10 2025, with 55+ anti-patterns, detection regex, framework-specific fixes for modern web and backend frameworks, and AI/LLM security guidance.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "security",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "standards",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "comprehensive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "secure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "coding",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "based",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "owasp",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "top",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Comprehensive secure coding standards based on OWASP Top 10 2025, with 55+ anti-patterns, detection regex, framework-specific fixes for modern web and backend f"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Security Standards Comprehensive security rules for web application development. Every anti-pattern includes a severity classification, detection method, OWASP 2025 reference, and corrective code examples. Severity levels: - CRITICAL — Exploitable vulnerability. Must be fixed before merge. - IMPORTANT — Significant risk. Should be fixed in the same sprint. - SUGGESTION — Defense-in-depth improveme"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "OWASP Top 10 — 2025 Quick Reference — | | Category | Key Mitigation | |---|----------|----------------| | A01 | Broken Access Control | Auth middleware on every endpoint, RBAC, ownership checks | | A02 | Security Misconfiguration | Security headers, no debug in prod, no default credentials | | A03 | Software Supply Chain Failures (NEW) | npm audit, lockfile integrity, SBOM, SLSA provenance | | A04"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Injection Anti-Patterns (I1-I8) — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "I1: SQL Injection via String Concatenation — - Severity: CRITICAL - Detection: \\$\\{.\\}.(?:SELECT|INSERT|UPDATE|DELETE|FROM|WHERE) - OWASP: A05 typescript // BAD const unsafeResult = await db.query(SELECT FROM users WHERE id = ${userId}); // GOOD — parameterized query const safeResult = await db.query('SELECT FROM users WHERE id = $1', [userId]);"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "I2: NoSQL Injection (MongoDB Operator Injection) — - Severity: CRITICAL - Detection: \\{\\s\\$(?:gt|gte|lt|lte|ne|in|nin|regex|where|exists) - OWASP: A05 typescript // BAD — attacker sends { \"password\": { \"$gt\": \"\" } } const user = await User.findOne({ username: req.body.username, password: req.body.password }); // GOOD — validate and cast input types const username = String(req.body.username); const"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "I3: Command Injection (exec with User Input) — - Severity: CRITICAL - Detection: (?:exec|execSync|execFile|execFileSync)\\s\\(.(?:req\\.|params\\.|query\\.|body\\.) - OWASP: A05 typescript // BAD — shell interpolation, sync call blocks the event loop import { execFileSync } from 'node:childprocess'; const unsafeOutput = execFileSync('sh', ['-c', ls -la ${req.query.dir}]); // GOOD — async execFile, argum"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "I4: XSS via Unsanitized HTML Rendering — - Severity: CRITICAL - Detection: (?:v-html|\\[innerHTML\\]|dangerouslySetInner|bypassSecurityTrust) - OWASP: A05 Applies to all frontend frameworks. Each has an API that bypasses default XSS protection: - React: dangerouslySetInnerHTML prop with raw user content - Angular: [innerHTML] binding or bypassSecurityTrustHtml with unsanitized input - Vue: v-html di"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "I5: SSRF via User-Controlled URLs — - Severity: CRITICAL - Detection: fetch\\((?:req\\.|params\\.|query\\.|body\\.|url|href) - OWASP: A01 typescript // BAD const data = await fetch(req.body.url); // GOOD — scheme allowlist + hostname allowlist + DNS/IP validation (see TOCTOU note) import { promises as dns } from 'node:dns'; function isPrivateIP(ip: string): boolean { // Normalize IPv4-mapped IPv6 (e.g."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "I6: Path Traversal in File Operations — - Severity: CRITICAL - Detection: (?:readFile|readFileSync|createReadStream|path\\.join)\\s\\(.(?:req\\.|params\\.|query\\.|body\\.) - OWASP: A01 typescript // BAD const file = fs.readFileSync(/data/${req.params.filename}); // GOOD — resolve and validate within allowed directory import path from 'path'; const basePath = '/data'; const filePath = path.resolve(basePa"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "I7: Template Injection — - Severity: CRITICAL - Detection: (?:render|compile|template)\\s\\(.(?:req\\.|params\\.|query\\.|body\\.) - OWASP: A05 typescript // BAD — user input as template source const html = ejs.render(req.body.template, data); // GOOD — predefined templates, user input only as data const html = ejs.renderFile('./templates/page.ejs', { content: req.body.content });"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "I8: XXE Injection (XML External Entity) — - Severity: CRITICAL - Detection: (?:parseXml|DOMParser|xml2js|libxmljs).(?:req\\.|body\\.|file) - OWASP: A05 typescript // GOOD — disable external entities in XML parser import { XMLParser } from 'fast-xml-parser'; const parser = new XMLParser({ allowBooleanAttributes: true, processEntities: false, htmlEntities: false, }); const result = parser.parse(req.bo"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Authentication Anti-Patterns (AU1-AU8) — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "AU1: JWT Algorithm Confusion (alg:none) — - Severity: CRITICAL - Detection: jwt\\.verify\\((?![^)]\\balgorithms\\b)[^)]\\) - OWASP: A07 typescript // BAD — accepts any algorithm including \"none\" const decoded = jwt.verify(token, secret); // GOOD — enforce specific algorithm const decoded = jwt.verify(token, publicKey, { algorithms: ['RS256'] });"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "AU2: JWT Without Expiration Check — - Severity: CRITICAL - Detection: jwt\\.sign\\((?![^)]\\b(?:expiresIn|exp)\\b)[^)]\\) - OWASP: A07 typescript // BAD — token never expires const token = jwt.sign({ userId: user.id }, secret); // GOOD — short-lived token const token = jwt.sign({ userId: user.id }, secret, { expiresIn: '15m' });"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "AU3: JWT Stored in localStorage — - Severity: IMPORTANT - Detection: localStorage\\.setItem\\(.(?:token|jwt|auth|session) - OWASP: A07 typescript // BAD — accessible via XSS localStorage.setItem('accessToken', token); // GOOD — httpOnly cookie set by server res.cookie('token', token, { httpOnly: true, secure: true, sameSite: 'strict' });"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "AU4: Plaintext / Fast Hash for Passwords (MD5/SHA-1/SHA-256) — - Severity: CRITICAL - Detection: (?:createHash|md5|sha1|sha256)\\s\\(.password - OWASP: A04 typescript // BAD — fast hash, no salt const sha256Hash = crypto.createHash('sha256').update(password).digest('hex'); // GOOD — Argon2id (OWASP recommended) import { hash as argon2Hash, argon2id } from 'argon2'; const hashed = await argon2Hash(pa"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "AU5: Missing Brute-Force Protection on Login — - Severity: CRITICAL - Detection: (?:post|router\\.post)\\s\\(\\s['\"]\\/(?:login|signin|auth|register|reset) - OWASP: A07 typescript // BAD — no rate limiting app.post('/api/auth/login', loginHandler); // GOOD import rateLimit from 'express-rate-limit'; const authLimiter = rateLimit({ windowMs: 15 60 1000, max: 5 }); app.post('/api/auth/login', authLimiter"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "AU6: Missing Session Regeneration on Login (Session Fixation) — - Severity: IMPORTANT - Detection: (?:session|req\\.session)\\s\\.\\s(?:userId|user|authenticated)\\s= - OWASP: A07 typescript // GOOD — regenerate session ID on successful login to prevent fixation req.session.regenerate((err) = { if (err) return next(err); req.session.userId = user.id; req.session.save(next); }); Related: on password cha"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "AU7: OAuth Without State Parameter — - Severity: CRITICAL - Detection: authorize\\?(?![^\\n]\\bstate=)[^\\n] - OWASP: A07 typescript // GOOD — include state parameter for CSRF protection const state = crypto.randomBytes(32).toString('hex'); session.oauthState = state; const authUrl = https://provider.com/authorize?clientid=${clientId}&redirecturi=${redirectUri}&state=${state};"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "AU8: Missing PKCE for Public OAuth Clients — - Severity: IMPORTANT - Detection: (?:authorizationcode|code).(?!.codechallenge) - OWASP: A07 Use PKCE (Proof Key for Code Exchange) with S256 challenge method for all public clients (SPAs, mobile). ---"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Authorization Anti-Patterns (AZ1-AZ6) — "
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "AZ1: Missing Auth Middleware on New Endpoints — - Severity: CRITICAL - Detection: (?:app|router)\\.\\w+\\s\\(\\s['\"]\\/api\\/(?:admin|users|settings) - OWASP: A01 typescript // BAD router.delete('/api/users/:id', deleteUser); // GOOD router.delete('/api/users/:id', authenticate, authorize('admin'), deleteUser);"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "AZ2: Client-Side Only Authorization — - Severity: CRITICAL - Detection: Component guards without server-side checks - OWASP: A01 Frontend guards are UX only. ALWAYS verify on server."
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "AZ3: IDOR (Insecure Direct Object Reference) — - Severity: CRITICAL - Detection: params\\.(?:id|userId|orderId) without ownership check - OWASP: A01 typescript // GOOD — verify ownership router.get('/api/orders/:orderId', authenticate, async (req, res) = { const order = await Order.findById(req.params.orderId); if (!order || order.userId !== req.user.id) { return res.status(404).json({ error: 'Not "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "AZ4: Mass Assignment — - Severity: CRITICAL - Detection: (?:create|update|findOneAndUpdate)\\s\\(\\sreq\\.body\\s\\) - OWASP: A01 typescript // BAD await User.findByIdAndUpdate(id, req.body); // GOOD — explicitly pick allowed fields const { name, email, avatar } = req.body; await User.findByIdAndUpdate(id, { name, email, avatar });"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "AZ5: Privilege Escalation via Role Parameter — - Severity: CRITICAL - Detection: req\\.body\\.role|req\\.body\\.isAdmin|req\\.body\\.permissions - OWASP: A01 typescript // GOOD — ignore role from input const { name, email, password } = req.body; const user = await User.create({ name, email, password, role: 'user' });"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "AZ6: Missing Re-Authentication for Sensitive Operations — - Severity: IMPORTANT - Detection: (?:delete|destroy|remove).(?:account|user|organization) without re-auth - OWASP: A01 Require current password before account deletion, email change, or other sensitive operations. ---"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Secrets Anti-Patterns (S1-S6) — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "S1: Hardcoded API Keys / Tokens — - Severity: CRITICAL - Detection: (?:password|secret|apikey|token|apiKey)\\s[:=]\\s['\"][A-Za-z0-9+/=]{8,}['\"] - OWASP: A04 typescript // BAD const APIKEY = 'skliveabc123def456'; // GOOD const APIKEY = process.env.APIKEY;"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "S2: .env Committed to Git — - Severity: CRITICAL - Detection: git ls-files .env (should return empty) - OWASP: A04 gitignore .gitignore .env .env.local .env..local .pem .key"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "S3: Server Secrets Exposed to Client — - Severity: CRITICAL - Detection: NEXTPUBLIC.(?:SECRET|PRIVATE|PASSWORD|KEY(?!.PUBLIC)) - OWASP: A02 bash BAD NEXTPUBLICDATABASEURL=postgresql://... GOOD DATABASEURL=postgresql://... NEXTPUBLICAPIURL=https://api.example.com Angular: do not put secrets in environment.ts files bundled into the client."
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "S4: Default Credentials in Config — - Severity: CRITICAL - Detection: (?:admin|root|default|test).(?:password|pass|pwd)\\s[:=]\\s['\"](?:admin|root|password|1234|test) - OWASP: A02 Use environment variables with validation (zod schema)."
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "S5: Secrets in CI/CD Pipeline Logs — - Severity: IMPORTANT - Detection: (?:echo|console\\.log|print).(?:\\$SECRET|\\$TOKEN|\\$PASSWORD|process\\.env) - OWASP: A09 Use masked secrets in CI. Never echo environment variables containing secrets."
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "S6: Sensitive Data in Error Responses / Stack Traces — - Severity: IMPORTANT - Detection: (?:stack|trace|query|sql).(?:res\\.json|res\\.send|c\\.JSON) - OWASP: A10 typescript // GOOD — generic error to client, details only in logs app.use((err, req, res, next) = { logger.error({ err, path: req.path, method: req.method }); const isDev = process.env.NODEENV === 'development'; res.status(500).json({ err"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Headers Anti-Patterns (H1-H8) — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "H1: Missing Content-Security-Policy — - Severity: IMPORTANT - Detection: Absence of Content [truncated: 31607 characters in the original — full text at copilot@72b50b3a:copilot/instructions/security-and-owasp.instructions.md]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/security-and-owasp.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Comprehensive secure coding standards based on OWASP Top 10 2025, with 55+ anti-patterns, detection regex, framework-specific fixes for modern web and backend f"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.copilot-instructions-winui3",
    "version": "0.1.0",
    "status": "active",
@@ -1414,6 +1807,190 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.flowstudio-power-automate-build",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build, scaffold, and deploy Power Automate cloud flows using the FlowStudio MCP server. Your agent constructs flow definitions, wires connections, deploys, and tests — all via MCP without opening the portal. Load this skill when asked to: create a flow, build a new flow, deploy a flow definition, sc",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "flowstudio",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "power",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "automate",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "scaffold",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "deploy",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cloud",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "flows",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build, scaffold, and deploy Power Automate cloud flows using the FlowStudio MCP server. Your agent constructs flow definitions, wires connections, deploys, and "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Build & Deploy Power Automate Flows with FlowStudio MCP Step-by-step guide for constructing and deploying Power Automate cloud flows programmatically through the FlowStudio MCP server. Prerequisite: A FlowStudio MCP server must be reachable with a valid API key or sign-in. See the flowstudio-power-automate-mcp skill for connection setup. Subscribe at https://mcp.flowstudio.app Workflow: 1. Load cu"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Source of Truth — If this file disagrees with toolsearch or a real response, the server wins. ---"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Python Helper — python import json, time, urllib.request MCPURL = \"https://mcp.flowstudio.app/mcp\" MCPTOKEN = \"<YOURAPIKEY\" def mcp(tool, kwargs): payload = json.dumps({\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": tool, \"arguments\": kwargs}}).encode() req = urllib.request.Request(MCPURL, data=payload, headers={\"x-api-key\": MCPTOKEN, \"Content-Type\": \"application/json\", \"Use"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "0. Load the Current Build Tools — For a brand-new flow, load the server's create-flow bundle. For editing an existing flow, load build-flow; to put back an earlier version, flow-versions. python schemas = mcp(\"toolsearch\", query=\"skill:create-flow\") Includes listliveenvironments, listliveconnections, describeliveconnector, resolveliveparameters, updateliveflow. If you need a tool outside the bundl"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Safety Check: Does the Flow Already Exist? — Always look before you build to avoid duplicates: python results = mcp(\"listliveflows\", environmentName=ENV, mode=\"owner\", search=\"My New Flow\", top=20) listliveflows returns { \"flows\": [...], \"mode\": \"...\", ... } matches = [f for f in results[\"flows\"] if \"My New Flow\".lower() in f[\"displayName\"].lower()] if len(matches) 0: Flow exists — modify rathe"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Obtain Connection References — Every connector action needs a connectionName that points to a key in the flow's connectionReferences map. That key links to an authenticated connection in the environment. MANDATORY: You MUST call listliveconnections first — do NOT ask the user for connection names or GUIDs. The API returns the exact values you need. Only prompt the user if the API confirms that "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "2a — Find active connections — python conns = mcp(\"listliveconnections\", environmentName=ENV) active = [c for c in conns[\"connections\"] if (c.get(\"statuses\") or [{}])[0].get(\"status\") == \"Connected\"] connmap = {c[\"connectorName\"]: c[\"id\"] for c in active} For a known connector, pass search to reduce output and get paste-ready connectionReferenceTemplate and hostTemplate values: python spconns = mc"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "2b — Determine which connectors the flow needs — Common connector API names: SharePoint sharedsharepointonline, Outlook sharedoffice365, Teams sharedteams, Approvals sharedapprovals, OneDrive sharedonedriveforbusiness, Excel sharedexcelonlinebusiness, Dataverse sharedcommondataserviceforapps, Forms sharedmicrosoftforms. Flows that need no connectors, such as Recurrence + Compose + HTTP only, can o"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "2c — If connections are missing, create them with the user — python connectorsneeded = [\"sharedsharepointonline\", \"sharedoffice365\"] adjust per flow missing = [c for c in connectorsneeded if c not in connmap] for connector in missing: Shows the person a sign-in card; they sign in, never you. Give them signInLink too (expires in about 10 minutes), then re-run Step 2a. new = mcp(\"createliveconnectio"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "2d — Build the connectionReferences block — python connectionreferences = {} for connector in connectorsneeded: c = next(c for c in active if c[\"connectorName\"] == connector) connectionreferences[connector] = { map key = inputs.host.connectionName \"connectionName\": c[\"id\"], the connection id \"id\": f\"/providers/Microsoft.PowerApps/apis/{connector}\", } In Step 3 action JSON, inputs.host.connectionNa"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "3. Build the Flow Definition — Construct the definition object. See [flow-schema.md](references/flow-schema.md) for the full schema and these action pattern references for copy-paste templates: - [action-patterns-core.md](references/action-patterns-core.md) — Variables, control flow, expressions - [action-patterns-data.md](references/action-patterns-data.md) — Array transforms, HTTP, parsing - [ac"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Discover connector operations before guessing JSON — For connector-backed triggers/actions, prefer the live connector describer over hand-written shapes. It returns authored hints, canonical examples, variant keys, inputs/outputs, and which inputs need live values. search=\"send email\" without connectorName searches across connectors. python op = mcp(\"describeliveconnector\", environmentName=ENV, co"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "4. Deploy (Create or Update) — updateliveflow handles both creation and updates in a single tool."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Create a new flow (no existing flow) — Omit flowName — Power Automate creates the flow and assigns its id. Preview first with dryRun=True: it writes nothing and returns the flow it would create. python definition[\"description\"] = \"Weekly SharePoint → Teams notification flow, built by agent\" result = save( helper above: waits out a long save, raises on refusal environmentName=ENV, flowName omitted "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Update an existing flow — To change one action, pass operations instead of a whole definition, and dryRun=True first to preview (writes nothing; changes shows before/after): python ops = [{\"op\": \"set\", \"path\": [\"actions\", \"SendEmail\", \"inputs\", \"parameters\", \"emailMessage/Subject\"], \"value\": \"Weekly report\"}] result = save(environmentName=ENV, flowName=FLOWID, operations=ops) path is a list of lit"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Common deployment errors — | Error message (contains) | Cause | Fix | |---|---|---| | missing from connectionReferences | An action's host.connectionName references a key that doesn't exist in the connectionReferences map | Ensure host.connectionName uses the key from connectionReferences (e.g. sharedteams), not the raw GUID | | ConnectionAuthorizationFailed / 403 | The connection GUID belongs to "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "5. Verify the Deployment — python check = mcp(\"getliveflow\", environmentName=ENV, flowName=FLOWID) Confirm state print(\"State:\", check[\"properties\"][\"state\"]) Should be \"Started\" If state is \"Stopped\", use setliveflowstate — NOT updateliveflow mcp(\"setliveflowstate\", environmentName=ENV, flowName=FLOWID, state=\"Started\") Confirm the action we added is there acts = check[\"properties\"][\"definition\"]"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "6. Test the Flow — MANDATORY: Before triggering any test run, ask the user for confirmation. Running a flow has real side effects — it may send emails, post Teams messages, write to SharePoint, start approvals, or call external APIs. Explain what the flow will do and wait for explicit approval before calling triggerliveflow or resubmitliveflowrun."
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Updated flows (have prior runs) — ANY trigger type — Use resubmitliveflowrun first. It works for EVERY trigger type — Recurrence, SharePoint, connector webhooks, Button, and HTTP. It replays the original trigger payload. Do NOT ask the user to manually trigger the flow or wait for the next scheduled run. python runs = mcp(\"getliveflowruns\", environmentName=ENV, flowName=FLOWID, top=1)[\"runs\"] if r"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "HTTP, Button, PowerApps and Skills flows — custom test payload — Only use triggerliveflow when you need to send a different payload than the original run. For verifying a fix, resubmitliveflowrun is better because it uses the exact data that caused the failure. python defn = mcp(\"getliveflow\", environmentName=ENV, flowName=FLOWID) triggers = defn[\"properties\"][\"definition\"][\"triggers\"] manual = ne"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Brand-new non-HTTP flows — A brand-new Recurrence flow needs no workaround: deploy it, then run it immediately with triggerliveflow and no body — same as the portal's \"Run flow\" button. A body is refused; scheduled triggers take no inputs. A brand-new connector-triggered flow (SharePoint, webhooks) has no prior runs and cannot fire without a real source event. Deploy with a temporary HTTP trigger,"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/flowstudio-power-automate-build/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build, scaffold, and deploy Power Automate cloud flows using the FlowStudio MCP server. Your agent constructs flow definitions, wires connections, deploys, and "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.flowstudio-power-automate-debug",
    "version": "0.1.0",
    "status": "active",
@@ -1605,6 +2182,175 @@
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.foundry-agent-sync",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Create and synchronize prompt-based AI agents directly within Azure AI Foundry via REST API, from a local JSON manifest. Unlike scaffolding skills that only generate local code, this skill registers agents in the Foundry service itself — making them immediately available for invocation. Use when the",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "foundry",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sync",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "synchronize",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "based",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agents",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Create and synchronize prompt-based AI agents directly within Azure AI Foundry via REST API, from a local JSON manifest. Unlike scaffolding skills that only gen"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Foundry Agent Sync"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Create and synchronize prompt-based AI agents directly within Azure AI Foundry via the Agent Service REST API. This skill registers agents in the Foundry service itself — making them immediately available for invocation, evaluation, and management through the Foundry portal or API. Each agent is created or updated idempotently via a named POST call, using definitions from a local JSON m"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Prerequisites — The user must have: 1. An Azure AI Foundry project with a deployed model (e.g. gpt-5-4) 2. Azure CLI (az) authenticated with access to the Foundry project 3. The Azure AI User role (or higher) on the Foundry project resource Collect these values before proceeding: | Value | How to get it | |---|---| | Foundry project endpoint | Azure Portal → AI Foundry project → Overview → Endpoin"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Manifest Format — The manifest is a JSON array where each entry defines one agent. Look for it at common paths: infra/foundry-agents.json, foundry-agents.json, or .foundry/agents.json. If none exists, scaffold one. json [ { \"useCaseId\": \"alert-triage\", \"description\": \"Short description of what this agent does.\", \"baseInstruction\": \"You are an assistant that... <system prompt for the agent\" } ]"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Field Reference — | Field | Required | Description | |---|---|---| | useCaseId | Yes | Kebab-case identifier; used to build the agent name ({prefix}-{useCaseId}) | | description | Yes | Human-readable description stored as agent metadata | | baseInstruction | Yes | System prompt / base instructions for the agent |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Sync Script — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "PowerShell (interactive / CI) — Create or locate the sync script. The canonical path is infra/scripts/sync-foundry-agents.ps1 but adapt to the repo layout. powershell param( [Parameter(Mandatory)] [string]$SubscriptionId, [Parameter(Mandatory)] [string]$ProjectEndpoint, [string]$ManifestPath = (Join-Path $PSScriptRoot '..\\foundry-agents.json'), [string]$ModelName = 'gpt-5-4', [string]$AgentNamePre"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Bash (Bicep deployment script / CI) — For automated deployment via Microsoft.Resources/deploymentScripts, use a bash script that: 1. Authenticates with a managed identity: az login --identity --username \"$CLIENTID\" 2. Acquires a Foundry token: az account get-access-token --resource https://ai.azure.com/ 3. Iterates definitions from the FOUNDRYAGENTDEFINITIONS environment variable (JSON string) 4. "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Bicep Integration (optional) — To run the sync automatically during infrastructure deployment: 1. Load the manifest at compile time: bicep var agentDefinitions = loadJsonContent('foundry-agents.json') 2. Create a User-Assigned Managed Identity with the Azure AI User role on the Foundry project. 3. Create a Microsoft.Resources/deploymentScripts resource (kind AzureCLI) that: - Uses the managed iden"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Workflow — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Step 1 — Locate or scaffold the manifest — Search the repo for foundry-agents.json. If it doesn't exist, ask the user what agents they need and create the manifest."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Step 2 — Locate or scaffold the sync script — Search for sync-foundry-agents.ps1 or foundry-agent-sync.sh. If missing, create the PowerShell script using the template above, adapting: - $AgentNamePrefix to match the project name - $ModelName to the user's deployed model - $ManifestPath to the actual manifest location"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Step 3 — Collect parameters — Ask the user for: - Foundry project endpoint - Subscription ID - Model deployment name (default: gpt-5-4) - Agent name prefix (default: repo name in kebab-case)"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Step 4 — Run the sync — Execute the PowerShell script with the collected parameters: powershell .\\infra\\scripts\\sync-foundry-agents.ps1 -SubscriptionId '<sub-id' -ProjectEndpoint '<endpoint' -ModelName '<model' -AgentNamePrefix '<prefix'"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Step 5 — Verify — Confirm synced agents by listing them: powershell $token = az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv $endpoint = '<project-endpoint' Invoke-RestMethod -Uri \"$endpoint/agents?api-version=2025-11-15-preview\" -Headers @{ Authorization = \"Bearer $token\" }"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "REST API Reference — | Operation | Method | URL | |---|---|---| | Create/update agent | POST | {projectEndpoint}/agents/{agentName}?api-version=2025-11-15-preview | | List agents | GET | {projectEndpoint}/agents?api-version=2025-11-15-preview | | Get agent | GET | {projectEndpoint}/agents/{agentName}?api-version=2025-11-15-preview | | Delete agent | DELETE | {projectEndpoint}/agents/{agentName}?ap"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Create/Update Payload — json { \"definition\": { \"kind\": \"prompt\", \"model\": \"<deployed-model-name\", \"instructions\": \"<system prompt\" }, \"description\": \"<agent description\", \"metadata\": { \"useCaseId\": \"<use-case-id\", \"managedBy\": \"foundry-agent-sync\" } }"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Troubleshooting — | Symptom | Cause | Fix | |---|---|---| | 401 Unauthorized | Token expired or wrong audience | Re-run az account get-access-token --resource https://ai.azure.com/ | | 403 Forbidden | Missing Azure AI User role | Assign the role on the Foundry project scope | | 404 Not Found | Wrong project endpoint | Verify endpoint includes /api/projects/{projectName} | | Model not found | Model"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/foundry-agent-sync/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Create and synchronize prompt-based AI agents directly within Azure AI Foundry via REST API, from a local JSON manifest. Unlike scaffolding skills that only gen"
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -1612,7 +2358,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-27T01:38:35.979Z"
+  "fetchedAt": "2026-12-27T02:23:17.967Z"
  },
  "tier": "imported"
 }

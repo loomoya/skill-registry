@@ -2,7 +2,7 @@
  "id": "davila7.testing",
  "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · testing",
  "version": "0.1.0",
- "description": "Imported from davila7/claude-code-templates@92349f87 (MIT). 396 skills admitted by the gate. Bucket testing: 5 skills.",
+ "description": "Imported from davila7/claude-code-templates@92349f87 (MIT). 396 skills admitted by the gate. Bucket testing: 8 skills.",
  "source": "https://github.com/davila7/claude-code-templates",
  "signals": {
   "strong": [],
@@ -18,6 +18,379 @@
  "weights": {},
  "minStrongSignals": 1,
  "skills": [
+  {
+   "kind": "skill",
+   "id": "davila7.evaluation-bigcode-evaluation-harness",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Evaluates code generation models across HumanEval, MBPP, MultiPL-E, and 15+ benchmarks with pass@k metrics. Use when benchmarking code models, comparing coding abilities, testing multi-language support, or measuring code generation quality. Industry standard from BigCode Project used by HuggingFace ",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "evaluation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "bigcode",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "harness",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "evaluates",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "models",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "across",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Evaluates code generation models across HumanEval, MBPP, MultiPL-E, and 15+ benchmarks with pass@k metrics. Use when benchmarking code models, comparing coding "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "BigCode Evaluation Harness - Code Model Benchmarking"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Quick Start — BigCode Evaluation Harness evaluates code generation models across 15+ benchmarks including HumanEval, MBPP, and MultiPL-E (18 languages). Installation: bash git clone https://github.com/bigcode-project/bigcode-evaluation-harness.git cd bigcode-evaluation-harness pip install -e . accelerate config Evaluate on HumanEval: bash accelerate launch main.py \\ --model bigcode/starcoder2-7b \\"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Common Workflows — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Workflow 1: Standard Code Benchmark Evaluation — Evaluate model on core code benchmarks (HumanEval, MBPP, HumanEval+). Checklist: Code Benchmark Evaluation: - [ ] Step 1: Choose benchmark suite - [ ] Step 2: Configure model and generation - [ ] Step 3: Run evaluation with code execution - [ ] Step 4: Analyze pass@k results Step 1: Choose benchmark suite Python code generation (most common): - Huma"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Workflow 2: Multi-Language Evaluation (MultiPL-E) — Evaluate code generation across 18 programming languages. Checklist: Multi-Language Evaluation: - [ ] Step 1: Generate solutions (host machine) - [ ] Step 2: Run evaluation in Docker (safe execution) - [ ] Step 3: Compare across languages Step 1: Generate solutions on host bash Generate without execution (safe) accelerate launch main.py \\ --model"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Workflow 3: Instruction-Tuned Model Evaluation — Evaluate chat/instruction models with proper formatting. Checklist: Instruction Model Evaluation: - [ ] Step 1: Use instruction-tuned tasks - [ ] Step 2: Configure instruction tokens - [ ] Step 3: Run evaluation Step 1: Choose instruction tasks - instruct-humaneval: HumanEval with instruction prompts - humanevalsynthesize-{lang}: HumanEvalPack synth"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Workflow 4: Compare Multiple Models — Benchmark suite for model comparison. Step 1: Create evaluation script bash !/bin/bash evalmodels.sh MODELS=( \"bigcode/starcoder2-7b\" \"codellama/CodeLlama-7b-hf\" \"deepseek-ai/deepseek-coder-6.7b-base\" ) TASKS=\"humaneval,mbpp\" for model in \"${MODELS[@]}\"; do modelname=$(echo $model | tr '/' '-') echo \"Evaluating $model\" accelerate launch main.py \\ --model $mode"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "When to Use vs Alternatives — Use BigCode Evaluation Harness when: - Evaluating code generation models specifically - Need multi-language evaluation (18 languages via MultiPL-E) - Testing functional correctness with unit tests (pass@k) - Benchmarking for BigCode/HuggingFace leaderboards - Evaluating fill-in-the-middle (FIM) capabilities Use alternatives instead: - lm-evaluation-harness: General LL"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Supported Benchmarks — | Benchmark | Problems | Languages | Metric | Use Case | |-----------|----------|-----------|--------|----------| | HumanEval | 164 | Python | pass@k | Standard code completion | | HumanEval+ | 164 | Python | pass@k | Stricter evaluation (80× tests) | | MBPP | 500 | Python | pass@k | Entry-level problems | | MBPP+ | 399 | Python | pass@k | Stricter evaluation (35× tests) | |"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Common Issues — Issue: Different results than reported in papers Check these factors: bash 1. Verify nsamples (need 200 for accurate pass@k) --nsamples 200 2. Check temperature (0.2 for greedy-ish, 0.8 for sampling) --temperature 0.8 3. Verify task name matches exactly --tasks humaneval Not \"humaneval\" or \"HumanEval\" 4. Check maxlengthgeneration --maxlengthgeneration 512 Increase for longer proble"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Command Reference — | Argument | Default | Description | |----------|---------|-------------| | --model | - | HuggingFace model ID or local path | | --tasks | - | Comma-separated task names | | --nsamples | 1 | Samples per problem (200 for pass@k) | | --temperature | 0.2 | Sampling temperature | | --maxlengthgeneration | 512 | Max tokens (prompt + generation) | | --batchsize | 1 | Batch size per G"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Hardware Requirements — | Model Size | VRAM (fp16) | VRAM (4-bit) | Time (HumanEval, n=200) | |------------|-------------|--------------|-------------------------| | 7B | 14GB | 6GB | ~30 min (A100) | | 13B | 26GB | 10GB | ~1 hour (A100) | | 34B | 68GB | 20GB | ~2 hours (A100) |"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Resources — - GitHub: https://github.com/bigcode-project/bigcode-evaluation-harness - Documentation: https://github.com/bigcode-project/bigcode-evaluation-harness/tree/main/docs - BigCode Leaderboard: https://huggingface.co/spaces/bigcode/bigcode-models-leaderboard - HumanEval Dataset: https://huggingface.co/datasets/openai/openaihumaneval - MultiPL-E: https://github.com/nuprl/MultiPL-E"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/ai-research/evaluation-bigcode-evaluation-harness/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Evaluates code generation models across HumanEval, MBPP, MultiPL-E, and 15+ benchmarks with pass@k metrics. Use when benchmarking code models, comparing coding "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.mechanistic-interpretability-pyvene",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Provides guidance for performing causal interventions on PyTorch models using pyvene's declarative intervention framework. Use when conducting causal tracing, activation patching, interchange intervention training, or testing causal hypotheses about model behavior.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "mechanistic",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "interpretability",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pyvene",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "provides",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "performing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "causal",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "interventions",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Provides guidance for performing causal interventions on PyTorch models using pyvene's declarative intervention framework. Use when conducting causal tracing, a"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "pyvene: Causal Interventions for Neural Networks pyvene is Stanford NLP's library for performing causal interventions on PyTorch models. It provides a declarative, dict-based framework for activation patching, causal tracing, and interchange intervention training - making intervention experiments reproducible and shareable. GitHub: [stanfordnlp/pyvene](https://github.com/stanfordnlp/pyvene) (840+ "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use pyvene — Use pyvene when you need to: - Perform causal tracing (ROME-style localization) - Run activation patching experiments - Conduct interchange intervention training (IIT) - Test causal hypotheses about model components - Share/reproduce intervention experiments via HuggingFace - Work with any PyTorch architecture (not just transformers) Consider alternatives when: - You need expl"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Installation — bash pip install pyvene Standard import: python import pyvene as pv"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "IntervenableModel — The main class that wraps any PyTorch model with intervention capabilities: python import pyvene as pv from transformers import AutoModelForCausalLM, AutoTokenizer Load base model model = AutoModelForCausalLM.frompretrained(\"gpt2\") tokenizer = AutoTokenizer.frompretrained(\"gpt2\") Define intervention configuration config = pv.IntervenableConfig( representations=[ pv.Representati"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Intervention Types — | Type | Description | Use Case | |------|-------------|----------| | VanillaIntervention | Swap activations between runs | Activation patching | | AdditionIntervention | Add activations to base run | Steering, ablation | | SubtractionIntervention | Subtract activations | Ablation | | ZeroIntervention | Zero out activations | Component knockout | | RotatedSpaceIntervention | D"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Component Targets — python Available components to intervene on components = [ \"blockinput\", Input to transformer block \"blockoutput\", Output of transformer block \"mlpinput\", Input to MLP \"mlpoutput\", Output of MLP \"mlpactivation\", MLP hidden activations \"attentioninput\", Input to attention \"attentionoutput\", Output of attention \"attentionvalueoutput\", Attention value vectors \"queryoutput\", Query "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Workflow 1: Causal Tracing (ROME-style) — Locate where factual associations are stored by corrupting inputs and restoring activations."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Step-by-Step — python import pyvene as pv from transformers import AutoModelForCausalLM, AutoTokenizer import torch model = AutoModelForCausalLM.frompretrained(\"gpt2-xl\") tokenizer = AutoTokenizer.frompretrained(\"gpt2-xl\") 1. Define clean and corrupted inputs cleanprompt = \"The Space Needle is in downtown\" corruptedprompt = \"The \" Noise cleantokens = tokenizer(cleanprompt, returntensors=\"pt\") corr"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Checklist — - [ ] Prepare clean prompt with target factual association - [ ] Create corrupted version (noise or counterfactual) - [ ] Define intervention config for each (layer, position) - [ ] Run patching sweep - [ ] Identify causal hotspots in heatmap"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Workflow 2: Activation Patching for Circuit Analysis — Test which components are necessary for a specific behavior."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Step-by-Step — python import pyvene as pv from transformers import AutoModelForCausalLM, AutoTokenizer import torch model = AutoModelForCausalLM.frompretrained(\"gpt2\") tokenizer = AutoTokenizer.frompretrained(\"gpt2\") IOI task setup cleanprompt = \"When John and Mary went to the store, Mary gave a bottle to\" corruptedprompt = \"When John and Mary went to the store, John gave a bottle to\" cleantokens "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Workflow 3: Interchange Intervention Training (IIT) — Train interventions to discover causal structure."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Step-by-Step — python import pyvene as pv from transformers import AutoModelForCausalLM import torch model = AutoModelForCausalLM.frompretrained(\"gpt2\") 1. Define trainable intervention config = pv.IntervenableConfig( representations=[ pv.RepresentationConfig( layer=6, component=\"blockoutput\", interventiontype=pv.RotatedSpaceIntervention, Trainable lowrankdimension=64, Learn 64-dim subspace ) ] ) "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "DAS (Distributed Alignment Search) — python Low-rank rotation finds interpretable subspaces config = pv.IntervenableConfig( representations=[ pv.RepresentationConfig( layer=8, component=\"blockoutput\", interventiontype=pv.LowRankRotatedSpaceIntervention, lowrankdimension=1, Find 1D causal direction ) ] )"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Workflow 4: Model Steering (Honest LLaMA) — Steer model behavior during generation. python import pyvene as pv from transformers import AutoModelForCausalLM, AutoTokenizer model = AutoModelForCausalLM.frompretrained(\"meta-llama/Llama-2-7b-hf\") tokenizer = AutoTokenizer.frompretrained(\"meta-llama/Llama-2-7b-hf\") Load pre-trained steering intervention intervenable = pv.IntervenableModel.load( \"zheng"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Saving and Sharing Interventions — python Save locally intervenable.save(\"./myintervention\") Load from local intervenable = pv.IntervenableModel.load( \"./myintervention\", model=model, ) Share on HuggingFace intervenable.saveintervention(\"username/my-intervention\") Load from HuggingFace intervenable = pv.IntervenableModel.load( \"username/my-intervention\", model=model, )"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Common Issues & Solutions — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Issue: Wrong intervention location — python WRONG: Incorrect component name config = pv.RepresentationConfig( component=\"mlp\", Not valid! ) RIGHT: Use exact component name config = pv.RepresentationConfig( component=\"mlpoutput\", Valid )"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Issue: Dimension mismatch — python Ensure source and base have compatible shapes For position-specific interventions: config = pv.RepresentationConfig( unit=\"pos\", maxnumberofunits=1, Intervene on single position ) Specify locations explicitly intervenable( base=basetokens, sources=[sourcetokens], unitlocations={\"sources-base\": ([[[5]]], [[[5]]])}, Position 5 )"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Issue: Memory with large models — python Use gradient checkpointing model.gradientcheckpointingenable() Or intervene on fewer components config = pv.IntervenableConfig( representations=[ pv.RepresentationConfig( layer=8, Single layer instead of all component=\"blockoutput\", ) ] )"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Issue: LoRA integration — python pyvene v0.1.8+ supports LoRAs as interventions config = pv.RepresentationConfig( interventiontype=pv.LoRAIntervention, lowrankdimension=16, )"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Key Classes Reference — | Class | Purpose | |-------|---------| | IntervenableModel | Main wrapper for interventions | | IntervenableConfig | Configuration container | | RepresentationConfig | Single intervention specification | | VanillaIntervention | Activation swapping | | RotatedSpaceIntervention | Trainable DAS intervention | | CollectIntervention | Activation collection |"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Supported Models — pyvene works with any PyTorch model. Tested on: - GPT-2 (all sizes) - LLaMA / LLaMA-2 - Pythia - Mistral / Mixtral - OPT - BLIP (vision-language) - ESM (protein models) - Mamba (state space)"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Reference Documentation — For detailed API documentation, tutorials, and advanced usage, see the references/ folder: | File | Contents | |------|----------| | [references/README.md](references/README.md) | Overview and quick start guide | | [references/api.md](references/api.md) | Complete API reference for IntervenableModel, intervention types, configurations | | [references/tutorials.md](referen"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "External Resources — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Tutorials — - [pyvene 101](https://stanfordnlp.github.io/pyvene/tutorials/pyvene101.html) - [Causal Tracing Tutorial](https://stanfordnlp.github.io/pyvene/tutorials/advancedtutorials/CausalTracing.html) - [IOI Circuit Replication](https://stanfordnlp.github.io/pyvene/tutorials/advancedtutorials/IOIReplication.html) - [DAS Introduction](https://stanfordnlp.github.io/pyvene/tutorials/advancedtutoria"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Papers — - [Locating and Editing Factual Associations in GPT](https://arxiv.org/abs/2202.05262) - Meng et al. (2022) - [Inference-Time Intervention](https://arxiv.org/abs/2306.03341) - Li et al. (2023) - [Interpretability in the Wild](https://arxiv.org/abs/2211.00593) - Wang et al. (2022)"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Official Documentation — - [Official Docs](https://stanfordnlp.github.io/pyvene/) - [API Reference](https://stanfordnlp.github.io/pyvene/api/)"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Comparison with Other Tools — | Feature | pyvene | TransformerLens | nnsight | |---------|--------|-----------------|---------| | Declarative config | Yes | No | No | | HuggingFace sharing | Yes | No | No | | Trainable interventions | Yes | Limited | Yes | | Any PyTorch model | Yes | Transformers only | Yes | | Remote execution | No | No | Yes (NDIF) |"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/ai-research/mechanistic-interpretability-pyvene/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Provides guidance for performing causal interventions on PyTorch models using pyvene's declarative intervention framework. Use when conducting causal tracing, a"
+   },
+   "flags": [],
+   "bounded": false
+  },
   {
    "kind": "skill",
    "id": "davila7.qa-test-planner",
@@ -858,6 +1231,105 @@
   },
   {
    "kind": "skill",
+   "id": "davila7.ux-researcher-designer",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "UX research and design toolkit for Senior UX Designer/Researcher including data-driven persona generation, journey mapping, usability testing frameworks, and research synthesis. Use for user research, persona creation, journey mapping, and design validation.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "researcher",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "designer",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "research",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "toolkit",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "senior",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "data",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "UX research and design toolkit for Senior UX Designer/Researcher including data-driven persona generation, journey mapping, usability testing frameworks, and re"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "UX Researcher & Designer Comprehensive toolkit for user-centered research and experience design."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Capabilities — - Data-driven persona generation - Customer journey mapping - Usability testing frameworks - Research synthesis and insights - Design validation methods"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Key Scripts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "persona_generator.py — Creates research-backed personas from user data and interviews. Usage: python scripts/personagenerator.py [json] Features: - Analyzes user behavior patterns - Identifies persona archetypes - Extracts psychographics - Generates scenarios - Provides design implications - Confidence scoring based on sample size"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/creative-design/ux-researcher-designer/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "UX research and design toolkit for Senior UX Designer/Researcher including data-driven persona generation, journey mapping, usability testing frameworks, and re"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "davila7.e2e-testing-patterns",
    "version": "0.1.0",
    "status": "active",
@@ -971,7 +1443,7 @@
  "upstream": {
   "repo": "davila7/claude-code-templates",
   "commit": "92349f8774110457ef2d4b3fa985d4de4aa73407",
-  "fetchedAt": "2026-12-27T01:38:45.104Z"
+  "fetchedAt": "2026-12-27T02:23:26.004Z"
  },
  "tier": "imported"
 }

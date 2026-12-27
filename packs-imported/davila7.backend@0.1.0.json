@@ -2,7 +2,7 @@
  "id": "davila7.backend",
  "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · backend",
  "version": "0.1.0",
- "description": "Imported from davila7/claude-code-templates@92349f87 (MIT). 396 skills admitted by the gate. Bucket backend: 26 skills.",
+ "description": "Imported from davila7/claude-code-templates@92349f87 (MIT). 396 skills admitted by the gate. Bucket backend: 25 skills.",
  "source": "https://github.com/davila7/claude-code-templates",
  "signals": {
   "strong": [],
@@ -18,6 +18,150 @@
  "weights": {},
  "minStrongSignals": 1,
  "skills": [
+  {
+   "kind": "skill",
+   "id": "davila7.distributed-training-accelerate",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Simplest distributed training API. 4 lines to add distributed support to any PyTorch script. Unified API for DeepSpeed/FSDP/Megatron/DDP. Automatic device placement, mixed precision (FP16/BF16/FP8). Interactive config, single launch command. HuggingFace ecosystem standard.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "distributed",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "training",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "accelerate",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "simplest",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "api.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "lines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "add",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "support",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Simplest distributed training API. 4 lines to add distributed support to any PyTorch script. Unified API for DeepSpeed/FSDP/Megatron/DDP. Automatic device place"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "HuggingFace Accelerate - Unified Distributed Training"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Quick start — Accelerate simplifies distributed training to 4 lines of code. Installation: bash pip install accelerate Convert PyTorch script (4 lines): python import torch + from accelerate import Accelerator + accelerator = Accelerator() model = torch.nn.Transformer() optimizer = torch.optim.Adam(model.parameters()) dataloader = torch.utils.data.DataLoader(dataset) + model, optimizer, dataloader"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Common workflows — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Workflow 1: From single GPU to multi-GPU — Original script: python train.py import torch model = torch.nn.Linear(10, 2).to('cuda') optimizer = torch.optim.Adam(model.parameters()) dataloader = torch.utils.data.DataLoader(dataset, batchsize=32) for epoch in range(10): for batch in dataloader: batch = batch.to('cuda') optimizer.zerograd() loss = model(batch).mean() loss.backward() optimizer.step() W"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Workflow 2: Mixed precision training — Enable FP16/BF16: python from accelerate import Accelerator FP16 (with gradient scaling) accelerator = Accelerator(mixedprecision='fp16') BF16 (no scaling, more stable) accelerator = Accelerator(mixedprecision='bf16') FP8 (H100+) accelerator = Accelerator(mixedprecision='fp8') model, optimizer, dataloader = accelerator.prepare(model, optimizer, dataloader) Ev"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Workflow 3: DeepSpeed ZeRO integration — Enable DeepSpeed ZeRO-2: python from accelerate import Accelerator accelerator = Accelerator( mixedprecision='bf16', deepspeedplugin={ \"zerostage\": 2, ZeRO-2 \"offloadoptimizer\": False, \"gradientaccumulationsteps\": 4 } ) Same code as before! model, optimizer, dataloader = accelerator.prepare(model, optimizer, dataloader) Or via config: bash accelerate config"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Workflow 4: FSDP (Fully Sharded Data Parallel) — Enable FSDP: python from accelerate import Accelerator, FullyShardedDataParallelPlugin fsdpplugin = FullyShardedDataParallelPlugin( shardingstrategy=\"FULLSHARD\", ZeRO-3 equivalent autowrappolicy=\"TRANSFORMERAUTOWRAP\", cpuoffload=False ) accelerator = Accelerator( mixedprecision='bf16', fsdpplugin=fsdpplugin ) model, optimizer, dataloader = accelerat"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Workflow 5: Gradient accumulation — Accumulate gradients: python from accelerate import Accelerator accelerator = Accelerator(gradientaccumulationsteps=4) model, optimizer, dataloader = accelerator.prepare(model, optimizer, dataloader) for batch in dataloader: with accelerator.accumulate(model): Handles accumulation optimizer.zerograd() loss = model(batch) accelerator.backward(loss) optimizer.step"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "When to use vs alternatives — Use Accelerate when: - Want simplest distributed training - Need single script for any hardware - Use HuggingFace ecosystem - Want flexibility (DDP/DeepSpeed/FSDP/Megatron) - Need quick prototyping Key advantages: - 4 lines: Minimal code changes - Unified API: Same code for DDP, DeepSpeed, FSDP, Megatron - Automatic: Device placement, mixed precision, sharding - Inter"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Common issues — Issue: Wrong device placement Don't manually move to device: python WRONG batch = batch.to('cuda') CORRECT Accelerate handles it automatically after prepare() Issue: Gradient accumulation not working Use context manager: python CORRECT with accelerator.accumulate(model): optimizer.zerograd() accelerator.backward(loss) optimizer.step() Issue: Checkpointing in distributed Use acceler"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Advanced topics — Megatron integration: See [references/megatron-integration.md](references/megatron-integration.md) for tensor parallelism, pipeline parallelism, and sequence parallelism setup. Custom plugins: See [references/custom-plugins.md](references/custom-plugins.md) for creating custom distributed plugins and advanced configuration. Performance tuning: See [references/performance.md](refe"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Hardware requirements — - CPU: Works (slow) - Single GPU: Works - Multi-GPU: DDP (default), DeepSpeed, or FSDP - Multi-node: DDP, DeepSpeed, FSDP, Megatron - TPU: Supported - Apple MPS: Supported Launcher requirements: - DDP: torch.distributed.run (built-in) - DeepSpeed: deepspeed (pip install deepspeed) - FSDP: PyTorch 1.12+ (built-in) - Megatron: Custom setup"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Resources — - Docs: https://huggingface.co/docs/accelerate - GitHub: https://github.com/huggingface/accelerate - Version: 1.11.0+ - Tutorial: \"Accelerate your scripts\" - Examples: https://github.com/huggingface/accelerate/tree/main/examples - Used by: HuggingFace Transformers, TRL, PEFT, all HF libraries"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/ai-research/distributed-training-accelerate/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Simplest distributed training API. 4 lines to add distributed support to any PyTorch script. Unified API for DeepSpeed/FSDP/Megatron/DDP. Automatic device place"
+   },
+   "flags": [],
+   "bounded": false
+  },
   {
    "kind": "skill",
    "id": "davila7.evaluation-nemo-evaluator",
@@ -173,399 +317,6 @@
    ],
    "fixtures": {
     "exampleQuery": "Evaluates LLMs across 100+ benchmarks from 18+ harnesses (MMLU, HumanEval, GSM8K, safety, VLM) with multi-backend execution. Use when needing scalable evaluatio"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.jira",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use when the user mentions Jira issues (e.g., \"PROJ-123\"), asks about tickets, wants to create/view/update issues, check sprint status, or manage their Jira workflow. Triggers on keywords like \"jira\", \"issue\", \"ticket\", \"sprint\", \"backlog\", or issue key patterns.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "jira",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "user",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "mentions",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "issues",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "e.g.",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "proj",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "123",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "asks",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use when the user mentions Jira issues (e.g., \"PROJ-123\"), asks about tickets, wants to create/view/update issues, check sprint status, or manage their Jira wor"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Jira Natural language interaction with Jira. Supports multiple backends."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Backend Detection — Run this check first to determine which backend to use: 1. Check if jira CLI is available: → Run: which jira → If found: USE CLI BACKEND 2. If no CLI, check for Atlassian MCP: → Look for mcpatlassian tools → If available: USE MCP BACKEND 3. If neither available: → GUIDE USER TO SETUP | Backend | When to Use | Reference | |---------|-------------|-----------| | CLI | jira comman"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Quick Reference (CLI) — Skip this section if using MCP backend. | Intent | Command | |--------|---------| | View issue | jira issue view ISSUE-KEY | | List my issues | jira issue list -a$(jira me) | | My in-progress | jira issue list -a$(jira me) -s\"In Progress\" | | Create issue | jira issue create -tType -s\"Summary\" -b\"Description\" | | Move/transition | jira issue move ISSUE-KEY \"State\" | | Assig"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Quick Reference (MCP) — Skip this section if using CLI backend. | Intent | MCP Tool | |--------|----------| | Search issues | mcpatlassiansearchJiraIssuesUsingJql | | View issue | mcpatlassiangetJiraIssue | | Create issue | mcpatlassiancreateJiraIssue | | Update issue | mcpatlassianeditJiraIssue | | Get transitions | mcpatlassiangetTransitionsForJiraIssue | | Transition | mcpatlassiantransitionJir"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Triggers — - \"create a jira ticket\" - \"show me PROJ-123\" - \"list my tickets\" - \"move ticket to done\" - \"what's in the current sprint\" ---"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Issue Key Detection — Issue keys follow the pattern: [A-Z]+-[0-9]+ (e.g., PROJ-123, ABC-1). When a user mentions an issue key in conversation: - CLI: jira issue view KEY or jira open KEY - MCP: mcpatlassianjiragetissue with the key ---"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Workflow — Creating tickets: 1. Research context if user references code/tickets/PRs 2. Draft ticket content 3. Review with user 4. Create using appropriate backend Updating tickets: 1. Fetch issue details first 2. Check status (careful with in-progress tickets) 3. Show current vs proposed changes 4. Get approval before updating 5. Add comment explaining changes ---"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Before Any Operation — Ask yourself: 1. What's the current state? — Always fetch the issue first. Don't assume status, assignee, or fields are what user thinks they are. 2. Who else is affected? — Check watchers, linked issues, parent epics. A \"simple edit\" might notify 10 people. 3. Is this reversible? — Transitions may have one-way gates. Some workflows require intermediate states. Description e"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "NEVER — - NEVER transition without fetching current status — Workflows may require intermediate states. \"To Do\" → \"Done\" might fail silently if \"In Progress\" is required first. - NEVER assign using display name (MCP) — Only account IDs work. Always call lookupJiraAccountId first, or assignment silently fails. - NEVER edit description without showing original — Jira has no undo. User must see what "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Safety — - Always show the command/tool call before running it - Always get approval before modifying tickets - Preserve original information when editing - Verify updates after applying - Always surface authentication issues clearly so the user can resolve them ---"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "No Backend Available — If neither CLI nor MCP is available, guide the user: To use Jira, you need one of: 1. jira CLI (recommended): https://github.com/ankitpokhrel/jira-cli Install: brew install ankitpokhrel/jira-cli/jira-cli Setup: jira init 2. Atlassian MCP: Configure in your MCP settings with Atlassian credentials. ---"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Deep Dive — LOAD reference when: - Creating issues with complex fields or multi-line content - Building JQL queries beyond simple filters - Troubleshooting errors or authentication issues - Working with transitions, linking, or sprints Do NOT load reference for: - Simple view/list operations (Quick Reference above is sufficient) - Basic status checks (jira issue view KEY) - Opening issues in brows"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/ai-research/jira/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use when the user mentions Jira issues (e.g., \"PROJ-123\"), asks about tickets, wants to create/view/update issues, check sprint status, or manage their Jira wor"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.post-training-miles",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Provides guidance for enterprise-grade RL training using miles, a production-ready fork of slime. Use when training large MoE models with FP8/INT4, needing train-inference alignment, or requiring speculative RL for maximum throughput.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "post",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "training",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "miles",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "provides",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "guidance",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "enterprise",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "grade",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "production",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Provides guidance for enterprise-grade RL training using miles, a production-ready fork of slime. Use when training large MoE models with FP8/INT4, needing trai"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "miles: Enterprise-Grade RL for Large-Scale Model Training miles is a high-performance, enterprise-ready RL framework optimized for large-scale model post-training. Built as a production fork of slime, it addresses critical challenges in MoE training stability, low-precision training, and train-inference alignment."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "When to Use miles — Choose miles when you need: - Training 1TB+ MoE models (DeepSeek V3, Qwen3-MoE) - FP8 or INT4 quantization-aware training - Bit-wise identical train-inference alignment - Speculative RL for maximum throughput - Production stability with enterprise support Consider alternatives when: - You want the research-grade original → use slime - You need flexible backend swapping → use ve"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Key Features — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Low-Precision Training — - Unified FP8: End-to-end FP8 for both inference and training - INT4 QAT: 1TB models on single-machine VRAM (H200) - Rollout Routing Replay (R3): Bit-wise expert alignment for MoE"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Performance Optimizations — - Speculative RL: 25%+ rollout speedup with online SFT draft models - Zero-Copy Weight Sync: CUDA IPC zero-copy mapping - Partial Rollout: Recycle half-finished trajectories"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Train-Inference Alignment — - TIS/MIS: Truncated/Masked Importance Sampling for off-policy correction - Kernel-level optimization: FlashAttention-3, DeepGEMM integration"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Installation — bash Recommended: Docker docker pull radixark/miles:latest docker run --rm --gpus all --ipc=host --shm-size=16g \\ -it radixark/miles:latest /bin/bash From source git clone https://github.com/radixark/miles.git cd miles pip install -r requirements.txt pip install -e ."
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Quick Start — miles inherits slime's configuration system. Basic training: bash python train.py \\ --advantage-estimator grpo \\ --model-name qwen3-30b-a3b \\ --hf-checkpoint /path/to/qwen3-30b-a3b-hf \\ --rollout-batch-size 512 \\ --n-samples-per-prompt 8 ---"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Workflow 1: Large MoE Training — Use this workflow for training large MoE models like DeepSeek V3 or Qwen3-MoE."
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Prerequisites Checklist — - [ ] H100/H200 GPUs with FP8 support - [ ] MoE model (DeepSeek V3, Qwen3-MoE) - [ ] Docker environment with miles"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Step 1: Environment Setup — bash FP8 block scaling (recommended for stability) export NVTEFP8BLOCKSCALINGFP32SCALES=1 export CUDADEVICEMAXCONNECTIONS=1"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Step 2: Configure Training — bash python train.py \\ --actor-num-gpus-per-node 8 \\ --rollout-num-gpus 8 \\ --hf-checkpoint /path/to/deepseek-v3 \\ --advantage-estimator grpo \\ --tensor-model-parallel-size 8 \\ --expert-model-parallel-size 4 \\ --prompt-data /path/to/data.jsonl \\ --num-rollout 3000"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Verification Checklist — - [ ] Model loads without errors - [ ] Routing decisions are consistent - [ ] No NaN/Inf in loss values ---"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Workflow 2: Speculative RL Training — Use this workflow for maximum rollout throughput with EAGLE speculative decoding."
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "How Speculative RL Works — 1. Small draft model generates candidate tokens 2. Target model verifies in parallel 3. Draft model updated via online SFT to track policy"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Step 1: Enable Speculative Decoding — miles supports EAGLE speculative decoding via SGLang: bash python train.py \\ --actor-num-gpus-per-node 8 \\ --hf-checkpoint /path/to/target-model \\ --sglang-speculative-algorithm EAGLE \\ --sglang-speculative-num-steps 3 \\ --sglang-speculative-eagle-topk 1 \\ --sglang-speculative-num-draft-tokens 4 \\ --sglang-speculative-draft-model-path /path/to/draft-model \\ --"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Step 2: Enable Online MTP Training (Optional) — For online SFT of draft model during training: bash --mtp-num-layers 1 \\ --enable-mtp-training \\ --mtp-loss-scaling-factor 0.2 Note: Online MTP training requires a torch dist checkpoint with MTP weights. Add --mtp-num-layers 1 during checkpoint conversion from HuggingFace."
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Expected Speedup — - Standard rollout: Baseline - Speculative RL: 25-40% faster rollout - With partial rollout: Additional 10-15% throughput ---"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Configuration Reference — miles inherits all slime arguments. See [slime API Reference](../slime/references/api-reference.md) for the complete list."
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Cluster Resources (from slime) — bash --actor-num-nodes 1 --actor-num-gpus-per-node 8 --rollout-num-gpus 8 --rollout-num-gpus-per-engine 2 --colocate"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "Megatron Parallelism (from slime) — bash --tensor-model-parallel-size 8 --pipeline-model-parallel-size 2 --expert-model-parallel-size 4 MoE expert parallelism"
-    },
-    {
-     "id": "note-22",
-     "type": "human",
-     "prompt": "Speculative Decoding (miles-specific) — bash --sglang-speculative-algorithm EAGLE --sglang-speculative-num-steps 3 --sglang-speculative-eagle-topk 1 --sglang-speculative-num-draft-tokens 4 --sglang-enable-draft-weights-cpu-backup --sglang-speculative-draft-model-path /your/draft/model/path"
-    },
-    {
-     "id": "note-23",
-     "type": "human",
-     "prompt": "Online MTP Training (miles-specific) — bash --mtp-num-layers 1 --enable-mtp-training --mtp-loss-scaling-factor 0.2 ---"
-    },
-    {
-     "id": "note-24",
-     "type": "human",
-     "prompt": "Key Features (Conceptual) — The following features are documented in miles but specific CLI flags may vary. Consult the miles repository for latest configuration."
-    },
-    {
-     "id": "note-25",
-     "type": "human",
-     "prompt": "Unified FP8 Pipeline — End-to-end FP8 sampling and training that eliminates quantization-induced discrepancy causing RL collapse in MoE models."
-    },
-    {
-     "id": "note-26",
-     "type": "human",
-     "prompt": "Rollout Routing Replay (R3) — Records expert routing decisions during SGLang inference and replays them during Megatron training for bit-wise expert alignment. How R3 Works: 1. During SGLang inference, expert routing decisions are recorded 2. Routing decisions stored in sample.rolloutroutedexperts 3. During Megatron training, routing is replayed instead of recomputed 4. Ensures identical expert se"
-    },
-    {
-     "id": "note-27",
-     "type": "human",
-     "prompt": "INT4 Quantization-Aware Training — Enables single-machine deployment of 1TB+ models (e.g., on H200). Memory Savings with INT4: | Model Size | BF16 VRAM | INT4 VRAM | Reduction | |------------|-----------|-----------|-----------| | 70B | 140GB | 45GB | 3.1x | | 235B | 470GB | 150GB | 3.1x | | 671B | 1.3TB | 420GB | 3.1x |"
-    },
-    {
-     "id": "note-28",
-     "type": "human",
-     "prompt": "Train-Inference Alignment — miles achieves \"exactly 0 KL divergence\" between training and inference through: - Flash Attention 3 - DeepGEMM - Batch-invariant kernels from Thinking Machines Lab - torch.compile integration ---"
-    },
-    {
-     "id": "note-29",
-     "type": "human",
-     "prompt": "Sample Data Structure — miles uses the same Sample dataclass as slime with the rolloutroutedexperts field for MoE routing replay: python @dataclass class Sample: prompt: str | list[dict] tokens: list[int] response: str reward: float | dict lossmask: list[int] status: Status metadata: dict rolloutlogprobs: list[float] rolloutroutedexperts: list[list[int]] MoE routing for R3 See [slime API Reference"
-    },
-    {
-     "id": "note-30",
-     "type": "human",
-     "prompt": "Common Issues and Solutions — "
-    },
-    {
-     "id": "note-31",
-     "type": "human",
-     "prompt": "Issue: FP8 Training Collapse — Symptoms: Loss explodes, NaN values Solutions: - Use block scaling: export NVTEFP8BLOCKSCALINGFP32SCALES=1 - Reduce learning rate: --lr 5e-7 - Ensure MoE routing is consistent between train/inference"
-    },
-    {
-     "id": "note-32",
-     "type": "human",
-     "prompt": "Issue: Speculative Draft Drift — Symptoms: Low acceptance rate over time Solutions: - Enable online MTP training to keep draft model aligned - Reduce speculative steps: --sglang-speculative-num-steps 2 - Use CPU backup: --sglang-enable-draft-weights-cpu-backup"
-    },
-    {
-     "id": "note-33",
-     "type": "human",
-     "prompt": "Issue: Train-Inference Mismatch — Symptoms: Policy divergence, reward collapse Solutions: - Use TIS for off-policy correction: --use-tis --tis-threshold 0.9 - Verify log probs match between SGLang and Megatron - Enable R3 for MoE models ---"
-    },
-    {
-     "id": "note-34",
-     "type": "human",
-     "prompt": "Supported Models — | Family | Models | MoE Support | |--------|--------|-------------| | DeepSeek | R1, V3, V3.2 | Full | | Qwen | 2, 2.5, 3 (including MoE) | Full | | Llama | 3, 3.1, 3.3, 4 | Dense only | | Gemma | 2, 3, 3N | Dense only | | GLM | 4.5, 4.6, 4.7 | Dense only | | MiniMax | M2, M2.1 | Full | ---"
-    },
-    {
-     "id": "note-35",
-     "type": "human",
-     "prompt": "Resources — - GitHub: https://github.com/radixark/miles - Introduction Blog: https://lmsys.org/blog/2025-11-19-miles/ - Slime (upstream): https://github.com/THUDM/slime - SGLang: https://github.com/sgl-project/sglang"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/ai-research/post-training-miles/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Provides guidance for enterprise-grade RL training using miles, a production-ready fork of slime. Use when training large MoE models with FP8/INT4, needing trai"
    },
    "flags": [],
    "bounded": false
@@ -1058,203 +809,49 @@
   },
   {
    "kind": "skill",
-   "id": "davila7.algorithmic-art",
+   "id": "davila7.figma",
    "version": "0.1.0",
    "status": "active",
-   "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avo",
+   "description": "Use the Figma MCP server to fetch design context, screenshots, variables, and assets from Figma, and to translate Figma nodes into production code. Trigger when a task involves Figma URLs, node IDs, design-to-code implementation, or Figma MCP setup and troubleshooting.",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "algorithmic",
+     "value": "figma",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "art",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "creating",
+     "value": "mcp",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "p5.js",
+     "value": "server",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "seeded",
+     "value": "fetch",
      "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "randomness",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "interactive",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "parameter",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generati"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Algorithmic philosophies are computational aesthetic movements that are then expressed through code. Output .md files (philosophy), .html files (interactive viewer), and .js files (generative algorithms). This happens in two steps: 1. Algorithmic Philosophy Creation (.md file) 2. Express by creating p5.js generative art (.html + .js files) First, undertake this task:"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "ALGORITHMIC PHILOSOPHY CREATION — To begin, create an ALGORITHMIC PHILOSOPHY (not static images or templates) that will be interpreted through: - Computational processes, emergent behavior, mathematical beauty - Seeded randomness, noise fields, organic systems - Particles, flows, fields, forces - Parametric variation and controlled chaos"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "THE CRITICAL UNDERSTANDING — - What is received: Some subtle input or instructions by the user to take into account, but use as a foundation; it should not constrain creative freedom. - What is created: An algorithmic philosophy/generative aesthetic movement. - What happens next: The same version receives the philosophy and EXPRESSES IT IN CODE - creating p5.js sketches that are 90% algorithmic ge"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "HOW TO GENERATE AN ALGORITHMIC PHILOSOPHY — Name the movement (1-2 words): \"Organic Turbulence\" / \"Quantum Harmonics\" / \"Emergent Stillness\" Articulate the philosophy (4-6 paragraphs - concise but complete): To capture the ALGORITHMIC essence, express how this philosophy manifests through: - Computational processes and mathematical relationships? - Noise functions and randomness patterns? - Partic"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "PHILOSOPHY EXAMPLES — \"Organic Turbulence\" Philosophy: Chaos constrained by natural law, order emerging from disorder. Algorithmic expression: Flow fields driven by layered Perlin noise. Thousands of particles following vector forces, their trails accumulating into organic density maps. Multiple noise octaves create turbulent regions and calm zones. Color emerges from velocity and density - fast p"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "ESSENTIAL PRINCIPLES — - ALGORITHMIC PHILOSOPHY: Creating a computational worldview to be expressed through code - PROCESS OVER PRODUCT: Always emphasize that beauty emerges from the algorithm's execution - each run is unique - PARAMETRIC EXPRESSION: Ideas communicate through mathematical relationships, forces, behaviors - not static composition - ARTISTIC FREEDOM: The next Claude interprets the p"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "DEDUCING THE CONCEPTUAL SEED — CRITICAL STEP: Before implementing the algorithm, identify the subtle conceptual thread from the original request. THE ESSENTIAL PRINCIPLE: The concept is a subtle, niche reference embedded within the algorithm itself - not always literal, always sophisticated. Someone familiar with the subject should feel it intuitively, while others simply experience a masterful ge"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "P5.JS IMPLEMENTATION — With the philosophy AND conceptual framework established, express it through code. Pause to gather thoughts before proceeding. Use only the algorithmic philosophy created and the instructions below."
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "⚠️ STEP 0: READ THE TEMPLATE FIRST ⚠️ — CRITICAL: BEFORE writing any HTML: 1. Read templates/viewer.html using the Read tool 2. Study the exact structure, styling, and Anthropic branding 3. Use that file as the LITERAL STARTING POINT - not just inspiration 4. Keep all FIXED sections exactly as shown (header, sidebar structure, Anthropic colors/fonts, seed controls, action buttons) 5. Replace only "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "TECHNICAL REQUIREMENTS — Seeded Randomness (Art Blocks Pattern): javascript // ALWAYS use a seed for reproducibility let seed = 12345; // or hash from user input randomSeed(seed); noiseSeed(seed); Parameter Structure - FOLLOW THE PHILOSOPHY: To establish parameters that emerge naturally from the algorithmic philosophy, consider: \"What qualities of this system can be adjusted?\" javascript let param"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "CRAFTSMANSHIP REQUIREMENTS — CRITICAL: To achieve mastery, create algorithms that feel like they emerged through countless iterations by a master generative artist. Tune every parameter carefully. Ensure every pattern emerges with purpose. This is NOT random noise - this is CONTROLLED CHAOS refined through deep expertise. - Balance: Complexity without visual noise, order without rigidity - Color H"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "OUTPUT FORMAT — Output: 1. Algorithmic Philosophy - As markdown or text explaining the generative aesthetic 2. Single HTML Artifact - Self-contained interactive generative art built from templates/viewer.html (see STEP 0 and next section) The HTML artifact contains everything: p5.js (from CDN), the algorithm, parameter controls, and UI - all in one file that works immediately in claude.ai artifact"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "INTERACTIVE ARTIFACT CREATION — REMINDER: templates/viewer.html should have already been read (see STEP 0). Use that file as the starting point. To allow exploration of the generative art, create a single, self-contained HTML artifact. Ensure this artifact works immediately in claude.ai or any browser - no setup required. Embed everything inline."
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "CRITICAL: WHAT'S FIXED VS VARIABLE — The templates/viewer.html file is the foundation. It contains the exact structure and styling needed. FIXED (always include exactly as shown): - Layout structure (header, sidebar, main canvas area) - Anthropic branding (UI colors, fonts, gradients) - Seed section in sidebar: - Seed display - Previous/Next buttons - Random button - Jump to seed input + Go button"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "REQUIRED FEATURES — 1. Parameter Controls - Sliders for numeric parameters (particle count, noise scale, speed, etc.) - Color pickers for palette colors - Real-time updates when parameters change - Reset button to restore defaults 2. Seed Navigation - Display current seed number - \"Previous\" and \"Next\" buttons to cycle through seeds - \"Random\" button for random seed - Input field to jump to specif"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/creative-design/algorithmic-art/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generati"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.canvas-design",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "canvas",
-     "weight": 3
     },
     {
      "kind": "keyword",
      "value": "design",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "create",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "beautiful",
+     "value": "context",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "visual",
+     "value": "screenshots",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "art",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": ".png",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": ".pdf",
+     "value": "variables",
      "weight": 2
     },
     {
@@ -1267,7 +864,7 @@
     },
     {
      "kind": "example",
-     "value": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, d"
+     "value": "Use the Figma MCP server to fetch design context, screenshots, variables, and assets from Figma, and to translate Figma nodes into production code. Trigger when"
     }
    ],
    "inputs": [],
@@ -1276,52 +873,37 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "These are instructions for creating design philosophies - aesthetic movements that are then EXPRESSED VISUALLY. Output only .md files, .pdf files, and .png files. Complete this in two steps: 1. Design Philosophy Creation (.md file) 2. Express by creating it on a canvas (.pdf file or .png file) First, undertake this task:"
+     "prompt": "Figma MCP Use the Figma MCP server for Figma-driven implementation. For setup and debugging details (env vars, config, verification), see references/figma-mcp-config.md."
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "DESIGN PHILOSOPHY CREATION — To begin, create a VISUAL PHILOSOPHY (not layouts or templates) that will be interpreted through: - Form, space, color, composition - Images, graphics, shapes, patterns - Minimal text as visual accent"
+     "prompt": "Figma MCP Integration Rules — These rules define how to translate Figma inputs into code for this project and must be followed for every Figma-driven change."
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "THE CRITICAL UNDERSTANDING — - What is received: Some subtle input or instructions by the user that should be taken into account, but used as a foundation; it should not constrain creative freedom. - What is created: A design philosophy/aesthetic movement. - What happens next: Then, the same version receives the philosophy and EXPRESSES IT VISUALLY - creating artifacts that are 90% visual design, "
+     "prompt": "Required flow (do not skip) — 1. Run getdesigncontext first to fetch the structured representation for the exact node(s). 2. If the response is too large or truncated, run getmetadata to get the high-level node map and then re-fetch only the required node(s) with getdesigncontext. 3. Run getscreenshot for a visual reference of the node variant being implemented. 4. Only after you have both getdesi"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "HOW TO GENERATE A VISUAL PHILOSOPHY — Name the movement (1-2 words): \"Brutalist Joy\" / \"Chromatic Silence\" / \"Metabolist Dreams\" Articulate the philosophy (4-6 paragraphs - concise but complete): To capture the VISUAL essence, express how the philosophy manifests through: - Space and form - Color and material - Scale and rhythm - Composition and balance - Visual hierarchy CRITICAL GUIDELINES: - Av"
+     "prompt": "Implementation rules — - Treat the Figma MCP output (React + Tailwind) as a representation of design and behavior, not as final code style. - Replace Tailwind utility classes with the project's preferred utilities/design-system tokens when applicable. - Reuse existing components (e.g., buttons, inputs, typography, icon wrappers) instead of duplicating functionality. - Use the project's color syste"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "PHILOSOPHY EXAMPLES — \"Concrete Poetry\" Philosophy: Communication through monumental form and bold geometry. Visual expression: Massive color blocks, sculptural typography (huge single words, tiny labels), Brutalist spatial divisions, Polish poster energy meets Le Corbusier. Ideas expressed through visual weight and spatial tension, not explanation. Text as rare, powerful gesture - never paragraph"
+     "prompt": "Asset handling — - The Figma MCP Server provides an assets endpoint which can serve image and SVG assets. - IMPORTANT: If the Figma MCP Server returns a localhost source for an image or an SVG, use that image or SVG source directly. - IMPORTANT: DO NOT import/add new icon packages, all the assets should be in the Figma payload. - IMPORTANT: do NOT use or create placeholders if a localhost source i"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "ESSENTIAL PRINCIPLES — - VISUAL PHILOSOPHY: Create an aesthetic worldview to be expressed through design - MINIMAL TEXT: Always emphasize that text is sparse, essential-only, integrated as visual element - never lengthy - SPATIAL EXPRESSION: Ideas communicate through space, form, color, composition - not paragraphs - ARTISTIC FREEDOM: The next Claude interprets the philosophy visually - provide cr"
+     "prompt": "Link-based prompting — - The server is link-based: copy the Figma frame/layer link and give that URL to the MCP client when asking for implementation help. - The client cannot browse the URL but extracts the node ID from the link; always ensure the link points to the exact node/variant you want."
     },
     {
      "id": "note-7",
      "type": "human",
-     "prompt": "DEDUCING THE SUBTLE REFERENCE — CRITICAL STEP: Before creating the canvas, identify the subtle conceptual thread from the original request. THE ESSENTIAL PRINCIPLE: The topic is a subtle, niche reference embedded within the art itself - not always literal, always sophisticated. Someone familiar with the subject should feel it intuitively, while others simply experience a masterful abstract composi"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "CANVAS CREATION — With both the philosophy and the conceptual framework established, express it on a canvas. Take a moment to gather thoughts and clear the mind. Use the design philosophy created and the instructions below to craft a masterpiece, embodying all aspects of the philosophy with expert craftsmanship. IMPORTANT: For any type of content, even if the user requests something for a movie/ga"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "FINAL STEP — IMPORTANT: The user ALREADY said \"It isn't perfect enough. It must be pristine, a masterpiece if craftsmanship, as if it were about to be displayed in a museum.\" CRITICAL: To refine the work, avoid adding more graphics; instead refine what has been created and make it extremely crisp, respecting the design philosophy and the principles of minimalism entirely. Rather than adding a fun "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "MULTI-PAGE OPTION — To create additional pages when requested, create more creative pages along the same lines as the design philosophy but distinctly different as well. Bundle those pages in the same .pdf or many .pngs. Treat the first page as just a single page in a whole coffee table book waiting to be filled. Make the next pages unique twists and memories of the original. Have them almost tell"
+     "prompt": "References — - references/figma-mcp-config.md — setup, verification, troubleshooting, and link-based usage reminders. - references/figma-tools-and-prompts.md — tool catalog and prompt patterns for selecting frameworks/components and fetching metadata."
     }
    ],
    "provides": [],
@@ -1330,11 +912,11 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/creative-design/canvas-design/SKILL.md"
+     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/creative-design/figma/SKILL.md"
     }
    ],
    "fixtures": {
-    "exampleQuery": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, d"
+    "exampleQuery": "Use the Figma MCP server to fetch design context, screenshots, variables, and assets from Figma, and to translate Figma nodes into production code. Trigger when"
    },
    "flags": [],
    "bounded": false
@@ -1573,6 +1155,240 @@
    ],
    "fixtures": {
     "exampleQuery": "Use when the user asks to generate images via the Luma AI API (Dream Machine / Photon); collects a prompt and options interactively, then calls the API using th"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.meme-factory",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Generate memes using the memegen.link API. Use when users request memes, want to add humor to content, or need visual aids for social media. Supports 100+ popular templates with custom text and styling.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "meme",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "factory",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "memes",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "memegen.link",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "api.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "users",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "request",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Generate memes using the memegen.link API. Use when users request memes, want to add humor to content, or need visual aids for social media. Supports 100+ popul"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Meme Factory Create memes using the free memegen.link API and textual meme formats. ---"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Triggers — | Trigger | Description | |---------|-------------| | /meme-factory | Manual invocation | | /meme-factory {template} {top} {bottom} | Direct meme generation | | meme-factory: create a meme about X | Natural language request | ---"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Quick Reference — | Action | Format | |--------|--------| | Basic meme | https://api.memegen.link/images/{template}/{top}/{bottom}.png | | With sizing | ?width=1200&height=630 | | Custom background | ?style=https://example.com/image.jpg | | All templates | https://api.memegen.link/templates/ | | Interactive docs | https://api.memegen.link/docs/ | Additional Resources: - [Markdown Memes Guide](refe"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Basic Meme Structure — https://api.memegen.link/images/{template}/{toptext}/{bottomtext}.{extension} Example: https://api.memegen.link/images/buzz/memes/memeseverywhere.png Result: Buzz Lightyear meme with \"memes\" at top and \"memes everywhere\" at bottom."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Text Formatting — | Character | Encoding | |-----------|----------| | Space | or - | | Newline | ~n | | Question mark | ~q | | Percent | ~p | | Slash | ~s | | Hash | ~h | | Single quote | '' | | Double quote | \"\" | ---"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Popular Templates — | Template | Use Case | Example | |----------|----------|---------| | buzz | X, X everywhere | bugs/bugseverywhere | | drake | Comparisons | manualtesting/automatedtesting | | success | Victories | deployed/noerrors | | fine | Things going wrong | serveronfire/thisisfine | | fry | Uncertainty | notsureifbug/orfeature | | changemind | Hot takes | tabsarebetterthanspaces | | dist"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Template Selection Guide — | Context | Template | Why | |---------|----------|-----| | Comparing options | drake | Two-panel reject/approve format | | Celebrating wins | success | Positive outcome emphasis | | Problems ignored | fine | Ironic \"everything is fine\" | | Uncertainty | fry | \"Not sure if X or Y\" format | | Controversial opinion | changemind | Statement + challenge | | Ubiquitous things"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Validation — After generating a meme: - [ ] URL returns valid image (test in browser) - [ ] Text is readable (not too long) - [ ] Template matches the message context - [ ] Special characters properly encoded - [ ] Dimensions appropriate for platform"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Platform Dimensions — | Platform | Dimensions | |----------|------------| | Social media (Open Graph) | 1200x630 | | Slack/Discord | 800x600 | | GitHub | Default | ---"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Anti-Patterns — | Avoid | Why | Instead | |-------|-----|---------| | Spaces without encoding | URL breaks | Use or - | | Too much text | Unreadable | 2-6 words per line | | Wrong template | Message mismatch | Match template to context | | Missing extension | Invalid URL | Always include .png, .jpg, etc. | | Unencoded special chars | URL breaks | Use ~q, ~s, ~p, etc. | | Assuming template exists |"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Verification — Meme generation is successful when: 1. URL is valid - Returns HTTP 200 2. Image renders - Displays correctly in markdown 3. Text is visible - Properly formatted on image 4. Context matches - Template fits the message Test command: bash curl -I \"https://api.memegen.link/images/buzz/test/test.png\" Should return: HTTP/2 200 --- <details <summary<strongDeep Dive: Advanced Features</stro"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Image Formats — | Extension | Use Case | |-----------|----------| | .png | Best quality, default | | .jpg | Smaller file size | | .webp | Modern, good compression | | .gif | Animated templates |"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Dimensions — ?width=800 ?height=600 ?width=800&height=600 (padded to exact)"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Layout Options — ?layout=top Text at top only ?layout=bottom Text at bottom only ?layout=default Standard top/bottom"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Custom Fonts — View available: https://api.memegen.link/fonts/ ?font=impact (default)"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Custom Images — Use any image as background: https://api.memegen.link/images/custom/hello/world.png?style=https://example.com/image.jpg </details <details <summary<strongDeep Dive: Contextual Memes</strong</summary"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Code Reviews — Template: fry https://api.memegen.link/images/fry/notsureiffeature/orbug.png"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Deployments — Template: interesting https://api.memegen.link/images/interesting/idontalwaystest/butwhenidoidoitinproduction.png"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Documentation — Template: yodawg https://api.memegen.link/images/yodawg/yodawgiheardyoulikedocs/soidocumentedthedocumentation.png"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Performance Issues — Template: fine https://api.memegen.link/images/fine/memoryusageat99~/thisisfine.png"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Successful Deploy — Template: success https://api.memegen.link/images/success/deployedtoproduction/zerodowntime.png </details <details <summary<strongDeep Dive: Workflow Integration</strong</summary"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Generating Memes in Response — markdown Here's a relevant meme: ![Meme](https://api.memegen.link/images/buzz/bugs/bugseverywhere.png)"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Dynamic Generation (Python) — python def generatestatusmeme(status: str, message: str): templatemap = { \"success\": \"success\", \"failure\": \"fine\", \"review\": \"fry\", \"deploy\": \"interesting\" } template = templatemap.get(status, \"buzz\") words = message.split() top = \"\".join(words[0:3]) bottom = \"\".join(words[3:6]) return f\"https://api.memegen.link/images/{template}/{top}/{bottom}.png\""
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Using the Helper Script — python from memegenerator import MemeGenerator meme = MemeGenerator() url = meme.generate(\"buzz\", \"features\", \"features everywhere\") print(url) </details <details <summary<strongDeep Dive: API Reference</strong</summary"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Endpoints — | Endpoint | Purpose | |----------|---------| | /templates/ | List all templates | | /templates/{id} | Template details | | /fonts/ | Available fonts | | /images/{template}/{top}/{bottom}.{ext} | Generate meme |"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "API Characteristics — - Free and open-source - No API key required - No rate limiting (normal use) - Stateless (all info in URL) - Images generated on-demand"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Error Handling — 1. Check template at https://api.memegen.link/templates/ 2. Verify text formatting (underscores for spaces) 3. Check special character encoding 4. Ensure valid extension 5. Test URL in browser </details ---"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "References — | Document | Content | |----------|---------| | [markdown-memes-guide.md](references/markdown-memes-guide.md) | 15+ textual meme formats (greentext, copypasta, ASCII, etc.) | | [examples.md](references/examples.md) | Practical usage examples |"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Scripts — | Script | Purpose | |--------|---------| | [memegenerator.py](scripts/memegenerator.py) | Python helper for meme generation | ---"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Summary — Generate contextual memes to: - Add humor to conversations - Create social media visuals - Make code reviews engaging - Celebrate successes Golden rule: Keep text concise, match template to context."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/creative-design/meme-factory/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Generate memes using the memegen.link API. Use when users request memes, want to add humor to content, or need visual aids for social media. Supports 100+ popul"
    },
    "flags": [],
    "bounded": false
@@ -1930,255 +1746,6 @@
    ],
    "fixtures": {
     "exampleQuery": "Master REST and GraphQL API design principles to build intuitive, scalable, and maintainable APIs that delight developers and stand the test of time."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.api-documentation-generator",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Generate comprehensive, developer-friendly API documentation from code, including endpoints, parameters, examples, and best practices",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "api",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "documentation",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generator",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "generate",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "comprehensive",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "developer",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "friendly",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "code",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Generate comprehensive, developer-friendly API documentation from code, including endpoints, parameters, examples, and best practices"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "API Documentation Generator"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Overview — Automatically generate clear, comprehensive API documentation from your codebase. This skill helps you create professional documentation that includes endpoint descriptions, request/response examples, authentication details, error handling, and usage guidelines. Perfect for REST APIs, GraphQL APIs, and WebSocket APIs."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "When to Use This Skill — - Use when you need to document a new API - Use when updating existing API documentation - Use when your API lacks clear documentation - Use when onboarding new developers to your API - Use when preparing API documentation for external users - Use when creating OpenAPI/Swagger specifications"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "How It Works — "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Step 1: Analyze the API Structure — First, I'll examine your API codebase to understand: - Available endpoints and routes - HTTP methods (GET, POST, PUT, DELETE, etc.) - Request parameters and body structure - Response formats and status codes - Authentication and authorization requirements - Error handling patterns"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Step 2: Generate Endpoint Documentation — For each endpoint, I'll create documentation including: Endpoint Details: - HTTP method and URL path - Brief description of what it does - Authentication requirements - Rate limiting information (if applicable) Request Specification: - Path parameters - Query parameters - Request headers - Request body schema (with types and validation rules) Response Spec"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Step 3: Add Usage Guidelines — I'll include: - Getting started guide - Authentication setup - Common use cases - Best practices - Rate limiting details - Pagination patterns - Filtering and sorting options"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Step 4: Document Error Handling — Clear error documentation including: - All possible error codes - Error message formats - Troubleshooting guide - Common error scenarios and solutions"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Step 5: Create Interactive Examples — Where possible, I'll provide: - Postman collection - OpenAPI/Swagger specification - Interactive code examples - Sample responses"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Examples — "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Example 1: REST API Endpoint Documentation — markdown"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Create User — Creates a new user account. Endpoint: POST /api/v1/users Authentication: Required (Bearer token) Request Body: \\\\\\json { \"email\": \"user@example.com\", // Required: Valid email address \"password\": \"SecurePass123!\", // Required: Min 8 chars, 1 uppercase, 1 number \"name\": \"John Doe\", // Required: 2-50 characters \"role\": \"user\" // Optional: \"user\" or \"admin\" (default: \"user\") } \\\\\\ Succes"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Example 2: GraphQL API Documentation — markdown"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "User Query — Fetch user information by ID. Query: \\\\\\graphql query GetUser($id: ID!) { user(id: $id) { id email name role createdAt posts { id title publishedAt } } } \\\\\\ Variables: \\\\\\json { \"id\": \"usr1234567890\" } \\\\\\ Response: \\\\\\json { \"data\": { \"user\": { \"id\": \"usr1234567890\", \"email\": \"user@example.com\", \"name\": \"John Doe\", \"role\": \"user\", \"createdAt\": \"2026-01-20T10:30:00Z\", \"posts\": [ { \"i"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Example 3: Authentication Documentation — markdown"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Authentication — All API requests require authentication using Bearer tokens."
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Getting a Token — Endpoint: POST /api/v1/auth/login Request: \\\\\\json { \"email\": \"user@example.com\", \"password\": \"your-password\" } \\\\\\ Response: \\\\\\json { \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\", \"expiresIn\": 3600, \"refreshToken\": \"refreshtokenhere\" } \\\\\\"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Using the Token — Include the token in the Authorization header: \\\\\\ Authorization: Bearer YOURTOKEN \\\\\\"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Token Expiration — Tokens expire after 1 hour. Use the refresh token to get a new access token: Endpoint: POST /api/v1/auth/refresh Request: \\\\\\json { \"refreshToken\": \"refreshtokenhere\" } \\\\\\"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Best Practices — "
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "✅ Do This — - Be Consistent - Use the same format for all endpoints - Include Examples - Provide working code examples in multiple languages - Document Errors - List all possible error codes and their meanings - Show Real Data - Use realistic example data, not \"foo\" and \"bar\" - Explain Parameters - Describe what each parameter does and its constraints - Version Your API - Include version numbers i"
-    },
-    {
-     "id": "note-22",
-     "type": "human",
-     "prompt": "❌ Don't Do This — - Don't Skip Error Cases - Users need to know what can go wrong - Don't Use Vague Descriptions - \"Gets data\" is not helpful - Don't Forget Authentication - Always document auth requirements - Don't Ignore Edge Cases - Document pagination, filtering, sorting - Don't Leave Examples Broken - Test all code examples - Don't Use Outdated Info - Keep documentation in sync with code - Do"
-    },
-    {
-     "id": "note-23",
-     "type": "human",
-     "prompt": "Documentation Structure — "
-    },
-    {
-     "id": "note-24",
-     "type": "human",
-     "prompt": "Recommended Sections — 1. Introduction - What the API does - Base URL - API version - Support contact 2. Authentication - How to authenticate - Token management - Security best practices 3. Quick Start - Simple example to get started - Common use case walkthrough 4. Endpoints - Organized by resource - Full details for each endpoint 5. Data Models - Schema definitions - Field descriptions - Validat"
-    },
-    {
-     "id": "note-25",
-     "type": "human",
-     "prompt": "Common Pitfalls — "
-    },
-    {
-     "id": "note-26",
-     "type": "human",
-     "prompt": "Problem: Documentation Gets Out of Sync — Symptoms: Examples don't work, parameters are wrong, endpoints return different data Solution: - Generate docs from code comments/annotations - Use tools like Swagger/OpenAPI - Add API tests that validate documentation - Review docs with every API change"
-    },
-    {
-     "id": "note-27",
-     "type": "human",
-     "prompt": "Problem: Missing Error Documentation — Symptoms: Users don't know how to handle errors, support tickets increase Solution: - Document every possible error code - Provide clear error messages - Include troubleshooting steps - Show example error responses"
-    },
-    {
-     "id": "note-28",
-     "type": "human",
-     "prompt": "Problem: Examples Don't Work — Symptoms: Users can't get started, frustration increases Solution: - Test every code example - Use real, working endpoints - Include complete examples (not fragments) - Provide a sandbox environment"
-    },
-    {
-     "id": "note-29",
-     "type": "human",
-     "prompt": "Problem: Unclear Parameter Requirements — Symptoms: Users send invalid requests, validation errors Solution: - Mark required vs optional clearly - Document data types and formats - Show validation rules - Provide example values"
-    },
-    {
-     "id": "note-30",
-     "type": "human",
-     "prompt": "Tools and Formats — "
-    },
-    {
-     "id": "note-31",
-     "type": "human",
-     "prompt": "OpenAPI/Swagger — Generate interactive documentation: yaml openapi: 3.0.0 info: title: My API version: 1.0.0 paths: /users: post: summary: Create a new user requestBody: required: true content: application/json: schema: $ref: '/components/schemas/CreateUserRequest'"
-    },
-    {
-     "id": "note-32",
-     "type": "human",
-     "prompt": "Postman Collection — Export collection for easy testing: json { \"info\": { \"name\": \"My API\", \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\" }, \"item\": [ { \"name\": \"Create User\", \"request\": { \"method\": \"POST\", \"url\": \"{{baseUrl}}/api/v1/users\" } } ] }"
-    },
-    {
-     "id": "note-33",
-     "type": "human",
-     "prompt": "Related Skills — - @doc-coauthoring - For collaborative documentation writing - @copywriting - For clear, user-friendly descriptions - @test-driven-development - For ensuring API behavior matches docs - @systematic-debugging - For troubleshooting API issues"
-    },
-    {
-     "id": "note-34",
-     "type": "human",
-     "prompt": "Additional Resources — - [OpenAPI Specification](https://swagger.io/specification/) - [REST API Best Practices](https://restfulapi.net/) - [GraphQL Documentation](https://graphql.org/learn/) - [API Design Patterns](https://www.apiguide.com/) - [Postman Documentation](https://learning.postman.com/docs/) --- Pro Tip: Keep your API documentation as close to your code as possible. Use tools that gener"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/development/api-documentation-generator/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Generate comprehensive, developer-friendly API documentation from code, including endpoints, parameters, examples, and best practices"
    },
    "flags": [],
    "bounded": false
@@ -3082,6 +2649,175 @@
   },
   {
    "kind": "skill",
+   "id": "davila7.brightdata-local-search",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Set up and run local web searches using Bright Data SERP API with the unfancy-search pipeline (query expansion, SERP retrieval, RRF reranking).",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "brightdata",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "local",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "search",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "set",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "run",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "searches",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "bright",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Set up and run local web searches using Bright Data SERP API with the unfancy-search pipeline (query expansion, SERP retrieval, RRF reranking)."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Bright Data Local Search Run powerful web searches locally using Bright Data's SERP API. This skill sets up the [unfancy-search](https://github.com/yaronbeen/unfancy-search) pipeline — a local search engine with query expansion, multi-engine SERP retrieval, RRF reranking, deduplication, and domain clustering. Important: This skill uses the LOCAL version only. Do not use the hosted endpoint."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Prerequisites — - [Bright Data](https://brightdata.com) account with SERP API access - [Anthropic API key](https://console.anthropic.com) (for query expansion, optional) - Docker (recommended) or Node.js 18+ with pnpm"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Setup — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 1: Clone and Configure — bash git clone https://github.com/yaronbeen/unfancy-search.git cd unfancy-search cp .env.example .env"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 2: Set Environment Variables — Edit .env with your credentials: env BRIGHTDATAAPITOKEN=yourbrightdatatoken BRIGHTDATASERPZONE=serpapi1 ANTHROPICAPIKEY=youranthropickey Optional: enables AI query expansion Get your Bright Data token from: https://brightdata.com (SERP API section)"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 3: Start the Local Server — Docker (recommended): bash docker compose up -d Server runs at http://localhost:3000 Node.js: bash pnpm install pnpm dev Server runs at http://localhost:3000"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "API Endpoints — All requests go to http://localhost:3000: | Endpoint | Method | Description | |----------|--------|-------------| | /api/search | POST | Start a search job | | /api/search-status/{jobId} | GET | Poll for results | | /api/baseline | POST | Trigger baseline collection | | /api/baseline-status/{id} | GET | Poll baseline progress |"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Running a Search — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Step 1: Submit Search — bash curl -X POST http://localhost:3000/api/search \\ -H \"Content-Type: application/json\" \\ -d '{\"query\": \"your search term\"}' The response returns a jobId."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Step 2: Poll for Results — bash curl http://localhost:3000/api/search-status/{jobId} Poll every 3 seconds until status is \"done\"."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Search Parameters — | Parameter | Type | Default | Description | |-----------|------|---------|-------------| | query | string | required | Search query | | expand | boolean | false | Enable AI query expansion via Claude | | research | boolean | false | Research mode (12 sub-queries for max coverage) | | engines | string[] | all | SERP engines to use | | geo | string | — | Geographic region filter"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Search Modes — - Basic (expand: false): Single query, fastest, no AI cost - Expanded (expand: true): Claude Haiku generates 3 sub-queries for broader coverage - Research (research: true): 12 sub-queries for maximum coverage"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Usage Examples — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Basic Search from an Agent — bash Start search JOBID=$(curl -s -X POST http://localhost:3000/api/search \\ -H \"Content-Type: application/json\" \\ -d '{\"query\": \"best practices for API rate limiting\"}' | jq -r '.jobId') Poll until done while true; do RESULT=$(curl -s http://localhost:3000/api/search-status/$JOBID) STATUS=$(echo $RESULT | jq -r '.status') if [ \"$STATUS\" = \"done\" ]; then echo $RESULT |"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Research Mode with Domain Filtering — bash curl -X POST http://localhost:3000/api/search \\ -H \"Content-Type: application/json\" \\ -d '{ \"query\": \"kubernetes scaling strategies\", \"research\": true, \"excludeDomains\": [\"pinterest.com\", \"quora.com\"] }'"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Adding Search to an Existing Agent — To give your Claude Code agent search capabilities: 1. Ensure the local server is running (docker compose up -d in the unfancy-search directory) 2. Your agent can use curl or fetch to query http://localhost:3000/api/search 3. Parse the ranked results to ground responses with real web data"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Response Format — Results include: - Ranked URLs with RRF scores - Domain clustering (grouped by source) - Cost transparency (per-search expense breakdown) - Raw and unique result counts - Search duration"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Troubleshooting — | Issue | Solution | |-------|----------| | Server won't start | Verify Docker is running or Node.js 18+ installed | | No results returned | Check BRIGHTDATAAPITOKEN is valid and SERP API zone is active | | Query expansion not working | Verify ANTHROPICAPIKEY is set and valid | | Slow responses | Disable expand mode for faster single-query searches | | Port 3000 in use | Stop oth"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/development/brightdata-local-search/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Set up and run local web searches using Bright Data SERP API with the unfancy-search pipeline (query expansion, SERP retrieval, RRF reranking)."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "davila7.cc-skill-backend-patterns",
    "version": "0.1.0",
    "status": "active",
@@ -3280,200 +3016,6 @@
    ],
    "fixtures": {
     "exampleQuery": "Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next.js API routes."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "davila7.core-web-vitals",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Optimize Core Web Vitals (LCP, INP, CLS) for better page experience and search ranking. Use when asked to \"improve Core Web Vitals\", \"fix LCP\", \"reduce CLS\", \"optimize INP\", \"page experience optimization\", or \"fix layout shifts\".",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "core",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "web",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "vitals",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "optimize",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "lcp",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "inp",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "cls",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "better",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Optimize Core Web Vitals (LCP, INP, CLS) for better page experience and search ranking. Use when asked to \"improve Core Web Vitals\", \"fix LCP\", \"reduce CLS\", \"o"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Core Web Vitals optimization Targeted optimization for the three Core Web Vitals metrics that affect Google Search ranking and user experience."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "The three metrics — | Metric | Measures | Good | Needs work | Poor | |--------|----------|------|------------|------| | LCP | Loading | ≤ 2.5s | 2.5s – 4s | 4s | | INP | Interactivity | ≤ 200ms | 200ms – 500ms | 500ms | | CLS | Visual Stability | ≤ 0.1 | 0.1 – 0.25 | 0.25 | Google measures at the 75th percentile — 75% of page visits must meet \"Good\" thresholds. ---"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "LCP: Largest Contentful Paint — LCP measures when the largest visible content element renders. Usually this is: - Hero image or video - Large text block - Background image - <svg element"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Common LCP issues — 1. Slow server response (TTFB 800ms) Fix: CDN, caching, optimized backend, edge rendering 2. Render-blocking resources html <!-- ❌ Blocks rendering -- <link rel=\"stylesheet\" href=\"/all-styles.css\" <!-- ✅ Critical CSS inlined, rest deferred -- <style/ Critical above-fold CSS /</style <link rel=\"preload\" href=\"/styles.css\" as=\"style\" onload=\"this.onload=null;this.rel='stylesheet'"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "LCP optimization checklist — markdown - [ ] TTFB < 800ms (use CDN, edge caching) - [ ] LCP image preloaded with fetchpriority=\"high\" - [ ] LCP image optimized (WebP/AVIF, correct size) - [ ] Critical CSS inlined (< 14KB) - [ ] No render-blocking JavaScript in <head - [ ] Fonts don't block text rendering (font-display: swap) - [ ] LCP element in initial HTML (not JS-rendered)"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "LCP element identification — javascript // Find your LCP element new PerformanceObserver((list) = { const entries = list.getEntries(); const lastEntry = entries[entries.length - 1]; console.log('LCP element:', lastEntry.element); console.log('LCP time:', lastEntry.startTime); }).observe({ type: 'largest-contentful-paint', buffered: true }); ---"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "INP: Interaction to Next Paint — INP measures responsiveness across ALL interactions (clicks, taps, key presses) during a page visit. It reports the worst interaction (at 98th percentile for high-traffic pages)."
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "INP breakdown — Total INP = Input Delay + Processing Time + Presentation Delay | Phase | Target | Optimization | |-------|--------|--------------| | Input Delay | < 50ms | Reduce main thread blocking | | Processing | < 100ms | Optimize event handlers | | Presentation | < 50ms | Minimize rendering work |"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Common INP issues — 1. Long tasks blocking main thread javascript // ❌ Long synchronous task function processLargeArray(items) { items.forEach(item = expensiveOperation(item)); } // ✅ Break into chunks with yielding async function processLargeArray(items) { const CHUNKSIZE = 100; for (let i = 0; i < items.length; i += CHUNKSIZE) { const chunk = items.slice(i, i + CHUNKSIZE); chunk.forEach(item = e"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "INP optimization checklist — markdown - [ ] No tasks 50ms on main thread - [ ] Event handlers complete quickly (< 100ms) - [ ] Visual feedback provided immediately - [ ] Heavy work deferred with requestIdleCallback - [ ] Third-party scripts don't block interactions - [ ] Debounced input handlers where appropriate - [ ] Web Workers for CPU-intensive operations"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "INP debugging — javascript // Identify slow interactions new PerformanceObserver((list) = { for (const entry of list.getEntries()) { if (entry.duration 200) { console.warn('Slow interaction:', { type: entry.name, duration: entry.duration, processingStart: entry.processingStart, processingEnd: entry.processingEnd, target: entry.target }); } } }).observe({ type: 'event', buffered: true, durationThre"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "CLS: Cumulative Layout Shift — CLS measures unexpected layout shifts. A shift occurs when a visible element changes position between frames without user interaction. CLS Formula: impact fraction × distance fraction"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Common CLS causes — 1. Images without dimensions html <!-- ❌ Causes layout shift when loaded -- <img src=\"photo.jpg\" alt=\"Photo\" <!-- ✅ Space reserved -- <img src=\"photo.jpg\" alt=\"Photo\" width=\"800\" height=\"600\" <!-- ✅ Or use aspect-ratio -- <img src=\"photo.jpg\" alt=\"Photo\" style=\"aspect-ratio: 4/3; width: 100%;\" 2. Ads, embeds, and iframes html <!-- ❌ Unknown size until loaded -- <iframe src=\"htt"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "CLS optimization checklist — markdown - [ ] All images have width/height or aspect-ratio - [ ] All videos/embeds have reserved space - [ ] Ads have min-height containers - [ ] Fonts use font-display: optional or matched metrics - [ ] Dynamic content inserted below viewport - [ ] Animations use transform/opacity only - [ ] No content injected above existing content"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "CLS debugging — javascript // Track layout shifts new PerformanceObserver((list) = { for (const entry of list.getEntries()) { if (!entry.hadRecentInput) { console.log('Layout shift:', entry.value); entry.sources?.forEach(source = { console.log(' Shifted element:', source.node); console.log(' Previous rect:', source.previousRect); console.log(' Current rect:', source.currentRect); }); } } }).observ"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Measurement tools — "
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Lab testing — - Chrome DevTools → Performance panel, Lighthouse - WebPageTest → Detailed waterfall, filmstrip - Lighthouse CLI → npx lighthouse <url"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Field data (real users) — - Chrome User Experience Report (CrUX) → BigQuery or API - Search Console → Core Web Vitals report - web-vitals library → Send to your analytics javascript import {onLCP, onINP, onCLS} from 'web-vitals'; function sendToAnalytics({name, value, rating}) { gtag('event', name, { eventcategory: 'Web Vitals', value: Math.round(name === 'CLS' ? value 1000 : value), eventlabel: r"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Framework quick fixes — "
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Next.js — jsx // LCP: Use next/image with priority import Image from 'next/image'; <Image src=\"/hero.jpg\" priority fill alt=\"Hero\" / // INP: Use dynamic imports const HeavyComponent = dynamic(() = import('./Heavy'), { ssr: false }); // CLS: Image component handles dimensions automatically"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "React — jsx // LCP: Preload in head <link rel=\"preload\" href=\"/hero.jpg\" as=\"image\" fetchpriority=\"high\" / // INP: Memoize and useTransition const [isPending, startTransition] = useTransition(); startTransition(() = setExpensiveState(newValue)); // CLS: Always specify dimensions in img tags"
-    },
-    {
-     "id": "note-22",
-     "type": "human",
-     "prompt": "Vue/Nuxt — vue <!-- LCP: Use nuxt/image with preload -- <NuxtImg src=\"/hero.jpg\" preload loading=\"eager\" / <!-- INP: Use async components -- <component :is=\"() = import('./Heavy.vue')\" / <!-- CLS: Use aspect-ratio CSS -- <img :style=\"{ aspectRatio: '16/9' }\" /"
-    },
-    {
-     "id": "note-23",
-     "type": "human",
-     "prompt": "References — - [web.dev LCP](https://web.dev/articles/lcp) - [web.dev INP](https://web.dev/articles/inp) - [web.dev CLS](https://web.dev/articles/cls) - [Performance skill](../performance/SKILL.md)"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/development/core-web-vitals/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Optimize Core Web Vitals (LCP, INP, CLS) for better page experience and search ranking. Use when asked to \"improve Core Web Vitals\", \"fix LCP\", \"reduce CLS\", \"o"
    },
    "flags": [],
    "bounded": false
@@ -3907,6 +3449,140 @@
   },
   {
    "kind": "skill",
+   "id": "davila7.manifest",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Install and configure the Manifest observability plugin for your agents. Use when setting up telemetry, configuring API keys or endpoints, troubleshooting plugin connection issues, or verifying the observability pipeline is running.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "manifest",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "install",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "configure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "observability",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plugin",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agents.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "setting",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "telemetry",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Install and configure the Manifest observability plugin for your agents. Use when setting up telemetry, configuring API keys or endpoints, troubleshooting plugi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Manifest Setup Set up real-time observability for your AI agents with the Manifest plugin. Monitors costs, tokens, messages, and performance via OTLP telemetry."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — Use this skill when: - Setting up observability or telemetry for an AI agent - Connecting an agent to Manifest for cost and performance monitoring - Configuring a Manifest API key or custom endpoint - Troubleshooting Manifest plugin connection issues - Verifying the Manifest observability pipeline is running"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Setup Instructions — Follow these steps in order. Do not skip ahead."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 1 — Stop the Gateway — Stop the gateway first to avoid hot-reload issues during configuration. bash claude gateway stop"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 2 — Install the Plugin — bash claude plugins install manifest If it fails, check that the CLI is installed and available in the PATH."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 3 — Get an API Key — Ask the user: To connect your agent, you need a Manifest API key: 1. Go to https://app.manifest.build and create an account (or sign in) 2. Click \"Connect Agent\" to create a new agent 3. Copy the API key that starts with mnfst 4. Paste it here Wait for a key starting with mnfst. If the key doesn't match, tell the user the format looks incorrect and ask them to try again."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 4 — Configure the Plugin — bash claude config set plugins.entries.manifest.config.apiKey \"USERAPIKEY\" Replace USERAPIKEY with the actual key the user provided. If the user has a custom endpoint (self-hosted): bash claude config set plugins.entries.manifest.config.endpoint \"USERENDPOINT\" The default endpoint (https://app.manifest.build/api/v1/otlp) is used automatically if none is specified."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Step 5 — Start the Gateway — bash claude gateway install"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Step 6 — Verify — Wait 3 seconds for the gateway to fully start, then check the logs: bash grep \"manifest\" ~/.claude/logs/gateway.log | tail -5 Look for: [manifest] Observability pipeline active If it appears, tell the user setup is complete. If not, check the error messages and troubleshoot."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Troubleshooting — | Error | Fix | |-------|-----| | Missing apiKey | Re-run Step 4 with the correct key | | Invalid apiKey format | Key must start with mnfst | | Connection refused | Endpoint is unreachable — check the URL or ask if self-hosting | | Duplicate OTel registration | Disable the conflicting built-in plugin: claude plugins disable diagnostics-otel |"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Best Practices — - Always stop the gateway before making configuration changes - The default endpoint works for most users — only change it if self-hosting - API keys always start with mnfst — any other format is invalid - Never log or echo the API key in plain text after configuration - Check gateway logs first when debugging any plugin issue"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/development/manifest/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Install and configure the Manifest observability plugin for your agents. Use when setting up telemetry, configuring API keys or endpoints, troubleshooting plugi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "davila7.mcp-integration",
    "version": "0.1.0",
    "status": "active",
@@ -4196,7 +3872,7 @@
  "upstream": {
   "repo": "davila7/claude-code-templates",
   "commit": "92349f8774110457ef2d4b3fa985d4de4aa73407",
-  "fetchedAt": "2026-12-27T01:38:45.104Z"
+  "fetchedAt": "2026-12-27T02:23:26.004Z"
  },
  "tier": "imported"
 }

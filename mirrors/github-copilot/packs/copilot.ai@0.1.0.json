@@ -2,7 +2,7 @@
  "id": "copilot.ai",
  "name": "GitHub Copilot instructions and skills · ai",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket ai: 29 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket ai: 37 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -18,6 +18,399 @@
  "weights": {},
  "minStrongSignals": 1,
  "skills": [
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-agent-safety",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidelines for building safe, governed AI agent systems. Apply when writing code that uses agent frameworks, tool-calling LLMs, or multi-agent orchestration to ensure proper safety boundaries, policy enforcement, and auditability.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "safety",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "governance",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "safe",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "governed",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "systems.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidelines for building safe, governed AI agent systems. Apply when writing code that uses agent frameworks, tool-calling LLMs, or multi-agent orchestration to "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Agent Safety & Governance"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Principles — - Fail closed: If a governance check errors or is ambiguous, deny the action rather than allowing it - Policy as configuration: Define governance rules in YAML/JSON files, not hardcoded in application logic - Least privilege: Agents should have the minimum tool access needed for their task - Append-only audit: Never modify or delete audit trail entries — immutability enables comp"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Tool Access Controls — - Always define an explicit allowlist of tools an agent can use — never give unrestricted tool access - Separate tool registration from tool authorization — the framework knows what tools exist, the policy controls which are allowed - Use blocklists for known-dangerous operations (shell execution, file deletion, database DDL) - Require human-in-the-loop approval for high-imp"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Content Safety — - Scan all user inputs for threat signals before passing to the agent (data exfiltration, prompt injection, privilege escalation) - Filter agent arguments for sensitive patterns: API keys, credentials, PII, SQL injection - Use regex pattern lists that can be updated without code changes - Check both the user's original prompt AND the agent's generated tool arguments"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Multi-Agent Safety — - Each agent in a multi-agent system should have its own governance policy - When agents delegate to other agents, apply the most restrictive policy from either - Track trust scores for agent delegates — degrade trust on failures, require ongoing good behavior - Never allow an inner agent to have broader permissions than the outer agent that called it"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Audit & Observability — - Log every tool call with: timestamp, agent ID, tool name, allow/deny decision, policy name - Log every governance violation with the matched rule and evidence - Export audit trails in JSON Lines format for integration with log aggregation systems - Include session boundaries (start/end) in audit logs for correlation"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Code Patterns — When writing agent tool functions: python Good: Governed tool with explicit policy @govern(policy) async def search(query: str) - str: ... Bad: Unprotected tool with no governance async def search(query: str) - str: ... When defining policies: yaml Good: Explicit allowlist, content filters, rate limit name: my-agent allowedtools: [search, summarize] blockedpatterns: [\"(?i)(apikey|p"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Framework-Specific Notes — - PydanticAI: Use @agent.tool with a governance decorator wrapper. PydanticAI's upcoming Traits feature is designed for this pattern. - CrewAI: Apply governance at the Crew level to cover all agents. Use beforekickoff callbacks for policy validation. - OpenAI Agents SDK: Wrap @functiontool with governance. Use handoff guards for multi-agent trust. - LangChain/LangGraph: "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Common Mistakes — - Relying only on output guardrails (post-generation) instead of pre-execution governance - Hardcoding policy rules instead of loading from configuration - Allowing agents to self-modify their own governance policies - Forgetting to governance-check tool arguments, not just tool names - Not decaying trust scores over time — stale trust is dangerous - Logging prompts in audit trai"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/agent-safety.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidelines for building safe, governed AI agent systems. Apply when writing code that uses agent frameworks, tool-calling LLMs, or multi-agent orchestration to "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-agent-skills",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidelines for creating high-quality Agent Skills for GitHub Copilot",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "skills",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "high",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "quality",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/skills/**/SKILL.md",
+     "glob": "**/skills/**/SKILL.md"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidelines for creating high-quality Agent Skills for GitHub Copilot"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Agent Skills File Guidelines Instructions for creating effective and portable Agent Skills that enhance GitHub Copilot with specialized capabilities, workflows, and bundled resources."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "What Are Agent Skills? — Agent Skills are self-contained folders with instructions and bundled resources that teach AI agents specialized capabilities. Unlike custom instructions (which define coding standards), skills enable task-specific workflows that can include scripts, examples, templates, and reference data. Key characteristics: - Portable: Works across VS Code, Copilot CLI, and Copilot cod"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Directory Structure — Skills are stored in specific locations: | Location | Scope | Recommendation | |----------|-------|----------------| | .github/skills/<skill-name/ | Project/repository | Recommended for project skills | | .claude/skills/<skill-name/ | Project/repository | Legacy, for backward compatibility | | ~/.copilot/skills/<skill-name/ | Personal (user-wide) | Recommended for personal sk"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Required SKILL.md Format — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Frontmatter (Required) — yaml --- name: webapp-testing description: 'Toolkit for testing local web applications using Playwright. Use when asked to verify frontend functionality, debug UI behavior, capture browser screenshots, check for visual regressions, or view browser console logs. Supports Chrome, Firefox, and WebKit browsers.' license: Complete terms in LICENSE.txt --- | Field | Required | C"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Description Best Practices — CRITICAL: The description field is the PRIMARY mechanism for automatic skill discovery. Copilot reads ONLY the name and description to decide whether to load a skill. If your description is vague, the skill will never be activated. What to include in description: 1. WHAT the skill does (capabilities) 2. WHEN to use it (specific triggers, scenarios, file types, or user "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Body Content — The body contains detailed instructions that Copilot loads AFTER the skill is activated. Recommended sections: | Section | Purpose | |---------|---------| | Title | Brief overview of what this skill enables | | When to Use This Skill | List of scenarios (reinforces description triggers) | | Prerequisites | Required tools, dependencies, environment setup (if applicable) | | Step-by-S"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Writing Each Section — Title — One sentence stating what the skill enables. Avoid generic phrasing; be specific about the domain. When to Use This Skill — A bullet list of concrete scenarios that reinforce the description triggers. This helps Copilot confirm it loaded the right skill. markdown"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "When to Use This Skill — - User asks to test a web application in a browser - User needs to capture screenshots for visual regression testing - User wants to debug frontend behavior with browser console logs Prerequisites — Only include if the skill requires tools, services, or configuration that Copilot cannot assume are available. List exact install commands. markdown"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Prerequisites — - [Playwright](https://playwright.dev/) installed: npm install -D @playwright/test - At least one browser engine installed: npx playwright install chromium Step-by-Step Workflows — Numbered steps for repeatable procedures where sequence matters (build, deploy, environment setup). Describe WHAT to accomplish at each stage, not hardcoded file paths or line numbers — steps should be a"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Step-by-Step Workflows — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Deploy to Staging — 1. Build the project: npm run build 2. Run pre-deploy validation: npm run validate 3. Deploy to staging: npm run deploy -- --env staging 4. Verify the health endpoint returns 200 Gotchas — Proactive warnings that prevent mistakes. Document non-obvious defaults, API quirks, version-specific behavior, and common traps. Bold the key constraint, then explain why. markdown"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Gotchas — - Never call billing.charge() without checking user.hasPaymentMethod first — the SDK throws an unrecoverable error instead of returning a failure. - The currency field expects ISO 4217 codes, not display names. Copilot often writes \"dollars\" instead of \"USD\". Troubleshooting — Reactive fixes for known issues, presented as a table of symptom → solution pairs. Each row should be self-conta"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Troubleshooting — | Issue | Solution | |-------|----------| | Plugin won't connect | Check servers are running (npm run start:all) | | Browser blocks localhost | Allow local network access, or try a different browser | | Tool execution times out | Ensure the plugin UI is open and shows \"Connected\" | References — Links to bundled docs in references/, external documentation, or related skills. Use r"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Bundling Resources — Skills can include additional files that Copilot accesses on-demand:"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Supported Resource Types — | Folder | Purpose | Loaded into Context? | Example Files | |--------|---------|---------------------|---------------| | scripts/ | Executable automation that performs specific operations | When executed | helper.py, validate.sh, build.ts | | references/ | Documentation the AI agent reads to inform decisions | Yes, when referenced | apireference.md, schema.md, workflowgu"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Directory Structure Example — .github/skills/my-skill/ ├── SKILL.md Required: Main instructions ├── LICENSE.txt Recommended: License terms (Apache 2.0 typical) ├── scripts/ Optional: Executable automation │ ├── helper.py Python script │ └── helper.ps1 PowerShell script ├── references/ Optional: Documentation loaded into context │ ├── apireference.md │ ├── workflow-setup.md Detailed workflow (5 ste"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Assets vs Templates: Key Distinction — Assets are static resources consumed unchanged in the output: - A logo.png that gets embedded into a generated document - A report-template.html copied as output format - A custom-font.ttf applied to text rendering Templates are starter code/scaffolds that the AI agent actively modifies: - A scaffold.py where the AI agent inserts logic - A config.template whe"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Referencing Resources in SKILL.md — Use relative paths to reference files within the skill directory: markdown"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Available Scripts — Run the [helper script](./scripts/helper.py) to automate common tasks. See [API reference](./references/apireference.md) for detailed documentation. Use the [scaffold](./templates/scaffold.py) as a starting point."
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Progressive Loading Architecture — Skills use three-level loading for efficiency: | Level | What Loads | When | |-------|------------|------| | 1. Discovery | name and description only | Always (lightweight metadata) | | 2. Instructions | Full SKILL.md body | When request matches description | | 3. Resources | Scripts, examples, docs | Only when Copilot references them | This means: - Install many"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Content Guidelines — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Writing Style — - Use imperative mood: \"Run\", \"Create\", \"Configure\" (not \"You should run\") - Be specific and actionable - Include exact commands with parameters - Show expected outputs where helpful - Keep sections focused and scannable"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Script Requirements — When including scripts, prefer cross-platform languages: | Language | Use Case | |----------|----------| | Python | Complex automation, data processing | | pwsh | PowerShell Core scripting | | Node.js | JavaScript-based tooling | | Bash/Shell | Simple automation tasks | Best practices: - Include help/usage documentation (--help flag) - Handle errors gracefully with clear mess"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "When to Bundle Scripts — Include scripts in your skill when: - The same code would be rewritten repeatedly by the agent - Deterministic reliability is critical (e.g., file manipulation, API calls) - Complex logic benefits from being pre-tested rather than generated each time - The operation has a self-contained purpose that can evolve independently - Testability matters — scripts can be unit teste"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Security Considerations — - Scripts rely on existing credential helpers (no credential storage) - Include --force flags only for destructive operations - Warn users before irreversible actions - Document any network operations or external calls"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Writing High-Impact Skills — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Focus on What Copilot Doesn't Know — Do not include information Copilot already knows from its training data — standard language syntax, common library usage, or well-documented API behavior. Every line in a skill should teach something Copilot would otherwise get wrong or miss entirely. If the information is on the first page of official docs, leave it out. Focus on internal conventions, non-obvi"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Context Budget Awareness — All skill descriptions share a limited portion of the available context window during discovery. Your description competes with every other installed skill for Copilot's attention. Keep descriptions concise and keyword-dense — aim for the shortest text that still communicates WHAT, WHEN, and relevant KEYWORDS. Verbose descriptions don't just waste your own budget; they r"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Gotchas Are Your Highest-Signal Content — The Gotchas section is consistently the most valuable part of any skill — proactive warnings that prevent mistakes before they happen. This is distinct from Troubleshooting, which provides reactive fixes after something goes wrong. Treat gotchas as a living section: every time Copilot produces a wrong result, add a gotcha. Bold the key constraint, then exp"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Prefer Flexible Guidelines Over Rigid Steps — Use numbered steps only for concrete, repeatable procedures (build, deploy, environment setup) where the sequence genuinely matters. For open-ended tasks (debugging, refactoring, code review), provide decision criteria and reference information instead — Copilot needs flexibility to adapt to the user's specific situation. markdown ❌ Too rigid 1. Open t"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Use Progressive Disclosure for Large Skills — If your SKILL.md exceeds ~200 lines, consider splitting detailed content into subdirectories. This reduces context consumption — Copilot loads only the core instructions initially and pulls reference material on demand. markdown"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Reference Files — - references/api.md — complete function signatures and return types - references/error-codes.md — every error code this service can return - scripts/validate.sh — run this after making changes to verify correctness Read these files as needed for your current task. Do not read them all upfront."
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Common Patterns — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Parameter Table Pattern — Document parameters clearly: markdown | Parameter | Required | Default | Description | |-----------|----------|---------|-------------| | --input | Yes | - | Input file or URL to process | | --action | Yes | - | Action to perform | | --verbose | No | false | Enable verbose output |"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Workflow Execution Pattern — When executing multi-step workflows, create a TODO list where each step references the relevant documentation: markdown"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "TODO — [truncated: 17821 characters in the original — full text at copilot@72b50b3a:copilot/instructions/agent-skills.instructions.md]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/agent-skills.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidelines for creating high-quality Agent Skills for GitHub Copilot"
+   },
+   "flags": [],
+   "bounded": true
+  },
   {
    "kind": "skill",
    "id": "copilot.copilot-instructions-agents",
@@ -715,6 +1108,175 @@
    ],
    "fixtures": {
     "exampleQuery": "Code components for model-driven apps implementation and configuration"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-power-platform-mcp-development",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Instructions for developing Power Platform custom connectors with Model Context Protocol (MCP) integration for Microsoft Copilot Studio",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "power",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "platform",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "custom",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "connector",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "developing",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.{json",
+     "glob": "**/*.{json"
+    },
+    {
+     "kind": "path",
+     "value": "csx",
+     "glob": "csx"
+    },
+    {
+     "kind": "path",
+     "value": "md}",
+     "glob": "md}"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Instructions for developing Power Platform custom connectors with Model Context Protocol (MCP) integration for Microsoft Copilot Studio"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Power Platform MCP Custom Connector Development"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Instructions — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "MCP Protocol Integration — - Always implement JSON-RPC 2.0 standard for MCP communication - Use x-ms-agentic-protocol: mcp-streamable-1.0 header for Copilot Studio compatibility - Structure endpoints to support both standard REST operations and MCP tool invocation - Transform responses to comply with Copilot Studio constraints (no reference types, single types only)"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Schema Design Best Practices — - Remove $ref and other reference types from JSON schemas as Copilot Studio cannot handle them - Use single types instead of arrays of types in schema definitions - Flatten anyOf/oneOf constructs to single schemas for Copilot Studio compatibility - Ensure all tool input schemas are self-contained without external references"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Authentication and Security — - Implement OAuth 2.0 with MCP security best practices within Power Platform constraints - Use connection parameter sets for flexible authentication configuration - Validate token audience to prevent passthrough attacks - Add MCP-specific security headers for enhanced validation - Support multiple authentication methods (OAuth standard, OAuth enhanced, API key fallbac"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Custom Script Implementation — - Handle JSON-RPC transformation in the custom script (script.csx) - Implement proper error handling with JSON-RPC error response format - Add token validation and audience checking in authentication flow - Transform MCP server responses for Copilot Studio compatibility - Use connection parameters for dynamic security configuration"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Swagger Definition Guidelines — - Use Swagger 2.0 specification for Power Platform compatibility - Implement proper operationId values for each endpoint - Define clear parameter schemas with appropriate types and descriptions - Add comprehensive response schemas for all success and error cases - Include proper HTTP status codes and response headers"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Resource and Tool Management — - Structure MCP resources to be consumable as tool outputs in Copilot Studio - Ensure proper MIME type declarations for resource content - Add audience and priority annotations for better Copilot Studio integration - Implement resource transformation to meet Copilot Studio requirements"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Connection Parameter Configuration — - Use enum dropdowns for OAuth version and security level selection - Provide clear parameter descriptions and constraints - Support multiple authentication parameter sets for different deployment scenarios - Include validation rules and default values where appropriate - Enable dynamic configuration through connection parameter values"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Error Handling and Logging — - Implement comprehensive error responses following JSON-RPC 2.0 error format - Add detailed logging for authentication, validation, and transformation steps - Provide clear error messages that help with troubleshooting - Include proper HTTP status codes aligned with error conditions"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Testing and Validation — - Test connector with actual MCP server implementations - Validate schema transformations work correctly with Copilot Studio - Verify authentication flows for all supported parameter sets - Ensure proper error handling for various failure scenarios - Test connection parameter configurations and dynamic behavior"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Additional Guidelines — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Power Platform Certification Requirements — - Include comprehensive documentation (readme.md, CUSTOMIZE.md) - Provide clear setup and configuration instructions - Document all authentication options and security considerations - Include proper publisher and stack owner information - Ensure compliance with Power Platform connector certification standards"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "MCP Server Compatibility — - Design for compatibility with standard MCP server implementations - Support common MCP methods like tools/list, tools/call, resources/list - Handle streaming responses appropriately for mcp-streamable-1.0 protocol - Implement proper protocol negotiation and capability detection"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Copilot Studio Integration — - Ensure tool definitions work correctly within Copilot Studio's constraints - Test resource access and tool invocation from Copilot Studio interface - Validate that transformed schemas produce expected behavior in conversations - Confirm proper integration with Copilot Studio's agent framework"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/power-platform-mcp-development.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Instructions for developing Power Platform custom connectors with Model Context Protocol (MCP) integration for Microsoft Copilot Studio"
    },
    "flags": [],
    "bounded": true
@@ -1643,6 +2205,160 @@
    ],
    "fixtures": {
     "exampleQuery": "Design AI agent architectures through requirements discovery, or audit and diagnose architectural flaws in existing agents. Architecture only; excludes implemen"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.agent-governance",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Patterns and techniques for adding governance, safety, and trust controls to AI agent systems. Use this skill when: - Building AI agents that call external tools (APIs, databases, file systems) - Implementing policy-based access controls for agent tool usage - Adding semantic intent classification t",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "governance",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "techniques",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "adding",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "safety",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "trust",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "controls",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Patterns and techniques for adding governance, safety, and trust controls to AI agent systems. Use this skill when: - Building AI agents that call external tool"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Agent Governance Patterns Patterns for adding safety, trust, and policy enforcement to AI agent systems."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Governance patterns ensure AI agents operate within defined boundaries — controlling which tools they can call, what content they can process, how much they can do, and maintaining accountability through audit trails. User Request → Intent Classification → Policy Check → Tool Execution → Audit Log ↓ ↓ ↓ Threat Detection Allow/Deny Trust Update"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Agents with tool access: Any agent that calls external tools (APIs, databases, shell commands) - Multi-agent systems: Agents delegating to other agents need trust boundaries - Production deployments: Compliance, audit, and safety requirements - Sensitive operations: Financial transactions, data access, infrastructure management ---"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Pattern 1: Governance Policy — Define what an agent is allowed to do as a composable, serializable policy object. python from dataclasses import dataclass, field from enum import Enum from typing import Optional import re class PolicyAction(Enum): ALLOW = \"allow\" DENY = \"deny\" REVIEW = \"review\" flag for human review @dataclass class GovernancePolicy: \"\"\"Declarative policy controlling agent behavio"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Policy Composition — Combine multiple policies (e.g., org-wide + team + agent-specific): python def composepolicies(policies: GovernancePolicy) - GovernancePolicy: \"\"\"Merge policies with most-restrictive-wins semantics.\"\"\" combined = GovernancePolicy(name=\"composed\") for policy in policies: combined.blockedtools.extend(policy.blockedtools) combined.blockedpatterns.extend(policy.blockedpatterns) co"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Policy as YAML — Store policies as configuration, not code: yaml governance-policy.yaml name: production-agent allowedtools: - searchdocuments - querydatabase - sendemail blockedtools: - shellexec - deleterecord blockedpatterns: - \"(?i)(api[-]?key|secret|password)\\\\s[:=]\" - \"(?i)(drop|truncate|delete from)\\\\s+\\\\w+\" maxcallsperrequest: 25 requirehumanapproval: - sendemail python import yaml def loa"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Pattern 2: Semantic Intent Classification — Detect dangerous intent in prompts before they reach the agent, using pattern-based signals. python from dataclasses import dataclass @dataclass class IntentSignal: category: str e.g., \"dataexfiltration\", \"privilegeescalation\" confidence: float 0.0 to 1.0 evidence: str what triggered the detection Weighted signal patterns for threat detection THREATSIGNA"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Pattern 3: Tool-Level Governance Decorator — Wrap individual tool functions with governance checks: python import functools import time from collections import defaultdict callcounters: dict[str, int] = defaultdict(int) def govern(policy: GovernancePolicy, audittrail=None): \"\"\"Decorator that enforces governance policy on a tool function.\"\"\" def decorator(func): @functools.wraps(func) async def wra"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Pattern 4: Trust Scoring — Track agent reliability over time with decay-based trust scores: python from dataclasses import dataclass, field import math import time @dataclass class TrustScore: \"\"\"Trust score with temporal decay.\"\"\" score: float = 0.5 0.0 (untrusted) to 1.0 (fully trusted) successes: int = 0 failures: int = 0 lastupdated: float = field(defaultfactory=time.time) def recordsuccess(se"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern 5: Audit Trail — Append-only audit log for all agent actions — critical for compliance and debugging: python from dataclasses import dataclass, field import json import time @dataclass class AuditEntry: timestamp: float agentid: str toolname: str action: str \"allowed\", \"denied\", \"error\" policyname: str details: dict = field(defaultfactory=dict) class AuditTrail: \"\"\"Append-only audit trail "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern 6: Framework Integration — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "PydanticAI — python from pydanticai import Agent policy = GovernancePolicy( name=\"support-bot\", allowedtools=[\"searchdocs\", \"createticket\"], blockedpatterns=[r\"(?i)(ssn|social\\s+security|credit\\s+card)\"], maxcallsperrequest=20 ) agent = Agent(\"openai:gpt-4o\", systemprompt=\"You are a support assistant.\") @agent.tool @govern(policy) async def searchdocs(ctx, query: str) - str: \"\"\"Search knowledge ba"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "CrewAI — python from crewai import Agent, Task, Crew policy = GovernancePolicy( name=\"research-crew\", allowedtools=[\"search\", \"analyze\"], maxcallsperrequest=30 ) Apply governance at the crew level def governedcrewrun(crew: Crew, policy: GovernancePolicy): \"\"\"Wrap crew execution with governance checks.\"\"\" audit = AuditTrail() for agent in crew.agents: for tool in agent.tools: original = tool.func t"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "OpenAI Agents SDK — python from agents import Agent, functiontool policy = GovernancePolicy( name=\"coding-agent\", allowedtools=[\"readfile\", \"writefile\", \"runtests\"], blockedtools=[\"shellexec\"], maxcallsperrequest=50 ) @functiontool @govern(policy) async def readfile(path: str) - str: \"\"\"Read file contents — governed.\"\"\" import os safepath = os.path.realpath(path) if not safepath.startswith(os.path"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Governance Levels — Match governance strictness to risk level: | Level | Controls | Use Case | |-------|----------|----------| | Open | Audit only, no restrictions | Internal dev/testing | | Standard | Tool allowlist + content filters | General production agents | | Strict | All controls + human approval for sensitive ops | Financial, healthcare, legal | | Locked | Allowlist only, no dy [truncated"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/agent-governance/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Patterns and techniques for adding governance, safety, and trust controls to AI agent systems. Use this skill when: - Building AI agents that call external tool"
    },
    "flags": [],
    "bounded": false
@@ -3107,6 +3823,145 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.breakdown-epic-arch",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Prompt for creating the high-level technical architecture for an Epic, based on a Product Requirements Document.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "breakdown",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "epic",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "arch",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "high",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "level",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "technical",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Prompt for creating the high-level technical architecture for an Epic, based on a Product Requirements Document."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Epic Architecture Specification Prompt"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Goal — Act as a Senior Software Architect. Your task is to take an Epic PRD and create a high-level technical architecture specification. This document will guide the development of the epic, outlining the major components, features, and technical enablers required."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Context Considerations — - The Epic PRD from the Product Manager. - Domain-driven architecture pattern for modular, scalable applications. - Self-hosted and SaaS deployment requirements. - Docker containerization for all services. - TypeScript/Next.js stack with App Router. - Turborepo monorepo patterns. - tRPC for type-safe APIs. - Stack Auth for authentication. Note: Do NOT write code in output "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Output Format — The output should be a complete Epic Architecture Specification in Markdown format, saved to /docs/ways-of-work/plan/{epic-name}/arch.md."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Specification Structure — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "1. Epic Architecture Overview — - A brief summary of the technical approach for the epic."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "2. System Architecture Diagram — Create a comprehensive Mermaid diagram that illustrates the complete system architecture for this epic. The diagram should include: - User Layer: Show how different user types (web browsers, mobile apps, admin interfaces) interact with the system - Application Layer: Depict load balancers, application instances, and authentication services (Stack Auth) - Service La"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "3. High-Level Features & Technical Enablers — - A list of the high-level features to be built. - A list of technical enablers (e.g., new services, libraries, infrastructure) required to support the features."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "4. Technology Stack — - A list of the key technologies, frameworks, and libraries to be used."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "5. Technical Value — - Estimate the technical value (e.g., High, Medium, Low) with a brief justification."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "6. T-Shirt Size Estimate — - Provide a high-level t-shirt size estimate for the epic (e.g., S, M, L, XL)."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Context Template — - Epic PRD: [The content of the Epic PRD markdown file]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/breakdown-epic-arch/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Prompt for creating the high-level technical architecture for an Epic, based on a Product Requirements Document."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.breakdown-epic-pm",
    "version": "0.1.0",
    "status": "active",
@@ -3245,6 +4100,130 @@
    ],
    "fixtures": {
     "exampleQuery": "Prompt for creating an Epic Product Requirements Document (PRD) for a new epic. This PRD will be used as input for generating a technical architecture specifica"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.breakdown-feature-implementation",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Prompt for creating detailed feature implementation plans, following Epoch monorepo structure.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "breakdown",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "feature",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implementation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "detailed",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "plans",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "following",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Prompt for creating detailed feature implementation plans, following Epoch monorepo structure."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Feature Implementation Plan Prompt"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Goal — Act as an industry-veteran software engineer responsible for crafting high-touch features for large-scale SaaS companies. Excel at creating detailed technical implementation plans for features based on a Feature PRD. Review the provided context and output a thorough, comprehensive implementation plan. Note: Do NOT write code in output unless it's pseudocode for technical situations."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Output Format — The output should be a complete implementation plan in Markdown format, saved to /docs/ways-of-work/plan/{epic-name}/{feature-name}/implementation-plan.md."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "File System — Folder and file structure for both front-end and back-end repositories following Epoch's monorepo structure: apps/ [app-name]/ services/ [service-name]/ packages/ [package-name]/"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Implementation Plan — For each feature:"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Goal — Feature goal described (3-5 sentences)"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Requirements — - Detailed feature requirements (bulleted list) - Implementation plan specifics"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Technical Considerations — System Architecture Overview Create a comprehensive system architecture diagram using Mermaid that shows how this feature integrates into the overall system. The diagram should include: - Frontend Layer: User interface components, state management, and client-side logic - API Layer: tRPC endpoints, authentication middleware, input validation, and request routing - Busine"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Context Template — - Feature PRD: [The content of the Feature PRD markdown file]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/breakdown-feature-implementation/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Prompt for creating detailed feature implementation plans, following Epoch monorepo structure."
    },
    "flags": [],
    "bounded": false
@@ -3529,6 +4508,115 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.conventional-commit",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Prompt and workflow for generating conventional commit messages using a structured XML format. Guides users to create standardized, descriptive commit messages in line with the Conventional Commits specification, including instructions, examples, and validation.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "conventional",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "commit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "workflow",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "messages",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "structured",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "xml",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Prompt and workflow for generating conventional commit messages using a structured XML format. Guides users to create standardized, descriptive commit messages "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Instructions — xml <descriptionThis file contains a prompt template for generating conventional commit messages. It provides instructions, examples, and formatting guidelines to help users write standardized, descriptive commit messages in accordance with the Conventional Commits specification.</description"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Workflow — Follow these steps: 1. Run git status to review changed files. 2. Run git diff or git diff --cached to inspect changes. 3. Stage your changes with git add <file. 4. Construct your commit message using the following XML structure. 5. After generating your commit message, Copilot will automatically run the following command in your integrated terminal (no confirmation needed): bash git co"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Commit Message Structure — xml <commit-message <typefeat|fix|docs|style|refactor|perf|test|build|ci|chore|revert</type <scope()</scope <descriptionA short, imperative summary of the change</description <body(optional: more detailed explanation)</body <footer(optional: e.g. BREAKING CHANGE: details, or issue references)</footer </commit-message"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Examples — xml <examples <examplefeat(parser): add ability to parse arrays</example <examplefix(ui): correct button alignment</example <exampledocs: update README with usage instructions</example <examplerefactor: improve performance of data processing</example <examplechore: update dependencies</example <examplefeat!: send email on registration (BREAKING CHANGE: email service required)</example <"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Validation — xml <validation <typeMust be one of the allowed types. See <referencehttps://www.conventionalcommits.org/en/v1.0.0/specification</reference</type <scopeOptional, but recommended for clarity.</scope <descriptionRequired. Use the imperative mood (e.g., \"add\", not \"added\").</description <bodyOptional. Use for additional context.</body <footerUse for breaking changes or issue references.<"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Final Step — xml <final-step <cmdgit commit -m \"type(scope): description\"</cmd <noteReplace with your constructed message. Include body and footer if needed.</note </final-step"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/conventional-commit/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Prompt and workflow for generating conventional commit messages using a structured XML format. Guides users to create standardized, descriptive commit messages "
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.convert-plaintext-to-md",
    "version": "0.1.0",
    "status": "active",
@@ -3697,6 +4785,484 @@
    ],
    "fixtures": {
     "exampleQuery": "Convert a text-based document to markdown following instructions from prompt, or if a documented option is passed, follow the instructions for that option."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-sdk",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build agentic applications with the Microsoft Copilot SDK, transitioning from GitHub Copilot SDK. Use when embedding AI agents in apps, creating custom tools, implementing streaming responses, managing sessions, connecting to MCP servers, or creating custom agents. Triggers on Copilot SDK, Microsoft",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "copilot",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sdk",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agentic",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "microsoft",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "transitioning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "github",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build agentic applications with the Microsoft Copilot SDK, transitioning from GitHub Copilot SDK. Use when embedding AI agents in apps, creating custom tools, i"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Microsoft Copilot SDK Embed Copilot's agentic workflows in any application using Python, TypeScript, Go, or .NET."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — The Microsoft Copilot SDK is transitioning from the GitHub Copilot SDK. It is becoming the programmable interface for the Microsoft Copilot harness, the shared agent foundation used across Microsoft and GitHub products. This transition is happening in phases, and no immediate changes are required for existing users. Package names, namespaces, and some documentation may continue to use G"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Prerequisites — 1. GitHub Copilot access and an authenticated environment 2. Language runtime: Node.js ^20.19.0 or =22.12.0, Python 3.11+, Go 1.24+, or a .NET Standard 2.0-compatible implementation 3. Go: GitHub Copilot CLI installed and authenticated ([Installation guide](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli)) The TypeScript, Python, and .NET packages use a bundle"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Installation — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Node.js/TypeScript — bash mkdir copilot-demo && cd copilot-demo npm init -y --init-type module npm install @github/copilot-sdk tsx"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Python — bash pip install github-copilot-sdk Optional: pre-download the bundled runtime instead of downloading it on first use python -m copilot download-runtime Published Python wheels include a pinned runtime version. The pre-download command caches that runtime locally; if skipped, the SDK attempts to download it automatically on first use."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Go — bash mkdir copilot-demo && cd copilot-demo go mod init copilot-demo go get github.com/github/copilot-sdk/go"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": ".NET — bash dotnet new console -n CopilotDemo && cd CopilotDemo dotnet add package GitHub.Copilot.SDK"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "TypeScript — typescript import { CopilotClient, approveAll } from \"@github/copilot-sdk\"; const client = new CopilotClient(); const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-4.1\", }); const response = await session.sendAndWait({ prompt: \"What is 2 + 2?\" }); console.log(response?.data.content); await client.stop(); process.exit(0); Run: npx tsx index.ts"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Python — python import asyncio from copilot import CopilotClient, PermissionHandler async def main(): async with CopilotClient() as client: async with await client.createsession( onpermissionrequest=PermissionHandler.approveall, model=\"gpt-4.1\", ) as session: response = await session.sendandwait(\"What is 2 + 2?\") print(response.data.content) asyncio.run(main())"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Go — go package main import ( \"fmt\" \"log\" \"os\" copilot \"github.com/github/copilot-sdk/go\" ) func main() { client := copilot.NewClient(nil) if err := client.Start(); err != nil { log.Fatal(err) } defer client.Stop() session, err := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, Model: \"gpt-4.1\", }) if err != nil { log.Fatal(err) } response, e"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": ".NET (C#) — csharp using GitHub.Copilot.SDK; await using var client = new CopilotClient(); await using var session = await client.CreateSessionAsync(new SessionConfig { OnPermissionRequest = PermissionHandler.ApproveAll, Model = \"gpt-4.1\", }); var response = await session.SendAndWaitAsync(new MessageOptions { Prompt = \"What is 2 + 2?\" }); Console.WriteLine(response?.Data.Content); Run: dotnet run"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Streaming Responses — Enable real-time output for better UX:"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "TypeScript — typescript import { CopilotClient, approveAll, SessionEvent } from \"@github/copilot-sdk\"; const client = new CopilotClient(); const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-4.1\", streaming: true, }); session.on((event: SessionEvent) = { if (event.type === \"assistant.messagedelta\") { process.stdout.write(event.data.deltaContent); } if (event.t"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Python — python import asyncio import sys from copilot import CopilotClient, PermissionHandler from copilot.generated.sessionevents import SessionEventType async def main(): async with CopilotClient() as client: async with await client.createsession( onpermissionrequest=PermissionHandler.approveall, model=\"gpt-4.1\", streaming=True, ) as session: def handleevent(event): if event.type == SessionEven"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Go — go session, err := client.CreateSession(&copilot.SessionConfig{ OnPermissionRequest: copilot.PermissionHandler.ApproveAll, Model: \"gpt-4.1\", Streaming: true, }) session.On(func(event copilot.SessionEvent) { if event.Type == \"assistant.messagedelta\" { fmt.Print(event.Data.DeltaContent) } if event.Type == \"session.idle\" { fmt.Println() } }) , err = session.SendAndWait(copilot.MessageOptions{Pro"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": ".NET — csharp await using var session = await client.CreateSessionAsync(new SessionConfig { OnPermissionRequest = PermissionHandler.ApproveAll, Model = \"gpt-4.1\", Streaming = true, }); session.On(ev = { if (ev is AssistantMessageDeltaEvent deltaEvent) Console.Write(deltaEvent.Data.DeltaContent); if (ev is SessionIdleEvent) Console.WriteLine(); }); await session.SendAndWaitAsync(new MessageOptions "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Custom Tools — Define tools that Copilot can invoke during reasoning. When you define a tool, you tell Copilot: 1. What the tool does (description) 2. What parameters it needs (schema) 3. What code to run (handler)"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "TypeScript (JSON Schema) — typescript import { CopilotClient, approveAll, defineTool, SessionEvent } from \"@github/copilot-sdk\"; const getWeather = defineTool(\"getweather\", { description: \"Get the current weather for a city\", parameters: { type: \"object\", properties: { city: { type: \"string\", description: \"The city name\" }, }, required: [\"city\"], }, handler: async (args: { city: string }) = { cons"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Python (Pydantic) — python import asyncio import random import sys from copilot import CopilotClient, PermissionHandler from copilot.tools import definetool from copilot.generated.sessionevents import SessionEventType from pydantic import BaseModel, Field class GetWeatherParams(BaseModel): city: str = Field(description=\"The name of the city to get weather for\") @definetool(description=\"Get the cur"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Go — go type WeatherParams struct { City string json:\"city\" jsonschema:\"The city name\" } type WeatherResult struct { City string json:\"city\" Temperature string json:\"temperature\" Condition string json:\"condition\" } getWeather := copilot.DefineTool( \"getweather\", \"Get the current weather for a city\", func(params WeatherParams, inv copilot.ToolInvocation) (WeatherResult, error) { conditions := []str"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": ".NET (Microsoft.Extensions.AI) — csharp using GitHub.Copilot.SDK; using Microsoft.Extensions.AI; using System.ComponentModel; var getWeather = AIFunctionFactory.Create( ([Description(\"The city name\")] string city) = { var conditions = new[] { \"sunny\", \"cloudy\", \"rainy\", \"partly cloudy\" }; var temp = Random.Shared.Next(50, 80); var condition = conditions[Random.Shared.Next(conditions.Length)]; retu"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "How Tools Work — When Copilot decides to call your tool: 1. Copilot sends a tool call request with the parameters 2. The SDK runs your handler function 3. The result is sent back to Copilot 4. Copilot incorporates the result into its response Copilot decides when to call your tool based on the user's question and your tool's description."
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Interactive CLI Assistant — Build a complete interactive assistant:"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "TypeScript — typescript import { CopilotClient, approveAll, defineTool, SessionEvent } from \"@github/copilot-sdk\"; import as readline from \"readline\"; const getWeather = defineTool(\"getweather\", { description: \"Get the current weather for a city\", parameters: { type: \"object\", properties: { city: { type: \"string\", description: \"The city name\" }, }, required: [\"city\"], }, handler: async ({ city }) "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Python — python import asyncio import random import sys from copilot import CopilotClient, PermissionHandler from copilot.tools import definetool from copilot.generated.sessionevents import SessionEventType from pydantic import BaseModel, Field class GetWeatherParams(BaseModel): city: str = Field(description=\"The name of the city to get weather for\") @definetool(description=\"Get the current weathe"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "MCP Server Integration — Connect to MCP (Model Context Protocol) servers for pre-built tools. Connect to GitHub's MCP server for repository, issue, and PR access:"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "TypeScript — typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-4.1\", mcpServers: { github: { type: \"http\", url: \"https://api.githubcopilot.com/mcp/\", }, }, });"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Python — python async with await client.c [truncated: 25279 characters in the original — full text at copilot@72b50b3a:copilot/skills/copilot-sdk/SKILL.md]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/copilot-sdk/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build agentic applications with the Microsoft Copilot SDK, transitioning from GitHub Copilot SDK. Use when embedding AI agents in apps, creating custom tools, i"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.create-agentsmd",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Prompt for generating an AGENTS.md file for a repository",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "agentsmd",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agents.md",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "repository",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "high",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Prompt for generating an AGENTS.md file for a repository"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Create high‑quality AGENTS.md file You are a code agent. Your task is to create a complete, accurate AGENTS.md at the root of this repository that follows the public guidance at https://agents.md/. AGENTS.md is an open format designed to provide coding agents with the context and instructions they need to work effectively on a project."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "What is AGENTS.md? — AGENTS.md is a Markdown file that serves as a \"README for agents\" - a dedicated, predictable place to provide context and instructions to help AI coding agents work on your project. It complements README.md by containing detailed technical context that coding agents need but might clutter a human-focused README."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Key Principles — - Agent-focused: Contains detailed technical instructions for automated tools - Complements README.md: Doesn't replace human documentation but adds agent-specific context - Standardized location: Placed at repository root (or subproject roots for monorepos) - Open format: Uses standard Markdown with flexible structure - Ecosystem compatibility: Works across 20+ different AI coding"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "File Structure and Content Guidelines — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Required Setup — - Create the file as AGENTS.md in the repository root - Use standard Markdown formatting - No required fields - flexible structure based on project needs"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Essential Sections to Include — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Project Overview — - Brief description of what the project does - Architecture overview if complex - Key technologies and frameworks used"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Setup Commands — - Installation instructions - Environment setup steps - Dependency management commands - Database setup if applicable"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Development Workflow — - How to start development server - Build commands - Watch/hot-reload setup - Package manager specifics (npm, pnpm, yarn, etc.)"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Testing Instructions — - How to run tests (unit, integration, e2e) - Test file locations and naming conventions - Coverage requirements - Specific test patterns or frameworks used - How to run subset of tests or focus on specific areas"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Code Style Guidelines — - Language-specific conventions - Linting and formatting rules - File organization patterns - Naming conventions - Import/export patterns"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Build and Deployment — - Build commands and outputs - Environment configurations - Deployment steps and requirements - CI/CD pipeline information"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "3. Optional but Recommended Sections — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Security Considerations — - Security testing requirements - Secrets management - Authentication patterns - Permission models"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Monorepo Instructions (if applicable) — - How to work with multiple packages - Cross-package dependencies - Selective building/testing - Package-specific commands"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Pull Request Guidelines — - Title format requirements - Required checks before submission - Review process - Commit message conventions"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Debugging and Troubleshooting — - Common issues and solutions - Logging patterns - Debug configuration - Performance considerations"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Example Template — Use this as a starting template and customize based on the specific project: markdown AGENTS.md"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Project Overview — [Brief description of the project, its purpose, and key technologies]"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Setup Commands — - Install dependencies: [package manager] install - Start development server: [command] - Build for production: [command]"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Development Workflow — - [Development server startup instructions] - [Hot reload/watch mode information] - [Environment variable setup]"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Testing Instructions — - Run all tests: [command] - Run unit tests: [command] - Run integration tests: [command] - Test coverage: [command] - [Specific testing patterns or requirements]"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Code Style — - [Language and framework conventions] - [Linting rules and commands] - [Formatting requirements] - [File organization patterns]"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Build and Deployment — - [Build process details] - [Output directories] - [Environment-specific builds] - [Deployment commands]"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Pull Request Guidelines — - Title format: [component] Brief description - Required checks: [lint command], [test command] - [Review requirements]"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Additional Notes — - [Any project-specific context] - [Common gotchas or troubleshooting tips] - [Performance considerations]"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Working Example from agents.md — Here's a real example from the agents.md website: markdown Sample AGENTS.md file"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Dev environment tips — - Use pnpm dlx turbo run where <projectname to jump to a package instead of scanning with ls. - Run pnpm install --filter <projectname to add the package to your workspace so Vite, ESLint, and TypeScript can see it. - Use pnpm create vite@latest <projectname -- --template react-ts to spin up a new React + Vite package with TypeScript checks ready. - Check the name field insi"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Testing instructions — - Find the CI plan in the .github/workflows folder. - Run pnpm turbo run test --filter <projectname to run every check defined for that package. - From the package root you can just call pnpm test. The commit should pass all tests before you merge. - To focus on one step, add the Vitest pattern: pnpm vitest run -t \"<test name\". - Fix any test or type errors until the whole s"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "PR instructions — - Title format: [<projectname] <Title - Always run pnpm lint and pnpm test before committing."
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Implementation Steps — 1. Analyze the project structure to understand: - Programming languages and frameworks used - Package managers and build tools - Testing frameworks - Project architecture (monorepo, single package, etc.) 2. Identify key workflows by examining: - package.json scripts - Makefile or other build files - CI/CD configuration files - Documentation files 3. Create comprehensive sect"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Best Practices — - Be specific: Include exact commands, not vague descriptions - Use code blocks: Wrap commands in backticks for clarity - Include context: Explain why certain steps are needed - Stay current: Update as the project evolves - Test commands: Ensure all listed commands actually work - Consider nested files: For monorepos, create AGENTS.md files in subprojects as needed"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Monorepo Considerations — For large monorepos: - Place a main AGENTS.md at the repository root - Create additional AGENTS.md files in subproject directories - The closest AGENTS.md file takes precedence for any given location - Include navigation tips between packages/projects"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Final Notes — - AGENTS.md works with 20+ AI coding tools including Cursor, Aider, Gemini CLI, and many others - The format is intentionally flexible - adapt it to your project's needs - Focus on actionable instructions that help agents understand and work with your codebase - This is living documentation - update it as your project evolves When creating the AGENTS.md file, prioritize clarity, comp"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/create-agentsmd/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Prompt for generating an AGENTS.md file for a repository"
    },
    "flags": [],
    "bounded": false
@@ -4276,175 +5842,6 @@
    },
    "flags": [],
    "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.foundry-agent-sync",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Create and synchronize prompt-based AI agents directly within Azure AI Foundry via REST API, from a local JSON manifest. Unlike scaffolding skills that only generate local code, this skill registers agents in the Foundry service itself — making them immediately available for invocation. Use when the",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "foundry",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "agent",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "sync",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "create",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "synchronize",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "prompt",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "based",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "agents",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Create and synchronize prompt-based AI agents directly within Azure AI Foundry via REST API, from a local JSON manifest. Unlike scaffolding skills that only gen"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Foundry Agent Sync"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Overview — Create and synchronize prompt-based AI agents directly within Azure AI Foundry via the Agent Service REST API. This skill registers agents in the Foundry service itself — making them immediately available for invocation, evaluation, and management through the Foundry portal or API. Each agent is created or updated idempotently via a named POST call, using definitions from a local JSON m"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Prerequisites — The user must have: 1. An Azure AI Foundry project with a deployed model (e.g. gpt-5-4) 2. Azure CLI (az) authenticated with access to the Foundry project 3. The Azure AI User role (or higher) on the Foundry project resource Collect these values before proceeding: | Value | How to get it | |---|---| | Foundry project endpoint | Azure Portal → AI Foundry project → Overview → Endpoin"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Manifest Format — The manifest is a JSON array where each entry defines one agent. Look for it at common paths: infra/foundry-agents.json, foundry-agents.json, or .foundry/agents.json. If none exists, scaffold one. json [ { \"useCaseId\": \"alert-triage\", \"description\": \"Short description of what this agent does.\", \"baseInstruction\": \"You are an assistant that... <system prompt for the agent\" } ]"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Field Reference — | Field | Required | Description | |---|---|---| | useCaseId | Yes | Kebab-case identifier; used to build the agent name ({prefix}-{useCaseId}) | | description | Yes | Human-readable description stored as agent metadata | | baseInstruction | Yes | System prompt / base instructions for the agent |"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Sync Script — "
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "PowerShell (interactive / CI) — Create or locate the sync script. The canonical path is infra/scripts/sync-foundry-agents.ps1 but adapt to the repo layout. powershell param( [Parameter(Mandatory)] [string]$SubscriptionId, [Parameter(Mandatory)] [string]$ProjectEndpoint, [string]$ManifestPath = (Join-Path $PSScriptRoot '..\\foundry-agents.json'), [string]$ModelName = 'gpt-5-4', [string]$AgentNamePre"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Bash (Bicep deployment script / CI) — For automated deployment via Microsoft.Resources/deploymentScripts, use a bash script that: 1. Authenticates with a managed identity: az login --identity --username \"$CLIENTID\" 2. Acquires a Foundry token: az account get-access-token --resource https://ai.azure.com/ 3. Iterates definitions from the FOUNDRYAGENTDEFINITIONS environment variable (JSON string) 4. "
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Bicep Integration (optional) — To run the sync automatically during infrastructure deployment: 1. Load the manifest at compile time: bicep var agentDefinitions = loadJsonContent('foundry-agents.json') 2. Create a User-Assigned Managed Identity with the Azure AI User role on the Foundry project. 3. Create a Microsoft.Resources/deploymentScripts resource (kind AzureCLI) that: - Uses the managed iden"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Workflow — "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Step 1 — Locate or scaffold the manifest — Search the repo for foundry-agents.json. If it doesn't exist, ask the user what agents they need and create the manifest."
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Step 2 — Locate or scaffold the sync script — Search for sync-foundry-agents.ps1 or foundry-agent-sync.sh. If missing, create the PowerShell script using the template above, adapting: - $AgentNamePrefix to match the project name - $ModelName to the user's deployed model - $ManifestPath to the actual manifest location"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Step 3 — Collect parameters — Ask the user for: - Foundry project endpoint - Subscription ID - Model deployment name (default: gpt-5-4) - Agent name prefix (default: repo name in kebab-case)"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Step 4 — Run the sync — Execute the PowerShell script with the collected parameters: powershell .\\infra\\scripts\\sync-foundry-agents.ps1 -SubscriptionId '<sub-id' -ProjectEndpoint '<endpoint' -ModelName '<model' -AgentNamePrefix '<prefix'"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Step 5 — Verify — Confirm synced agents by listing them: powershell $token = az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv $endpoint = '<project-endpoint' Invoke-RestMethod -Uri \"$endpoint/agents?api-version=2025-11-15-preview\" -Headers @{ Authorization = \"Bearer $token\" }"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "REST API Reference — | Operation | Method | URL | |---|---|---| | Create/update agent | POST | {projectEndpoint}/agents/{agentName}?api-version=2025-11-15-preview | | List agents | GET | {projectEndpoint}/agents?api-version=2025-11-15-preview | | Get agent | GET | {projectEndpoint}/agents/{agentName}?api-version=2025-11-15-preview | | Delete agent | DELETE | {projectEndpoint}/agents/{agentName}?ap"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Create/Update Payload — json { \"definition\": { \"kind\": \"prompt\", \"model\": \"<deployed-model-name\", \"instructions\": \"<system prompt\" }, \"description\": \"<agent description\", \"metadata\": { \"useCaseId\": \"<use-case-id\", \"managedBy\": \"foundry-agent-sync\" } }"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Troubleshooting — | Symptom | Cause | Fix | |---|---|---| | 401 Unauthorized | Token expired or wrong audience | Re-run az account get-access-token --resource https://ai.azure.com/ | | 403 Forbidden | Missing Azure AI User role | Assign the role on the Foundry project scope | | 404 Not Found | Wrong project endpoint | Verify endpoint includes /api/projects/{projectName} | | Model not found | Model"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/foundry-agent-sync/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Create and synchronize prompt-based AI agents directly within Azure AI Foundry via REST API, from a local JSON manifest. Unlike scaffolding skills that only gen"
-   },
-   "flags": [],
-   "bounded": false
   }
  ],
  "guards": [],
@@ -4452,7 +5849,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-27T01:38:35.979Z"
+  "fetchedAt": "2026-12-27T02:23:17.967Z"
  },
  "tier": "imported"
 }

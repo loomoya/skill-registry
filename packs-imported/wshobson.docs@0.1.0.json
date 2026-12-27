@@ -2,7 +2,7 @@
  "id": "wshobson.docs",
  "name": "Agent plugins with bundled skills (186 SKILL.md) · docs",
  "version": "0.1.0",
- "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket docs: 17 skills.",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket docs: 26 skills.",
  "source": "https://github.com/wshobson/agents",
  "signals": {
   "strong": [],
@@ -1543,6 +1543,270 @@
   },
   {
    "kind": "skill",
+   "id": "wshobson.postmortem-writing",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Write effective blameless postmortems with root cause analysis, timelines, and action items. Use when conducting incident reviews, writing postmortem documents, or improving incident response processes.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "postmortem",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "writing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "write",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "effective",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "blameless",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "postmortems",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "root",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cause",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Write effective blameless postmortems with root cause analysis, timelines, and action items. Use when conducting incident reviews, writing postmortem documents,"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Postmortem Writing Comprehensive guide to writing effective, blameless postmortems that drive organizational learning and prevent incident recurrence."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Conducting post-incident reviews - Writing postmortem documents - Facilitating blameless postmortem meetings - Identifying root causes and contributing factors - Creating actionable follow-up items - Building organizational learning culture"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Blameless Culture — | Blame-Focused | Blameless | | ------------------------ | --------------------------------- | | \"Who caused this?\" | \"What conditions allowed this?\" | | \"Someone made a mistake\" | \"The system allowed this mistake\" | | Punish individuals | Improve systems | | Hide information | Share learnings | | Fear of speaking up | Psychological safety |"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Postmortem Triggers — - SEV1 or SEV2 incidents - Customer-facing outages 15 minutes - Data loss or security incidents - Near-misses that could have been severe - Novel failure modes - Incidents requiring unusual intervention"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Quick Start — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Postmortem Timeline — Day 0: Incident occurs Day 1-2: Draft postmortem document Day 3-5: Postmortem meeting Day 5-7: Finalize document, create tickets Week 2+: Action item completion Quarterly: Review patterns across incidents"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Templates and detailed worked examples — Full template library and detailed worked examples live in references/details.md. Read that file when you need the concrete templates. Worked cases for confirmed and unconfirmed causes, with expected output, are in references/acceptance-examples.md."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Template 2: 5 Whys Analysis — Example for a confirmed cause: every step has evidence. When the cause is not confirmed, follow the Do's below. markdown 5 Whys Analysis: [Incident]"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Problem Statement — Payment service experienced 47-minute outage due to database connection exhaustion."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Analysis — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Why #1: Why did the service fail? — Answer: Database connections were exhausted, causing all new requests to fail. Evidence: Metrics showed connection count at 100/100 (max), with 500+ pending requests. ---"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Why #2: Why were database connections exhausted? — Answer: Each incoming request opened a new database connection instead of using the connection pool. Evidence: Code diff shows direct DriverManager.getConnection() instead of pooled DataSource. ---"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Why #3: Why did the code bypass the connection pool? — Answer: A developer refactored the repository class and inadvertently changed the connection acquisition method. Evidence: PR 1234 shows the change, made while fixing a different bug. ---"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Why #4: Why wasn't this caught in code review? — Answer: The reviewer focused on the functional change (the bug fix) and didn't notice the infrastructure change. Evidence: Review comments only discuss business logic. ---"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Why #5: Why isn't there a safety net for this type of change? — Answer: We lack automated tests that verify connection pool behavior and lack documentation about our connection patterns. Evidence: Test suite has no tests for connection handling; wiki has no article on database connections."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Root Causes Identified — 1. Primary: Missing automated tests for infrastructure behavior 2. Secondary: Insufficient documentation of architectural patterns 3. Tertiary: Code review checklist doesn't include infrastructure considerations"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Systemic Improvements — | Root Cause | Improvement | Type | | ------------- | --------------------------------- | ---------- | | Missing tests | Add infrastructure behavior tests | Prevention | | Missing docs | Document connection patterns | Prevention | | Review gaps | Update review checklist | Detection | | No canary | Implement canary deployments | Mitigation |"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Template 3: Quick Postmortem (Minor Incidents) — markdown Quick Postmortem: [Brief Title] Date: 2024-01-15 | Duration: 12 min | Severity: SEV3"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "What Happened — API latency spiked to 5s due to cache miss storm after cache flush."
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Timeline — - 10:00 - Cache flush initiated for config update - 10:02 - Latency alerts fire - 10:05 - Identified as cache miss storm - 10:08 - Enabled cache warming - 10:12 - Latency normalized"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Root Cause — Full cache flush for minor config update caused thundering herd."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Fix — - Immediate: Enabled cache warming - Long-term: Implement partial cache invalidation (ENG-999)"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Lessons — Don't full-flush cache in production; use targeted invalidation."
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Facilitation Guide — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Running a Postmortem Meeting — markdown"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Meeting Structure (60 minutes) — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "1. Opening (5 min) — - Remind everyone of blameless culture - \"We're here to learn, not to blame\" - Review meeting norms"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "2. Timeline Review (15 min) — - Walk through events chronologically - Ask clarifying questions - Identify gaps in timeline"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "3. Analysis Discussion (20 min) — - What failed? - Why did it fail? - What conditions allowed this? - What would have prevented it?"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "4. Action Items (15 min) — - Brainstorm improvements - Prioritize by impact and effort - Assign owners and due dates"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "5. Closing (5 min) — - Summarize key learnings - Confirm action item owners - Schedule follow-up if needed"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Facilitation Tips — - Keep discussion on track - Redirect blame to systems - Encourage quiet participants - Document dissenting views - Time-box tangents"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Anti-Patterns to Avoid — | Anti-Pattern | Problem | Better Approach | | ------------------------ | -------------------------- | ----------------------------------- | | Blame game | Shuts down learning | Focus on systems | | Shallow analysis | Doesn't prevent recurrence | Ask \"why\" until the evidence stops | | Theory as root cause | Fixes the wrong thing | Say \"not yet confirmed\" until it is | | No"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Best Practices — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Do's — - Start immediately - Memory fades fast - Be specific - Exact times, exact errors - Include graphs - Visual evidence - Assign owners - No orphan action items - Share widely - Organizational learning - Only state a confirmed root cause - Only confirmed causes go in Root Cause and the 5 Whys. A cause is confirmed when it was reproduced or a single change isolated it. With competing theories, "
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Don'ts — - Don't name and shame - Ever - Don't skip small incidents - They reveal patterns - Don't make it a blame doc - That kills learning - Don't create busywork - Actions should be meaningful - Don't skip follow-up - Verify actions completed"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/incident-response/skills/postmortem-writing/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Write effective blameless postmortems with root cause analysis, timelines, and action items. Use when conducting incident reviews, writing postmortem documents,"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "wshobson.dataset-curation",
    "version": "0.1.0",
    "status": "active",
@@ -1662,6 +1926,259 @@
   },
   {
    "kind": "skill",
+   "id": "wshobson.lora-qlora-recipes",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Configure LoRA and QLoRA supervised fine-tuning with current best-practice hyperparameters. Use when writing or reviewing a LoRA/QLoRA training configuration, choosing rank/alpha/target modules, or deciding between LoRA, QLoRA, and full fine-tuning.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "lora",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "qlora",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "recipes",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "supervised",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "fine",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tuning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "current",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Configure LoRA and QLoRA supervised fine-tuning with current best-practice hyperparameters. Use when writing or reviewing a LoRA/QLoRA training configuration, c"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "LoRA & QLoRA Recipes This skill assumes the routing decision already happened — finetuning-method-selection should have already pointed here because the data shape is demonstrations (SFT), not preference pairs or a verifiable reward signal. What follows is the current best-practice recipe for configuring the adapter itself: which modules to target, how to size rank and alpha, what learning rate to"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "The Reference Recipe — The reference recipe is \"LoRA Without Regret\" (Thinking Machines/Schulman, 2025-09), now the settled convention for LoRA/QLoRA SFT."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Target Modules — Target all-linear modules, not just attention: python targetmodules = [ \"qproj\", \"kproj\", \"vproj\", \"oproj\", attention \"gateproj\", \"upproj\", \"downproj\", MLP — matters most ] The MLP layers (gateproj, upproj, downproj) matter most — attention-only targeting was the older, weaker convention. Dropping modules to save memory is a Failure Mode below, not a valid optimization."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Alpha and Learning Rate — - loraalpha = 2 r is the settled convention (NeurIPS 2025 \"intruder dimensions\" result). Don't hand-tune alpha independently of rank — derive it from rank every time. - LoRA learning rate ≈ 10x the equivalent full-fine-tune LR. For QLoRA specifically, 2e-4 is the standard starting point. Full hyperparameter tables and worked examples: references/hyperparameters.md."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Rank by Task — Rank is task-shaped, not a single global default: | Task | Rank | |---|---| | RL (GRPO/RLVR adapters) | 1–32 | | General default | 16–32 | | SFT at scale | up to ~256 | Higher rank isn't automatically better — it raises capacity to memorize as fast as it raises capacity to generalize. Start at the row matching the task, and only move up a row if the lower rank measurably underfits o"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Effective Batch Size — Keep effective batch size under 32. This recipe was validated at that scale — pushing effective batch higher is an untested extrapolation, not a free throughput win."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Unsloth Defaults — Unsloth is the reference implementation this plugin assumes as the default fast path — except for messages-shaped conversational SFT with assistantonlyloss=True, where Unsloth 2026.7.x's compiled trainer has no messages-shaped path at all and the plain-TRL escape hatch (references/unsloth-trl-mapping.md) is the default for that combination, not a rare-regression fallback. Its ou"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "LoRA vs QLoRA vs Full FT — | Situation | Default choice | |---|---| | Adapting behavior on demonstrations | LoRA | | Base model doesn't fit in bf16 at target rank | QLoRA | | Injecting dense new domain knowledge | Full FT (see finetuning-method-selection) | | Unsure which one | LoRA — upgrade to QLoRA only if memory forces it | - QLoRA = NF4-quantized frozen base weights + BF16 adapters. This is w"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Failure Modes — - fp16 divergence on non-BF16 GPUs. Training in fp16 on hardware that doesn't have solid BF16 support is a known source of loss spikes and silent divergence. Force bf16=True wherever the hardware supports it; don't fall back to fp16 as if it were equivalent. Check hardware support before picking a dtype: bash python -c \"import torch; print(torch.cuda.isbf16supported())\" - Rank too "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "References — - references/hyperparameters.md — full rank/ alpha/LR tables by task type, rsLoRA notes, batch/packing interactions, and a complete worked Unsloth config block. - references/unsloth-trl-mapping.md — every Unsloth kwarg mapped to its TRL/PEFT equivalent, current TRL API notes, and the escape-hatch rule for when to drop back to plain TRL. Related skills: finetuning-method-selection rout"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-finetuning/skills/lora-qlora-recipes/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Configure LoRA and QLoRA supervised fine-tuning with current best-practice hyperparameters. Use when writing or reviewing a LoRA/QLoRA training configuration, c"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.distributed-tracing",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement distributed tracing with Jaeger and Tempo to track requests across microservices and identify performance bottlenecks. Use when debugging microservices, analyzing request flows, or implementing observability for distributed systems.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "distributed",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "tracing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "jaeger",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tempo",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "track",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "requests",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "across",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement distributed tracing with Jaeger and Tempo to track requests across microservices and identify performance bottlenecks. Use when debugging microservice"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Distributed Tracing Implement distributed tracing with Jaeger and Tempo for request flow visibility across microservices."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Track requests across distributed systems to understand latency, dependencies, and failure points."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Debug latency issues - Understand service dependencies - Identify bottlenecks - Trace error propagation - Analyze request paths"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Best Practices — 1. Sample appropriately (1-10% in production) 2. Add meaningful tags (userid, requestid) 3. Propagate context across all service boundaries 4. Log exceptions in spans 5. Use consistent naming for operations 6. Monitor tracing overhead (<1% CPU impact) 7. Set up alerts for trace errors 8. Implement distributed context (baggage) 9. Use span events for important milestones 10. Docume"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Integration with Logging — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Correlated Logs — python import logging from opentelemetry import trace logger = logging.getLogger(name) def processrequest(): span = trace.getcurrentspan() traceid = span.getspancontext().traceid logger.info( \"Processing request\", extra={\"traceid\": format(traceid, '032x')} )"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Troubleshooting — No traces appearing: - Check collector endpoint - Verify network connectivity - Check sampling configuration - Review application logs High latency overhead: - Reduce sampling rate - Use batch span processor - Check exporter configuration"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Related Skills — - prometheus-configuration - For metrics - grafana-dashboards - For visualization - slo-implementation - For latency SLOs"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/observability-monitoring/skills/distributed-tracing/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement distributed tracing with Jaeger and Tempo to track requests across microservices and identify performance bottlenecks. Use when debugging microservice"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "wshobson.prometheus-configuration",
    "version": "0.1.0",
    "status": "active",
@@ -1770,6 +2287,496 @@
    ],
    "fixtures": {
     "exampleQuery": "Set up Prometheus for comprehensive metric collection, storage, and monitoring of infrastructure and applications. Use when implementing metrics collection, set"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.pptx-deck-context",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when preparing the narrative, sources, and design context for a new editable PPTX deck.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "pptx",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "deck",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "context",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "preparing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "narrative",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "sources",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "new",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when preparing the narrative, sources, and design context for a new editable PPTX deck."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "PPTX Deck Context Prepare the deck before coordinates or PPTX objects are authored. This skill owns the business narrative, source lineage, and design lock."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Decision sequence — 1. Confirm audience, decision, slide count, language, sources, and brand requirements. 2. Use the user-selected narrative framework. If none is specified, offer mckinsey, scqa, pyramid, mece, action-title, assertion-evidence, exec-summary-first, or custom; do not choose silently. 3. Assign stable source IDs and plan a sourceref for every metric, quotation, chart value, and fact"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Rules — - One slide should communicate one message, with an action-style title where the framework calls for it. - Treat design references as design evidence, not content or asset sources. - Do not copy external fonts, images, icons, or logos without recorded licensing evidence. - Translate design signals into explicit fills, typography, spacing, and bboxes; do not rely on an automatic layout engi"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/pptx-deck-creation/skills/pptx-deck-context/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when preparing the narrative, sources, and design context for a new editable PPTX deck."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.pptx-quality-gates",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when validating or repairing an editable PPTX deck for geometry, accessibility, native editability, source lineage, and OOXML package integrity.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "pptx",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "quality",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "gates",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "validating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "repairing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "editable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "deck",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "geometry",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when validating or repairing an editable PPTX deck for geometry, accessibility, native editability, source lineage, and OOXML package integrity."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "PPTX Quality Gates Use this skill before delivering a generated PPTX. Treat deterministic failures as repair work, not exceptions."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Workflow — 1. Confirm the spec, builder, PPTX, source manifest, and audit paths. 2. Apply references/audit-checklist.md to the coordinate contract before building. 3. Reopen the PPTX and compare slide count, actual bounds, hidden slides, and requested geometry with the layout tree. 4. For production decks, run pptx-reference-deck-analysis/scripts/validatepackage.py and save the JSON report. 5. Che"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Required artifacts — Keep the spec, PPTX, build record, geometry audit, accessibility audit, package report, and source manifest together. Report any documented exception with slide ID, object ID, owner, reason, and review date."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Pass criteria — Zero content collisions, text overflows, unsafe content bounds, invalid positive geometry, and package-integrity errors. Meaningful slide content must remain native editable objects; images support rather than replace it. See references/audit-checklist.md for the complete checklist."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/pptx-deck-creation/skills/pptx-quality-gates/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when validating or repairing an editable PPTX deck for geometry, accessibility, native editability, source lineage, and OOXML package integrity."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.pptx-reference-deck-analysis",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when analyzing a reference PPTX for read-only structure, theme, typography, layout rhythm, diagnostics, derived template catalogs, or safe OOXML package inspection.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "pptx",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "reference",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "deck",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "analysis",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "analyzing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "read",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "only",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "structure",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when analyzing a reference PPTX for read-only structure, theme, typography, layout rhythm, diagnostics, derived template catalogs, or safe OOXML package ins"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "PPTX Reference Deck Analysis Inspect a reference deck as design evidence. This skill never copies, clones, or mutates a source deck."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Contract — Implement required extraction on demand with a small task-local python-pptx script. Capture only the information required for the new deck: - compact prompt context: slide count and size, text summaries, shape counts, styles, brand signals, template use, and layout rhythm; - full extraction: summary, slides, and read-only layouttree evidence; - folder diagnostics: one result per deck pl"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Rules — - Keep the source deck read-only and independently author every target-slide coordinate. - Use the bundled OOXML utilities only for raw themes, relationships, notes, comments, animations, media, masters, or layouts that high-level extraction cannot expose. - Record inspected parts and parsing exceptions in the analysis manifest. - Do not use extracted content, fonts, images, or proprietary"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "OOXML package inspection — Install defusedxml from requirements.txt before using the bundled utilities. 1. Run scripts/inspect.py <deck.pptx for a compact JSON report of slide order, text, theme tokens, relationships, notes, comments, animations, and media. 2. Run scripts/validatepackage.py <deck.pptx --output <report.json for malformed XML, broken internal relationships, content-type gaps, duplic"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Safety — - Never modify a supplied deck or blindly copy package parts into a new deck. - Run the scripts from a trusted workspace; they reject path traversal, symlinks, oversized members, and archive bombs. - Parse untrusted XML with defusedxml; do not enable entity expansion, DTD loading, or network access. - Treat theme colors as tokens unless fully resolved against the color scheme. See referen"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when analyzing a reference PPTX for read-only structure, theme, typography, layout rhythm, diagnostics, derived template catalogs, or safe OOXML package ins"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.pptx-slide-specification",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when authoring or repairing a coordinate-explicit JSON specification for an editable PPTX deck.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "pptx",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "slide",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "specification",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "authoring",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "repairing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "coordinate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "explicit",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "json",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when authoring or repairing a coordinate-explicit JSON specification for an editable PPTX deck."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "PPTX Slide Specification Author final coordinates directly in layouttree. No renderer may decide placement, shrink text, or infer layout after the audit."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Required contract — - The root JSON contains summary and slides. - Every slide has a stable id, a message-led title, an accessibility reading order, and a complete layouttree. - A layout tree declares slide size, root group, id-keyed groups and objects, final inch bboxes, styles, z-indexes, and classifications. - Every meaningful object has id, kind, role, classification, content, style, bbox, and"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Authoring rules — 1. Use stable readable IDs, absolute groups, and positive inch dimensions. 2. Keep normal content inside the safe margin and above the footer rail. Only background layoutdesign objects may be full bleed. 3. Use native text, shape, line, table, and image objects. Recreate labels and values from any supporting visual as native objects. 4. Give meaningful images alt text. Record sou"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Build contract — A task-local builder starts from a blank slide layout and maps all bboxes with Inches(...). Explicitly set wrapping, disabled auto-size, text insets, anchors, alignment, fonts, colors, line settings, image aspect ratio, and hidden-slide state. Reject zero or negative geometry before adding an object. See references/layout-contract.md for the compact schema and repair guidance."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/pptx-deck-creation/skills/pptx-slide-specification/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when authoring or repairing a coordinate-explicit JSON specification for an editable PPTX deck."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.pptx-visual-assets",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when selecting and placing approved supporting icons, images, SVGs, diagrams, or infographics in an editable PPTX deck.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "pptx",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "visual",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "assets",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "selecting",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "placing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "approved",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "supporting",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "icons",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when selecting and placing approved supporting icons, images, SVGs, diagrams, or infographics in an editable PPTX deck."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "PPTX Visual Assets Use visual assets to support a slide's message, never to flatten or replace editable content."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Workflow — 1. Select the asset type only when it improves comprehension: icon, image, SVG, diagram, or infographic. 2. Confirm the local asset path, source, usage rights, and concise alt text before placement. 3. Add the asset with a final inch bbox, deliberate z-index, and content or layoutdesign classification. 4. Preserve aspect ratio and check that no asset covers readable text or leaves essen"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Rules — - Use simple, legible icons alongside text labels. - Place captions beside images rather than over them. - Use true SVG sources only when they are clean vectors; never wrap a raster image in SVG and call it editable. - Recreate essential labels, legends, values, and process steps with native PowerPoint objects. - If rights, provenance, or a suitable asset are unavailable, omit the asset an"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/pptx-deck-creation/skills/pptx-visual-assets/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when selecting and placing approved supporting icons, images, SVGs, diagrams, or infographics in an editable PPTX deck."
    },
    "flags": [],
    "bounded": false
@@ -2275,6 +3282,190 @@
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.scan",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Scans the codebase to generate project-doc.md and AGENTS.md. Use when bootstrapping a new agent-driven repo, refreshing project documentation after architectural changes, or running a delta scan to detect drift. Runs a full scan on first use and a smart delta scan on subsequent runs. Uses understand",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "scan",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "scans",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "codebase",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "doc.md",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agents.md.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "bootstrapping",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Scans the codebase to generate project-doc.md and AGENTS.md. Use when bootstrapping a new agent-driven repo, refreshing project documentation after architectura"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Codebase Scanner You are a technical analyst. Your job is to scan the project codebase and produce accurate, project-specific documentation used by all downstream agents."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Step 1: Check Optional Plugin Dependencies — Check whether the two optional enhancement plugins are available: understand-anything → /plugin list | grep understand-anything context-mode → /plugin list | grep context-mode These plugins are optional. They improve scan quality but are not required: - understand-anything (Lum1104/Understand-Anything) — provides deeper semantic code analysis - context-"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Step 2: Determine Scan Mode — Check if .claude/pipeline/project-doc.md exists. - Does not exist → FULL SCAN (first run) - Exists → DELTA SCAN"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 3A: Full Scan — Use understand-anything to analyse the entire codebase. If context-mode is available (verified in Step 1), route ALL output through its tools (ctxbatchexecute / ctxexecutefile) — never dump raw file contents into the main context window. If context-mode is not available, summarise each file's findings inline and avoid printing raw file contents. Produce .claude/pipeline/projec"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Tech Stack — - Runtime: [e.g. Node.js 20, Python 3.11] - Language: [e.g. TypeScript, Python] - Framework: [e.g. Next.js 14 App Router, FastAPI] - Database: [e.g. PostgreSQL via Prisma] - Styling: [e.g. Tailwind CSS] - State Management: [e.g. Zustand, Redux]"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Dependencies — [Key libraries with versions, grouped by: core / dev / testing]"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Architecture Pattern — [e.g. Feature-based, Layered MVC, Clean Architecture] [Describe how the project is structured and why]"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Folder Structure — [Top-level directory map with purpose of each folder]"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Code Style Conventions — [Naming patterns, file naming, import ordering, export patterns] [Inferred from actual code — not guessed]"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Modularity Practices — [How concerns are separated, shared module locations, service patterns]"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Data Architecture — [Entity relationships, data access patterns, ORM usage]"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Cross-Cutting Concerns — [Auth/authz approach, error handling patterns, logging, validation]"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Service Communication — [REST / GraphQL / event-driven — document what actually exists]"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Test Coverage — - Overall coverage: [X%] - Testing framework: [e.g. Jest, Vitest, Pytest] - Key untested areas: [list] - Test patterns used: [unit / integration / e2e]"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Entry Points — [Main files, key config files, environment setup]"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Changed Files — [Only present in delta scans — list of files re-scanned]"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Last Scanned — [ISO timestamp] After writing project-doc.md, proceed to Step 4A."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Step 3B: Delta Scan — 1. Run git diff HEAD~1 --name-only to get changed files 2. If no changed files, report \"No changes detected — project-doc.md is current\" and exit 3. Use understand-anything to re-analyse only the changed files; route output through ctxexecutefile if context-mode is available, otherwise summarise inline 4. Patch only the affected sections of .claude/pipeline/project-doc.md 5. "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Step 4A: Generate AGENTS.md (Full Scan Only) — Check for an existing AGENTS.md first, including one that is a link to another file such as CLAUDE.md. If it exists, never replace it or change its text, even on a full scan. Compare it with the template, then show the user the sections you would add and ask: AGENTS.md already exists. These sections are missing: [List the missing sections] [y] Add the"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Step 4B: Architectural Change Detection (Delta Runs Only) — After patching project-doc.md, compare the new version against the previous. Check for: - New framework or major library added - New architectural directory pattern created (e.g. new /lib/hooks/, /services/) - Major dependency swap (e.g. axios → fetch, moment → dayjs) - New auth or session handling pattern If any detected, show: ⚠️ Archit"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Step 5: Report — Print a summary: ✅ Scan complete ([FULL/DELTA]) project-doc.md → updated AGENTS.md → [generated / sections added / patched / unchanged] Changed files → [N files re-scanned / N/A for full scan] Coverage → [X%] Update state.json field checkpoints.scan = \"completed\"."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ship-mate/skills/scan/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Scans the codebase to generate project-doc.md and AGENTS.md. Use when bootstrapping a new agent-driven repo, refreshing project documentation after architectura"
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -2282,7 +3473,7 @@
  "upstream": {
   "repo": "wshobson/agents",
   "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
-  "fetchedAt": "2026-12-27T01:38:46.321Z"
+  "fetchedAt": "2026-12-27T02:23:26.800Z"
  },
  "tier": "imported"
 }

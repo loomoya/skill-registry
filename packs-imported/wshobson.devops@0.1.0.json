@@ -2,7 +2,7 @@
  "id": "wshobson.devops",
  "name": "Agent plugins with bundled skills (186 SKILL.md) · devops",
  "version": "0.1.0",
- "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket devops: 13 skills.",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket devops: 15 skills.",
  "source": "https://github.com/wshobson/agents",
  "signals": {
   "strong": [],
@@ -451,6 +451,245 @@
    ],
    "fixtures": {
     "exampleQuery": "Build GitLab CI/CD pipelines with multi-stage workflows, caching, and distributed runners for scalable automation. Use when implementing GitLab CI/CD, optimizin"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.secrets-management",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement secure secrets management for CI/CD pipelines using Vault, AWS Secrets Manager, or native platform solutions. Use when handling sensitive credentials, rotating secrets, or securing CI/CD environments.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "secrets",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "management",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "secure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pipelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "vault",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "aws",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "manager",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement secure secrets management for CI/CD pipelines using Vault, AWS Secrets Manager, or native platform solutions. Use when handling sensitive credentials,"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Secrets Management Secure secrets management practices for CI/CD pipelines using Vault, AWS Secrets Manager, and other tools."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Purpose — Implement secure secrets management in CI/CD pipelines without hardcoding sensitive information."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - Store API keys and credentials - Manage database passwords - Handle TLS certificates - Rotate secrets automatically - Implement least-privilege access"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Secrets Management Tools — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "HashiCorp Vault — - Centralized secrets management - Dynamic secrets generation - Secret rotation - Audit logging - Fine-grained access control"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "AWS Secrets Manager — - AWS-native solution - Automatic rotation - Integration with RDS - CloudFormation support"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Azure Key Vault — - Azure-native solution - HSM-backed keys - Certificate management - RBAC integration"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Google Secret Manager — - GCP-native solution - Versioning - IAM integration"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "HashiCorp Vault Integration — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Setup Vault — bash Start Vault dev server vault server -dev Set environment export VAULTADDR='http://127.0.0.1:8200' export VAULTTOKEN='root' Enable secrets engine vault secrets enable -path=secret kv-v2 Store secret vault kv put secret/database/config username=admin password=secret"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "GitHub Actions with Vault — yaml name: Deploy with Vault Secrets on: [push] jobs: deploy: runs-on: ubuntu-latest steps: - uses: actions/checkout@v4 - name: Import Secrets from Vault uses: hashicorp/vault-action@v2 with: url: https://vault.example.com:8200 token: ${{ secrets.VAULTTOKEN }} secrets: | secret/data/database username | DBUSERNAME ; secret/data/database password | DBPASSWORD ; secret/dat"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "GitLab CI with Vault — yaml deploy: image: vault:1.17 beforescript: - export VAULTADDR=https://vault.example.com:8200 - export VAULTTOKEN=$VAULTTOKEN - apk add curl jq script: - | DBPASSWORD=$(vault kv get -field=password secret/database/config) APIKEY=$(vault kv get -field=key secret/api/credentials) echo \"Deploying with secrets...\" Use $DBPASSWORD, $APIKEY"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "AWS Secrets Manager — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Store Secret — bash aws secretsmanager create-secret \\ --name production/database/password \\ --secret-string \"super-secret-password\""
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Retrieve in GitHub Actions — yaml - name: Configure AWS credentials uses: aws-actions/configure-aws-credentials@v4 with: aws-access-key-id: ${{ secrets.AWSACCESSKEYID }} aws-secret-access-key: ${{ secrets.AWSSECRETACCESSKEY }} aws-region: us-west-2 - name: Get secret from AWS run: | SECRET=$(aws secretsmanager get-secret-value \\ --secret-id production/database/password \\ --query SecretString \\ --o"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Terraform with AWS Secrets Manager — hcl data \"awssecretsmanagersecretversion\" \"dbpassword\" { secretid = \"production/database/password\" } resource \"awsdbinstance\" \"main\" { allocatedstorage = 100 engine = \"postgres\" instanceclass = \"db.t3.large\" username = \"admin\" password = jsondecode(data.awssecretsmanagersecretversion.dbpassword.secretstring)[\"password\"] }"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "GitHub Secrets — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Organization/Repository Secrets — yaml - name: Use GitHub secret env: APIKEY: ${{ secrets.APIKEY }} DATABASEURL: ${{ secrets.DATABASEURL }} run: | Secrets are injected as env vars — never print them to logs ./deploy.sh"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Environment Secrets — yaml deploy: runs-on: ubuntu-latest environment: production steps: - name: Deploy env: PRODAPIKEY: ${{ secrets.PRODAPIKEY }} run: | Secret injected as env var — never print to logs ./deploy.sh"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "GitLab CI/CD Variables — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Project Variables — yaml deploy: script: Fail if a variable is missing, but never print its value - test -n \"$APIKEY\" || { echo \"APIKEY is not set\"; exit 1; } - test -n \"$DATABASEURL\" || { echo \"DATABASEURL is not set\"; exit 1; }"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Protected and Masked Variables — - Protected: Only available in protected branches - Masked: Hidden in job logs - File type: Stored as file"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Best Practices — 1. Never commit secrets to Git 2. Use different secrets per environment 3. Rotate secrets regularly 4. Implement least-privilege access 5. Enable audit logging 6. Use secret scanning (GitGuardian, TruffleHog) 7. Mask secrets in logs 8. Encrypt secrets at rest 9. Use short-lived tokens when possible 10. Document secret requirements"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Secret Rotation — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Automated Rotation with AWS — python import boto3 import json def lambdahandler(event, context): client = boto3.client('secretsmanager') Get current secret response = client.getsecretvalue(SecretId='my-secret') currentsecret = json.loads(response['SecretString']) Generate new password newpassword = generatestrongpassword() Update database password updatedatabasepassword(newpassword) Update secret "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Manual Rotation Process — 1. Generate new secret 2. Update secret in secret store 3. Update applications to use new secret 4. Verify functionality 5. Revoke old secret"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "External Secrets Operator — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Kubernetes Integration — yaml apiVersion: external-secrets.io/v1beta1 kind: SecretStore metadata: name: vault-backend namespace: production spec: provider: vault: server: \"https://vault.example.com:8200\" path: \"secret\" version: \"v2\" auth: kubernetes: mountPath: \"kubernetes\" role: \"production\" --- apiVersion: external-secrets.io/v1beta1 kind: ExternalSecret metadata: name: database-credentials name"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Secret Scanning — "
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Pre-commit Hook — bash !/bin/bash .git/hooks/pre-commit Check for secrets with TruffleHog docker run --rm -v \"$(pwd):/repo\" \\ trufflesecurity/trufflehog:3.88 \\ filesystem --directory=/repo if [ $? -ne 0 ]; then echo \"❌ Secret detected! Commit blocked.\" exit 1 fi"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "CI/CD Secret Scanning — yaml secret-scan: stage: security image: trufflesecurity/trufflehog:3.88 script: - trufflehog filesystem . allowfailure: false"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Related Skills — - github-actions-templates - For GitHub Actions integration - gitlab-ci-patterns - For GitLab CI integration - deployment-pipeline-design - For pipeline architecture"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/cicd-automation/skills/secrets-management/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement secure secrets management for CI/CD pipelines using Vault, AWS Secrets Manager, or native platform solutions. Use when handling sensitive credentials,"
    },
    "flags": [],
    "bounded": false
@@ -1277,6 +1516,170 @@
   },
   {
    "kind": "skill",
+   "id": "wshobson.recsys-pipeline-architect",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Design composable recommendation, ranking, and feed pipelines using the six-stage Source→Hydrator→Filter→Scorer→Selector→SideEffect framework popularized by xAI's open-sourced X For You algorithm. Use when building any system that picks \"the top K items for a (user, context)\" — content feeds, search",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "recsys",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pipeline",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "architect",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "composable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "recommendation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ranking",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "feed",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Design composable recommendation, ranking, and feed pipelines using the six-stage Source→Hydrator→Filter→Scorer→Selector→SideEffect framework popularized by xAI"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Recsys Pipeline Architect A spec-and-scaffold skill for building composable recommendation, ranking, and feed pipelines. Encodes the six-stage pattern popularized by xAI's open-sourced [For You algorithm](https://github.com/xai-org/x-algorithm) (Apache 2.0) and applies it to any \"top K for (user, context)\" problem."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Most \"recommendation systems\" in production aren't exotic ML — they're pipelines: fetch candidates from one or more sources, enrich them with metadata, drop the ineligible, score the rest, sort and pick the top K, then fire async side effects. The pattern is universal. The scoring function and the items change; the pipeline shape doesn't. This skill is an independent reimplementation of"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Building any system that returns \"the top K items for a user/context\" - Designing or refactoring a personalized feed (content, search results, notifications) - Wrapping an LLM/ML scorer in proper pipeline plumbing (sources, hydration, filters, side effects) - Adding multi-action prediction with tunable weights (instead of a single relevance score) - Building a RAG retrie"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "The Six-Stage Framework — | | Stage | Job | Parallel? | |---|---|---|---| | 1 | Source | Fetch candidates from one or more origins | Yes — multiple sources run in parallel | | 2 | Hydrator | Enrich candidates with metadata needed for filtering and scoring | Yes — independent hydrators run in parallel | | 3 | Filter | Drop ineligible candidates (blocked, expired, duplicate, ineligible) | Sequential"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Why this exact order — - Sources before hydration: know what candidates exist before paying to enrich - Hydration before filtering: many filters need metadata the source didn't provide - Filtering before scoring: scoring is the expensive stage — drop the ineligible first - Scorer chain (not single scorer): real systems compose ML scoring + diversity reranking + business rules - Selector after scor"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Workflow When Invoked — Walk the user through eight steps: 1. Clarify the use case (one round, three questions only if missing): items being ranked, input context, language/runtime 2. Identify the candidate sources (usually in-network + out-of-network, but single-source also valid) 3. List required hydrations — for each filter and scorer, what data does it need that the source didn't provide? 4. L"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Key Trade-offs to Surface — Never default silently on these — they are product decisions disguised as technical ones."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "1. Single score vs multi-action prediction — - Single score: train one model to predict relevance. To change behavior → retrain. - Multi-action: predict P(action) for many actions (P(read), P(like), P(share), P(skip), P(report)), combine with weights at serving time. To change behavior → change weights. No retraining. The X For You algorithm uses multi-action with both positive and negative weight"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "2. Candidate isolation vs joint scoring — - Isolated: each candidate scored independently. Deterministic, cacheable. - Joint: candidates attend to each other during scoring (e.g., transformer over the whole batch). More expressive but non-deterministic across batches. Default to isolation. Joint only when there's a specific reason (e.g., explicit batch-aware diversity)."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "3. Online vs offline batch — - Request-time (online): pipeline runs on each request. Latency budget: 100–300ms. - Pre-computed (offline batch): pipeline runs periodically, results cached. Lower latency, lower freshness. - Hybrid: candidate retrieval offline, ranking online."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Hard Rules — 1. Do not invent benchmark numbers. \"How fast is this?\" → \"depends on workload, run it yourself.\" 2. Attribution discipline. Attribute the pattern as \"popularized by xAI's open-sourced For You algorithm\" / github.com/xai-org/x-algorithm (Apache 2.0). 3. No trademark use. Don't name the user's artifact \"X-like\" or use \"For You\" branding. Use neutral names: \"candidate pipeline\", \"feed p"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Anti-Patterns — - ❌ Scoring before filtering (wastes compute on candidates that will be dropped) - ❌ Synchronous side effects (cache writes / impression emits blocking the response) - ❌ A single \"relevance\" score when the product needs multi-objective tuning - ❌ Joint scoring as default (non-deterministic, uncacheable, doesn't compose with reranking) - ❌ Pseudocode \"for illustration\" — the scaffol"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Common Use Cases — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Content feed (Strapi v5 plugin, TypeScript) — User has a CMS with 50k articles, wants a personalized \"for you\" feed. Walk through 8 steps → generate a Strapi plugin scaffold with multi-action scoring, author diversity, standard filters, async side-effect lane."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "RAG retrieval reranker (Python async) — User's RAG returns top-50 chunks from a vector DB, wants to rerank with a more expensive scorer and return top-5. Single-source pipeline with a scorer chain (cheap retrieval + expensive rerank)."
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Task prioritizer (FastAPI service) — User has a queue of incoming task suggestions, wants to rank by \"what should this user work on next\" considering their past patterns. Items reversed (tasks instead of content), same shape applies."
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Notification triage (offline-batch job) — User wants a daily digest that picks the top 10 from the last 24h queue. Offline-batch pipeline. Source = queue, filters = age/dedup/eligibility, scorer = urgency × user-affinity, selector = top 10, side effect = email send (still async)."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/machine-learning-ops/skills/recsys-pipeline-architect/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Design composable recommendation, ranking, and feed pipelines using the six-stage Source→Hydrator→Filter→Scorer→Selector→SideEffect framework popularized by xAI"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "wshobson.shot-sheet-qc",
    "version": "0.1.0",
    "status": "active",
@@ -1906,7 +2309,7 @@
  "upstream": {
   "repo": "wshobson/agents",
   "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
-  "fetchedAt": "2026-12-27T01:38:46.321Z"
+  "fetchedAt": "2026-12-27T02:23:26.800Z"
  },
  "tier": "imported"
 }

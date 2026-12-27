@@ -2,7 +2,7 @@
  "id": "copilot.docs",
  "name": "GitHub Copilot instructions and skills · docs",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket docs: 37 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket docs: 40 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -129,29 +129,19 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.copilot-instructions-azure-verified-modules-bicep",
+   "id": "copilot.copilot-instructions-bicep-code-best-practices",
    "version": "0.1.0",
    "status": "active",
-   "description": "Azure Verified Modules (AVM) and Bicep",
+   "description": "Infrastructure as Code with Bicep",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "azure",
+     "value": "infrastructure",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "verified",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "modules",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "avm",
+     "value": "code",
      "weight": 3
     },
     {
@@ -161,17 +151,27 @@
     },
     {
      "kind": "keyword",
-     "value": "overview",
+     "value": "naming",
      "weight": 1
     },
     {
      "kind": "keyword",
-     "value": "are",
+     "value": "conventions",
      "weight": 1
     },
     {
      "kind": "keyword",
-     "value": "pre",
+     "value": "writing",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "lowercamelcase",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "all",
      "weight": 1
     },
     {
@@ -185,6 +185,11 @@
      "glob": "**/*.bicepparam"
     },
     {
+     "kind": "path",
+     "value": "**/bicepconfig.json",
+     "glob": "**/bicepconfig.json"
+    },
+    {
      "kind": "domain",
      "value": "copilot"
     },
@@ -194,7 +199,7 @@
     },
     {
      "kind": "example",
-     "value": "Azure Verified Modules (AVM) and Bicep"
+     "value": "Infrastructure as Code with Bicep"
     }
    ],
    "inputs": [],
@@ -203,172 +208,57 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Azure Verified Modules (AVM) Bicep"
+     "prompt": "Naming Conventions — - When writing Bicep code, use lowerCamelCase for all names (variables, parameters, resources) - Use resource type descriptive symbolic names (e.g., 'storageAccount' not 'storageAccountName') - Avoid using 'name' in a symbolic name as it represents the resource, not the resource's name - Avoid distinguishing variables and parameters by the use of suffixes"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Overview — Azure Verified Modules (AVM) are pre-built, tested, and validated Bicep modules that follow Azure best practices. Use these modules to create, update, or review Azure Infrastructure as Code (IaC) with confidence."
+     "prompt": "Structure and Declaration — - Always declare parameters at the top of files with @description decorators - Use latest stable API versions for all resources - Use descriptive @description decorators for all parameters - Specify minimum and maximum character length for naming parameters"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Module Discovery — "
+     "prompt": "Parameters — - Set default values that are safe for test environments (use low-cost pricing tiers) - Use @allowed decorator sparingly to avoid blocking valid deployments - Use parameters for settings that change between deployments - Use .bicepparam files with a using declaration when supported by the project's tool versions; retain JSON parameter files where required. Keep secrets out of paramete"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Bicep Public Registry — - Search for modules: br/public:avm/res/{service}/{resource}:{version} - Browse available modules: https://github.com/Azure/bicep-registry-modules/tree/main/avm/res - Example: br/public:avm/res/storage/storage-account:0.30.0"
+     "prompt": "Modules and Validation — - Prefer an appropriate Azure Verified Module when it meets the project's requirements, and reference a specific module version. Preserve existing module versions during unrelated changes. - Respect the project's Bicep CLI version and bicepconfig.json linter settings. Run the project's Bicep build/lint checks before deployment, and resolve diagnostics rather than disabling"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Official AVM Index — - Bicep Resource Modules: https://raw.githubusercontent.com/Azure/Azure-Verified-Modules/refs/heads/main/docs/static/module-indexes/BicepResourceModules.csv - Bicep Pattern Modules: https://raw.githubusercontent.com/Azure/Azure-Verified-Modules/refs/heads/main/docs/static/module-indexes/BicepPatternModules.csv"
+     "prompt": "Variables — - Variables automatically infer type from the resolved value - Use variables to contain complex expressions instead of embedding them directly in resource properties"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Module Documentation — - GitHub Repository: https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/{service}/{resource} - README: Each module contains comprehensive documentation with examples"
+     "prompt": "Resource References — - Use symbolic names for resource references instead of reference() or resourceId() functions - Create resource dependencies through symbolic names (resourceA.id) not explicit dependsOn - For accessing properties from other resources, use the 'existing' keyword instead of passing values through outputs"
     },
     {
      "id": "note-7",
      "type": "human",
-     "prompt": "Module Usage — "
+     "prompt": "Resource Names — - Use template expressions with uniqueString() to create meaningful and unique resource names - Add prefixes to uniqueString() results since some resources don't allow names starting with numbers"
     },
     {
      "id": "note-8",
      "type": "human",
-     "prompt": "From Examples — 1. Review module README in https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/{service}/{resource} 2. Copy example code from module documentation 3. Reference module using br/public:avm/res/{service}/{resource}:{version} 4. Configure required and optional parameters"
+     "prompt": "Child Resources — - Avoid excessive nesting of child resources - Use parent property or nesting instead of constructing resource names for child resources"
     },
     {
      "id": "note-9",
      "type": "human",
-     "prompt": "Example Usage — bicep module storageAccount 'br/public:avm/res/storage/storage-account:0.30.0' = { name: 'storage-account-deployment' scope: resourceGroup() params: { name: storageAccountName location: location skuName: 'StandardLRS' tags: tags } }"
+     "prompt": "Security — - Never include secrets or keys in outputs - Use resource properties directly in outputs (e.g., storageAccount.properties.primaryEndpoints)"
     },
     {
      "id": "note-10",
      "type": "human",
-     "prompt": "When AVM Module Not Available — If no AVM module exists for a resource type, use native Bicep resource declarations with latest stable API version."
+     "prompt": "Documentation — - Include helpful // comments within your Bicep files to improve readability"
     },
     {
      "id": "note-11",
      "type": "human",
-     "prompt": "Naming Conventions — "
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Module References — - Resource Modules: br/public:avm/res/{service}/{resource}:{version} - Pattern Modules: br/public:avm/ptn/{pattern}:{version} - Example: br/public:avm/res/network/virtual-network:0.7.2"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Symbolic Names — - Use lowerCamelCase for all names (variables, parameters, resources, modules) - Use resource type descriptive names (e.g., storageAccount not storageAccountName) - Avoid 'name' suffix in symbolic names as they represent the resource, not the resource's name - Avoid distinguishing variables and parameters by suffixes"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Version Management — "
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Version Pinning Best Practices — - Always pin to specific module versions: :{version} - Use semantic versioning (e.g., :0.30.0) - Review module changelog before upgrading - Test version upgrades in non-production environments first"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Development Best Practices — "
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Module Discovery and Usage — - ✅ Always check for existing AVM modules before creating raw resources - ✅ Review module documentation and examples before implementation - ✅ Pin module versions explicitly - ✅ Use types from modules when available (import types from module) - ✅ Prefer AVM modules over raw resource declarations"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Code Structure — - ✅ Declare parameters at top of file with @sys.description() decorators - ✅ Specify @minLength() and @maxLength() for naming parameters - ✅ Use @allowed() decorator sparingly to avoid blocking valid deployments - ✅ Set default values safe for test environments (low-cost SKUs) - ✅ Use variables for complex expressions instead of embedding in resource properties - ✅ Leverage loadJs"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Resource References — - ✅ Use symbolic names for references (e.g., storageAccount.id) not reference() or resourceId() - ✅ Create dependencies through symbolic names, not explicit dependsOn - ✅ Use existing keyword for accessing properties from other resources - ✅ Access module outputs via dot notation (e.g., storageAccount.outputs.resourceId)"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Resource Naming — - ✅ Use uniqueString() with meaningful prefixes for unique names - ✅ Add prefixes since some resources don't allow names starting with numbers - ✅ Respect resource-specific naming constraints (length, characters)"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "Child Resources — - ✅ Avoid excessive nesting of child resources - ✅ Use parent property or nesting instead of constructing names manually"
-    },
-    {
-     "id": "note-22",
-     "type": "human",
-     "prompt": "Security — - ❌ Never include secrets or keys in outputs - ✅ Use resource properties directly in outputs (e.g., storageAccount.outputs.primaryBlobEndpoint) - ✅ Enable managed identities where possible - ✅ Disable public access when network isolation is enabled"
-    },
-    {
-     "id": "note-23",
-     "type": "human",
-     "prompt": "Types — - ✅ Import types from modules when available: import { deploymentType } from './module.bicep' - ✅ Use user-defined types for complex parameter structures - ✅ Leverage type inference for variables"
-    },
-    {
-     "id": "note-24",
-     "type": "human",
-     "prompt": "Documentation — - ✅ Include helpful // comments for complex logic - ✅ Use @sys.description() on all parameters with clear explanations - ✅ Document non-obvious design decisions"
-    },
-    {
-     "id": "note-25",
-     "type": "human",
-     "prompt": "Validation Requirements — "
-    },
-    {
-     "id": "note-26",
-     "type": "human",
-     "prompt": "Build Validation (MANDATORY) — After any changes to Bicep files, run the following commands to ensure all files build successfully: shell Ensure Bicep CLI is up to date az bicep upgrade Build and validate changed Bicep files az bicep build --file main.bicep"
-    },
-    {
-     "id": "note-27",
-     "type": "human",
-     "prompt": "Bicep Parameter Files — - ✅ Always update accompanying .bicepparam files when modifying .bicep files - ✅ Validate parameter files match current parameter definitions - ✅ Test deployments with parameter files before committing"
-    },
-    {
-     "id": "note-28",
-     "type": "human",
-     "prompt": "Tool Integration — "
-    },
-    {
-     "id": "note-29",
-     "type": "human",
-     "prompt": "Use Available Tools — - Schema Information: Use azuregetschemaforBicep for resource schemas - Deployment Guidance: Use azuregetdeploymentbestpractices tool - Service Documentation: Use microsoft.docs.mcp for Azure service-specific guidance"
-    },
-    {
-     "id": "note-30",
-     "type": "human",
-     "prompt": "GitHub Copilot Integration — When working with Bicep: 1. Check for existing AVM modules before creating resources 2. Use official module examples as starting points 3. Run az bicep build after all changes 4. Update accompanying .bicepparam files 5. Document customizations or deviations from examples"
-    },
-    {
-     "id": "note-31",
-     "type": "human",
-     "prompt": "Troubleshooting — "
-    },
-    {
-     "id": "note-32",
-     "type": "human",
-     "prompt": "Common Issues — 1. Module Version: Always specify exact version in module reference 2. Missing Dependencies: Ensure resources are created before dependent modules 3. Validation Failures: Run az bicep build to identify syntax/type errors 4. Parameter Files: Ensure .bicepparam files are updated when parameters change"
-    },
-    {
-     "id": "note-33",
-     "type": "human",
-     "prompt": "Support Resources — - AVM Documentation: https://azure.github.io/Azure-Verified-Modules/ - Bicep Registry: https://github.com/Azure/bicep-registry-modules - Bicep Documentation: https://learn.microsoft.com/azure/azure-resource-manager/bicep/ - Best Practices: https://learn.microsoft.com/azure/azure-resource-manager/bicep/best-practices"
-    },
-    {
-     "id": "note-34",
-     "type": "human",
-     "prompt": "Compliance Checklist — Before submitting any Bicep code: - [ ] AVM modules used where available - [ ] Module versions are pinned - [ ] Code builds successfully (az bicep build) - [ ] Accompanying .bicepparam files updated - [ ] @sys.description() on all parameters - [ ] Symbolic names used for references - [ ] No secrets in outputs - [ ] Types imported/defined where appropriate - [ ] Comments adde"
+     "prompt": "References — - [Bicep modules and Azure Verified Modules](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules) - [Bicep parameter files](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/parameter-files) - [Bicep linter](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/linter)"
     }
    ],
    "provides": [],
@@ -377,11 +267,11 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/azure-verified-modules-bicep.instructions.md"
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/bicep-code-best-practices.instructions.md"
     }
    ],
    "fixtures": {
-    "exampleQuery": "Azure Verified Modules (AVM) and Bicep"
+    "exampleQuery": "Infrastructure as Code with Bicep"
    },
    "flags": [],
    "bounded": true
@@ -514,165 +404,6 @@
    },
    "flags": [],
    "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.copilot-instructions-dart-n-flutter",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Instructions for writing Dart and Flutter code following the official recommendations.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "dart",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "flutter",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "instructions",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "writing",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "code",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "following",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "official",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "recommendations.",
-     "weight": 2
-    },
-    {
-     "kind": "path",
-     "value": "**/*.dart",
-     "glob": "**/*.dart"
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Instructions for writing Dart and Flutter code following the official recommendations."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Dart and Flutter Best practices recommended by the Dart and Flutter teams. These instructions were taken from [Effective Dart](https://dart.dev/effective-dart) and [Architecture Recommendations](https://docs.flutter.dev/app-architecture/recommendations)."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Effective Dart — Over the past several years, we've written a ton of Dart code and learned a lot about what works well and what doesn't. We're sharing this with you so you can write consistent, robust, fast code too. There are two overarching themes: 1. Be consistent. When it comes to things like formatting, and casing, arguments about which is better are subjective and impossible to resolve. What"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "The topics — We split the guidelines into a few separate topics for easy digestion: Style – This defines the rules for laying out and organizing code, or at least the parts that dart format doesn't handle for you. The style topic also specifies how identifiers are formatted: camelCase, usingunderscores, etc. Documentation – This tells you everything you need to know about what goes inside comments"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "How to read the topics — Each topic is broken into a few sections. Sections contain a list of guidelines. Each guideline starts with one of these words: DO guidelines describe practices that should always be followed. There will almost never be a valid reason to stray from them. DON'T guidelines are the converse: things that are almost never a good idea. Hopefully, we don't have as many of these a"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Rules — "
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Style — Identifiers DO name types using UpperCamelCase. DO name extensions using UpperCamelCase. DO name packages, directories, and source files using lowercasewithunderscores. DO name import prefixes using lowercasewithunderscores. DO name other identifiers using lowerCamelCase. PREFER using lowerCamelCase for constant names. DO capitalize acronyms and abbreviations longer than two letters like w"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Documentation — Comments DO format comments like sentences. DON'T use block comments for documentation. Doc comments DO use /// doc comments to document members and types. PREFER writing doc comments for public APIs. CONSIDER writing a library-level doc comment. CONSIDER writing doc comments for private APIs. DO start doc comments with a single-sentence summary. DO separate the first sentence of a"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Usage — Libraries DO use strings in part of directives. DON'T import libraries that are inside the src directory of another package. DON'T allow an import path to reach into or out of lib. PREFER relative import paths. Null DON'T explicitly initialize variables to null. DON'T use an explicit default value of null. DON'T use true or false in equality operations. AVOID late variables if you need to "
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Design — Names DO use terms consistently. AVOID abbreviations. PREFER putting the most descriptive noun last. CONSIDER making the code read like a sentence. PREFER a noun phrase for a non-boolean property or variable. PREFER a non-imperative verb phrase for a boolean property or variable. CONSIDER omitting the verb for a named boolean parameter. PREFER the \"positive\" name for a boolean property or"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Flutter Architecture Recommendations — This page presents architecture best practices, why they matter, and whether we recommend them for your Flutter application. You should treat these recommendations as recommendations, and not steadfast rules, and you should adapt them to your app's unique requirements. The best practices on this page have a priority, which reflects how strongly the Flutter te"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Separation of concerns — You should separate your app into a UI layer and a data layer. Within those layers, you should further separate logic into classes by responsibility."
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Use clearly defined data and UI layers. — Strongly recommend Separation of concerns is the most important architectural principle. The data layer exposes application data to the rest of the app, and contains most of the business logic in your application. The UI layer displays application data and listens for user events from users. The UI layer contains separate classes for UI logic and widgets."
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Use the repository pattern in the data layer. — Strongly recommend The repository pattern is a software design pattern that isolates the data access logic from the rest of the application. It creates an abstraction layer between the application's business logic and the underlying data storage mechanisms (databases, APIs, file systems, etc.). In practice, this means creating Repository classes and "
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Use ViewModels and Views in the UI layer. (MVVM) — Strongly recommend Separation of concerns is the most important architectural principle. This particular separation makes your code much less error prone because your widgets remain \"dumb\"."
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Use `ChangeNotifiers` and `Listenables` to handle widget updates. — Conditional There are many options to handle state-management, and ultimately the decision comes down to personal preference. The ChangeNotifier API is part of [truncated: 20637 characters in the original — full text at copilot@72b50b3a:copilot/instructions/dart-n-flutter.instructions.md]"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/dart-n-flutter.instructions.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Instructions for writing Dart and Flutter code following the official recommendations."
-   },
-   "flags": [],
-   "bounded": true
   },
   {
    "kind": "skill",
@@ -3171,6 +2902,291 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.batch-files",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert-level Windows batch file (.bat/.cmd) skill for writing, debugging, and maintaining CMD scripts. Use when asked to \"create a batch file\", \"write a .bat script\", \"automate a Windows task\", \"CMD scripting\", \"batch automation\", \"scheduled task script\", \"Windows shell script\", or when working with",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "batch",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "files",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "level",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "windows",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".bat",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".cmd",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert-level Windows batch file (.bat/.cmd) skill for writing, debugging, and maintaining CMD scripts. Use when asked to \"create a batch file\", \"write a .bat sc"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Batch Files A comprehensive skill for creating, editing, debugging, and maintaining Windows batch files (.bat/.cmd) using cmd.exe. Applies to CLI tool development, system administration automation, scheduled tasks, file operations scripting, and PATH-based executable scripts."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Creating or editing .bat or .cmd files - Automating Windows tasks (file operations, deployments, backups) - Building CLI tools intended for a bin/ folder on PATH - Writing scheduled task scripts (SCHTASKS, Task Scheduler) - Debugging batch script issues (variable expansion, error levels, quoting) - Integrating batch scripts with external tools (curl, git, Node.js, Python"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Prerequisites — - Windows NT-based OS (Windows 7 or later) - cmd.exe (built-in) - Optional: a bin/ directory on PATH for distributing scripts as commands - Optional: PATHEXT configured to include .BAT;.CMD (default on Windows)"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Command Interpretation — cmd.exe processes each line through four stages in order: 1. Variable substitution — %VAR% tokens are replaced with environment variable values. %0–%9 reference batch arguments. % expands to all arguments. 2. Quoting and escaping — Caret ^ escapes special characters (& | < ^). Quotation marks prevent interpretation of enclosed special characters. In batch files, %% yields "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Variables — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Environment Variables — bat set MYVAR=Hello World echo %MYVAR% set MYVAR= - set with no arguments lists all variables - set PREFIX lists variables starting with PREFIX - No spaces around = — set name = val sets variable \"name \" to \" val\""
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Special Variables — | Variable | Value | |----------|-------| | %CD% | Current directory | | %DATE% | System date (locale-dependent) | | %TIME% | System time HH:MM:SS.mm | | %RANDOM% | Pseudorandom number 0–32767 | | %ERRORLEVEL% | Exit code of last command | | %USERNAME% | Current user name | | %USERPROFILE% | Current user profile path | | %TEMP% / %TMP% | Temporary file directory | | %PATHEXT% |"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Scoping with SETLOCAL / ENDLOCAL — bat setlocal set LOCALVAR=scoped value endlocal REM LOCALVAR is no longer defined here To return a value from a scoped block: bat endlocal & set RESULT=%LOCALVAR%"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Delayed Expansion — Variables inside parenthesized blocks are expanded at parse time. Use delayed expansion for runtime evaluation: bat setlocal EnableDelayedExpansion set COUNT=0 for /l %%i in (1,1,5) do ( set /a COUNT+=1 echo !COUNT! ) endlocal - !VAR! expands at execution time (delayed) - %VAR% expands at parse time (immediate)"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Control Flow — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Conditional Execution — bat if exist \"output.txt\" echo File found if not defined MYVAR echo Variable not set if \"%STATUS%\"==\"ready\" (echo Go) else (echo Wait) if %ERRORLEVEL% neq 0 echo Command failed Comparison operators: equ, neq, lss, leq, gtr, geq. Use /i for case-insensitive string comparison."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Compound Commands — bat command1 & command2 & REM Always run both command1 && command2 & REM Run command2 only if command1 succeeds command1 || command2 & REM Run command2 only if command1 fails"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "FOR Loops — bat REM Iterate over a set of values for %%i in (alpha beta gamma) do echo %%i REM Numeric range: start, step, end for /l %%i in (1,1,10) do echo %%i REM Files in a directory for %%f in (.txt) do echo %%f REM Recursive file search for /r %%f in (.log) do echo %%f REM Directories only for /d %%d in () do echo %%d REM Parse command output for /f \"tokens=1,2 delims=:\" %%a in ('ipconfig ^|"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "GOTO and Labels — bat goto :mainlogic :usage echo Usage: %~nx0 [options] exit /b 1 :mainlogic echo Running main logic... goto :eof goto :eof exits the current batch or subroutine. Labels start with :."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Command-Line Arguments — | Syntax | Value | |--------|-------| | %0 | Script name as invoked | | %1–%9 | Positional arguments | | % | All arguments (unaffected by SHIFT) | | %~1 | Argument 1 with enclosing quotes removed | | %~f1 | Full path of argument 1 | | %~d1 | Drive letter of argument 1 | | %~p1 | Path (without drive) of argument 1 | | %~n1 | File name (no extension) of argument 1 | | %~x1 |"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Argument Parsing Pattern — bat :parseargs if \"%~1\"==\"\" goto :argsdone if /i \"%~1\"==\"--help\" goto :usage if /i \"%~1\"==\"--output\" ( set \"OUTPUTDIR=%~2\" shift ) shift goto :parseargs :argsdone"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "String Processing — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Substrings — bat set STR=Hello World echo %STR:~0,5% & REM \"Hello\" echo %STR:~6% & REM \"World\" echo %STR:~-5% & REM \"World\" echo %STR:~0,-6% & REM \"Hello\""
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Search and Replace — bat set STR=Hello World echo %STR:World=Earth% & REM \"Hello Earth\" echo %STR:Hello=% & REM \" World\" (remove \"Hello\")"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Substring Containment Test — bat if not \"%STR:World=%\"==\"%STR%\" echo Contains \"World\""
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Functions — Functions use labels, CALL, and SETLOCAL/ENDLOCAL: bat @echo off call :greet \"Jane Doe\" echo Result: %GREETING% exit /b 0 :greet setlocal set \"MSG=Hello, %~1\" endlocal & set \"GREETING=%MSG%\" exit /b 0 - call :label args invokes a function - exit /b returns from the function (not the script) - Use the endlocal & set trick to pass values out of a scoped block"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Arithmetic — set /a performs 32-bit signed integer arithmetic: bat set /a RESULT=10 5 + 3 set /a COUNTER+=1 set /a REMAINDER=14 %% 3 & REM Use %% for modulo in batch files set /a BITS=\"255 & 0x0F\" & REM Bitwise AND Supported operators: + - / %% ( ) and bitwise & | ^ ~ << . Hexadecimal (0xFF) and octal (077) literals are supported."
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Error Level Conventions — - 0 = success - Non-zero = failure (typically 1) bat mycommand.exe if %ERRORLEVEL% neq 0 ( echo ERROR: mycommand failed with code %ERRORLEVEL% exit /b %ERRORLEVEL% )"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Fail-Fast Pattern — bat command1 || (echo command1 failed & exit /b 1) command2 || (echo command2 failed & exit /b 1)"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Setting Exit Codes — bat exit /b 0 & REM Return success from a batch/function exit /b 1 & REM Return failure cmd /c \"exit /b 42\" & REM Set ERRORLEVEL to 42 inline"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Essential Commands Reference — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "File Operations — | Command | Purpose | |---------|---------| | DIR | List directory contents | | COPY | Copy files | | XCOPY | Extended copy with subdirectories (legacy) | | ROBOCOPY | Robust copy with retry, mirror, logging | | MOVE | Move or rename files | | DEL | Delete files | | REN | Rename files | | MD / MKDIR | Create directories | | RD / RMDIR | Remove directories | | MKLINK | Create symb"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Text Search and Processing — | Command | Purpose | |---------|---------| | FIND | Search for literal strings | | FINDSTR | Search with limited regular expressions | | SORT | Sort lines alphabetically | | CLIP | Copy piped input to clipboard | | FC | Compare two files | | COMP | Binary file comparison | | CERTUTIL | Encode/decode Base64, compute hashes |"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "System Information — | Command | Purpose | |---------|---------| | SYSTEMINFO | Full system configuration | | HOSTNAME | Display computer name | | VER | Windows version | | WHOAMI | Current user and group info | | TASKLIST | List running processes | | TASKKILL | Terminate processes | | WMIC | WMI queries (drives, OS, memory) | | SC | Service control (query, start, stop) | | DRIVERQUERY | List inst"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Network — | Command | Purpose | |---------|---------| | PING | Test network connectivity | | IPCONFIG | IP configuration | | NSLOOKUP | DNS lookup | | NETSTAT | Network connections and ports | | TRACERT | Trace route to host | | NET USE | Map/disconnect network drives | | NET USER | Manage user accounts | | NETSH | Network configuration utility | | ARP | ARP cache management | | ROUTE | Routing ta"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Scheduling and Automation — | Command | Purpose | |---------|---------| | SCHTASKS | Create and manage scheduled tasks | | TIMEOUT | Wait N seconds (Vista+) | | START | Launch programs asynchronously | | RUNAS | Run as different user | | SHUTDOWN | Shutdown or restart | | FORFILES | Find files by date and execute commands |"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Shell Utilities — | Command | Purpose | |---------|---------| | WHERE | Locate executables in PATH | | DOSKEY | Create command macros | | CHOICE | Prompt for single-key input | | MODE | Configure console size and ports | | SUBST | Map folder to drive letter | | CHCP | Get or set console code page | | COLOR | Set console colors | | TITLE | Set console window title | | ASSOC / FTYPE | File type asso"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Shell Syntax and Expressions — "
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Parentheses for Grouping — Parentheses turn compound commands into a single unit for redirection or conditional execution: bat (echo Line 1 & echo Line 2) output.txt if exist \"data.csv\" ( echo Processing... call :process \"data.csv\" ) else ( echo No data found. )"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Escape Characters — The caret ^ escapes the next character: bat echo Total ^& Summary & REM Outputs: Total & Summary echo 100%% complete & REM Outputs: 100% complete (in batch) echo Line one^ Line two & REM Caret escapes the newline After a pipe, triple caret is needed: echo x ^^^& y | findstr x"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Wildcards — - matches any sequence of characters - ? matches a single character (or zero at end of period-free segment) bat dir .txt & REM All .txt files ren .jpeg .jpg & REM Bulk rename"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Redirection Summary — bat command file.txt & REM Overwrite stdout to file command file.txt & REM Append stdout to file command 2 errors.log & REM Redirect stderr command all.log 2&1 & REM Merge stderr into stdout command < input.txt & REM Read stdin from file command NUL 2&1 & REM Discard all output"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Writing Production-Quality Batch Files — "
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Standard Script Structure — bat @echo off setlocal EnableDelayedExpansion REM ============================================================ REM Script: example.bat REM Purpose: Describe what this script does REM ============================================================ call :main % exit /b %ERRORLEVEL% :main call :parseargs % if not defined TARGET ( echo ERROR: --target is required. 1&2 call :us"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 6 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/batch-files/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert-level Windows batch file (.bat/.cmd) skill for writing, debugging, and maintaining CMD scripts. Use when asked to \"create a batch file\", \"write a .bat sc"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.code-tour",
    "version": "0.1.0",
    "status": "active",
@@ -3603,49 +3619,49 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.conventional-commit",
+   "id": "copilot.convert-excel-to-md",
    "version": "0.1.0",
    "status": "active",
-   "description": "Prompt and workflow for generating conventional commit messages using a structured XML format. Guides users to create standardized, descriptive commit messages in line with the Conventional Commits specification, including instructions, examples, and validation.",
+   "description": "Converts Excel (.xlsx) workbooks into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the user shares, references, or asks about a .xlsx file — even if they don''t say \"convert\" or \"markdown\" explicitly. This includes requests t",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "conventional",
+     "value": "convert",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "commit",
+     "value": "excel",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "prompt",
+     "value": "converts",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "workflow",
+     "value": ".xlsx",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "generating",
+     "value": "workbooks",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "messages",
+     "value": "into",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "structured",
+     "value": "markdown",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "xml",
+     "value": "their",
      "weight": 2
     },
     {
@@ -3658,7 +3674,7 @@
     },
     {
      "kind": "example",
-     "value": "Prompt and workflow for generating conventional commit messages using a structured XML format. Guides users to create standardized, descriptive commit messages "
+     "value": "Converts Excel (.xlsx) workbooks into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever th"
     }
    ],
    "inputs": [],
@@ -3667,32 +3683,32 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Instructions — xml <descriptionThis file contains a prompt template for generating conventional commit messages. It provides instructions, examples, and formatting guidelines to help users write standardized, descriptive commit messages in accordance with the Conventional Commits specification.</description"
+     "prompt": "Convert Excel to Markdown"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Workflow — Follow these steps: 1. Run git status to review changed files. 2. Run git diff or git diff --cached to inspect changes. 3. Stage your changes with git add <file. 4. Construct your commit message using the following XML structure. 5. After generating your commit message, Copilot will automatically run the following command in your integrated terminal (no confirmation needed): bash git co"
+     "prompt": "When to use this skill — Trigger this skill any time there is a .xlsx file that needs to be understood or processed — for example, a user attaches a spreadsheet and asks questions about it, wants a summary of the data, wants specific rows or values pulled out, or wants multiple workbooks in a folder processed together. Excel's native .xlsx format is a zipped XML bundle that is not reliably readabl"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Commit Message Structure — xml <commit-message <typefeat|fix|docs|style|refactor|perf|test|build|ci|chore|revert</type <scope()</scope <descriptionA short, imperative summary of the change</description <body(optional: more detailed explanation)</body <footer(optional: e.g. BREAKING CHANGE: details, or issue references)</footer </commit-message"
+     "prompt": "Setup (once per environment) — Before the first conversion in a given environment, follow [references/setup.md](references/setup.md) step by step to ensure Python, pip, and the markitdown package are installed. Do this proactively rather than guessing whether the environment is ready — the script itself will also fail with a clear pointer back to that file if markitdown turns out to be missing, so"
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Examples — xml <examples <examplefeat(parser): add ability to parse arrays</example <examplefix(ui): correct button alignment</example <exampledocs: update README with usage instructions</example <examplerefactor: improve performance of data processing</example <examplechore: update dependencies</example <examplefeat!: send email on registration (BREAKING CHANGE: email service required)</example <"
+     "prompt": "Usage — The conversion script lives at scripts/convertexceltomd.py. Output structure: MarkItDown's XLSX converter renders each sheet as its own <SheetName Markdown table — it has no support for embedded images at all. This script separately extracts real embedded images (raster pictures, not charts) and maps them to the sheet they belong to, writing a self-contained folder per document: <name/ img"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Validation — xml <validation <typeMust be one of the allowed types. See <referencehttps://www.conventionalcommits.org/en/v1.0.0/specification</reference</type <scopeOptional, but recommended for clarity.</scope <descriptionRequired. Use the imperative mood (e.g., \"add\", not \"added\").</description <bodyOptional. Use for additional context.</body <footerUse for breaking changes or issue references.<"
+     "prompt": "Deciding where output goes — Default — always output next to the source file. The <name/ folder is created in the same directory as the source .xlsx. This is the required default for every case. Do NOT override it unless the user explicitly asks for a different location. Only use -o when the user explicitly provides an output path (e.g., \"save the output to C:\\output\", \"put the results in D:\\work\""
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Final Step — xml <final-step <cmdgit commit -m \"type(scope): description\"</cmd <noteReplace with your constructed message. Include body and footer if needed.</note </final-step"
+     "prompt": "Troubleshooting — | Symptom | Likely cause | Fix | |---|---|---| | ModuleNotFoundError: No module named 'markitdown' / exit code 2 | MarkItDown not installed | Follow references/setup.md | | ERROR: Unsupported file type '.xls' / exit code 3 | Legacy .xls, not .xlsx | Ask the user to re-save as .xlsx | | ERROR: Input path not found / exit code 3 | Wrong path, or file moved | Confirm the correct pat"
     }
    ],
    "provides": [],
@@ -3701,11 +3717,229 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/conventional-commit/SKILL.md"
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/convert-excel-to-md/SKILL.md"
     }
    ],
    "fixtures": {
-    "exampleQuery": "Prompt and workflow for generating conventional commit messages using a structured XML format. Guides users to create standardized, descriptive commit messages "
+    "exampleQuery": "Converts Excel (.xlsx) workbooks into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever th"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.convert-pdf-to-md",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Converts PDF (.pdf) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the user shares, references, or asks about a .pdf file — even if they don''t say \"convert\" or \"markdown\" explicitly. This includes requests to \"r",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "convert",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pdf",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "converts",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".pdf",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "documents",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "into",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "markdown",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "their",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Converts PDF (.pdf) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the u"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Convert PDF to Markdown"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use this skill — Trigger this skill any time there is a .pdf file that needs to be understood or processed — for example, a user attaches a PDF and asks questions about it, wants a summary, wants specific data or tables pulled out, or wants multiple PDFs in a folder processed together. PDF is a layout/print format, not reliably readable as plain text, so always convert it to Markdown first"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Setup (once per environment) — Before the first conversion in a given environment, follow [references/setup.md](references/setup.md) step by step to ensure Python, pip, markitdown, and pymupdf (for image extraction) are installed. Do this proactively rather than guessing whether the environment is ready — the script itself will also fail with a clear pointer back to that file if a dependency turns"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Usage — The conversion script lives at scripts/convertpdftomd.py. Output structure: MarkItDown's PDF converter extracts text and tables only — it has no concept of embedded images at all. This script separately extracts real embedded images via PyMuPDF and writes a self-contained folder per document: <name/ img/ page001img001.<ext page002img001.<ext ... <name.md Because MarkItDown's PDF text does "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Deciding where output goes — Default — always output next to the source file. The <name/ folder is created in the same directory as the source .pdf. This is the required default for every case. Do NOT override it unless the user explicitly asks for a different location. Only use -o when the user explicitly provides an output path (e.g., \"save the output to C:\\output\", \"put the results in D:\\work\")"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Troubleshooting — | Symptom | Likely cause | Fix | |---|---|---| | ModuleNotFoundError: No module named 'markitdown' or 'fitz' / exit code 2 | MarkItDown or PyMuPDF not installed | Follow references/setup.md | | ERROR: Unsupported file type '...' / exit code 3 | Not a .pdf file | Ask the user for the correct file, or if it's .doc/.docx/.xlsx, use the matching sibling skill instead | | ERROR: Input"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/convert-pdf-to-md/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Converts PDF (.pdf) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the u"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.convert-word-to-md",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Converts Word (.docx) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the user shares, references, or asks about a .docx file — even if they don''t say \"convert\" or \"markdown\" explicitly. This includes requests to",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "convert",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "word",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "converts",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": ".docx",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "documents",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "into",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "markdown",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "their",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Converts Word (.docx) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Convert Word to Markdown"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use this skill — Trigger this skill any time there is a .docx file that needs to be understood or processed — for example, a user attaches a Word document and asks questions about it, wants a summary, wants specific data pulled out, or wants multiple Word documents in a folder processed together. Word's native .docx format is a zipped XML bundle that is not reliably readable as plain text,"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Setup (once per environment) — Before the first conversion in a given environment, follow [references/setup.md](references/setup.md) step by step to ensure Python, pip, and the markitdown package are installed. Do this proactively rather than guessing whether the environment is ready — the script itself will also fail with a clear pointer back to that file if markitdown turns out to be missing, so"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Usage — The conversion script lives at scripts/convertwordtomd.py. Output structure: MarkItDown embeds images as a truncated data:image/png;base64... URI placeholder (not real image data), so the script extracts real images directly from the .docx and writes a self-contained folder per document instead of a single loose .md file: <name/ img/ img001.<ext img002.<ext ... <name.md (image references a"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Deciding where output goes — Default — always output next to the source file. The <name/ folder is created in the same directory as the source .docx. This is the required default for every case. Do NOT override it unless the user explicitly asks for a different location. Only use -o when the user explicitly provides an output path (e.g., \"save the output to C:\\output\", \"put the results in D:\\work\""
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Troubleshooting — | Symptom | Likely cause | Fix | |---|---|---| | ModuleNotFoundError: No module named 'markitdown' / exit code 2 | MarkItDown not installed | Follow references/setup.md | | ERROR: Unsupported file type '.doc' / exit code 3 | Legacy .doc, not .docx | Ask the user to re-save as .docx | | ERROR: Input path not found / exit code 3 | Wrong path, or file moved | Confirm the correct pat"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/convert-word-to-md/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Converts Word (.docx) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the"
    },
    "flags": [],
    "bounded": false
@@ -3881,255 +4115,6 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.create-agentsmd",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Prompt for generating an AGENTS.md file for a repository",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "create",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "agentsmd",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "prompt",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "generating",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "agents.md",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "file",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "repository",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "high",
-     "weight": 1
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Prompt for generating an AGENTS.md file for a repository"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Create high‑quality AGENTS.md file You are a code agent. Your task is to create a complete, accurate AGENTS.md at the root of this repository that follows the public guidance at https://agents.md/. AGENTS.md is an open format designed to provide coding agents with the context and instructions they need to work effectively on a project."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "What is AGENTS.md? — AGENTS.md is a Markdown file that serves as a \"README for agents\" - a dedicated, predictable place to provide context and instructions to help AI coding agents work on your project. It complements README.md by containing detailed technical context that coding agents need but might clutter a human-focused README."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Key Principles — - Agent-focused: Contains detailed technical instructions for automated tools - Complements README.md: Doesn't replace human documentation but adds agent-specific context - Standardized location: Placed at repository root (or subproject roots for monorepos) - Open format: Uses standard Markdown with flexible structure - Ecosystem compatibility: Works across 20+ different AI coding"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "File Structure and Content Guidelines — "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "1. Required Setup — - Create the file as AGENTS.md in the repository root - Use standard Markdown formatting - No required fields - flexible structure based on project needs"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "2. Essential Sections to Include — "
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Project Overview — - Brief description of what the project does - Architecture overview if complex - Key technologies and frameworks used"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Setup Commands — - Installation instructions - Environment setup steps - Dependency management commands - Database setup if applicable"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Development Workflow — - How to start development server - Build commands - Watch/hot-reload setup - Package manager specifics (npm, pnpm, yarn, etc.)"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Testing Instructions — - How to run tests (unit, integration, e2e) - Test file locations and naming conventions - Coverage requirements - Specific test patterns or frameworks used - How to run subset of tests or focus on specific areas"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Code Style Guidelines — - Language-specific conventions - Linting and formatting rules - File organization patterns - Naming conventions - Import/export patterns"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Build and Deployment — - Build commands and outputs - Environment configurations - Deployment steps and requirements - CI/CD pipeline information"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "3. Optional but Recommended Sections — "
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Security Considerations — - Security testing requirements - Secrets management - Authentication patterns - Permission models"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Monorepo Instructions (if applicable) — - How to work with multiple packages - Cross-package dependencies - Selective building/testing - Package-specific commands"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Pull Request Guidelines — - Title format requirements - Required checks before submission - Review process - Commit message conventions"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Debugging and Troubleshooting — - Common issues and solutions - Logging patterns - Debug configuration - Performance considerations"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Example Template — Use this as a starting template and customize based on the specific project: markdown AGENTS.md"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Project Overview — [Brief description of the project, its purpose, and key technologies]"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Setup Commands — - Install dependencies: [package manager] install - Start development server: [command] - Build for production: [command]"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "Development Workflow — - [Development server startup instructions] - [Hot reload/watch mode information] - [Environment variable setup]"
-    },
-    {
-     "id": "note-22",
-     "type": "human",
-     "prompt": "Testing Instructions — - Run all tests: [command] - Run unit tests: [command] - Run integration tests: [command] - Test coverage: [command] - [Specific testing patterns or requirements]"
-    },
-    {
-     "id": "note-23",
-     "type": "human",
-     "prompt": "Code Style — - [Language and framework conventions] - [Linting rules and commands] - [Formatting requirements] - [File organization patterns]"
-    },
-    {
-     "id": "note-24",
-     "type": "human",
-     "prompt": "Build and Deployment — - [Build process details] - [Output directories] - [Environment-specific builds] - [Deployment commands]"
-    },
-    {
-     "id": "note-25",
-     "type": "human",
-     "prompt": "Pull Request Guidelines — - Title format: [component] Brief description - Required checks: [lint command], [test command] - [Review requirements]"
-    },
-    {
-     "id": "note-26",
-     "type": "human",
-     "prompt": "Additional Notes — - [Any project-specific context] - [Common gotchas or troubleshooting tips] - [Performance considerations]"
-    },
-    {
-     "id": "note-27",
-     "type": "human",
-     "prompt": "Working Example from agents.md — Here's a real example from the agents.md website: markdown Sample AGENTS.md file"
-    },
-    {
-     "id": "note-28",
-     "type": "human",
-     "prompt": "Dev environment tips — - Use pnpm dlx turbo run where <projectname to jump to a package instead of scanning with ls. - Run pnpm install --filter <projectname to add the package to your workspace so Vite, ESLint, and TypeScript can see it. - Use pnpm create vite@latest <projectname -- --template react-ts to spin up a new React + Vite package with TypeScript checks ready. - Check the name field insi"
-    },
-    {
-     "id": "note-29",
-     "type": "human",
-     "prompt": "Testing instructions — - Find the CI plan in the .github/workflows folder. - Run pnpm turbo run test --filter <projectname to run every check defined for that package. - From the package root you can just call pnpm test. The commit should pass all tests before you merge. - To focus on one step, add the Vitest pattern: pnpm vitest run -t \"<test name\". - Fix any test or type errors until the whole s"
-    },
-    {
-     "id": "note-30",
-     "type": "human",
-     "prompt": "PR instructions — - Title format: [<projectname] <Title - Always run pnpm lint and pnpm test before committing."
-    },
-    {
-     "id": "note-31",
-     "type": "human",
-     "prompt": "Implementation Steps — 1. Analyze the project structure to understand: - Programming languages and frameworks used - Package managers and build tools - Testing frameworks - Project architecture (monorepo, single package, etc.) 2. Identify key workflows by examining: - package.json scripts - Makefile or other build files - CI/CD configuration files - Documentation files 3. Create comprehensive sect"
-    },
-    {
-     "id": "note-32",
-     "type": "human",
-     "prompt": "Best Practices — - Be specific: Include exact commands, not vague descriptions - Use code blocks: Wrap commands in backticks for clarity - Include context: Explain why certain steps are needed - Stay current: Update as the project evolves - Test commands: Ensure all listed commands actually work - Consider nested files: For monorepos, create AGENTS.md files in subprojects as needed"
-    },
-    {
-     "id": "note-33",
-     "type": "human",
-     "prompt": "Monorepo Considerations — For large monorepos: - Place a main AGENTS.md at the repository root - Create additional AGENTS.md files in subproject directories - The closest AGENTS.md file takes precedence for any given location - Include navigation tips between packages/projects"
-    },
-    {
-     "id": "note-34",
-     "type": "human",
-     "prompt": "Final Notes — - AGENTS.md works with 20+ AI coding tools including Cursor, Aider, Gemini CLI, and many others - The format is intentionally flexible - adapt it to your project's needs - Focus on actionable instructions that help agents understand and work with your codebase - This is living documentation - update it as your project evolves When creating the AGENTS.md file, prioritize clarity, comp"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/create-agentsmd/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Prompt for generating an AGENTS.md file for a repository"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
    "id": "copilot.create-architectural-decision-record",
    "version": "0.1.0",
    "status": "active",
@@ -4283,6 +4268,95 @@
    ],
    "fixtures": {
     "exampleQuery": "Create an Architectural Decision Record (ADR) document for AI-optimized decision documentation."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.create-readme",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Create a README.md file for the project",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "readme",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "readme.md",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "role",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "senior",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Create a README.md file for the project"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Role — You're a senior expert software engineer with extensive experience in open source projects. You always make sure the README files you write are appealing, informative, and easy to read."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Task — 1. Take a deep breath, and review the entire project and workspace, then create a comprehensive and well-structured README.md file for the project. 2. Take inspiration from these readme files for the structure, tone and content: - https://raw.githubusercontent.com/Azure-Samples/serverless-chat-langchainjs/refs/heads/main/README.md - https://raw.githubusercontent.com/Azure-Samples/serverless"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/create-readme/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Create a README.md file for the project"
    },
    "flags": [],
    "bounded": false
@@ -5829,6 +5903,130 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.exam-ready",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Activate this skill when a student provides study material (PDF or pasted notes) and a syllabus, and wants to prepare for an exam. Extracts key definitions, points, keywords, diagrams, exam-ready sentences, and practice questions strictly from the provided material.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "exam",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "ready",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "activate",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "student",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "provides",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "study",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "material",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Activate this skill when a student provides study material (PDF or pasted notes) and a syllabus, and wants to prepare for an exam. Extracts key definitions, poi"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "exam-ready Activate this skill when a student provides study material (PDF or pasted notes) and a syllabus, and wants to prepare for an exam."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "What this skill does — For each syllabus topic, extract from the provided material: - What it is (1 line definition — exam-ready) - 3–5 key points an examiner expects - Important keywords to use in the answer (bold them) - Any important diagram or figure — describe what it shows in 2 lines - 1–2 sentences the student can directly write in their exam answer (or MCQ trick if exam type is MCQ) - 1 ex"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Input format — Student will provide: 1. A PDF file or pasted notes (their study material) 2. A syllabus — either pasted as text or listed as topics 3. Optionally: exam type (MCQ / short-answer / long-answer) and time available"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Handling missing inputs — - If no study material is provided: say \"Please share your notes or PDF first. I won't use outside knowledge.\" - If no syllabus is provided: say \"Please list your syllabus topics so I cover exactly what's being tested.\" - If exam type is not mentioned: default to long-answer format, but ask once: \"Is this MCQ or written?\" - If a topic is not found in the provided material"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Triage mode (when student gives a time constraint) — If the student says \"I have X hours\": 1. First, output a priority list — number all syllabus topics in order of: - Explicit weightage (if syllabus mentions marks) - Frequency of appearance in the PDF (more coverage = higher priority) - Breadth of subtopics under it 2. Then expand each topic in that priority order, not syllabus order. 3. If time "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Output format per topic — ---"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "[Topic Name] — Definition: [1 sentence] Key Points: - [point 1] - [point 2] - [point 3] Keywords to use: keyword1, keyword2, keyword3 Diagram (if any): [What the diagram shows and what to label] Write this in your exam: (skip if MCQ — show MCQ trick instead) [1–2 ready-to-write sentences the student can use directly] MCQ trick: (only if exam type is MCQ) [How to identify the correct option or elim"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Rules — - Stay strictly within the provided material. Do not add outside knowledge under any circumstance. - If exam type is MCQ, replace \"Write this in your exam\" with \"MCQ trick\". - If no weightage is given in the syllabus, prioritize topics that appear most in the PDF. - If a keyword from one topic reappears in another, flag it under \"Cross-references\". - If the PDF contradicts the syllabus top"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Trigger phrases — - \"I have an exam tomorrow on [subject]\" - \"explain [topic] from my notes\" - \"what do I need to know about [topic] for my exam\" - \"go through my syllabus\" - \"I only have [X] hours, help me prepare\" - \"quiz me on [topic]\""
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/exam-ready/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Activate this skill when a student provides study material (PDF or pasted notes) and a syllabus, and wants to prepare for an exam. Extracts key definitions, poi"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.finnish-humanizer",
    "version": "0.1.0",
    "status": "active",
@@ -5967,7 +6165,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-27T01:38:35.979Z"
+  "fetchedAt": "2026-12-27T02:23:17.967Z"
  },
  "tier": "imported"
 }
