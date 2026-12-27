@@ -56,6 +56,13 @@ export const BUCKETS = [
     words: ['documentation', 'docs', 'readme', 'journal', 'changelog', 'copywriting'],
     // 文档产物格式：只在标题/摘要里出现才算（正文里 `导出为 PDF` 太常见）
     weak: ['writing', 'content', 'pdf', 'docx', 'pptx', 'xlsx', 'ooxml', 'spreadsheet', 'excel', 'powerpoint'],
+    // 包级意图信号覆盖：默认规则是「words 前 2 + weak 第 1」，落到 docs 上是
+    // `documentation / docs / writing` —— 用户不会说这三个词，他们说「编辑 word 文档」
+    // 「做个 ppt」「把 pdf 转成图片」。2026-12-27 实测：英文 `edit word document` 也命不中
+    // （`document` 不是 `documentation` 的子串）。所以这里显式列出真正的用户词。
+    // 不加 `writing`：它太泛（"writing a test" 会误激活文档包）。
+    // `ppt` 单列：用户写的是 ppt，包名里是 pptx；`doc` 故意不加 —— 它会命中 `docker`。
+    signals: ['docs', 'document', 'documentation', 'docx', 'pdf', 'ppt', 'pptx', 'xlsx', 'spreadsheet', 'excel'],
   },
 ];
 
@@ -154,6 +161,8 @@ export function bucketOf(skill) {
 export function bucketSignals(bucketId) {
   const bucket = BUCKETS.find((b) => b.id === bucketId);
   if (!bucket) return [];
+  // 桶可以显式声明信号（docs 需要），否则用通用规则：主题词前 2 + 泛词第 1
+  if (bucket.signals?.length) return bucket.signals.map((word) => word.trim()).filter(Boolean);
   const weak = bucket.weak ?? [];
   const strong = bucket.words.slice(0, weak.length > 0 ? 2 : 3);
   return [...strong, ...weak.slice(0, weak.length > 0 ? 1 : 0)]

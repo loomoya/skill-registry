@@ -18,6 +18,11 @@ export interface BucketableSkill {
 export interface Bucket {
   id: string;
   words: string[];
+  weak?: string[];
+  /** 正文命中不计分（语言 / 运行时 / backend 桶） */
+  bodyWeak?: boolean;
+  /** 包级意图信号覆盖；缺省 = 主题词前 2 + 泛词第 1 */
+  signals?: string[];
 }
 
 /** 一个源包（拆包只改写 id / name / description / skills / intentSignals） */
