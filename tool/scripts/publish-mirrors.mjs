@@ -68,10 +68,39 @@ export function packFilesFor(prefix, files) {
   );
 }
 
-function publishOne(prefix, mirrorName, files) {
+/**
+ * 本次 sync 真正产出的包 id，按源。
+ *
+ * 这个函数存在的原因：`--out` 指向的是**仓库里的目录**（workflow 用 `registry/packs-imported`），
+ * 每次 checkout 都会把上一轮的包一起带回来，而桶一旦重排（`<源>.javascript` → `<源>.docs`），
+ * 旧文件没有任何人负责删。2026-12-27 的分桶修复就是这样漏出去的：mirror 索引列了 10 个包，
+ * 其中 4 个是早已不产出的幽灵桶，包里的 skill 清单与新分片对不上。
+ *
+ * 所以「本次发什么」以 report.json 为准 —— 那是这一轮 gate 的真实产物。没有可用的 report
+ * （老调用方 / 测试 fixture）才回退目录扫描，并在日志里说明。
+ */
+export function publishedPackIds(report) {
+  const sources = report?.sources;
+  if (!Array.isArray(sources)) return null;
+  const map = new Map();
+  for (const source of sources) {
+    if (typeof source?.id !== 'string') continue;
+    const ids = Array.isArray(source.packs) ? source.packs : [];
+    map.set(source.id, new Set(ids.map((p) => p?.id).filter((id) => typeof id === 'string')));
+  }
+  return map;
+}
+
+/** `alpha.docs@0.1.0.json` → `alpha.docs`；认不出来就返回 null。 */
+export function packIdOf(file) {
+  const m = /^(.+)@[^@/]+\.json$/.exec(file);
+  return m ? m[1] : null;
+}
+
+function publishOne(prefix, mirrorName, files, allowedIds = null) {
   const dir = join(REGISTRY, 'mirrors', mirrorName);
   const packDir = join(dir, 'packs');
-  const names = packFilesFor(prefix, files);
+  const names = packFilesFor(prefix, files).filter((n) => allowedIds === null || allowedIds.has(packIdOf(n)));
   if (names.length === 0) return { mirrorName, packs: 0, skipped: true };
 
   /** @type {Array<{id: string, version: string, url: string}>} */
@@ -130,9 +159,22 @@ function main() {
   }
   const map = readMirrorMap(MIRRORS_FILE);
   const files = readdirSync(OUT).filter((f) => f.endsWith('.json') && f !== 'report.json');
+  /** @type {Map<string, Set<string>> | null} */
+  let allowed = null;
+  const reportPath = join(OUT, 'report.json');
+  if (existsSync(reportPath)) {
+    try {
+      allowed = publishedPackIds(JSON.parse(readFileSync(reportPath, 'utf8')));
+    } catch (err) {
+      console.warn(`⚠ ${reportPath}: unusable report (${err.message}) — falling back to directory scan`);
+    }
+  }
+  if (!allowed) {
+    console.warn('⚠ no usable report.json: publishing every file found in --out (stale files included)');
+  }
   const done = [];
   for (const [prefix, mirrorName] of map) {
-    const result = publishOne(prefix, mirrorName, files);
+    const result = publishOne(prefix, mirrorName, files, allowed ? (allowed.get(prefix) ?? new Set()) : null);
     done.push(result);
     if (result.skipped) {
       console.log(`${DRY ? '[dry-run] ' : ''}${mirrorName}: no packs for source "${prefix}" (sync produced none)`);

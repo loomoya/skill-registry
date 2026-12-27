@@ -462,6 +462,14 @@ function main() {
   for (const source of cfg.sources) {
     if (ONLY && !ONLY.split(',').includes(source.id)) continue;
     try {
+      // 先清掉这个源上一轮留下的包。`--out` 常指向仓库里的目录（workflow 用
+      // `registry/packs-imported`），checkout 会把旧包一起带回来；桶一旦重排
+      // （`<源>.javascript` → `<源>.docs`），没人负责删旧文件，旧桶就会跟着被发布。
+      for (const stale of readdirSync(OUT)) {
+        if (stale.startsWith(`${source.id}.`) && stale.endsWith('.json') && !stale.endsWith('.report.json')) {
+          rmSync(join(OUT, stale), { force: true });
+        }
+      }
       const { packs: sourcePacks, pack, decisions, scanned, repoLicense, commit } = processSource(source, report);
       report.sources.push({
         id: source.id,
