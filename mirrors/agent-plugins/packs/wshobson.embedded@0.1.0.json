@@ -1,0 +1,159 @@
+{
+ "id": "wshobson.embedded",
+ "name": "Agent plugins with bundled skills (186 SKILL.md) · embedded",
+ "version": "0.1.0",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket embedded: 1 skills.",
+ "source": "https://github.com/wshobson/agents",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "ros",
+   "ros2",
+   "arduino"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "wshobson.stripe-integration",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Implement Stripe payment processing for robust, PCI-compliant payment flows including checkout, subscriptions, and webhooks. Use when integrating Stripe payments, building subscription systems, or implementing secure checkout flows.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "stripe",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "integration",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "implement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "payment",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "processing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "robust",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pci",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "compliant",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Implement Stripe payment processing for robust, PCI-compliant payment flows including checkout, subscriptions, and webhooks. Use when integrating Stripe payment"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Stripe Integration Master Stripe payment processing integration for robust, PCI-compliant payment flows including checkout, subscriptions, webhooks, and refunds."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Implementing payment processing in web/mobile applications - Setting up subscription billing systems - Handling one-time payments and recurring charges - Processing refunds and disputes - Managing customer payment methods - Implementing SCA (Strong Customer Authentication) for European payments - Building marketplace payment flows with Stripe Connect"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Payment Flows — Checkout Sessions - Recommended for most integrations - Supports all UI paths: - Stripe-hosted checkout page - Embedded checkout form - Custom UI with Elements (Payment Element, Express Checkout Element) using uimode='custom' - Provides built-in checkout capabilities (line items, discounts, tax, shipping, address collection, saved payment methods, and checkout lifecycle events) "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Webhooks — Critical Events: - paymentintent.succeeded: Payment completed - paymentintent.paymentfailed: Payment failed - customer.subscription.updated: Subscription changed - customer.subscription.deleted: Subscription canceled - charge.refunded: Refund processed - invoice.paymentsucceeded: Subscription payment successful"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Subscriptions — Components: - Product: What you're selling - Price: How much and how often - Subscription: Customer's recurring payment - Invoice: Generated for each billing cycle"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Customer Management — - Create and manage customer records - Store multiple payment methods - Track customer metadata - Manage billing details"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — python import stripe stripe.apikey = \"sktest...\" Create a checkout session session = stripe.checkout.Session.create( lineitems=[{ 'pricedata': { 'currency': 'usd', 'productdata': { 'name': 'Premium Subscription', }, 'unitamount': 2000, $20.00 'recurring': { 'interval': 'month', }, }, 'quantity': 1, }], mode='subscription', successurl='https://yourdomain.com/success?sessionid={CHECKOU"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Testing — python Use test mode keys stripe.apikey = \"sktest...\" Test card numbers TESTCARDS = { 'success': '4242424242424242', 'declined': '4000000000000002', '3dsecure': '4000002500003155', 'insufficientfunds': '4000000000009995' } def testpaymentflow(): \"\"\"Test complete payment flow.\"\"\" Create test customer customer = stripe.Customer.create( email=\"test@example.com\" ) Create payment intent inten"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/payment-processing/skills/stripe-integration/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Implement Stripe payment processing for robust, PCI-compliant payment flows including checkout, subscriptions, and webhooks. Use when integrating Stripe payment"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "wshobson/agents",
+  "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+  "fetchedAt": "2026-12-27T02:23:26.800Z"
+ },
+ "tier": "imported"
+}

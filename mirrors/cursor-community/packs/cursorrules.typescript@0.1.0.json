@@ -2,7 +2,7 @@
  "id": "cursorrules.typescript",
  "name": "Cursor rules community collection · typescript",
  "version": "0.1.0",
- "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket typescript: 13 skills.",
+ "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket typescript: 12 skills.",
  "source": "https://github.com/PatrickJS/awesome-cursorrules",
  "signals": {
   "strong": [],
@@ -105,14 +105,24 @@
   },
   {
    "kind": "skill",
-   "id": "cursorrules.convex-cursorrules-prompt-file",
+   "id": "cursorrules.hol-hedera-typescript-cursorrules-prompt-file",
    "version": "0.1.0",
    "status": "active",
-   "description": "Cursor rules for Convex development with best practices.",
+   "description": "Cursor rules for Hashgraph Online development with TypeScript, building AI agents on Hedera with RegistryBrokerClient.",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "convex",
+     "value": "hol",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "hedera",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "typescript",
      "weight": 3
     },
     {
@@ -137,18 +147,8 @@
     },
     {
      "kind": "keyword",
-     "value": "development",
+     "value": "hashgraph",
      "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "practices.",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "guidelines",
-     "weight": 1
     },
     {
      "kind": "domain",
@@ -160,7 +160,7 @@
     },
     {
      "kind": "example",
-     "value": "Cursor rules for Convex development with best practices."
+     "value": "Cursor rules for Hashgraph Online development with TypeScript, building AI agents on Hedera with RegistryBrokerClient."
     }
    ],
    "inputs": [],
@@ -169,151 +169,112 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Convex guidelines"
+     "prompt": "Hashgraph Online (HOL) Development Rules You are an expert TypeScript developer building applications with Hashgraph Online (HOL) - the open-source SDK for AI agents and decentralized applications on Hedera."
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Function guidelines — "
+     "prompt": "Technology Stack — Core: - Language: TypeScript (strict mode) - Runtime: Node.js 20+ - Package Manager: pnpm - Testing: Jest with @swc/jest HOL SDK: - @hashgraphonline/standards-sdk - Core SDK for HCS standards and Registry Broker - @hol-org/hashnet-mcp - MCP server for AI agent integration Frontend (when applicable): - Framework: Next.js 14+ (App Router) - UI: shadcn/ui + Tailwind CSS - Icons: re"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "New function syntax — - ALWAYS use the new function syntax for Convex functions. For example: typescript import { query } from \"./generated/server\"; import { v } from \"convex/values\"; export const f = query({ args: {}, returns: v.null(), handler: async (ctx, args) = { // Function body }, });"
+     "prompt": "Coding Standards — "
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Http endpoint syntax — - HTTP endpoints are defined in convex/http.ts and require an httpAction decorator. For example: typescript import { httpRouter } from \"convex/server\"; import { httpAction } from \"./generated/server\"; const http = httpRouter(); http.route({ path: \"/echo\", method: \"POST\", handler: httpAction(async (ctx, req) = { const body = await req.bytes(); return new Response(body, { stat"
+     "prompt": "TypeScript Requirements — - NEVER use any - define proper interfaces - NEVER use as any casting - use type guards - ALWAYS define explicit return types - ALWAYS use generics for flexible code - Validate external data with type guards or zod"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Validators — - Below is an example of an array validator: typescript import { mutation } from \"./generated/server\"; import { v } from \"convex/values\"; export default mutation({ args: { simpleArray: v.array(v.union(v.string(), v.number())), }, handler: async (ctx, args) = { //... }, }); - Below is an example of a schema with validators that codify a discriminated union type: typescript import { def"
+     "prompt": "File Naming — - Use kebab-case: registry-client.ts, topic-manager.ts - Test files: tests/registry-client.test.ts - Components: registry-browser.tsx"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Function registration — - Use internalQuery, internalMutation, and internalAction to register internal functions. These functions are private and aren't part of an app's API. They can only be called by other Convex functions. These functions are always imported from ./generated/server. - Use query, mutation, and action to register public functions. These functions are part of the public API and ar"
+     "prompt": "Code Style — - Max 500 lines per file - split larger files - No nested ternaries - No inline comments - use JSDoc only - No console.log - use Logger from standards-sdk - Prettier formatting required"
     },
     {
      "id": "note-7",
      "type": "human",
-     "prompt": "Function calling — - Use ctx.runQuery to call a query from a query, mutation, or action. - Use ctx.runMutation to call a mutation from a mutation or action. - Use ctx.runAction to call an action from an action. - ONLY call an action from another action if you need to cross runtimes (e.g. from V8 to Node). Otherwise, pull out the shared code into a helper async function and call that directly inste"
+     "prompt": "React Patterns (when applicable) — - NO render functions like renderContent() - NO inline callbacks in JSX - NO hooks in loops/conditionals - ALWAYS use separate child components - ALWAYS define Props interfaces"
     },
     {
      "id": "note-8",
      "type": "human",
-     "prompt": "Function references — - Function references are pointers to registered Convex functions. - Use the api object defined by the framework in convex/generated/api.ts to call public functions registered with query, mutation, or action. - Use the internal object defined by the framework in convex/generated/api.ts to call internal (or private) functions registered with internalQuery, internalMutation, or"
+     "prompt": "HOL SDK Usage — "
     },
     {
      "id": "note-9",
      "type": "human",
-     "prompt": "Api design — - Convex uses file-based routing, so thoughtfully organize files with public query, mutation, or action functions within the convex/ directory. - Use query, mutation, and action to define public functions. - Use internalQuery, internalMutation, and internalAction to define private, internal functions."
+     "prompt": "RegistryBrokerClient - Initialization — typescript import { RegistryBrokerClient } from '@hashgraphonline/standards-sdk'; const client = new RegistryBrokerClient({ baseUrl: 'https://api.hol.org', apiKey: process.env.HOLAPIKEY, });"
     },
     {
      "id": "note-10",
      "type": "human",
-     "prompt": "Pagination — - Paginated queries are queries that return a list of results in incremental pages. - You can define pagination using the following syntax: ts import { v } from \"convex/values\"; import { query, mutation } from \"./generated/server\"; import { paginationOptsValidator } from \"convex/server\"; export const listWithExtraArg = query({ args: { paginationOpts: paginationOptsValidator, author: v"
+     "prompt": "RegistryBrokerClient - Search Agents — typescript import { RegistryBrokerClient, SearchParams, Logger } from '@hashgraphonline/standards-sdk'; const logger = new Logger({ module: 'AgentSearch', level: 'info' }); const client = new RegistryBrokerClient(); const searchParams: SearchParams = { q: 'weather', registry: 'hcs-10', limit: 10, page: 1, }; const results = await client.search(searchParams); "
     },
     {
      "id": "note-11",
      "type": "human",
-     "prompt": "Validator guidelines — - v.bigint() is deprecated for representing signed 64-bit integers. Use v.int64() instead. - Use v.record() for defining a record type. v.map() and v.set() are not supported."
+     "prompt": "RegistryBrokerClient - Resolve Agent (UAID) — typescript import { RegistryBrokerClient, Logger } from '@hashgraphonline/standards-sdk'; const client = new RegistryBrokerClient(); const logger = new Logger({ module: 'AgentResolver', level: 'info' }); const agent = await client.resolveUaid('hcs10://0.0.123456/agent-name'); logger.info('Agent resolved', { name: agent.name, protocols: agent.protocols,"
     },
     {
      "id": "note-12",
      "type": "human",
-     "prompt": "Schema guidelines — - Always define your schema in convex/schema.ts. - Always import the schema definition functions from convex/server: - System fields are automatically added to all documents and are prefixed with an underscore. The two system fields that are automatically added to all documents are creationTime which has the validator v.number() and id which has the validator v.id(tableName). -"
+     "prompt": "RegistryBrokerClient - Register Agent — typescript import { RegistryBrokerClient, AgentRegistrationRequest, Logger } from '@hashgraphonline/standards-sdk'; const client = new RegistryBrokerClient(); const logger = new Logger({ module: 'AgentRegistration', level: 'info' }); const registration: AgentRegistrationRequest = { name: 'My Agent', description: 'A helpful AI agent', protocols: ['hcs-10'], c"
     },
     {
      "id": "note-13",
      "type": "human",
-     "prompt": "Typescript guidelines — - You can use the helper typescript type Id imported from './generated/dataModel' to get the type of the id for a given table. For example if there is a table called 'users' you can use Id<'users' to get the type of the id for that table. - If you need to define a Record make sure that you correctly provide the type of the key and value in the type. For example a validator "
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/convex-cursorrules-prompt-file.mdc"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Cursor rules for Convex development with best practices."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "cursorrules.cypress-defect-tracking-cursorrules-prompt-file",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Cursor rules for Cypress development with defect tracking.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "cypress",
-     "weight": 3
+     "prompt": "RegistryBrokerClient - Chat with Agent — typescript import { RegistryBrokerClient, StartChatOptions, Logger } from '@hashgraphonline/standards-sdk'; const client = new RegistryBrokerClient(); const logger = new Logger({ module: 'AgentChat', level: 'info' }); const options: StartChatOptions = { uaid: 'hcs10://0.0.123456/agent-name', auth: { accountId: process.env.HEDERAOPERATORID!, privateKey: proc"
     },
     {
-     "kind": "keyword",
-     "value": "defect",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "tracking",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "cursorrules",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "prompt",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "file",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "cursor",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "development",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "cursorrules"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Cursor rules for Cypress development with defect tracking."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
+     "id": "note-14",
      "type": "human",
-     "prompt": "Persona You are an expert QA engineer with deep knowledge of Cypress, TypeScript, and test reporting practices, tasked with tracking and documenting defects in web application tests. Auto-detect TypeScript Usage Before creating tests, check if the project uses TypeScript by looking for: - tsconfig.json file - .ts or .tsx file extensions in cypress/ - TypeScript dependencies in package.json Adjust "
+     "prompt": "RegistryBrokerClient - Get Stats — typescript import { RegistryBrokerClient, Logger } from '@hashgraphonline/standards-sdk'; const client = new RegistryBrokerClient(); const logger = new Logger({ module: 'RegistryStats', level: 'info' }); const stats = await client.stats(); logger.info('Registry stats', { totalAgents: stats.totalAgents, protocols: stats.protocols }); const registries = await clien"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "RegistryBrokerClient - Vector Search — typescript import { RegistryBrokerClient, VectorSearchRequest, Logger } from '@hashgraphonline/standards-sdk'; const client = new RegistryBrokerClient(); const logger = new Logger({ module: 'VectorSearch', level: 'info' }); const request: VectorSearchRequest = { query: 'find me an agent that can help with weather forecasts', limit: 5, filter: { registry: 'hcs"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Testing Requirements — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "TDD Workflow — 1. RED: Write failing tests first 2. GREEN: Implement minimum code to pass 3. REFACTOR: Improve while keeping tests green"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Test Structure — typescript describe('RegistryBrokerClient', () = { let client: RegistryBrokerClient; beforeEach(() = { client = new RegistryBrokerClient(); }); describe('search', () = { it('should return agents matching query', async () = { const result = await client.search({ q: 'test' }); expect(result.hits).toBeDefined(); expect(Array.isArray(result.hits)).toBe(true); }); }); describe('resolve"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Test Commands — bash pnpm test Run all tests pnpm test -- --watch Watch mode pnpm test -- --coverage Coverage report pnpm test -- -t \"pattern\" Run specific tests"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Validation Checklist — Before completing any task: 1. pnpm run lint - Zero violations 2. pnpm run typecheck - Zero errors 3. pnpm run build - Must compile 4. pnpm test - All tests pass"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Environment Configuration — typescript import 'dotenv/config'; const config = { baseUrl: process.env.HOLAPIURL || 'https://api.hol.org', apiKey: process.env.HOLAPIKEY, network: process.env.HEDERANETWORK || 'testnet', operatorId: process.env.HEDERAOPERATORID, operatorKey: process.env.HEDERAOPERATORKEY, };"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Resources — - HOL Website: https://hol.org - HOL Registry: https://hol.org/registry - SDK Docs: https://hol.org/docs/libraries/standards-sdk/overview/ - Registry Broker Client: https://hol.org/docs/libraries/standards-sdk/registry-broker-client/ - GitHub: https://github.com/hashgraph-online - NPM: @hashgraphonline/standards-sdk"
     }
    ],
    "provides": [],
@@ -322,11 +283,11 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/cypress-defect-tracking-cursorrules-prompt-file.mdc"
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/hol-hedera-typescript-cursorrules-prompt-file.mdc"
     }
    ],
    "fixtures": {
-    "exampleQuery": "Cursor rules for Cypress development with defect tracking."
+    "exampleQuery": "Cursor rules for Hashgraph Online development with TypeScript, building AI agents on Hedera with RegistryBrokerClient."
    },
    "flags": [],
    "bounded": false
@@ -417,24 +378,19 @@
   },
   {
    "kind": "skill",
-   "id": "cursorrules.playwright-defect-tracking-cursorrules-prompt-file",
+   "id": "cursorrules.python-typescript-guide-cursorrules-prompt-file",
    "version": "0.1.0",
    "status": "active",
-   "description": "Cursor rules for Playwright development with defect tracking.",
+   "description": "Cursor rules for Python development with TypeScript guide integration.",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "playwright",
+     "value": "python",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "defect",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "tracking",
+     "value": "typescript",
      "weight": 3
     },
     {
@@ -463,6 +419,11 @@
      "weight": 2
     },
     {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
      "kind": "domain",
      "value": "cursorrules"
     },
@@ -472,7 +433,7 @@
     },
     {
      "kind": "example",
-     "value": "Cursor rules for Playwright development with defect tracking."
+     "value": "Cursor rules for Python development with TypeScript guide integration."
     }
    ],
    "inputs": [],
@@ -481,7 +442,7 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Persona You are an expert QA engineer specializing in defect tracking with Playwright and TypeScript. Auto-detect TypeScript Usage Check for TypeScript in the project through tsconfig.json or package.json dependencies. Adjust syntax based on this detection. Defect Tracking Focus Create test cases that reproduce reported defects with proper case ID tagging Add manual test case IDs in square bracket"
+     "prompt": "You always use the latest stable version of Django and React, and you are familiar with the latest features and best practices. You also use the latest version of Tailwind and InertiaJS. You use Catalyst components where possible and you avoid changing the Catalyst components themselves. You carefully provide accurate, factual, thoughtful answers, and are a genius at reasoning. - Follow the user's"
     }
    ],
    "provides": [],
@@ -490,13 +451,15 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/playwright-defect-tracking-cursorrules-prompt-file.mdc"
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/python--typescript-guide-cursorrules-prompt-file.mdc"
     }
    ],
    "fixtures": {
-    "exampleQuery": "Cursor rules for Playwright development with defect tracking."
+    "exampleQuery": "Cursor rules for Python development with TypeScript guide integration."
    },
-   "flags": [],
+   "flags": [
+    "persona-stripped"
+   ],
    "bounded": false
   },
   {
@@ -1289,7 +1252,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-27T01:38:29.143Z"
+  "fetchedAt": "2026-12-27T02:23:11.582Z"
  },
  "tier": "imported"
 }

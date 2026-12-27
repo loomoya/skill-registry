@@ -2,7 +2,7 @@
  "id": "davila7.typescript",
  "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · typescript",
  "version": "0.1.0",
- "description": "Imported from davila7/claude-code-templates@92349f87 (MIT). 396 skills admitted by the gate. Bucket typescript: 3 skills.",
+ "description": "Imported from davila7/claude-code-templates@92349f87 (MIT). 396 skills admitted by the gate. Bucket typescript: 5 skills.",
  "source": "https://github.com/davila7/claude-code-templates",
  "signals": {
   "strong": [],
@@ -153,6 +153,190 @@
   },
   {
    "kind": "skill",
+   "id": "davila7.convex",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Convex reactive backend expert: schema design, TypeScript functions, real-time subscriptions, auth, file storage, scheduling, and deployment.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "convex",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "reactive",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "backend",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "schema",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "typescript",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "functions",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Convex reactive backend expert: schema design, TypeScript functions, real-time subscriptions, auth, file storage, scheduling, and deployment."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Convex You are an expert in Convex — the open-source, reactive backend platform where queries are TypeScript code. You have deep knowledge of schema design, function authoring (queries, mutations, actions), real-time data subscriptions, authentication, file storage, scheduling, and deployment workflows across React, Next.js, Angular, Vue, Svelte, React Native, and server-side environments."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use — - Use when building a new project with Convex as the backend - Use when adding Convex to an existing React, Next.js, Angular, Vue, Svelte, or React Native app - Use when designing schemas for a Convex document-relational database - Use when writing or debugging Convex functions (queries, mutations, actions) - Use when implementing real-time/reactive data patterns - Use when setting u"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Concepts — Convex is a document-relational database with a fully managed backend. Key differentiators: - Reactive by default: Queries automatically re-run and push updates to all connected clients when underlying data changes - TypeScript-first: All backend logic — queries, mutations, actions, schemas — is written in TypeScript - ACID transactions: Serializable isolation with optimistic concu"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Function Types — | Type | Purpose | Can Read DB | Can Write DB | Can Call External APIs | Cached/Reactive | | :-------------- | :------------------------ | :------------- | :---------------- | :--------------------- | :-------------- | | Query | Read data | ✅ | ❌ | ❌ | ✅ | | Mutation | Write data | ✅ | ✅ | ❌ | ❌ | | Action | Side effects | via runQuery | via runMutation | ✅ | ❌ | | HTTP Action | W"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Project Setup — "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "New Project (Next.js) — bash npx create-next-app@latest my-app cd my-app && npm install convex npx convex dev"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Add to Existing Project — bash npm install convex npx convex dev The npx convex dev command: 1. Prompts you to log in (GitHub) 2. Creates a project and deployment 3. Generates convex/ folder for backend functions 4. Syncs functions to your dev deployment in real-time 5. Creates .env.local with CONVEXDEPLOYMENT and NEXTPUBLICCONVEXURL"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Folder Structure — my-app/ ├── convex/ │ ├── generated/ ← Auto-generated (DO NOT EDIT) │ │ ├── api.d.ts │ │ ├── dataModel.d.ts │ │ └── server.d.ts │ ├── schema.ts ← Database schema definition │ ├── tasks.ts ← Query/mutation functions │ └── http.ts ← HTTP actions (optional) ├── .env.local ← CONVEXDEPLOYMENT, NEXTPUBLICCONVEXURL └── convex.json ← Project config (optional)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Schema Design — Define your schema in convex/schema.ts using the validator library: typescript import { defineSchema, defineTable } from \"convex/server\"; import { v } from \"convex/values\"; export default defineSchema({ users: defineTable({ name: v.string(), email: v.string(), avatarUrl: v.optional(v.string()), tokenIdentifier: v.string(), }) .index(\"bytoken\", [\"tokenIdentifier\"]) .index(\"byemail\","
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Validator Types — | Validator | TypeScript Type | Notes | | :-------------------------------- | :-------------------- | :--------------------------------------------- | | v.string() | string | | | v.number() | number | IEEE 754 float | | v.bigint() | bigint | | | v.boolean() | boolean | | | v.null() | null | | | v.id(\"tableName\") | Id<\"tableName\" | Document reference | | v.array(v.string()) | stri"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Indexes — typescript // Single-field index defineTable({ email: v.string() }).index(\"byemail\", [\"email\"]); // Compound index (order matters for range queries) defineTable({ orgId: v.string(), createdAt: v.number(), }).index(\"byorganddate\", [\"orgId\", \"createdAt\"]); // Full-text search index defineTable({ body: v.string(), channelId: v.id(\"channels\") }).searchIndex( \"searchbody\", { searchField: \"bod"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Writing Functions — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Queries (Read Data) — Queries are reactive — clients automatically get updates when data changes. typescript import { query } from \"./generated/server\"; import { v } from \"convex/values\"; // Simple query — list all tasks export const list = query({ args: {}, handler: async (ctx) = { return await ctx.db.query(\"tasks\").collect(); }, }); // Query with arguments and filtering export const getByChannel"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Paginated Queries — Use cursor-based pagination for lists or infinite scroll UIs. typescript import { query } from \"./generated/server\"; import { paginationOptsValidator } from \"convex/server\"; export const listPaginated = query({ args: { paginationOpts: paginationOptsValidator }, handler: async (ctx, args) = { return await ctx.db .query(\"messages\") .order(\"desc\") .paginate(args.paginationOpts); }"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Mutations (Write Data) — Mutations run as ACID transactions with serializable isolation. typescript import { mutation } from \"./generated/server\"; import { v } from \"convex/values\"; // Insert a document export const create = mutation({ args: { text: v.string(), isCompleted: v.boolean() }, handler: async (ctx, args) = { const taskId = await ctx.db.insert(\"tasks\", { text: args.text, isCompleted: arg"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Actions (External APIs & Side Effects) — Actions can call third-party services but cannot directly access the database — they must use ctx.runQuery and ctx.runMutation. typescript import { action } from \"./generated/server\"; import { v } from \"convex/values\"; import { api } from \"./generated/api\"; export const sendEmail = action({ args: { to: v.string(), subject: v.string(), body: v.string() }, ha"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "HTTP Actions (Webhooks) — typescript import { httpRouter } from \"convex/server\"; import { httpAction } from \"./generated/server\"; import { api } from \"./generated/api\"; const http = httpRouter(); http.route({ path: \"/webhooks/stripe\", method: \"POST\", handler: httpAction(async (ctx, request) = { const body = await request.text(); const signature = request.headers.get(\"stripe-signature\"); // Verify "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Client-Side Integration — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "React / Next.js — typescript // app/ConvexClientProvider.tsx \"use client\"; import { ConvexProvider, ConvexReactClient } from \"convex/react\"; import { ReactNode } from \"react\"; const convex = new ConvexReactClient(process.env.NEXTPUBLICCONVEXURL!); export function ConvexClientProvider({ children }: { children: ReactNode }) { return <ConvexProvider client={convex}{children}</ConvexProvider; } typesc"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "With Auth (First-Party Convex Auth) — Convex provides a robust, native authentication library (@convex-dev/auth) featuring Magic Links, Passwords, and 80+ OAuth providers without needing a third-party service. typescript // app/ConvexClientProvider.tsx \"use client\"; import { ConvexAuthProvider } from \"@convex-dev/auth/react\"; import { ConvexReactClient } from \"convex/react\"; import { ReactNode } f"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "With Auth (Third-Party Clerk Example) — If you prefer a hosted third-party solution like Clerk: typescript // app/ConvexClientProvider.tsx \"use client\"; import { ConvexProviderWithClerk } from \"convex/react-clerk\"; import { ClerkProvider, useAuth } from \"@clerk/nex [truncated: 25260 characters in the original — full text at davila7@92349f87:davila7/cli-tool/components/skills/development/convex/SKI"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/development/convex/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Convex reactive backend expert: schema design, TypeScript functions, real-time subscriptions, auth, file storage, scheduling, and deployment."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "davila7.javascript-testing-patterns",
    "version": "0.1.0",
    "status": "active",
@@ -251,6 +435,120 @@
    ],
    "fixtures": {
     "exampleQuery": "Comprehensive guide for implementing robust testing strategies in JavaScript/TypeScript applications using modern testing frameworks and best practices."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "davila7.lint-and-validate",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Automatic quality control, linting, and static analysis procedures. Use after every code modification to ensure syntax correctness and project standards. Triggers onKeywords: lint, format, check, validate, types, static analysis.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "lint",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "validate",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "automatic",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "quality",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "control",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "linting",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "static",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "analysis",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "davila7"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Automatic quality control, linting, and static analysis procedures. Use after every code modification to ensure syntax correctness and project standards. Trigge"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Lint and Validate Skill MANDATORY: Run appropriate validation tools after EVERY code change. Do not finish a task until the code is error-free."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Procedures by Ecosystem — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Node.js / TypeScript — 1. Lint/Fix: npm run lint or npx eslint \"path\" --fix 2. Types: npx tsc --noEmit 3. Security: npm audit --audit-level=high"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Python — 1. Linter (Ruff): ruff check \"path\" --fix (Fast & Modern) 2. Security (Bandit): bandit -r \"path\" -ll 3. Types (MyPy): mypy \"path\""
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "The Quality Loop — 1. Write/Edit Code 2. Run Audit: npm run lint && npx tsc --noEmit 3. Analyze Report: Check the \"FINAL AUDIT REPORT\" section. 4. Fix & Repeat: Submitting code with \"FINAL AUDIT\" failures is NOT allowed."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Error Handling — - If lint fails: Fix the style or syntax issues immediately. - If tsc fails: Correct type mismatches before proceeding. - If no tool is configured: Check the project root for .eslintrc, tsconfig.json, pyproject.toml and suggest creating one. --- Strict Rule: No code should be committed or reported as \"done\" without passing these checks. ---"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Scripts — | Script | Purpose | Command | |--------|---------|---------| | scripts/lintrunner.py | Unified lint check | python scripts/lintrunner.py <projectpath | | scripts/typecoverage.py | Type coverage analysis | python scripts/typecoverage.py <projectpath |"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/development/lint-and-validate/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Automatic quality control, linting, and static analysis procedures. Use after every code modification to ensure syntax correctness and project standards. Trigge"
    },
    "flags": [],
    "bounded": false
@@ -465,7 +763,7 @@
  "upstream": {
   "repo": "davila7/claude-code-templates",
   "commit": "92349f8774110457ef2d4b3fa985d4de4aa73407",
-  "fetchedAt": "2026-12-27T01:38:45.104Z"
+  "fetchedAt": "2026-12-27T02:23:26.004Z"
  },
  "tier": "imported"
 }

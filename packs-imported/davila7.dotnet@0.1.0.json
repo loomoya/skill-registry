@@ -2,7 +2,7 @@
  "id": "davila7.dotnet",
  "name": "Claude Code templates - skills collection (931 SKILL.md, security excluded) · dotnet",
  "version": "0.1.0",
- "description": "Imported from davila7/claude-code-templates@92349f87 (MIT). 396 skills admitted by the gate. Bucket dotnet: 3 skills.",
+ "description": "Imported from davila7/claude-code-templates@92349f87 (MIT). 396 skills admitted by the gate. Bucket dotnet: 2 skills.",
  "source": "https://github.com/davila7/claude-code-templates",
  "signals": {
   "strong": [],
@@ -18,165 +18,6 @@
  "weights": {},
  "minStrongSignals": 1,
  "skills": [
-  {
-   "kind": "skill",
-   "id": "davila7.gemini-api-agent-platform",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Guides the usage of the Gemini API on Agent Platform with the Google Gen AI SDK for enterprise AI applications. Covers SDK usage (Python, JS/TS, Go, Java, C#), capabilities like Live API, tools, multimedia generation, caching, and batch prediction.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "gemini",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "api",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "agent",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "platform",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "guides",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "usage",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "google",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "gen",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "davila7"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Guides the usage of the Gemini API on Agent Platform with the Google Gen AI SDK for enterprise AI applications. Covers SDK usage (Python, JS/TS, Go, Java, C#), "
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "IMPORTANT: Agent Platform (full name Gemini Enterprise Agent Platform) was previously named \"Vertex AI\" and many web resources use the legacy branding. Gemini API in Agent Platform Access Google's most advanced AI models built for enterprise use cases using the Gemini API in Agent Platform. Provide these key capabilities: - Text generation - Chat, completion, summarization - Multimodal understandi"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Core Directives — - Unified SDK: ALWAYS use the Gen AI SDK (google-genai for Python, @google/genai for JS/TS, google.golang.org/genai for Go, com.google.genai:google-genai for Java, Google.GenAI for C). - Legacy SDKs: DO NOT use google-cloud-aiplatform, @google-cloud/vertexai, or google-generativeai."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "SDKs — - Python: Install google-genai with pip install google-genai - JavaScript/TypeScript: Install @google/genai with npm install @google/genai - Go: Install google.golang.org/genai with go get google.golang.org/genai - C/.NET: Install Google.GenAI with dotnet add package Google.GenAI - Java: - groupId: com.google.genai, artifactId: google-genai - Latest version can be found here: https://centra"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Authentication & Configuration — Prefer environment variables over hard-coding parameters when creating the client. Initialize the client without parameters to automatically pick up these values."
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Application Default Credentials (ADC) — Set these variables for standard [Google Cloud authentication](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/start/gcp-auth): bash export GOOGLECLOUDPROJECT='your-project-id' export GOOGLECLOUDLOCATION='global' export GOOGLEGENAIUSEVERTEXAI=true - By default, use location=\"global\" to access the global endpoint, which provides automatic routing t"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Agent Platform in Express Mode — Set these variables when using [Express Mode](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/start/api-keys?usertype=expressmode) with an API key: bash export GOOGLEAPIKEY='your-api-key' export GOOGLEGENAIUSEVERTEXAI=true"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Initialization — Initialize the client without arguments to pick up environment variables: python from google import genai client = genai.Client() Alternatively, you can hard-code in parameters when creating the client. python from google import genai client = genai.Client(vertexai=True, project=\"your-project-id\", location=\"global\")"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Models — - Use gemini-3.1-pro-preview for complex reasoning, coding, research (1M tokens) - IMPORTANT: Do not use gemini-3-pro-preview - Use gemini-3-flash-preview for fast, balanced performance, multimodal (1M tokens) - Use gemini-3.1-flash-lite-preview for high-frequency, lightweight tasks (1M tokens) - Use gemini-3-pro-image-preview for Nano Banana Pro image generation and editing - Use gemini-"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Quick Start — "
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Python — python from google import genai client = genai.Client() response = client.models.generatecontent( model=\"gemini-3-flash-preview\", contents=\"Explain quantum computing\" ) print(response.text)"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "TypeScript/JavaScript — typescript import { GoogleGenAI } from \"@google/genai\"; const ai = new GoogleGenAI({ vertexai: { project: \"your-project-id\", location: \"global\" } }); const response = await ai.models.generateContent({ model: \"gemini-3-flash-preview\", contents: \"Explain quantum computing\" }); console.log(response.text);"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Go — go package main import ( \"context\" \"fmt\" \"log\" \"google.golang.org/genai\" ) func main() { ctx := context.Background() client, err := genai.NewClient(ctx, &genai.ClientConfig{ Backend: genai.BackendVertexAI, Project: \"your-project-id\", Location: \"global\", }) if err != nil { log.Fatal(err) } resp, err := client.Models.GenerateContent(ctx, \"gemini-3-flash-preview\", genai.Text(\"Explain quantum com"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Java — java import com.google.genai.Client; import com.google.genai.types.GenerateContentResponse; public class GenerateTextFromTextInput { public static void main(String[] args) { Client client = Client.builder().vertexAi(true).project(\"your-project-id\").location(\"global\").build(); GenerateContentResponse response = client.models.generateContent( \"gemini-3-flash-preview\", \"Explain quantum computi"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "C#/.NET — csharp using Google.GenAI; var client = new Client( project: \"your-project-id\", location: \"global\", vertexAI: true ); var response = await client.Models.GenerateContent( \"gemini-3-flash-preview\", \"Explain quantum computing\" ); Console.WriteLine(response.Text);"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "API spec & Documentation (source of truth) — When implementing or debugging API integration for Agent Platform, refer to the official Agent Platform documentation: - Agent Platform Documentation: https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview - REST API Reference: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest The Gen AI SDK on Agent Platform"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Workflows and Code Samples — Reference the [Python Docs Samples repository](https://github.com/GoogleCloudPlatform/python-docs-samples/tree/main/genai) for additional code samples and specific usage scenarios. Depending on the specific user request, refer to the following reference files for detailed code samples and usage patterns (Python examples): - Text & Multimodal: Chat, Multimodal inputs (I"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "davila7/claude-code-templates/blob/92349f8774110457ef2d4b3fa985d4de4aa73407/cli-tool/components/skills/ai-research/gemini-api-agent-platform/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Guides the usage of the Gemini API on Agent Platform with the Google Gen AI SDK for enterprise AI applications. Covers SDK usage (Python, JS/TS, Go, Java, C#), "
-   },
-   "flags": [],
-   "bounded": false
-  },
   {
    "kind": "skill",
    "id": "davila7.csharp-pro",
@@ -426,7 +267,7 @@
  "upstream": {
   "repo": "davila7/claude-code-templates",
   "commit": "92349f8774110457ef2d4b3fa985d4de4aa73407",
-  "fetchedAt": "2026-12-27T01:38:45.104Z"
+  "fetchedAt": "2026-12-27T02:23:26.004Z"
  },
  "tier": "imported"
 }

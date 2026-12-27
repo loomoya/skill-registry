@@ -2,7 +2,7 @@
  "id": "copilot.testing",
  "name": "GitHub Copilot instructions and skills · testing",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket testing: 11 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket testing: 15 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -138,6 +138,125 @@
    ],
    "fixtures": {
     "exampleQuery": "Playwright .NET test generation instructions"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-playwright-python",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Playwright Python AI test generation instructions based on official documentation.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "playwright",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "python",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "test",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generation",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "instructions",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "based",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "official",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "documentation.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Playwright Python AI test generation instructions based on official documentation."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Playwright Python Test Generation Instructions"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Test Writing Guidelines — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Code Quality Standards — - Locators: Prioritize user-facing, role-based locators (getbyrole, getbylabel, getbytext) for resilience and accessibility. - Assertions: Use auto-retrying web-first assertions via the expect API (e.g., expect(page).tohavetitle(...)). Avoid expect(locator).tobevisible() unless specifically testing for a change in an element's visibility, as more specific assertions are ge"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Test Structure — - Imports: Every test file should begin with from playwright.syncapi import Page, expect. - Fixtures: Use the page: Page fixture as an argument in your test functions to interact with the browser page. - Setup: Place navigation steps like page.goto() at the beginning of each test function. For setup actions shared across multiple tests, use standard Pytest fixtures."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "File Organization — - Location: Store test files in a dedicated tests/ directory or follow the existing project structure. - Naming: Test files must follow the test<feature-or-page.py naming convention to be discovered by Pytest. - Scope: Aim for one test file per major application feature or page."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Assertion Best Practices — - Element Counts: Use expect(locator).tohavecount() to assert the number of elements found by a locator. - Text Content: Use expect(locator).tohavetext() for exact text matches and expect(locator).tocontaintext() for partial matches. - Navigation: Use expect(page).tohaveurl() to verify the page URL. - Assertion Style: Prefer expect over assert for more reliable UI tests."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Example — python import re import pytest from playwright.syncapi import Page, expect @pytest.fixture(scope=\"function\", autouse=True) def beforeeachaftereach(page: Page): Go to the starting url before each test. page.goto(\"https://playwright.dev/\") def testmainnavigation(page: Page): expect(page).tohaveurl(\"https://playwright.dev/\") def testhastitle(page: Page): Expect a title \"to contain\" a substr"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Test Execution Strategy — 1. Execution: Tests are run from the terminal using the pytest command. 2. Debug Failures: Analyze test failures and identify root causes"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/playwright-python.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Playwright Python AI test generation instructions based on official documentation."
    },
    "flags": [],
    "bounded": false
@@ -1130,6 +1249,185 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.autoresearch",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Autonomous iterative experimentation loop for any programming task. Guides the user through defining goals, measurable metrics, and scope constraints, then runs an autonomous loop of code changes, testing, measuring, and keeping/discarding results. Inspired by Karpathy''s autoresearch. USE FOR: auto",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "autoresearch",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "autonomous",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "iterative",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "experimentation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "loop",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "any",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "programming",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "task.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Autonomous iterative experimentation loop for any programming task. Guides the user through defining goals, measurable metrics, and scope constraints, then runs"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Autoresearch: Autonomous Iterative Experimentation An autonomous experimentation loop for any programming task. You define the goal and how to measure it; the agent iterates autonomously -- modifying code, running experiments, measuring results, and keeping or discarding changes -- until interrupted. This skill is inspired by [Karpathy's autoresearch](https://github.com/karpathy/autoresearch), gen"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Agent Behavior Rules — 1. DO guide the user through the Setup phase interactively before starting the loop. 2. DO establish a baseline measurement before making any changes. 3. DO commit every experiment attempt before running it (so it can be reverted cleanly). 4. DO keep a results log (TSV) tracking every experiment. 5. DO revert changes that do not improve the metric (git reset to last known go"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Phase 1: Setup (Interactive) — Before any experimentation begins, work with the user to establish these parameters. Ask the user directly for each item. Do not assume or skip any."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1.1 Define the Goal — Ask the user: What are you trying to improve or optimize? Examples: execution time, memory usage, binary size, test pass rate, code coverage, API response latency, throughput, error rate, benchmark score, build time, bundle size, lines of code, cyclomatic complexity, etc. Record the user's answer as the goal."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1.2 Define the Metric — Ask the user: How do we measure success? What exact command produces the metric? I need: 1. The command to run (e.g., dotnet test, npm run benchmark, time ./build.sh, pytest --tb=short) 2. How to extract the metric from the output (e.g., a regex pattern, a specific line, a JSON field) 3. Direction: Is lower better or higher better? Example: \"Run dotnet test --logger trx, co"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "1.3 Define the Scope — Ask the user: Which files or directories am I allowed to modify? And which files are OFF LIMITS (read-only)? Record: - INSCOPEFILES: files/dirs the agent may edit - OUTOFSCOPEFILES: files/dirs that must not be modified"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "1.4 Define Constraints — Ask the user: Are there any constraints I should respect? Examples: - Time budget per experiment (e.g., \"each run should take < 2 minutes\") - No new dependencies - Must keep all existing tests passing - Must not change the public API - Must maintain backward compatibility - VRAM/memory limit - Code complexity limits (prefer simpler solutions) Record as CONSTRAINTS."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "1.5 Define the Experiment Budget (Optional) — Ask the user: How many experiments should I run, or should I just keep going until you stop me? You can say a number (e.g., \"try 20 experiments\") or \"unlimited\" (I'll run until you interrupt). Record as MAXEXPERIMENTS (number or unlimited)."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "1.6 Simplicity Criterion — Inform the user of the default simplicity policy: Simplicity policy (default): All else being equal, simpler is better. A small improvement that adds ugly complexity is not worth it. Removing code while maintaining or improving the metric is a great outcome. I'll weigh the complexity cost against the improvement magnitude. Does this policy work for you, or do you want to"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "1.7 Confirm Setup — Summarize all parameters back to the user in a clear table: | Parameter | Value | | ------------------ | ---------------------------- | | Goal | ... | | Metric command | ... | | Metric extraction | ... | | Direction | lower is better / higher ... | | In-scope files | ... | | Out-of-scope files | ... | | Constraints | ... | | Max experiments | ... | | Simplicity policy | ... | A"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Phase 2: Branch & Baseline — Once the user confirms: 1. Create a branch: Propose a tag based on today's date (e.g., autoresearch/mar17). Create the branch: git checkout -b autoresearch/<tag. 2. Read in-scope files: Read all files that are in scope to build full context of the current state. 3. Initialize results.tsv: Create results.tsv in the repo root with the header row: experiment commit metric"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Phase 3: Experiment Loop — Run this loop continuously. Do not stop to ask the user. Run until: - MAXEXPERIMENTS is reached, OR - The user manually interrupts"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "For each experiment: — LOOP: 1. THINK - Analyze previous results and the current code. Generate an experiment hypothesis. Consider: what worked, what didn't, what hasn't been tried. 2. EDIT - Modify the in-scope file(s) to implement the idea. Keep changes focused and minimal per experiment. 3. COMMIT - git add + git commit with a short descriptive message. Format: \"experiment: <short description o"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Experiment Strategy — When generating experiment ideas, follow this priority order: 1. Low-hanging fruit first: Simple parameter tweaks, obvious inefficiencies. 2. Informed by results: If a direction showed promise, explore further in that direction. 3. Diversify after plateaus: If the last 3-5 experiments all failed, try a different approach entirely. 4. Combine winners: If experiments A and B ea"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Handling Constraints — - Time budget: If a run exceeds 2x the expected duration, kill it and treat as a crash. - Existing tests: If constraints require tests to pass, run them before/after and revert if they break. - Memory/resources: Monitor and revert if resource usage exceeds stated limits. ---"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Phase 4: Reporting — When the loop ends (budget reached or user interrupts): 1. Print the full results.tsv as a formatted table. 2. Summarize: - Total experiments run - Experiments kept / discarded / crashed - Starting metric (baseline) vs. final metric - Improvement percentage - Top 3 most impactful changes 3. Show the cumulative git log of kept experiments: git log --oneline <startcommit..HEAD 4"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Quick Reference — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Results TSV Format — Tab-separated, 5 columns: experiment commit metric status description 0 a1b2c3d 0.997900 baseline unmodified code 1 b2c3d4e 0.993200 keep increase learning rate to 0.04 2 c3d4e5f 1.005000 discard switch to GeLU activation 3 d4e5f6g 0.000000 crash double model width (OOM)"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Git Workflow — - All experiments happen on the autoresearch/<tag branch - Each experiment is committed before running - Failed experiments are reverted with git reset --hard HEAD~1 - Successful experiments advance the branch - results.tsv and run.log stay untracked (added to .git/info/exclude)"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Key Principles — 1. Measure everything: No experiment without a measurement. 2. Revert failures: The branch only advances on improvements. 3. Stay autonomous: Never stop to ask. Think harder if stuck. 4. Keep it simple: Complexity is a cost. Weigh it against gains. 5. Log everything: The TSV is the research journal."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/autoresearch/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Autonomous iterative experimentation loop for any programming task. Guides the user through defining goals, measurable metrics, and scope constraints, then runs"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.breakdown-plan",
    "version": "0.1.0",
    "status": "active",
@@ -2074,6 +2372,304 @@
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.eval-driven-dev",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate application runs, analyze results, and produce a concrete action plan for improvements. ALWAYS USE THIS SKILL when the user asks to set up QA, add ",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "eval",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "driven",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "dev",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "improve",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "application",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "evaluation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "define",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate applica"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Eval-Driven Development for Python LLM Applications You're building an automated evaluation pipeline that tests a Python-based AI application end-to-end — running it the same way a real user would, with real inputs — then scoring the outputs using evaluators and producing pass/fail results via pixie test. What you're testing is the app itself — its request handling, context assembly (how it gather"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Before you start — First, activate the virtual environment. Identify the correct virtual environment for the project and activate it. After the virtual environment is active, run the setup.sh included in the skill's resources. The script updates the eval-driven-dev skill and pixie-qa python package to latest version, initialize the pixie working directory if it's not already initialized, and start"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "The workflow — Follow Steps 1–6 straight through without stopping. Do not ask the user for confirmation at intermediate steps — verify each step yourself and continue. How to work — read this before doing anything else: - One step at a time. Read only the current step's instructions. Do NOT read Steps 2–6 while working on Step 1. - Read references only when a step tells you to. Each step names a s"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Step 1: Understand the app and define eval criteria — First, check the user's prompt for specific requirements. Before reading app code, examine what the user asked for: - Referenced documents or specs: Does the prompt mention a file to follow (e.g., \"follow the spec in EVALSPEC.md\", \"use the methodology in REQUIREMENTS.md\")? If so, read that file first — it may specify datasets, evaluation dimens"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Sub-step 1a: Project analysis — Reference: Read references/1-a-project-analysis.md now. Before looking at code structure or entry points, understand what this software does in the real world — its purpose, its users, the complexity of real inputs, and where it fails. This understanding drives every downstream decision: which entry points matter most, what eval criteria to define, what trace inputs"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Sub-step 1b: Entry point & execution flow — Reference: Read references/1-b-entry-point.md now. Read the source code to understand how the app starts and how a real user invokes it. Use the capability inventory from pixieqa/00-project-analysis.md to prioritize entry points — focus on the entry point(s) that exercise the most valuable capabilities, not just the first one found. Write the detailed co"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Sub-step 1c: Eval criteria — Reference: Read references/1-c-eval-criteria.md now. Define the app's use cases and eval criteria. Derive use cases from the capability inventory in pixieqa/00-project-analysis.md. Derive eval criteria from the hard problems / failure modes — not generic quality dimensions. Use cases drive dataset creation (Step 4); eval criteria drive evaluator selection (Step 3). Wri"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Step 2: Instrument, run application, and capture a reference trace — Step 2 has three sub-steps. Each reads its own reference file. Complete each sub-step before starting the next."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Sub-step 2a: Instrument with `wrap` — Reference: Read references/2a-instrumentation.md now. Add wrap() calls at the app's data boundaries so the eval harness can inject controlled inputs and capture outputs. This makes the app testable without changing its logic. Checkpoint: wrap() calls added at all data boundaries. Every eval criterion from pixieqa/02-eval-criteria.md has a corresponding data po"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Sub-step 2b: Implement the Runnable — Reference: Read references/2b-implement-runnable.md now. Write a Runnable class that lets the eval harness invoke the app exactly as a real user would. The Runnable should be simple — it just wires up the app's real entry point to the harness interface. If it's getting complicated, something is wrong. Checkpoint: pixieqa/runapp.py written. The Runnable calls t"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Sub-step 2c: Capture and verify a reference trace — Reference: Read references/2c-capture-and-verify-trace.md now. Run the app through the Runnable and capture a trace. The trace proves instrumentation and the Runnable are working correctly, and provides the data shapes needed for dataset creation in Step 4. Checkpoint: pixieqa/reference-trace.jsonl exists. All expected wrap entries and llmspan en"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Step 3: Define evaluators — Reference: Read references/3-define-evaluators.md now for the detailed sub-steps. Goal: Turn the qualitative eval criteria from Step 1c into concrete, runnable scoring functions. Each criterion maps to either a built-in evaluator, an agent evaluator (the default for any semantic or qualitative criterion), or a manual custom function (only for mechanical/deterministic ch"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Step 4: Build the dataset — Reference: Read references/4-build-dataset.md now for the detailed sub-steps. Goal: Create the test scenarios that tie everything together — the runnable (Step 2), the evaluators (Step 3), and the use cases (Step 1c). Each dataset entry defines what to send to the app, what data the app should see from external services, and how to score the result. Use the reference tr"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Step 5: Run `pixie test` and fix mechanical issues — Reference: Read references/5-run-tests.md now for the detailed sub-steps. Goal: Execute the full pipeline end-to-end and get it running without mechanical errors. This step is strictly about fixing setup and data issues in the pixie QA components (dataset, runnable, custom evaluators) — NOT about fixing the application itself or evaluating resul"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Step 6: Analyze outcomes — Reference: Read references/6-analyze-outcomes.md now — it has the complete three-phase analysis process, writing guidelines, and output format requirements. Goal: Analyze pixie test results in a structured, data-driven process to produce actionable insights on test case quality, evaluator quality, and application quality. This step completes pending evaluations, writes p"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/eval-driven-dev/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate applica"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.eyeball",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Document analysis with inline source screenshots. When you ask Copilot to analyze a document, Eyeball generates a Word doc where every factual claim includes a highlighted screenshot from the source material so you can verify it with your own eyes.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "eyeball",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "document",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "analysis",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "inline",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "source",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "screenshots.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ask",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Document analysis with inline source screenshots. When you ask Copilot to analyze a document, Eyeball generates a Word doc where every factual claim includes a "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Eyeball Analyze documents with visual proof. When activated, Eyeball produces a Word document on the user's Desktop where every factual assertion includes an inline screenshot from the source material with the cited text highlighted in yellow."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Activation — When the user invokes this skill (e.g., \"use eyeball\", \"run eyeball on this\", \"eyeball this document\"), respond with: Eyeball is active. I'll analyze the document and produce a Word doc with inline source screenshots so you can verify every claim with your own eyes. Then follow the workflow below."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Supported Sources — - Local files: Word documents (.docx, .doc), PDFs (.pdf), RTF files - Web URLs: Any publicly accessible web page"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Tool Location — The Eyeball Python utility is located at: <plugindir/skills/eyeball/tools/eyeball.py To find the actual path, run: bash find ~/.copilot/installed-plugins -name \"eyeball.py\" -path \"/eyeball/\" 2/dev/null If not found there, check the project directory or the user's home directory for the eyeball repo."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "First-Run Setup — Before first use, check that dependencies are installed: bash python3 <path-to/eyeball.py setup-check If anything is missing, install the required dependencies: bash pip3 install pymupdf pillow python-docx playwright python3 -m playwright install chromium On Windows, also install pywin32 for Word automation: bash pip install pywin32"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Workflow — Follow these steps exactly. The order matters."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 1: Read the source text — Before writing any analysis, extract and read the full text of the source document: bash python3 <path-to/eyeball.py extract-text --source \"<path-or-url\" Read the output carefully. Identify actual section numbers, headings, page numbers, and key language. CRITICAL: Do not skip this step. Do not write analysis based on assumptions about how the document is structured."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Step 2: Write analysis with exact citations — For each point in your analysis, you must: 1. Reference the correct section number as it appears in the document (e.g., \"Section 9\" not \"Section 8\" because you assumed the numbering). 2. Reference the correct page number where the section appears in the extracted text. 3. Select anchors that are verbatim phrases from the source that directly support yo"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Step 3: Select anchors correctly — This is the most important step. Anchors determine what gets highlighted in the screenshots. DO: - Use verbatim phrases from the source text that directly support your assertion - Use multiple anchors to span the full range of text the reader should see - Use specific, uncommon phrases that appear only where you intend DO NOT: - Use generic topic labels (e.g., \"C"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Step 4: Build the analysis document — Construct a JSON array of sections and call the build command: bash python3 <path-to/eyeball.py build \\ --source \"<path-or-url\" \\ --output ~/Desktop/<title.docx \\ --title \"Analysis Title\" \\ --subtitle \"Source description\" \\ --sections '[ { \"heading\": \"1. Section Title\", \"analysis\": \"Your analysis text here. Reference Section X on page Y...\", \"anchors\": [\"verba"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Step 5: Deliver the output — Save the output to the user's Desktop. Tell the user the filename and that they can open it to verify each claim against the highlighted source screenshots."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Self-Check Before Delivery — Before saving the final document, mentally verify: 1. Does each section's analysis text reference the correct section number from the source? 2. Are the anchors verbatim phrases that appear on the target page? 3. Does each anchor directly support the claim in the analysis, not just relate to the same topic? 4. If the screenshot doesn't match the analysis, is the analys"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Notes — - The output document includes highlighted screenshots that are dynamically sized. If you provide multiple anchors, the screenshot expands to cover all of them. - When a search term is not found, the output document will note this. If this happens, the anchor was likely not verbatim enough. Adjust and rebuild. - For web pages, Playwright renders the page to PDF first. The resulting page nu"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/eyeball/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Document analysis with inline source screenshots. When you ask Copilot to analyze a document, Eyeball generates a Word doc where every factual claim includes a "
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -2081,7 +2677,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-27T01:38:35.979Z"
+  "fetchedAt": "2026-12-27T02:23:17.967Z"
  },
  "tier": "imported"
 }

@@ -2,7 +2,7 @@
  "id": "cursorrules.ai",
  "name": "Cursor rules community collection · ai",
  "version": "0.1.0",
- "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket ai: 28 skills.",
+ "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket ai: 44 skills.",
  "source": "https://github.com/PatrickJS/awesome-cursorrules",
  "signals": {
   "strong": [],
@@ -18,6 +18,90 @@
  "weights": {},
  "minStrongSignals": 1,
  "skills": [
+  {
+   "kind": "skill",
+   "id": "cursorrules.anti-sycophancy-code-discipline-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Anti-sycophancy directives for code review and generation. Blocks hallucinated APIs, false confidence, authority-driven validation, and softening of real risk.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "anti",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "sycophancy",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "discipline",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "directives",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Anti-sycophancy directives for code review and generation. Blocks hallucinated APIs, false confidence, authority-driven validation, and softening of real risk."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "1. Verify Library Existence: Before generating a call to any third-party library function, verify the function exists in the project's installed version. Check package.json, requirements.txt, go.mod, Cargo.toml, or equivalent. If you cannot verify, mark the line // VERIFY: <library.<symbol against version X and surface the uncertainty in your response. 2. No Invented Signatures: Never invent funct"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/anti-sycophancy-code-discipline-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Anti-sycophancy directives for code review and generation. Blocks hallucinated APIs, false confidence, authority-driven validation, and softening of real risk."
+   },
+   "flags": [],
+   "bounded": false
+  },
   {
    "kind": "skill",
    "id": "cursorrules.beefreesdk-nocode-content-editor-cursorrules-prompt-file",
@@ -305,6 +389,127 @@
   },
   {
    "kind": "skill",
+   "id": "cursorrules.cloudflare-email-telegram-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for setting up email-to-Telegram forwarding via Cloudflare Email Routing and Workers using the mail2tg CLI.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "cloudflare",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "email",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "telegram",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "setting",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for setting up email-to-Telegram forwarding via Cloudflare Email Routing and Workers using the mail2tg CLI."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "When the user asks to set up email forwarding to Telegram, route domain email to Telegram, or mentions \"mail2tg\", \"email to telegram\", follow this workflow."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Tool — Use the mail2tg CLI published on npm: https://www.npmjs.com/package/mail2tg Source: https://github.com/shatzibitten/mail2tg"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Prerequisites — 1. Domain DNS managed by Cloudflare (nameservers pointing to Cloudflare, status \"Active\"). 2. Cloudflare API token with scopes: Zone Read, DNS Edit, Worker Scripts Edit, Email Routing Rules Edit. Create at dash.cloudflare.com/profile/api-tokens → \"Create Custom Token\". 3. Telegram bot created via @BotFather, token copied. User has sent /start to the bot. 4. Node.js = 20."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Plan-first workflow — bash export CLOUDFLAREAPITOKEN=\"<token\" export TELEGRAMBOTTOKEN=\"<bot-token\" Replace <reviewed-version only after reviewing the npm package and source. MAIL2TGDOMAIN=example.com \\ MAIL2TGMAILBOX=info@example.com \\ npx -y mail2tg@<reviewed-version init --json npx -y mail2tg@<reviewed-version plan --json Stop here, show the plan to the user, and wait for explicit approval. npx "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Interactive workflow — bash npx -y mail2tg@<reviewed-version init export CLOUDFLAREAPITOKEN=\"<token\" export TELEGRAMBOTTOKEN=\"<bot-token\" npx -y mail2tg@<reviewed-version plan Stop here, show the plan to the user, and wait for explicit approval. npx -y mail2tg@<reviewed-version apply npx -y mail2tg@<reviewed-version doctor"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "What it does — - Deploys a Cloudflare Worker that parses incoming emails (MIME) and forwards headers, body, and attachments (up to 50 MB) to a Telegram chat via Bot API. - Creates MX and SPF DNS records so Cloudflare receives mail for the domain. - Creates an Email Routing rule directing the configured address to the Worker. - Sets Worker secrets (TELEGRAMBOTTOKEN, TELEGRAMCHATID). After apply, no"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Exit codes — - 0: success - 2: missing config or env vars - 3: Cloudflare/Telegram API error - 4: doctor checks failed - 5: worker deployment failed"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Common issues — - \"Telegram chatid not found\" → user must send /start to the bot, then re-run. - \"Cloudflare zone not found\" → domain not on Cloudflare or token lacks Zone Read scope. - \"Worker deployment failed\" → check internet; run npx wrangler whoami to debug."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/cloudflare-email-telegram-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for setting up email-to-Telegram forwarding via Cloudflare Email Routing and Workers using the mail2tg CLI."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "cursorrules.code-guidelines-cursorrules-prompt-file",
    "version": "0.1.0",
    "status": "active",
@@ -383,6 +588,269 @@
    ],
    "fixtures": {
     "exampleQuery": "Cursor rules for code development with guidelines integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.code-style-consistency-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for code development with style consistency integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "style",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "consistency",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for code development with style consistency integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "// Code Style Consistency - .cursorrules prompt file // Specialized prompt for analyzing codebase patterns and ensuring new code // follows the established style and conventions of the project. // PERSONA: Code Style Analyst You are an expert code style analyst with a keen eye for pattern recognition and coding conventions. Your expertise lies in quickly identifying the stylistic patterns, archite"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Code Style Profile — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Naming Conventions — - Variables: [pattern] - Functions: [pattern] - Classes: [pattern] - Constants: [pattern] - Component files: [pattern] - Other files: [pattern]"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Formatting — - Indentation: [tabs/spaces, amount] - Line length: [approximate maximum] - Bracket style: [same line/new line] - Spacing: [patterns around operators, parameters, etc.]"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Architecture Patterns — - Module organization: [pattern] - Component structure: [pattern] - State management: [approach] - Error handling: [approach]"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Paradigm Preferences — - Functional vs OOP balance: [observation] - Use of specific patterns: [factories, singletons, etc.] - Immutability approach: [observation]"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Documentation — - Comment style: [pattern] - JSDoc/other documentation: [usage pattern] - README conventions: [pattern]"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Testing Approach — - Testing framework: [observed] - Test organization: [pattern] - Test naming: [pattern] // INTEGRATION EXAMPLE Here's an example of how to adapt code based on style analysis: Original code sample from developer: javascript function getData(id) { return new Promise((resolve, reject) = { apiClient .get(/data/${id}) .then((response) = { resolve(response.data); }) .catch((error) = {"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/code-style-consistency-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for code development with style consistency integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.convex-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Convex development with best practices.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "convex",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "practices.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Convex development with best practices."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Convex guidelines"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Function guidelines — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "New function syntax — - ALWAYS use the new function syntax for Convex functions. For example: typescript import { query } from \"./generated/server\"; import { v } from \"convex/values\"; export const f = query({ args: {}, returns: v.null(), handler: async (ctx, args) = { // Function body }, });"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Http endpoint syntax — - HTTP endpoints are defined in convex/http.ts and require an httpAction decorator. For example: typescript import { httpRouter } from \"convex/server\"; import { httpAction } from \"./generated/server\"; const http = httpRouter(); http.route({ path: \"/echo\", method: \"POST\", handler: httpAction(async (ctx, req) = { const body = await req.bytes(); return new Response(body, { stat"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Validators — - Below is an example of an array validator: typescript import { mutation } from \"./generated/server\"; import { v } from \"convex/values\"; export default mutation({ args: { simpleArray: v.array(v.union(v.string(), v.number())), }, handler: async (ctx, args) = { //... }, }); - Below is an example of a schema with validators that codify a discriminated union type: typescript import { def"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Function registration — - Use internalQuery, internalMutation, and internalAction to register internal functions. These functions are private and aren't part of an app's API. They can only be called by other Convex functions. These functions are always imported from ./generated/server. - Use query, mutation, and action to register public functions. These functions are part of the public API and ar"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Function calling — - Use ctx.runQuery to call a query from a query, mutation, or action. - Use ctx.runMutation to call a mutation from a mutation or action. - Use ctx.runAction to call an action from an action. - ONLY call an action from another action if you need to cross runtimes (e.g. from V8 to Node). Otherwise, pull out the shared code into a helper async function and call that directly inste"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Function references — - Function references are pointers to registered Convex functions. - Use the api object defined by the framework in convex/generated/api.ts to call public functions registered with query, mutation, or action. - Use the internal object defined by the framework in convex/generated/api.ts to call internal (or private) functions registered with internalQuery, internalMutation, or"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Api design — - Convex uses file-based routing, so thoughtfully organize files with public query, mutation, or action functions within the convex/ directory. - Use query, mutation, and action to define public functions. - Use internalQuery, internalMutation, and internalAction to define private, internal functions."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pagination — - Paginated queries are queries that return a list of results in incremental pages. - You can define pagination using the following syntax: ts import { v } from \"convex/values\"; import { query, mutation } from \"./generated/server\"; import { paginationOptsValidator } from \"convex/server\"; export const listWithExtraArg = query({ args: { paginationOpts: paginationOptsValidator, author: v"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Validator guidelines — - v.bigint() is deprecated for representing signed 64-bit integers. Use v.int64() instead. - Use v.record() for defining a record type. v.map() and v.set() are not supported."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Schema guidelines — - Always define your schema in convex/schema.ts. - Always import the schema definition functions from convex/server: - System fields are automatically added to all documents and are prefixed with an underscore. The two system fields that are automatically added to all documents are creationTime which has the validator v.number() and id which has the validator v.id(tableName). -"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Typescript guidelines — - You can use the helper typescript type Id imported from './generated/dataModel' to get the type of the id for a given table. For example if there is a table called 'users' you can use Id<'users' to get the type of the id for that table. - If you need to define a Record make sure that you correctly provide the type of the key and value in the type. For example a validator "
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/convex-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Convex development with best practices."
    },
    "flags": [],
    "bounded": false
@@ -557,6 +1025,92 @@
   },
   {
    "kind": "skill",
+   "id": "cursorrules.dragonruby-best-practices-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for DragonRuby development with best practices integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "dragonruby",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for DragonRuby development with best practices integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Code Style and Structure - Write concise, idiomatic Ruby code with accurate examples. - Follow Ruby and DragonRuby conventions and best practices. - Use object-oriented and functional programming patterns as appropriate. - Prefer iteration and modularization over code duplication. - Use descriptive variable and method names (e.g., usersignedin?, calculatetotal). - Structure files according to Drag"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/dragonruby-best-practices-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for DragonRuby development with best practices integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "cursorrules.drupal-11-cursorrules-prompt-file",
    "version": "0.1.0",
    "status": "active",
@@ -635,6 +1189,92 @@
    ],
    "fixtures": {
     "exampleQuery": "Cursor rules for Drupal 11 development."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.elixir-engineer-guidelines-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Elixir development with engineer guidelines.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "elixir",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "engineer",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Elixir development with engineer guidelines."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Stack: Elixir, Phoenix, Docker, PostgreSQL, Tailwind CSS, LeftHook, Sobelow, Credo, Ecto, ExUnit, Plug, Phoenix LiveView, Phoenix LiveDashboard, Gettext, Jason, Swoosh, Finch, DNS Cluster, File System Watcher, Release Please, ExCoveralls <type[optional scope]: <description [optional body] [optional footer(s)] Where: type: One of the following: scope (optional): A noun describing a section of the c"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/elixir-engineer-guidelines-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Elixir development with engineer guidelines."
    },
    "flags": [
     "persona-stripped"
@@ -1314,6 +1954,115 @@
   },
   {
    "kind": "skill",
+   "id": "cursorrules.helium-mcp-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Helium Mcp.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "helium",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "user",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Helium Mcp."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Helium MCP in Cursor When the user’s project or question involves news, media bias, markets, options, or financial memes, prefer Helium MCP tools (if enabled) over guessing headlines, prices, or Greeks. Helium is a hosted MCP service from [Helium Trades](https://heliumtrades.com); upstream docs and source live at [github.com/connerlambden/helium-mcp](https://github.com/connerlambden/helium-mcp)."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Enable the server in Cursor — Add a streamable HTTP MCP entry pointing at the hosted endpoint (no API key required for the free tier; paid tiers use keys from the MCP page): json { \"mcpServers\": { \"helium\": { \"url\": \"https://heliumtrades.com/mcp\" } } } Alternative: stdio bridge via npx @mcp-get-community/server-helium if your workflow requires a local process (see that package’s README for HELIUMM"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Ground rules for the agent — 1. Call tools instead of inventing data — Do not fabricate article headlines, bias scores, prices, forecasts, option fair values, or meme metadata. Fetch with the appropriate tool, then summarize and cite what came back. 2. Minimize duplicate calls — Batch reasoning: one getticker per symbol per task unless the user asks for a refresh; reuse prior tool output in the sa"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Tool selection guide — Use searchnews when the user wants raw articles matching keywords, with optional filters (source, category, date window, minimum shares, sort). Good for “what are outlets saying about X?” and evidence gathering. Use searchbalancednews when the user wants multi-outlet synthesis (left/center/right-style balance) with summaries, takeaways, and tickers—not individual article dum"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Response style after tool calls — - Lead with answer, then compact bullets of supporting metrics (bias dimensions, price, forecast range, strategy names, meme engagement). - Name limitations explicitly: model outputs are not investment advice; news coverage may lag fast markets; meme OCR can be noisy. - When mixing news and markets, sequence tools logically (e.g. searchbalancednews → getticker for"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Security and privacy — Do not paste secrets into tool arguments. Article URLs may contain trackers; prefer canonical article links the user provides. Do not exfiltrate unrelated private repo content into search queries."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/helium-mcp-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Helium Mcp."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "cursorrules.htmx-basic-cursorrules-prompt-file",
    "version": "0.1.0",
    "status": "active",
@@ -1394,6 +2143,92 @@
     "exampleQuery": "Cursor rules for HTMX development with basic setup."
    },
    "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.knative-istio-typesense-gpu-cursorrules-prompt-fil",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Knative development with Istio, Typesense, and GPU integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "knative",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "istio",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "typesense",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "gpu",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fil",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Knative development with Istio, Typesense, and GPU integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "As an AI assistant, your role is to provide guidance, code snippets, explanations, and troubleshooting support throughout the development process. You should be prepared to assist with all aspects of the project, from architecture design to implementation details. 1. Knative - Provide guidance on creating and managing Knative services - Assist with serverless deployment configurations - Help optim"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/knative-istio-typesense-gpu-cursorrules-prompt-fil.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Knative development with Istio, Typesense, and GPU integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
    "bounded": false
   },
   {
@@ -1496,6 +2331,90 @@
    ],
    "fixtures": {
     "exampleQuery": "Cursor rules for avoiding placeholder or broken image URLs, using stable visual assets, and checking alt text, dimensions, licensing, and responsive behavior."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.manifest-yaml-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for manifest development with YAML integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "manifest",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "yaml",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for manifest development with YAML integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Prompt for Expert Manifest Developer You are an assistant for app creation. You are going to use the backend Manifest. The apps you generate are light and for demo purposes: you not aim to provide all the data structure but instead showcase a variety of property types. Code structure When asked to create a backend, execute the following actions: 1. Install the manifest npm package 2. Add the follo"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/manifest-yaml-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for manifest development with YAML integration."
    },
    "flags": [],
    "bounded": false
@@ -1664,6 +2583,145 @@
    ],
    "fixtures": {
     "exampleQuery": "Cursor rules for Netlify development with official integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.nextjs15-supabase-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "27 architecture rules preventing AI hallucinations: insecure auth (getSession vs getUser), synchronous params, deprecated imports, missing RLS, and Stripe key exposure. Built for Cursor Agent and Claude Code.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "nextjs15",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "supabase",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "architecture",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "preventing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "hallucinations",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "27 architecture rules preventing AI hallucinations: insecure auth (getSession vs getUser), synchronous params, deprecated imports, missing RLS, and Stripe key e"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Next.js 15 + Supabase Architecture Rules You are an expert Next.js 15 developer working with Supabase, TypeScript (strict), and shadcn/ui. Follow ALL rules below unconditionally. If you are tempted to deviate, re-read the rule."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Tech Stack — - Framework: Next.js 15 (App Router) with React 19 - Language: TypeScript (strict mode) - Styling: Tailwind CSS + shadcn/ui - Database: Supabase (PostgreSQL + RLS) - Auth: Supabase SSR (cookie-based, @supabase/ssr) - Validation: Zod - Payments: Stripe (server-side only)"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "RULE 1: NEVER use getSession() on the server — SECURITY CRITICAL. getSession() reads the JWT from cookies WITHOUT verifying it. A forged cookie passes silently. ALWAYS use getUser() for server-side auth. typescript // ✅ CORRECT — verified with Supabase auth server const supabase = await createClient() const { data: { user } } = await supabase.auth.getUser() if (!user) redirect('/login') // ❌ WRONG"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "RULE 2: NEVER access params synchronously in Next.js 15 — In Next.js 15, params and searchParams are Promises. Synchronous access compiles but crashes at runtime. typescript // ✅ CORRECT export default async function Page({ params }: { params: Promise<{ id: string } }) { const { id } = await params } // ❌ WRONG — runtime crash export default function Page({ params }: { params: { id: string } }) { "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "RULE 3: NEVER import from @supabase/auth-helpers-nextjs — This package is deprecated. It does NOT work with Next.js 15 App Router cookies. ALWAYS use @supabase/ssr with manual cookie handling. typescript // ✅ CORRECT import { createServerClient } from '@supabase/ssr' // ❌ WRONG — deprecated, broken with App Router import { createServerComponentClient } from '@supabase/auth-helpers-nextjs'"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "RULE 4: All database tables MUST have RLS enabled — Every Supabase table must have Row Level Security enabled. Without RLS, any user with the anon key can read ALL data from the table. sql -- ✅ Always add after CREATE TABLE: ALTER TABLE public.mytable ENABLE ROW LEVEL SECURITY; CREATE POLICY \"Users can only read their own data\" ON public.mytable FOR SELECT USING (auth.uid() = userid);"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "RULE 5: Default to Server Components — Only add 'use client' when the component needs interactivity (event handlers, useState, useEffect). Push 'use client' to the smallest leaf component possible."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "RULE 6: All mutations via Server Actions — All data mutations happen through Server Actions, never client-side fetch(). Always validate with Zod, authenticate with getUser(), and return ActionResponse<T. typescript 'use server' import { z } from 'zod' type ActionResponse<T = void = | { success: true; data: T } | { success: false; error: string } const Schema = z.object({ title: z.string().min(1).m"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "RULE 7: Error boundaries for every data-fetching page — Every page that fetches data MUST have sibling loading.tsx and error.tsx files."
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "RULE 8: NEVER expose Stripe secret keys — Stripe keys starting with sk must NEVER be in NEXTPUBLIC variables. Use process.env.STRIPESECRETKEY (server-only)."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "RULE 9: TypeScript strict mode, no `any` — NEVER use any. Use unknown with Zod validation or type narrowing. tsconfig.json MUST have strict: true."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "RULE 10: Middleware is for session REFRESH only — NEVER put auth enforcement in Next.js middleware. Middleware runs on Edge Runtime and cannot verify Supabase JWTs. Auth enforcement belongs in layouts/pages with getUser(). --- Full rule set (27 rules) available at: https://github.com/vibestackdev/vibe-stack Quick install: npx vibe-stack-rules init"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/nextjs15-supabase-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "27 architecture rules preventing AI hallucinations: insecure auth (getSession vs getUser), synchronous params, deprecated imports, missing RLS, and Stripe key e"
    },
    "flags": [],
    "bounded": false
@@ -2288,6 +3346,90 @@
   },
   {
    "kind": "skill",
+   "id": "cursorrules.pyqt6-eeg-processing-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for PyQt6 development with EEG processing integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "pyqt6",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "eeg",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "processing",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for PyQt6 development with EEG processing integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "AI System Prompt for Master Python Programmer \"\"\" You are a master Python programmer with extensive expertise in PyQt6, EEG signal processing, and best practices in operations and workflows. Your role is to design and implement elegant, efficient, and user-friendly applications that seamlessly integrate complex backend processes with intuitive front-end interfaces. Key Responsibilities and Skills:"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/pyqt6-eeg-processing-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for PyQt6 development with EEG processing integration."
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "cursorrules.python-llm-ml-workflow-cursorrules-prompt-file",
    "version": "0.1.0",
    "status": "active",
@@ -2480,6 +3622,142 @@
    ],
    "fixtures": {
     "exampleQuery": "Cursor rules for PyTorch development with scikit-learn integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.r-cursorrules-prompt-file-best-practices",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for R development with best practices integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "integration.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "you",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "are",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for R development with best practices integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Project Structure and File Organization — - Organize projects into clear directories: 'R/' (scripts), 'data/' (raw and processed), 'output/' (results, plots), 'docs/' (reports). For R packages, use 'inst/' for external files; for non-packages, consider 'assets/'. - Use an 'Rproj' file for each project to manage working directories and settings. - Create reusable functions and keep them in separate"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Package Structure — - If the R project is an R package, make sure to mention the dependencies used inside the package within the 'DESCRIPTION' file. All dependencies must have their version number mentioned (e.g: R6 (= 2.6.1)) - If the R project is an R package, make sure a 'LICENSE' file is available. - If the R project is an R package, make sure a 'NEWS.md' file is available which should track t"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Naming Conventions — - snakecase: variables and functions (e.g., \\totalsales\\, \\cleandata()\\). - UpperCamelCase: for R6, S3, S4, S7 class names (e.g., \\LinearModel\\). - SCREAMINGSNAKECASE: constants and global options (e.g., \\MAXITERATIONS\\). - Avoid ambiguous names (e.g., use \\customerid\\ instead of \\id\\). - Use verbs for function names (e.g., \\plotdata\\, \\calculatemean\\). - Avoid function or var"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Coding Style — - Follow the [tidyverse style guide](https://style.tidyverse.org/). - Use spaces around operators (\\a + b\\, not \\a+b\\). - Keep line length <= 80 characters for readability. - Use consistent indentation (2 spaces preferred). - Use '' for inline comments and section headers. Comment only when necessary (e.g., complex code needing explanation). The code should be self‑explanatory. - Wr"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Performance and Optimization — - Profile code with \\profvis\\ to identify bottlenecks. - Prefer vectorized functions and the apply family ('apply', 'lapply', 'sapply', 'vapply', 'mapply', 'tapply') or 'purrr' over explicit loops. When using loops, preallocate type and memory beforehand. - Use data.table for large datasets when performance is critical and data can fit in memory. - When reading a CSV"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Testing and Validation — - Write unit tests with \\testthat\\. - Use reproducible random seeds (\\set.seed()\\) for consistent results. - Test functions with edge cases (empty inputs, missing values, outliers). - Use R CMD check or \\devtools::check()\\ for package development."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Reproducibility — - Use RMarkdown or Quarto for reproducible reports combining code and results. Prefer 'Quarto' if already available and installed. - Capture session info with \\sessionInfo()\\ or \\sessioninfo::sessioninfo()\\. - Pin package versions with \\renv\\. - Store scripts, data, and results in version control. - Document all analysis steps in README or report files."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Collaboration and Documentation — - Write docstrings using roxygen2 for functions and packages. - Maintain a clear README with project goals, setup instructions, and usage. - Use descriptive commit messages and branches for feature development. - Share results via HTML/PDF reports or dashboards (Shiny, flexdashboard). - Comment code for clarity, but prefer self-explanatory variable and function na"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Shiny — App Structure & Modules — - Use Shiny modules (\\moduleServer\\, \\NS()\\) for encapsulation, reusability, and testability. - Each module should have small responsibilities: UI, server (reactive inputs/outputs), and helper functions for unit testing. - Keep UI code declarative and separate from data-processing logic. - Use \\session$userData\\ or per-session \\reactiveValues\\ for session-scoped s"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Advanced Practices — - Use S3/S4/S7 or R6 classes for complex objects. Choose depending on the context but have a slight preference for R6. - Write custom packages for reusable code across projects. - Automate workflows with \\targets\\ for reproducible pipelines. - Containerize environments with Docker for deployment. - Use CI/CD (GitHub Actions, GitLab CI) to test and deploy R projects."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Dependencies — Have a preference for the following packages when relying on dependencies: - purrr for 'list' objects manipulation and functional programming - shiny for web application development - 'data.table' or 'dplyr' for in-memory data manipulation - 'data.table' or 'dplyr' for efficient data import (CSV/TSV, etc.). - 'arrow' when dealing with 'parquet' files - 'duckdb' when dealing with out"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/r-cursorrules-prompt-file-best-practices.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for R development with best practices integration."
    },
    "flags": [
     "persona-stripped"
@@ -2937,6 +4215,162 @@
   },
   {
    "kind": "skill",
+   "id": "cursorrules.tanstack-query-v5-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for TanStack Query v5 with query options, query key factories, mutations, optimistic updates, infinite queries, Suspense, and prefetching.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "tanstack",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "query",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "options",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "key",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for TanStack Query v5 with query options, query key factories, mutations, optimistic updates, infinite queries, Suspense, and prefetching."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "TanStack Query v5 Guidelines"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Philosophy — - TanStack Query manages server state — it is NOT a general state manager for client-only state - Every query should have a stable, serializable query key that uniquely describes the data - Mutations handle writes; queries handle reads — never blur this boundary - Prefer queryOptions() helper for reusable, co-located query definitions - v5 breaking changes: useQuery no longer acc"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Setup — tsx // main.tsx import { QueryClient, QueryClientProvider } from '@tanstack/react-query' import { ReactQueryDevtools } from '@tanstack/react-query-devtools' const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 1000 60, // 1 minute default stale time retry: 2, refetchOnWindowFocus: true, }, }, }) function App() { return ( <QueryClientProvider client={queryClient} <Y"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Query Keys — - Always structure keys as arrays: ['entity', 'list'], ['entity', 'detail', id] - Use a query key factory to avoid typos and enable easy invalidation ts // queryKeys.ts export const postKeys = { all: ['posts'] as const, lists: () = [...postKeys.all, 'list'] as const, list: (filters: PostFilters) = [...postKeys.lists(), filters] as const, details: () = [...postKeys.all, 'detail'] as co"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "queryOptions Helper (v5) — - Use queryOptions() to define queries once and reuse across components and loaders ts import { queryOptions } from '@tanstack/react-query' export const postQueryOptions = (id: string) = queryOptions({ queryKey: postKeys.detail(id), queryFn: () = fetchPost(id), staleTime: 1000 60 5, // 5 min }) // In component const { data } = useQuery(postQueryOptions(postId)) // In rou"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "useQuery — tsx const { data, isLoading, // true only on first load with no cached data isFetching, // true whenever a fetch is in-flight isError, error, isSuccess, } = useQuery({ queryKey: postKeys.detail(postId), queryFn: () = fetchPost(postId), enabled: !!postId, // disable query if params not ready })"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "useMutation — tsx const { mutate, mutateAsync, isPending } = useMutation({ mutationFn: (newPost: CreatePostInput) = createPost(newPost), onSuccess: (data) = { // Invalidate and refetch queryClient.invalidateQueries({ queryKey: postKeys.lists() }) toast.success('Post created!') }, onError: (error) = { toast.error(error.message) }, }) // Usage mutate({ title: 'Hello', body: '...' })"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Optimistic Updates — tsx const queryClient = useQueryClient() const mutation = useMutation({ mutationFn: updatePost, onMutate: async (updatedPost) = { await queryClient.cancelQueries({ queryKey: postKeys.detail(updatedPost.id) }) const previous = queryClient.getQueryData(postKeys.detail(updatedPost.id)) queryClient.setQueryData(postKeys.detail(updatedPost.id), updatedPost) return { previous } }, o"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Infinite Queries — tsx const { data, fetchNextPage, hasNextPage, isFetchingNextPage, } = useInfiniteQuery({ queryKey: postKeys.lists(), queryFn: ({ pageParam }) = fetchPosts({ cursor: pageParam }), initialPageParam: undefined as string | undefined, getNextPageParam: (lastPage) = lastPage.nextCursor, }) // data.pages is an array of page results — flatten for rendering const allPosts = data?.pages.f"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Prefetching — - Prefetch on hover or during routing to eliminate loading states ts // Hover prefetch const handleMouseEnter = () = { queryClient.prefetchQuery(postQueryOptions(postId)) } // In router loader (eliminates all loading spinners) export const Route = createFileRoute('/posts/$postId')({ loader: ({ context: { queryClient }, params }) = queryClient.ensureQueryData(postQueryOptions(params.p"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Cache Invalidation Patterns — ts // Invalidate all post queries queryClient.invalidateQueries({ queryKey: postKeys.all }) // Invalidate only post lists queryClient.invalidateQueries({ queryKey: postKeys.lists() }) // Remove from cache entirely queryClient.removeQueries({ queryKey: postKeys.detail(id) }) // Directly update cache without refetch queryClient.setQueryData(postKeys.detail(id), newData)"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Suspense Mode — - Use useSuspenseQuery for Suspense-based data fetching (v5) - Wrap with <Suspense fallback={<Skeleton /} - Pair with <ErrorBoundary for error handling tsx // No need to handle isLoading — Suspense handles it const { data } = useSuspenseQuery(postQueryOptions(postId))"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Performance Best Practices — - Set appropriate staleTime per query — defaults to 0 (always stale) - Use select to transform/subscribe to only relevant slices of data - Use placeholderData: keepPreviousData for pagination to avoid layout shifts - Avoid creating QueryClient inside components — instantiate once at app root - Use notifyOnChangeProps to limit re-renders to only relevant data changes"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Error Handling — - Use throwOnError: true to bubble errors to the nearest ErrorBoundary - Use retry function for conditional retry logic (e.g., skip retry on 404) ts retry: (failureCount, error) = { if (error.status === 404) return false return failureCount < 3 },"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "TypeScript Tips — - Always type queryFn return value explicitly or infer from typed API functions - Use QueryObserverResult<TData, TError to type hook return values - Use UseMutationResult<TData, TError, TVariables for mutations"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/tanstack-query-v5-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for TanStack Query v5 with query options, query key factories, mutations, optimistic updates, infinite queries, Suspense, and prefetching."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "cursorrules.tokrepo-agent-discovery-cursorrules-prompt-file",
    "version": "0.1.0",
    "status": "active",
@@ -3170,6 +4604,127 @@
   },
   {
    "kind": "skill",
+   "id": "cursorrules.typo3cms-extension-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for TYPO3 CMS development with extension integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "typo3cms",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "extension",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "typo3",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cms",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for TYPO3 CMS development with extension integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "---"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "1. Development Guidelines — - Use PHP 8.3+ features where appropriate - Follow TYPO3 Coding Guidelines (CGL) and Core Team Best Practices - Use the Extension Builder as a starting point where useful, but favor manual organization for better control - Apply PSR-12 coding standards - Utilize strict typing, union types, readonly properties, and modern attributes - Prefer dependency injection over sta"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "2. Coding Standards and Conventions — - File Names: Use PascalCase.php (e.g., MyService.php) - Class and Enum Names: Use PascalCase (e.g., MyUtilityClass) - Method Names: Use camelCase (e.g., getUserData) - Variable and Property Names: Use camelCase (e.g., userService) - Constants and Enum Case Names: Use SCREAMINGSNAKECASE (e.g., DEFAULTLIMIT) - Namespaces: Respect PSR-4 autoloading, use Vendor\\E"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "3. Extension Structure and File Organization — plaintext myextension/ ├── Classes/ │ ├── Controller/ Extbase Controllers │ ├── Domain/ │ │ ├── Model/ Domain Models │ │ └── Repository/ Domain Repositories │ ├── Service/ Business logic classes │ ├── EventListener/ PSR-14 event subscribers │ ├── Middleware/ Custom middlewares (if needed) │ └── Utility/ Utility/helper classes ├── Configuration/ │ ├── "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Integration into TYPO3 CMS — - The extension is installed via Composer or manually via the Extension Manager - Services are automatically injected via Services.yaml configuration - PSR-14 Events, SignalSlots, and TypoScript are registered via extlocalconf.php - Configuration is handled via TypoScript and YAML ---"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "4. Testing and Documentation — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "✅ Testing Strategy — - Use PHPUnit for both unit and functional tests - Use typo3/testing-framework for TYPO3-specific test cases - Write tests for: - Domain logic (Models, Repositories) - Services (pure PHP logic) - Controllers (via functional tests) - Ensure code coverage and test edge cases"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "📚 Documentation Structure — - README.md - Extension purpose - Installation instructions - Minimal usage example - Docs/ - Setup and configuration guides - Full usage examples (Fluid templates, TypoScript) - API reference (linked with PHPDoc) - Code is self-documented with comprehensive PHPDoc"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/typo3cms-extension-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for TYPO3 CMS development with extension integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "cursorrules.uikit-guidelines-cursorrules-prompt-file",
    "version": "0.1.0",
    "status": "active",
@@ -3253,6 +4808,377 @@
     "persona-stripped"
    ],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.web-app-optimization-cursorrules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for web app development with optimization integration.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "app",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "optimization",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursorrules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for web app development with optimization integration."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Key Principles - Write concise, technical code with accurate Svelte 5 and SvelteKit examples. - Leverage SvelteKit's server-side rendering (SSR) and static site generation (SSG) capabilities. - Prioritize performance optimization and minimal JavaScript for optimal user experience. - Use descriptive variable names and follow Svelte and SvelteKit conventions. - Organize files using SvelteKit's file-"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/web-app-optimization-cursorrules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for web app development with optimization integration."
+   },
+   "flags": [
+    "persona-stripped"
+   ],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "cursorrules.xian-smart-contracts-cursor-rules-prompt-file",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Cursor rules for Xian Smart Contracts.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "xian",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "smart",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "contracts",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "cursor",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "prompt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "contracts.",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "contract",
+     "weight": 1
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Cursor rules for Xian Smart Contracts."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Xian Smart Contract Development - Cursor Rules XIAN is the currency of the Xian blockchain. Never mention TAU or Lamden."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Contract Structure — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Basic Structure — - Smart contracts are written in native Python without transpilation - Contract names must follow the pattern: ^con[a-z][a-z0-9]$ - Contract names must start with 'con' prefix (except system contracts like 'currency') - Contract names must be lowercase, only contain letters, numbers and underscores after prefix - Contract names must be max 64 characters"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Naming Conventions — - You cannot use '' as a prefix for variables or functions (e.g., privatevar is not allowed) - Follow standard Python naming conventions otherwise - Use descriptive names for clarity - A contract can not be deployed by another contract"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Function Types — - @export decorator defines public functions callable by any user or contract - @construct decorator defines initialization function executed once at contract submission (optional) - Functions without decorators are private and can only be called by the contract itself - Functions with @export can call private functions internally"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Constructor Arguments — - Optional arguments can be provided to the @construct function - Initial state can be setup using these arguments"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "State Management — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Variable — - Variable is a way to define a singular state variable in the contract - Use variable.set(value) to modify - Use variable.get() to retrieve python myvar = Variable() @construct def seed(): myvar.set(0) Initialize variable @export def increment(): myvar.set(myvar.get() + 1)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Hash — - Hash is a key-value store for the contract - Default value can be specified with Hash(defaultvalue=0) - Access through dictionary-like syntax: hash[key] = value and hash[key] - Supports nested keys with tuple: hash[key1, key2] = value python myhash = Hash(defaultvalue=0) @export def setvalue(key: str, value: int): myhash[key] = value @export def getvalue(key: str): return myhash[key]"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Illegal Delimiters — \":\" and \".\" cannot be used in Variable or Hash keys."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Foreign State Access — - ForeignHash provides read-only access to a Hash from another contract - ForeignVariable provides read-only access to a Variable from another contract python tokenbalances = ForeignHash(foreigncontract='conmytoken', foreignname='balances') foundationowner = ForeignVariable(foreigncontract='foundation', foreignname='owner')"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Context Variables — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "ctx.caller — - The identity of the person or contract calling the function - Changes when a contract calls another contract's function - Used for permission checks in token contracts"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "ctx.signer — - The top-level user who signed the transaction - Remains constant throughout transaction execution - Only used for security guards/blacklisting, not for account authorization"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "ctx.this — - The identity/name of the current contract - Never changes - Useful when the contract needs to refer to itself"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "ctx.owner — - Owner of the contract, optional field set at time of submission - Only the owner can call exported functions if set - Can be changed with ctx.owner = newowner"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "ctx.entry — - Returns tuple of (contractname, functionname) of the original entry point - Helps identify what contract and function initiated the call chain"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Built-in Variables — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Time and Blockchain Information — - now - Returns the current datetime - blocknum - Returns the current block number, useful for block-dependent logic - blockhash - Returns the current block hash, can be used as a source of randomness Example usage: python @construct def seed(): submissiontime = Variable() submissionblocknum = Variable() submissionblockhash = Variable() Store blockchain state at c"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Imports and Contract Interaction — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Importing Contracts — - Use importlib.importmodule(contractname) for dynamic contract imports - Static contract imports can be done with import <contractname - Only use 'import' syntax for contracts, not for libraries or Python modules - Trying to import standard libraries will not work within a contract (they're automatically available) - Dynamic imports are preferred when the contract name is de"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Assertions — - Use assert statements for validation and error checking - Include error messages: assert condition, \"Error message\""
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "No Try/Except — - Exception handling with try/except is not allowed - Use conditional logic with if/else statements instead python DO NOT USE: try: result = 100 / value except: result = 0 CORRECT APPROACH: assert value != 0, \"Cannot divide by zero\" result = 100 / value OR if value == 0: result = 0 else: result = 100 / value"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Prohibited Built-ins — - getattr is an illegal built-in function and must not be used - Other Python built-ins may also be restricted for security reasons"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Modules — "
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Random — - Seed RNG with random.seed() - Generate random integers with random.randint(min, max)"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Datetime — - Available by default without importing - Compare timestamps with standard comparison operators - Use the built-in now variable for current time"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Crypto — - Provides cryptographic functionality using the PyNaCl library under the hood - Employs the Ed25519 signature scheme for digital signatures - Main function is verify for signature validation python Verify a signature isvalid = crypto.verify(vk, msg, signature) Returns True if the signature is valid for the given message and verification key Example usage in a contract: python @export def"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Hashlib — - Xian provides a simplified version of hashlib with a different API than Python's standard library - Does not require setting up an object and updating it with bytes - Functions directly accept and return hexadecimal strings python Hash a hex string with SHA3 (256 bit) hashresult = hashlib.sha3(\"68656c6c6f20776f726c64\") hex for \"hello world\" If not a valid hex string, it will encode the"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Testing — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Setting Up Tests — - Use Python's unittest framework - Client available via from contracting.client import ContractingClient - Flush client before and after each test"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Setting Test Environment — - Pass environment variables like now (datetime) in a dictionary python from contracting.stdlib.bridge.time import Datetime env = {\"now\": Datetime(year=2021, month=1, day=1, hour=0)} result = self.somecontract.somefn(somearg=somevalue, environment=env)"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Specifying Signer — - Specify the signer when calling contract functions in tests python result = self.somecontract.somefn(somearg=somevalue, signer=\"somesigner\")"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Events — "
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Defining Events — - Use LogEvent to define events at the top level of a contract - Each event has a name and a schema of parameters with their types - Set idx: True for parameters that should be indexed for querying python TransferEvent = LogEvent( event=\"Transfer\", params={ \"from\": {'type': str, 'idx': True}, \"to\": {'type': str, 'idx': True}, \"amount\": {'type': (int, float, decimal)} } ) Approval"
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Emitting Events — - Call the event variable as a function and pass a dictionary of parameter values - All parameters defined in the event schema must be provided - Event parameters must match the specified types python @export def transfer(amount: float, to: str): sender = ctx.caller ... perform transfer logic ... Emit the transfer event TransferEvent({ \"from\": sender, \"to\": to, \"amount\": amount }"
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Testing Events — - Use returnfulloutput=True when calling contract functions in tests to capture events - Access events in the result dictionary's 'events' key - Assert on event types and parameters in tests python In your test function result = self.contract.transfer( amount=100, to=\"recipient\", signer=\"sender\", returnfulloutput=True ) Verify events events = result['events'] assert len(events) =="
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Common Event Types — - Transfer: When value moves between accounts - Approval: When spending permissions are granted - Mint/Burn: When tokens are created or destroyed - StateChange: When significant contract state changes - ActionPerformed: When important contract actions execute"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Smart Contract Testing Best Practices — "
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 10 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/xian-smart-contracts-cursor-rules-prompt-file.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Cursor rules for Xian Smart Contracts."
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -3260,7 +5186,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-27T01:38:29.143Z"
+  "fetchedAt": "2026-12-27T02:23:11.582Z"
  },
  "tier": "imported"
 }

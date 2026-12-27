@@ -2,7 +2,7 @@
  "id": "cursorrules.devops",
  "name": "Cursor rules community collection · devops",
  "version": "0.1.0",
- "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket devops: 6 skills.",
+ "description": "Imported from PatrickJS/awesome-cursorrules@b044f956 (CC0-1.0). 257 skills admitted by the gate. Bucket devops: 7 skills.",
  "source": "https://github.com/PatrickJS/awesome-cursorrules",
  "signals": {
   "strong": [],
@@ -535,6 +535,150 @@
   },
   {
    "kind": "skill",
+   "id": "cursorrules.kubestellar-console",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "KubeStellar Console — Multi-cluster Kubernetes dashboard development rules",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "kubestellar",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "console",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "multi",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cluster",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "kubernetes",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dashboard",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.tsx",
+     "glob": "**/*.tsx"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.ts",
+     "glob": "**/*.ts"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.go",
+     "glob": "**/*.go"
+    },
+    {
+     "kind": "path",
+     "value": "web/src/**/*.ts",
+     "glob": "web/src/**/*.ts"
+    },
+    {
+     "kind": "domain",
+     "value": "cursorrules"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "KubeStellar Console — Multi-cluster Kubernetes dashboard development rules"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "KubeStellar Console Development Rules"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Project Structure — - Frontend: React + TypeScript in /web/ - Backend: Go (Fiber v2) in root directory - Build: cd web && npm run build && npm run lint before every commit - Cards: Dashboard card components in web/src/components/cards/ - Hooks: Data fetching hooks in web/src/hooks/"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Card Development — - All data fetching MUST go through useCache/useCached hooks - Always destructure and pass isDemoData and isRefreshing to useCardLoadingState() - Never use demo data during loading: isDemoFallback && !isLoading - Hook ordering: useCardLoadingState AFTER hooks providing isDemoData"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Array Safety — - NEVER call .join(), .map(), .filter(), .forEach(), for...of on values that might be undefined - Always guard: (data || []).map(...) or (data || []).join(', ')"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "No Magic Numbers — - Numeric literals should be named constants, except trivial literals (0, 1, -1) in clear local contexts - Use constants from lib/constants/ (time.ts, network.ts, ui.ts)"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Styling — - Tailwind CSS with cn() utility for merging classNames - Never use raw hex colors — use semantic Tailwind classes (text-foreground, bg-primary, bg-card) - Status colors: text-green-400/bg-green-500/10 (success), text-yellow-400/bg-yellow-500/10 (warning), text-red-400/bg-red-500/10 (error), text-cyan-400/bg-cyan-500/10 (info) — these map to the design system's semantic status tokens and"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Internationalization — - All user-facing strings use t() from react-i18next - Keys in web/src/locales/en/ JSON files - Never use raw strings for UI text"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Go Backend — - Fiber v2 handlers: func(c fiber.Ctx) error - Use fiber.NewError(statusCode, message) for errors - Always make([]T, 0) not var x []T (nil → null in JSON) - Use log/slog for structured logging - Multi-cluster queries use goroutines + sync.WaitGroup"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Cluster Deduplication — - Always use DeduplicatedClusters() when iterating clusters - Multiple kubeconfig contexts can point to same physical cluster"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/kubestellar-console.mdc"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "KubeStellar Console — Multi-cluster Kubernetes dashboard development rules"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
    "id": "cursorrules.vercel-deployment-cursorrules-prompt-file",
    "version": "0.1.0",
    "status": "active",
@@ -841,7 +985,7 @@
  "upstream": {
   "repo": "PatrickJS/awesome-cursorrules",
   "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-  "fetchedAt": "2026-12-27T01:38:29.143Z"
+  "fetchedAt": "2026-12-27T02:23:11.582Z"
  },
  "tier": "imported"
 }

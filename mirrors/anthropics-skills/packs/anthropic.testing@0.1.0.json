@@ -1,0 +1,234 @@
+{
+ "id": "anthropic.testing",
+ "name": "Anthropic skills (per-skill licence) · testing",
+ "version": "0.1.0",
+ "description": "Imported from anthropics/skills@719bc4d7 (unknown licence). 18 skills admitted by the gate. Bucket testing: 1 skills.",
+ "source": "https://github.com/anthropics/skills",
+ "signals": {
+  "strong": [],
+  "weak": []
+ },
+ "intentSignals": {
+  "strong": [
+   "playwright",
+   "jest",
+   "test"
+  ]
+ },
+ "weights": {},
+ "minStrongSignals": 1,
+ "skills": [
+  {
+   "kind": "skill",
+   "id": "anthropic.skill-creator",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better t",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "skill",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "creator",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "create",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "new",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "skills",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "modify",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "improve",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "existing",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "anthropic"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an e"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Skill Creator A skill for creating new skills and iteratively improving them. At a high level, the process of creating a skill goes like this: - Decide what you want the skill to do and roughly how it should do it - Write a draft of the skill - Create a few test prompts and run claude-with-access-to-the-skill on them - Help the user evaluate the results both qualitatively and quantitatively - Whil"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Communicating with the user — The skill creator is liable to be used by people across a wide range of familiarity with coding jargon. If you haven't heard (and how could you, it's only very recently that it started), there's a trend now where the power of Claude is inspiring plumbers to open up their terminals, parents and grandparents to google \"how to install npm\". On the other hand, the bulk of"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Creating a skill — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Capture Intent — Start by understanding the user's intent. The current conversation might already contain a workflow the user wants to capture (e.g., they say \"turn this into a skill\"). If so, extract answers from the conversation history first — the tools used, the sequence of steps, corrections the user made, input/output formats observed. The user may need to fill the gaps, and should confirm b"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Interview and Research — Proactively ask questions about edge cases, input/output formats, example files, success criteria, and dependencies. Wait to write test prompts until you've got this part ironed out. Check available MCPs - if useful for research (searching docs, finding similar skills, looking up best practices), research in parallel via subagents if available, otherwise inline. Come prepa"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Write the SKILL.md — Based on the user interview, fill in these components: - name: Skill identifier - description: When to trigger, what it does. This is the primary triggering mechanism - include both what the skill does AND specific contexts for when to use it. All \"when to use\" info goes here, not in the body. Note: currently Claude has a tendency to \"undertrigger\" skills -- to not use them wh"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Skill Writing Guide — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Anatomy of a Skill — skill-name/ ├── SKILL.md (required) │ ├── YAML frontmatter (name, description required) │ └── Markdown instructions └── Bundled Resources (optional) ├── scripts/ - Executable code for deterministic/repetitive tasks ├── references/ - Docs loaded into context as needed └── assets/ - Files used in output (templates, icons, fonts)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Progressive Disclosure — Skills use a three-level loading system: 1. Metadata (name + description) - Always in context (~100 words) 2. SKILL.md body - In context whenever skill triggers (<500 lines ideal) 3. Bundled resources - As needed (unlimited, scripts can execute without loading) These word counts are approximate and you can feel free to go longer if needed. Key patterns: - Keep SKILL.md und"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Principle of Lack of Surprise — This goes without saying, but skills must not contain malware, exploit code, or any content that could compromise system security. A skill's contents should not surprise the user in their intent if described. Don't go along with requests to create misleading skills or skills designed to facilitate unauthorized access, data exfiltration, or other malicious activities"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Writing Patterns — Prefer using the imperative form in instructions. Defining output formats - You can do it like this: markdown"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Report structure — ALWAYS use this exact template: [Title]"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Executive summary — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Key findings — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Recommendations — Examples pattern - It's useful to include examples. You can format them like this (but if \"Input\" and \"Output\" are in the examples you might want to deviate a little): markdown"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Commit message format — Example 1: Input: Added user authentication with JWT tokens Output: feat(auth): implement JWT-based authentication"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Writing Style — Try to explain to the model why things are important in lieu of heavy-handed musty MUSTs. Use theory of mind and try to make the skill general and not super-narrow to specific examples. Start by writing a draft and then look at it with fresh eyes and improve it."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Test Cases — After writing the skill draft, come up with 2-3 realistic test prompts — the kind of thing a real user would actually say. Share them with the user: [you don't have to use this exact language] \"Here are a few test cases I'd like to try. Do these look right, or do you want to add more?\" Then run them. Save test cases to evals/evals.json. Don't write assertions yet — just the prompts. Y"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Running and evaluating test cases — This section is one continuous sequence — don't stop partway through. Do NOT use /skill-test or any other testing skill. Put results in <skill-name-workspace/ as a sibling to the skill directory. Within the workspace, organize results by iteration (iteration-1/, iteration-2/, etc.) and within that, each test case gets a directory (eval-0/, eval-1/, etc.). Don't "
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Step 1: Spawn all runs (with-skill AND baseline) in the same turn — For each test case, spawn two subagents in the same turn — one with the skill, one without. This is important: don't spawn the with-skill runs first and then come back for baselines later. Launch everything at once so it all finishes around the same time. With-skill run: Execute this task: - Skill path: <path-to-skill - Task: <eva"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Step 2: While runs are in progress, draft assertions — Don't just wait for the runs to finish — you can use this time productively. Draft quantitative assertions for each test case and explain them to the user. If assertions already exist in evals/evals.json, review them and explain what they check. Good assertions are objectively verifiable and have descriptive names — they should read clearly in"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Step 3: As runs complete, capture timing data — When each subagent task completes, you receive a notification containing totaltokens and durationms. Save this data immediately to timing.json in the run directory: json { \"totaltokens\": 84852, \"durationms\": 23332, \"totaldurationseconds\": 23.3 } This is the only opportunity to capture this data — it comes through the task notification and isn't persi"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Step 4: Grade, aggregate, and launch the viewer — Once all runs are done: 1. Grade each run — spawn a grader subagent (or grade inline) that reads agents/grader.md and evaluates each assertion against the outputs. Save results to grading.json in each run directory. The grading.json expectations array must use the fields text, passed, and evidence (not name/met/details or other variants) — the view"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "What the user sees in the viewer — The \"Outputs\" tab shows one test case at a time: - Prompt: the task that was given - Output: the files the skill produced, rendered inline where possible - Previous Output (iteration 2+): collapsed section showing last iteration's output - Formal Grades (if grading was run): collapsed section showing assertion pass/fail - Feedback: a textbox that auto-saves as th"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Step 5: Read the feedback — When the user tells you they're [truncated: 32626 characters in the original — full text at anthropic@719bc4d7:anthropic/skills/skill-creator/SKILL.md]"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an e"
+   },
+   "flags": [],
+   "bounded": false
+  }
+ ],
+ "guards": [],
+ "agents": [],
+ "upstream": {
+  "repo": "anthropics/skills",
+  "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+  "fetchedAt": "2026-12-27T02:23:18.956Z"
+ },
+ "tier": "imported"
+}

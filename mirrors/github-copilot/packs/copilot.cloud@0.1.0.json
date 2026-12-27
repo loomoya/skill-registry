@@ -2,7 +2,7 @@
  "id": "copilot.cloud",
  "name": "GitHub Copilot instructions and skills · cloud",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket cloud: 34 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket cloud: 32 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -925,19 +925,29 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.copilot-instructions-bicep-code-best-practices",
+   "id": "copilot.copilot-instructions-azure-verified-modules-bicep",
    "version": "0.1.0",
    "status": "active",
-   "description": "Infrastructure as Code with Bicep",
+   "description": "Azure Verified Modules (AVM) and Bicep",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "infrastructure",
+     "value": "azure",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "code",
+     "value": "verified",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "modules",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "avm",
      "weight": 3
     },
     {
@@ -947,27 +957,17 @@
     },
     {
      "kind": "keyword",
-     "value": "naming",
+     "value": "overview",
      "weight": 1
     },
     {
      "kind": "keyword",
-     "value": "conventions",
+     "value": "are",
      "weight": 1
     },
     {
      "kind": "keyword",
-     "value": "writing",
-     "weight": 1
-    },
-    {
-     "kind": "keyword",
-     "value": "lowercamelcase",
-     "weight": 1
-    },
-    {
-     "kind": "keyword",
-     "value": "all",
+     "value": "pre",
      "weight": 1
     },
     {
@@ -981,11 +981,6 @@
      "glob": "**/*.bicepparam"
     },
     {
-     "kind": "path",
-     "value": "**/bicepconfig.json",
-     "glob": "**/bicepconfig.json"
-    },
-    {
      "kind": "domain",
      "value": "copilot"
     },
@@ -995,7 +990,7 @@
     },
     {
      "kind": "example",
-     "value": "Infrastructure as Code with Bicep"
+     "value": "Azure Verified Modules (AVM) and Bicep"
     }
    ],
    "inputs": [],
@@ -1004,57 +999,172 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "Naming Conventions — - When writing Bicep code, use lowerCamelCase for all names (variables, parameters, resources) - Use resource type descriptive symbolic names (e.g., 'storageAccount' not 'storageAccountName') - Avoid using 'name' in a symbolic name as it represents the resource, not the resource's name - Avoid distinguishing variables and parameters by the use of suffixes"
+     "prompt": "Azure Verified Modules (AVM) Bicep"
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Structure and Declaration — - Always declare parameters at the top of files with @description decorators - Use latest stable API versions for all resources - Use descriptive @description decorators for all parameters - Specify minimum and maximum character length for naming parameters"
+     "prompt": "Overview — Azure Verified Modules (AVM) are pre-built, tested, and validated Bicep modules that follow Azure best practices. Use these modules to create, update, or review Azure Infrastructure as Code (IaC) with confidence."
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Parameters — - Set default values that are safe for test environments (use low-cost pricing tiers) - Use @allowed decorator sparingly to avoid blocking valid deployments - Use parameters for settings that change between deployments - Use .bicepparam files with a using declaration when supported by the project's tool versions; retain JSON parameter files where required. Keep secrets out of paramete"
+     "prompt": "Module Discovery — "
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Modules and Validation — - Prefer an appropriate Azure Verified Module when it meets the project's requirements, and reference a specific module version. Preserve existing module versions during unrelated changes. - Respect the project's Bicep CLI version and bicepconfig.json linter settings. Run the project's Bicep build/lint checks before deployment, and resolve diagnostics rather than disabling"
+     "prompt": "Bicep Public Registry — - Search for modules: br/public:avm/res/{service}/{resource}:{version} - Browse available modules: https://github.com/Azure/bicep-registry-modules/tree/main/avm/res - Example: br/public:avm/res/storage/storage-account:0.30.0"
     },
     {
      "id": "note-5",
      "type": "human",
-     "prompt": "Variables — - Variables automatically infer type from the resolved value - Use variables to contain complex expressions instead of embedding them directly in resource properties"
+     "prompt": "Official AVM Index — - Bicep Resource Modules: https://raw.githubusercontent.com/Azure/Azure-Verified-Modules/refs/heads/main/docs/static/module-indexes/BicepResourceModules.csv - Bicep Pattern Modules: https://raw.githubusercontent.com/Azure/Azure-Verified-Modules/refs/heads/main/docs/static/module-indexes/BicepPatternModules.csv"
     },
     {
      "id": "note-6",
      "type": "human",
-     "prompt": "Resource References — - Use symbolic names for resource references instead of reference() or resourceId() functions - Create resource dependencies through symbolic names (resourceA.id) not explicit dependsOn - For accessing properties from other resources, use the 'existing' keyword instead of passing values through outputs"
+     "prompt": "Module Documentation — - GitHub Repository: https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/{service}/{resource} - README: Each module contains comprehensive documentation with examples"
     },
     {
      "id": "note-7",
      "type": "human",
-     "prompt": "Resource Names — - Use template expressions with uniqueString() to create meaningful and unique resource names - Add prefixes to uniqueString() results since some resources don't allow names starting with numbers"
+     "prompt": "Module Usage — "
     },
     {
      "id": "note-8",
      "type": "human",
-     "prompt": "Child Resources — - Avoid excessive nesting of child resources - Use parent property or nesting instead of constructing resource names for child resources"
+     "prompt": "From Examples — 1. Review module README in https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/{service}/{resource} 2. Copy example code from module documentation 3. Reference module using br/public:avm/res/{service}/{resource}:{version} 4. Configure required and optional parameters"
     },
     {
      "id": "note-9",
      "type": "human",
-     "prompt": "Security — - Never include secrets or keys in outputs - Use resource properties directly in outputs (e.g., storageAccount.properties.primaryEndpoints)"
+     "prompt": "Example Usage — bicep module storageAccount 'br/public:avm/res/storage/storage-account:0.30.0' = { name: 'storage-account-deployment' scope: resourceGroup() params: { name: storageAccountName location: location skuName: 'StandardLRS' tags: tags } }"
     },
     {
      "id": "note-10",
      "type": "human",
-     "prompt": "Documentation — - Include helpful // comments within your Bicep files to improve readability"
+     "prompt": "When AVM Module Not Available — If no AVM module exists for a resource type, use native Bicep resource declarations with latest stable API version."
     },
     {
      "id": "note-11",
      "type": "human",
-     "prompt": "References — - [Bicep modules and Azure Verified Modules](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules) - [Bicep parameter files](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/parameter-files) - [Bicep linter](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/linter)"
+     "prompt": "Naming Conventions — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Module References — - Resource Modules: br/public:avm/res/{service}/{resource}:{version} - Pattern Modules: br/public:avm/ptn/{pattern}:{version} - Example: br/public:avm/res/network/virtual-network:0.7.2"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Symbolic Names — - Use lowerCamelCase for all names (variables, parameters, resources, modules) - Use resource type descriptive names (e.g., storageAccount not storageAccountName) - Avoid 'name' suffix in symbolic names as they represent the resource, not the resource's name - Avoid distinguishing variables and parameters by suffixes"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Version Management — "
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Version Pinning Best Practices — - Always pin to specific module versions: :{version} - Use semantic versioning (e.g., :0.30.0) - Review module changelog before upgrading - Test version upgrades in non-production environments first"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Development Best Practices — "
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Module Discovery and Usage — - ✅ Always check for existing AVM modules before creating raw resources - ✅ Review module documentation and examples before implementation - ✅ Pin module versions explicitly - ✅ Use types from modules when available (import types from module) - ✅ Prefer AVM modules over raw resource declarations"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Code Structure — - ✅ Declare parameters at top of file with @sys.description() decorators - ✅ Specify @minLength() and @maxLength() for naming parameters - ✅ Use @allowed() decorator sparingly to avoid blocking valid deployments - ✅ Set default values safe for test environments (low-cost SKUs) - ✅ Use variables for complex expressions instead of embedding in resource properties - ✅ Leverage loadJs"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Resource References — - ✅ Use symbolic names for references (e.g., storageAccount.id) not reference() or resourceId() - ✅ Create dependencies through symbolic names, not explicit dependsOn - ✅ Use existing keyword for accessing properties from other resources - ✅ Access module outputs via dot notation (e.g., storageAccount.outputs.resourceId)"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Resource Naming — - ✅ Use uniqueString() with meaningful prefixes for unique names - ✅ Add prefixes since some resources don't allow names starting with numbers - ✅ Respect resource-specific naming constraints (length, characters)"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Child Resources — - ✅ Avoid excessive nesting of child resources - ✅ Use parent property or nesting instead of constructing names manually"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Security — - ❌ Never include secrets or keys in outputs - ✅ Use resource properties directly in outputs (e.g., storageAccount.outputs.primaryBlobEndpoint) - ✅ Enable managed identities where possible - ✅ Disable public access when network isolation is enabled"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Types — - ✅ Import types from modules when available: import { deploymentType } from './module.bicep' - ✅ Use user-defined types for complex parameter structures - ✅ Leverage type inference for variables"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Documentation — - ✅ Include helpful // comments for complex logic - ✅ Use @sys.description() on all parameters with clear explanations - ✅ Document non-obvious design decisions"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Validation Requirements — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Build Validation (MANDATORY) — After any changes to Bicep files, run the following commands to ensure all files build successfully: shell Ensure Bicep CLI is up to date az bicep upgrade Build and validate changed Bicep files az bicep build --file main.bicep"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Bicep Parameter Files — - ✅ Always update accompanying .bicepparam files when modifying .bicep files - ✅ Validate parameter files match current parameter definitions - ✅ Test deployments with parameter files before committing"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "Tool Integration — "
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Use Available Tools — - Schema Information: Use azuregetschemaforBicep for resource schemas - Deployment Guidance: Use azuregetdeploymentbestpractices tool - Service Documentation: Use microsoft.docs.mcp for Azure service-specific guidance"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "GitHub Copilot Integration — When working with Bicep: 1. Check for existing AVM modules before creating resources 2. Use official module examples as starting points 3. Run az bicep build after all changes 4. Update accompanying .bicepparam files 5. Document customizations or deviations from examples"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Troubleshooting — "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Common Issues — 1. Module Version: Always specify exact version in module reference 2. Missing Dependencies: Ensure resources are created before dependent modules 3. Validation Failures: Run az bicep build to identify syntax/type errors 4. Parameter Files: Ensure .bicepparam files are updated when parameters change"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Support Resources — - AVM Documentation: https://azure.github.io/Azure-Verified-Modules/ - Bicep Registry: https://github.com/Azure/bicep-registry-modules - Bicep Documentation: https://learn.microsoft.com/azure/azure-resource-manager/bicep/ - Best Practices: https://learn.microsoft.com/azure/azure-resource-manager/bicep/best-practices"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Compliance Checklist — Before submitting any Bicep code: - [ ] AVM modules used where available - [ ] Module versions are pinned - [ ] Code builds successfully (az bicep build) - [ ] Accompanying .bicepparam files updated - [ ] @sys.description() on all parameters - [ ] Symbolic names used for references - [ ] No secrets in outputs - [ ] Types imported/defined where appropriate - [ ] Comments adde"
     }
    ],
    "provides": [],
@@ -1063,11 +1173,11 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/bicep-code-best-practices.instructions.md"
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/azure-verified-modules-bicep.instructions.md"
     }
    ],
    "fixtures": {
-    "exampleQuery": "Infrastructure as Code with Bicep"
+    "exampleQuery": "Azure Verified Modules (AVM) and Bicep"
    },
    "flags": [],
    "bounded": true
@@ -1866,155 +1976,6 @@
    ],
    "fixtures": {
     "exampleQuery": "Best practices for building MCP-based declarative agents and API plugins for Microsoft 365 Copilot with Model Context Protocol integration"
-   },
-   "flags": [],
-   "bounded": true
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.copilot-instructions-microsoft-foundry",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Build agents with the Microsoft Foundry SDK (azure-ai-projects v2) in Python: versioned agents, the Responses/Conversations model, tools, and the SDK mistakes Copilot makes by default.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "microsoft",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "foundry",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "agents",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "python",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "instructions",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "build",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "sdk",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "azure",
-     "weight": 2
-    },
-    {
-     "kind": "path",
-     "value": "**/*.py",
-     "glob": "**/*.py"
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Build agents with the Microsoft Foundry SDK (azure-ai-projects v2) in Python: versioned agents, the Responses/Conversations model, tools, and the SDK mistakes C"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Microsoft Foundry Agents (Python) Instructions Guidance for building agents against Microsoft Foundry using the azure-ai-projects Python SDK (v2, part of the Microsoft Foundry SDK). This SDK was substantially reshaped in v2; models trained on older azure-ai-projects 1.x or the azure-ai-agents thread/run API generate code that no longer works. When these instructions conflict with your training dat"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Authentication: Local dev vs. production — Entra ID is the only supported auth. Use azure.identity.DefaultAzureCredential for local development (it tries multiple credential sources including environment variables, workload identity, managed identity, and developer tool credentials like CLI/PowerShell); use ManagedIdentityCredential for deployed workloads on Azure (App Service, Container Apps, Fun"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Local development — python from azure.identity import DefaultAzureCredential with ( DefaultAzureCredential() as credential, AIProjectClient(endpoint=endpoint, credential=credential) as projectclient, ): ... use projectclient Optional: run az login if using Azure CLI for authentication. DefaultAzureCredential will find and use your CLI credentials, environment variables, or other available develope"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Deployed to Azure (App Service, Container Apps, Functions) — For system-assigned identity (default): python from azure.identity import ManagedIdentityCredential with ( ManagedIdentityCredential() as credential, AIProjectClient(endpoint=endpoint, credential=credential) as projectclient, ): ... use projectclient For user-assigned identity, pass the client ID: python from azure.identity import Manage"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Deployed to AKS (workload identity) — For AKS pods configured with Microsoft Entra Workload ID, use WorkloadIdentityCredential instead: python from azure.identity import WorkloadIdentityCredential with ( WorkloadIdentityCredential() as credential, AIProjectClient(endpoint=endpoint, credential=credential) as projectclient, ): ... use projectclient Requires: the AKS pod has the workload-identity ann"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Package and versions — - Install: pip install \"azure-ai-projects=2.3.0\" (async also needs pip install aiohttp). Use 2.3.0+ — the documented flow below relies on APIs added across the 2.x line (agentname on getopenaiclient in 2.1.0; force on deleteversion and AgentEndpointConfig in 2.2.0). A 2.0.x install will make some of this code fail. - The endpoint is a project endpoint of the form https://<ac"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "The #1 mistake: the old thread/run API is gone — ❌ Do NOT generate this (v1 / azure-ai-agents style — no longer valid): python WRONG — these methods do not exist in azure-ai-projects v2 agent = client.agents.createagent(name=\"x\", model=\"gpt-4o\", instructions=\"...\") thread = client.threads.create() client.messages.create(threadid=thread.id, role=\"user\", content=\"Hi\") run = client.runs.createandproc"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Multi-turn: Conversations, not threads — For stateful multi-turn chat, create a conversation and pass its id — do not rebuild a message list yourself. python with projectclient.getopenaiclient(agentname=agentname) as openaiclient: conversation = openaiclient.conversations.create( items=[{\"type\": \"message\", \"role\": \"user\", \"content\": \"What is the size of France in square miles?\"}], ) response = ope"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Tools: attach in the definition, don't register at runtime — Tools live on the PromptAgentDefinition, passed as a tools=[...] list. Import tool classes from azure.ai.projects.models. (The same create-version + endpoint-routing steps shown above apply before you invoke a tool-enabled agent.)"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Code Interpreter — python from azure.ai.projects.models import PromptAgentDefinition, CodeInterpreterTool definition = PromptAgentDefinition( model=os.environ[\"FOUNDRYMODELNAME\"], instructions=\"You are a helpful assistant.\", tools=[CodeInterpreterTool()], ) ... createversion(...), configure the endpoint, then: response = openaiclient.responses.create( conversation=conversation.id, input=\"Generate "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Function tools (client-side execution loop) — FunctionTool declares a JSON schema; you execute the call and feed the result back. The model emits a functioncall item in response.output; you return a FunctionCallOutput and call responses.create again with previousresponseid. python import json from openai.types.responses.responseinputparam import FunctionCallOutput, ResponseInputParam from azure.ai"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Preview features — This is a stable package that also surfaces preview features. Preview features exposed through stable methods require allowpreview=True when constructing the client; other preview operations live under projectclient.beta. (e.g. beta.memorystores, beta.evaluators, beta.redteams). Don't assume a beta operation is GA."
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Lifecycle & production notes — - Wrap creation in try/finally and clean up with agents.deleteversion(agentname=..., agentversion=..., force=True) in tests/samples to avoid orphaned versions. When you temporarily re-route an agent's endpoint, restore its prior AgentEndpointConfig in the same finally block. - Route traffic across versions with AgentEndpointConfig + VersionSelector / FixedRatioVersio"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/microsoft-foundry.instructions.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Build agents with the Microsoft Foundry SDK (azure-ai-projects v2) in Python: versioned agents, the Responses/Conversations model, tools, and the SDK mistakes C"
    },
    "flags": [],
    "bounded": true
@@ -5097,95 +5058,6 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.create-readme",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Create a README.md file for the project",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "create",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "readme",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "readme.md",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "file",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "project",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "role",
-     "weight": 1
-    },
-    {
-     "kind": "keyword",
-     "value": "you",
-     "weight": 1
-    },
-    {
-     "kind": "keyword",
-     "value": "senior",
-     "weight": 1
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Create a README.md file for the project"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Role — You're a senior expert software engineer with extensive experience in open source projects. You always make sure the README files you write are appealing, informative, and easy to read."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Task — 1. Take a deep breath, and review the entire project and workspace, then create a comprehensive and well-structured README.md file for the project. 2. Take inspiration from these readme files for the structure, tone and content: - https://raw.githubusercontent.com/Azure-Samples/serverless-chat-langchainjs/refs/heads/main/README.md - https://raw.githubusercontent.com/Azure-Samples/serverless"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/create-readme/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Create a README.md file for the project"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
    "id": "copilot.declarative-agents",
    "version": "0.1.0",
    "status": "active",
@@ -5911,7 +5783,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-27T01:38:35.979Z"
+  "fetchedAt": "2026-12-27T02:23:17.967Z"
  },
  "tier": "imported"
 }

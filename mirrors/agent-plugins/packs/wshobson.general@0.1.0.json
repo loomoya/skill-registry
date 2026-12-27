@@ -2,7 +2,7 @@
  "id": "wshobson.general",
  "name": "Agent plugins with bundled skills (186 SKILL.md) · general",
  "version": "0.1.0",
- "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket general: 34 skills.",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket general: 33 skills.",
  "source": "https://github.com/wshobson/agents",
  "signals": {
   "strong": [],
@@ -2574,6 +2574,120 @@
   },
   {
    "kind": "skill",
+   "id": "wshobson.grpo-rlvr-training",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Train reasoning and verifiable-task behavior with GRPO and reinforcement learning from verifiable rewards (RLVR). Use when task success is algorithmically checkable (math, code, tool calls, structured output), when designing GRPO reward functions, or when a GRPO run diverges or reward-hacks.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "grpo",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "rlvr",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "training",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "train",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reasoning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "verifiable",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "task",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "behavior",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Train reasoning and verifiable-task behavior with GRPO and reinforcement learning from verifiable rewards (RLVR). Use when task success is algorithmically check"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "GRPO & RLVR Training This skill assumes finetuning-method-selection already routed here because the target behavior has a verifiable pass/fail signal — not demonstrations (lora-qlora-recipes) or preference pairs (preference-optimization). What follows is when RL is the right tool, the reference recipe, the mandatory reward-inspection gate, and how to pick a GRPO variant when the base recipe misbeh"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When RL Applies — GRPO+RLVR only pays off when task success is algorithmically checkable — a unit test passes, a parser accepts the output, a tool call matches an expected schema, a math answer matches a ground truth. If grading the output requires human judgment or a subjective rubric, that's an eval-harness and judge-calibration problem first — see eval-harness-first — not a reason to skip strai"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "The Recipe — The reference recipe is TRL's GRPOTrainer with vLLM-backed generation: python from trl import GRPOConfig, GRPOTrainer grpoargs = GRPOConfig( outputdir=\"./outputs-grpo\", usevllm=True, vllmmode=\"colocate\", single GPU; \"server\" for multi-GPU numgenerations=8, floor — fewer starves the group-relative baseline learningrate=5e-7, settled range for GRPO beta=0.01, KL coefficient vs the refer"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "The Inspection Rule — Run the reward function against 50–100 sampled outputs and manually read the results before starting the actual training run. This is a gate, not a one-time sanity check. If the reward function's judgment disagrees with a human reading of that sample, fix the reward function first. Training against an uninspected reward, or tuning hyperparameters to compensate for one silentl"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Variant Selection — The base recipe above is the default. Reach for a variant only when a specific failure mode shows up, not preemptively: | Failure mode | Variant | Why | |---|---|---| | Entropy collapse / degenerate long chain-of-thought | DAPO | Decouples clip bounds and relaxes the KL penalty that over-regularizes exploration on long reasoning traces | | Reward or output length trends up rega"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "VLM RL Is Reference-Only — Vision-language RL is not executed by this plugin in v1 — it's documented here for context, not as a runnable path. Tooling is fragmented across ms-swift and EasyR1-derived forks with no one-line TRL command yet, and naive text-only GRPO applied to a VLM tends to reward-hack by optimizing the text-reasoning trace while ignoring the image — the model learns to sound right"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "References — - references/reward-functions.md — complete Python reward functions (exact-match correctness, schema validation, unit-test execution, a length-penalty wrapper, and a rubric-as-reward judge pattern) to inspect under The Inspection Rule before any training run. - references/grpo-memory.md — memory sizing by target size class, vLLM sleep-mode and optimizer-state tactics, Unsloth's long-c"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/llm-finetuning/skills/grpo-rlvr-training/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Train reasoning and verifiable-task behavior with GRPO and reinforcement learning from verifiable rewards (RLVR). Use when task success is algorithmically check"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "wshobson.grafana-dashboards",
    "version": "0.1.0",
    "status": "active",
@@ -2972,49 +3086,49 @@
   },
   {
    "kind": "skill",
-   "id": "wshobson.pptx-deck-context",
+   "id": "wshobson.billing-automation",
    "version": "0.1.0",
    "status": "active",
-   "description": "Use when preparing the narrative, sources, and design context for a new editable PPTX deck.",
+   "description": "Build automated billing systems for recurring payments, invoicing, subscription lifecycle, and dunning management. Use when implementing subscription billing, automating invoicing, or managing recurring payment systems.",
    "triggers": [
     {
      "kind": "keyword",
-     "value": "pptx",
+     "value": "billing",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "deck",
+     "value": "automation",
      "weight": 3
     },
     {
      "kind": "keyword",
-     "value": "context",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "preparing",
+     "value": "build",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "narrative",
+     "value": "automated",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "sources",
+     "value": "systems",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "design",
+     "value": "recurring",
      "weight": 2
     },
     {
      "kind": "keyword",
-     "value": "new",
+     "value": "payments",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "invoicing",
      "weight": 2
     },
     {
@@ -3027,7 +3141,7 @@
     },
     {
      "kind": "example",
-     "value": "Use when preparing the narrative, sources, and design context for a new editable PPTX deck."
+     "value": "Build automated billing systems for recurring payments, invoicing, subscription lifecycle, and dunning management. Use when implementing subscription billing, a"
     }
    ],
    "inputs": [],
@@ -3036,116 +3150,47 @@
     {
      "id": "note-1",
      "type": "human",
-     "prompt": "PPTX Deck Context Prepare the deck before coordinates or PPTX objects are authored. This skill owns the business narrative, source lineage, and design lock."
+     "prompt": "Billing Automation Master automated billing systems including recurring billing, invoice generation, dunning management, proration, and tax calculation."
     },
     {
      "id": "note-2",
      "type": "human",
-     "prompt": "Decision sequence — 1. Confirm audience, decision, slide count, language, sources, and brand requirements. 2. Use the user-selected narrative framework. If none is specified, offer mckinsey, scqa, pyramid, mece, action-title, assertion-evidence, exec-summary-first, or custom; do not choose silently. 3. Assign stable source IDs and plan a sourceref for every metric, quotation, chart value, and fact"
+     "prompt": "When to Use This Skill — - Implementing SaaS subscription billing - Automating invoice generation and delivery - Managing failed payment recovery (dunning) - Calculating prorated charges for plan changes - Handling sales tax, VAT, and GST - Processing usage-based billing - Managing billing cycles and renewals"
     },
     {
      "id": "note-3",
      "type": "human",
-     "prompt": "Rules — - One slide should communicate one message, with an action-style title where the framework calls for it. - Treat design references as design evidence, not content or asset sources. - Do not copy external fonts, images, icons, or logos without recorded licensing evidence. - Translate design signals into explicit fills, typography, spacing, and bboxes; do not rely on an automatic layout engi"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/pptx-deck-creation/skills/pptx-deck-context/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use when preparing the narrative, sources, and design context for a new editable PPTX deck."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "wshobson.pptx-quality-gates",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use when validating or repairing an editable PPTX deck for geometry, accessibility, native editability, source lineage, and OOXML package integrity.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "pptx",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "quality",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "gates",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "validating",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "repairing",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "editable",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "deck",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "geometry",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "wshobson"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use when validating or repairing an editable PPTX deck for geometry, accessibility, native editability, source lineage, and OOXML package integrity."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "PPTX Quality Gates Use this skill before delivering a generated PPTX. Treat deterministic failures as repair work, not exceptions."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Workflow — 1. Confirm the spec, builder, PPTX, source manifest, and audit paths. 2. Apply references/audit-checklist.md to the coordinate contract before building. 3. Reopen the PPTX and compare slide count, actual bounds, hidden slides, and requested geometry with the layout tree. 4. For production decks, run pptx-reference-deck-analysis/scripts/validatepackage.py and save the JSON report. 5. Che"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Required artifacts — Keep the spec, PPTX, build record, geometry audit, accessibility audit, package report, and source manifest together. Report any documented exception with slide ID, object ID, owner, reason, and review date."
+     "prompt": "Core Concepts — "
     },
     {
      "id": "note-4",
      "type": "human",
-     "prompt": "Pass criteria — Zero content collisions, text overflows, unsafe content bounds, invalid positive geometry, and package-integrity errors. Meaningful slide content must remain native editable objects; images support rather than replace it. See references/audit-checklist.md for the complete checklist."
+     "prompt": "1. Billing Cycles — Common Intervals: - Monthly (most common for SaaS) - Annual (discounted long-term) - Quarterly - Weekly - Custom (usage-based, per-seat)"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "2. Subscription States — trial → active → pastdue → canceled → paused → resumed"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "3. Dunning Management — Automated process to recover failed payments through: - Retry schedules - Customer notifications - Grace periods - Account restrictions"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "4. Proration — Adjusting charges when: - Upgrading/downgrading mid-cycle - Adding/removing seats - Changing billing frequency"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Quick Start — python from billing import BillingEngine, Subscription Initialize billing engine billing = BillingEngine() Create subscription subscription = billing.createsubscription( customerid=\"cus123\", planid=\"planpromonthly\", billingcycleanchor=datetime.now(), trialdays=14 ) Process billing cycle billing.processbillingcycle(subscription.id)"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Detailed patterns and worked examples — Detailed pattern documentation lives in references/details.md. Read that file when the navigation tier above is insufficient."
     }
    ],
    "provides": [],
@@ -3154,204 +3199,11 @@
    "sourceRefs": [
     {
      "protocol": "https://github.com/",
-     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/pptx-deck-creation/skills/pptx-quality-gates/SKILL.md"
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/payment-processing/skills/billing-automation/SKILL.md"
     }
    ],
    "fixtures": {
-    "exampleQuery": "Use when validating or repairing an editable PPTX deck for geometry, accessibility, native editability, source lineage, and OOXML package integrity."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "wshobson.pptx-slide-specification",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use when authoring or repairing a coordinate-explicit JSON specification for an editable PPTX deck.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "pptx",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "slide",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "specification",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "authoring",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "repairing",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "coordinate",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "explicit",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "json",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "wshobson"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use when authoring or repairing a coordinate-explicit JSON specification for an editable PPTX deck."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "PPTX Slide Specification Author final coordinates directly in layouttree. No renderer may decide placement, shrink text, or infer layout after the audit."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Required contract — - The root JSON contains summary and slides. - Every slide has a stable id, a message-led title, an accessibility reading order, and a complete layouttree. - A layout tree declares slide size, root group, id-keyed groups and objects, final inch bboxes, styles, z-indexes, and classifications. - Every meaningful object has id, kind, role, classification, content, style, bbox, and"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Authoring rules — 1. Use stable readable IDs, absolute groups, and positive inch dimensions. 2. Keep normal content inside the safe margin and above the footer rail. Only background layoutdesign objects may be full bleed. 3. Use native text, shape, line, table, and image objects. Recreate labels and values from any supporting visual as native objects. 4. Give meaningful images alt text. Record sou"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Build contract — A task-local builder starts from a blank slide layout and maps all bboxes with Inches(...). Explicitly set wrapping, disabled auto-size, text insets, anchors, alignment, fonts, colors, line settings, image aspect ratio, and hidden-slide state. Reject zero or negative geometry before adding an object. See references/layout-contract.md for the compact schema and repair guidance."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/pptx-deck-creation/skills/pptx-slide-specification/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use when authoring or repairing a coordinate-explicit JSON specification for an editable PPTX deck."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "wshobson.pptx-visual-assets",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Use when selecting and placing approved supporting icons, images, SVGs, diagrams, or infographics in an editable PPTX deck.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "pptx",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "visual",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "assets",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "selecting",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "placing",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "approved",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "supporting",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "icons",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "wshobson"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Use when selecting and placing approved supporting icons, images, SVGs, diagrams, or infographics in an editable PPTX deck."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "PPTX Visual Assets Use visual assets to support a slide's message, never to flatten or replace editable content."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Workflow — 1. Select the asset type only when it improves comprehension: icon, image, SVG, diagram, or infographic. 2. Confirm the local asset path, source, usage rights, and concise alt text before placement. 3. Add the asset with a final inch bbox, deliberate z-index, and content or layoutdesign classification. 4. Preserve aspect ratio and check that no asset covers readable text or leaves essen"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Rules — - Use simple, legible icons alongside text labels. - Place captions beside images rather than over them. - Use true SVG sources only when they are clean vectors; never wrap a raster image in SVG and call it editable. - Recreate essential labels, legends, values, and process steps with native PowerPoint objects. - If rights, provenance, or a suitable asset are unavailable, omit the asset an"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/pptx-deck-creation/skills/pptx-visual-assets/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Use when selecting and placing approved supporting icons, images, SVGs, diagrams, or infographics in an editable PPTX deck."
+    "exampleQuery": "Build automated billing systems for recurring payments, invoicing, subscription lifecycle, and dunning management. Use when implementing subscription billing, a"
    },
    "flags": [],
    "bounded": false
@@ -4944,6 +4796,120 @@
   },
   {
    "kind": "skill",
+   "id": "wshobson.superself",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when a project keeps its state in Superself (a `<!-- superself:begin` block in AGENTS.md or CLAUDE.md, or `self setup` resolves the directory to a registered project): read `self context` at session start, attach work to a work unit, report with evidence, and record confirmed decisions so the ne",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "superself",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "project",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "keeps",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "its",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "state",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "begin",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "block",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agents.md",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when a project keeps its state in Superself (a `<!-- superself:begin` block in AGENTS.md or CLAUDE.md, or `self setup` resolves the directory to a registere"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Superself Superself is an Apache-2.0 CLI (npm install -g superself@0.6.1, Node 22.12+) that version-controls a project's state — goals, decisions, work units, reports — as an append-only event log in a git repository separate from the code. The state is derived on demand, so nothing in it is hand-maintained. This skill tells an agent how to read and write that state through the self CLI. It is mai"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When this skill applies — - The project's AGENTS.md or CLAUDE.md contains a block between <!-- superself:begin and <!-- superself:end --, or self setup prints the workspace, project, and store this directory resolves to. - Skip the skill when self --version fails: the project does not use Superself, and nothing below should be invented by hand. This skill is written against superself@0.6.1; a diff"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Session start — 1. Run self context and treat its output as current truth: the goal, active decisions and conventions, open work, recent reports. It is folded from the log, never written by hand. 2. Something missing from context was placed out of the rendered set on purpose; self search <query finds live records context left out, and self work show <id prints one unit's full brief and report hist"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "While working — - Substantive work attaches to a work unit. Create one with self work add \"<required outcome\" — the outcome is what must become true, not the task — then self work start <id. start reads the brief and records that this session picked the unit up; if another session holds it, the CLI says who and since when and does not refuse. Judge and proceed. - After committing, report progress:"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Closing — - self work done <id closes a unit only when a report carries a commit or an artifact, or the done itself states what verifiably happened: self work done <id --report \"<what verifiably happened\". A bare claim is refused, and declared criteria gate it until each is covered. - A record's text is immutable once confirmed. Correct it by restating: --supersedes <id on any add verb records the"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Rules that keep the state trustworthy — - Records — events, decisions, reports, conventions — are written in English so whoever opens them next can read them; answer the person in their own language. - A branch reaches main through a pull request: PR review and CI own merge control. Superself owns context and the work graph, not the merge gate. - Never hand-edit generated state files or anything u"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Going deeper — self --help lists every verb; self <command --help prints one command's flags without touching state. Topic guides ship with the CLI: - self help agents — how a session drives this CLI, start to finish - self help context — what self context renders, and why something is missing from it - self help records — one entity behind every record kind, and how a record is corrected - self h"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/superself/skills/superself/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when a project keeps its state in Superself (a `<!-- superself:begin` block in AGENTS.md or CLAUDE.md, or `self setup` resolves the directory to a registere"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "wshobson.visual-design-foundations",
    "version": "0.1.0",
    "status": "active",
@@ -5142,7 +5108,7 @@
  "upstream": {
   "repo": "wshobson/agents",
   "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
-  "fetchedAt": "2026-12-27T01:38:46.321Z"
+  "fetchedAt": "2026-12-27T02:23:26.800Z"
  },
  "tier": "imported"
 }

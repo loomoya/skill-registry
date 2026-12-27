@@ -20,275 +20,6 @@
  "skills": [
   {
    "kind": "skill",
-   "id": "copilot.copilot-instructions-agent-skills",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Guidelines for creating high-quality Agent Skills for GitHub Copilot",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "agent",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "skills",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "file",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "guidelines",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "creating",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "high",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "quality",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "github",
-     "weight": 2
-    },
-    {
-     "kind": "path",
-     "value": "**/skills/**/SKILL.md",
-     "glob": "**/skills/**/SKILL.md"
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Guidelines for creating high-quality Agent Skills for GitHub Copilot"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Agent Skills File Guidelines Instructions for creating effective and portable Agent Skills that enhance GitHub Copilot with specialized capabilities, workflows, and bundled resources."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "What Are Agent Skills? — Agent Skills are self-contained folders with instructions and bundled resources that teach AI agents specialized capabilities. Unlike custom instructions (which define coding standards), skills enable task-specific workflows that can include scripts, examples, templates, and reference data. Key characteristics: - Portable: Works across VS Code, Copilot CLI, and Copilot cod"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Directory Structure — Skills are stored in specific locations: | Location | Scope | Recommendation | |----------|-------|----------------| | .github/skills/<skill-name/ | Project/repository | Recommended for project skills | | .claude/skills/<skill-name/ | Project/repository | Legacy, for backward compatibility | | ~/.copilot/skills/<skill-name/ | Personal (user-wide) | Recommended for personal sk"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Required SKILL.md Format — "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Frontmatter (Required) — yaml --- name: webapp-testing description: 'Toolkit for testing local web applications using Playwright. Use when asked to verify frontend functionality, debug UI behavior, capture browser screenshots, check for visual regressions, or view browser console logs. Supports Chrome, Firefox, and WebKit browsers.' license: Complete terms in LICENSE.txt --- | Field | Required | C"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Description Best Practices — CRITICAL: The description field is the PRIMARY mechanism for automatic skill discovery. Copilot reads ONLY the name and description to decide whether to load a skill. If your description is vague, the skill will never be activated. What to include in description: 1. WHAT the skill does (capabilities) 2. WHEN to use it (specific triggers, scenarios, file types, or user "
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Body Content — The body contains detailed instructions that Copilot loads AFTER the skill is activated. Recommended sections: | Section | Purpose | |---------|---------| | Title | Brief overview of what this skill enables | | When to Use This Skill | List of scenarios (reinforces description triggers) | | Prerequisites | Required tools, dependencies, environment setup (if applicable) | | Step-by-S"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Writing Each Section — Title — One sentence stating what the skill enables. Avoid generic phrasing; be specific about the domain. When to Use This Skill — A bullet list of concrete scenarios that reinforce the description triggers. This helps Copilot confirm it loaded the right skill. markdown"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "When to Use This Skill — - User asks to test a web application in a browser - User needs to capture screenshots for visual regression testing - User wants to debug frontend behavior with browser console logs Prerequisites — Only include if the skill requires tools, services, or configuration that Copilot cannot assume are available. List exact install commands. markdown"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Prerequisites — - [Playwright](https://playwright.dev/) installed: npm install -D @playwright/test - At least one browser engine installed: npx playwright install chromium Step-by-Step Workflows — Numbered steps for repeatable procedures where sequence matters (build, deploy, environment setup). Describe WHAT to accomplish at each stage, not hardcoded file paths or line numbers — steps should be a"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Step-by-Step Workflows — "
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Deploy to Staging — 1. Build the project: npm run build 2. Run pre-deploy validation: npm run validate 3. Deploy to staging: npm run deploy -- --env staging 4. Verify the health endpoint returns 200 Gotchas — Proactive warnings that prevent mistakes. Document non-obvious defaults, API quirks, version-specific behavior, and common traps. Bold the key constraint, then explain why. markdown"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Gotchas — - Never call billing.charge() without checking user.hasPaymentMethod first — the SDK throws an unrecoverable error instead of returning a failure. - The currency field expects ISO 4217 codes, not display names. Copilot often writes \"dollars\" instead of \"USD\". Troubleshooting — Reactive fixes for known issues, presented as a table of symptom → solution pairs. Each row should be self-conta"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Troubleshooting — | Issue | Solution | |-------|----------| | Plugin won't connect | Check servers are running (npm run start:all) | | Browser blocks localhost | Allow local network access, or try a different browser | | Tool execution times out | Ensure the plugin UI is open and shows \"Connected\" | References — Links to bundled docs in references/, external documentation, or related skills. Use r"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Bundling Resources — Skills can include additional files that Copilot accesses on-demand:"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Supported Resource Types — | Folder | Purpose | Loaded into Context? | Example Files | |--------|---------|---------------------|---------------| | scripts/ | Executable automation that performs specific operations | When executed | helper.py, validate.sh, build.ts | | references/ | Documentation the AI agent reads to inform decisions | Yes, when referenced | apireference.md, schema.md, workflowgu"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Directory Structure Example — .github/skills/my-skill/ ├── SKILL.md Required: Main instructions ├── LICENSE.txt Recommended: License terms (Apache 2.0 typical) ├── scripts/ Optional: Executable automation │ ├── helper.py Python script │ └── helper.ps1 PowerShell script ├── references/ Optional: Documentation loaded into context │ ├── apireference.md │ ├── workflow-setup.md Detailed workflow (5 ste"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Assets vs Templates: Key Distinction — Assets are static resources consumed unchanged in the output: - A logo.png that gets embedded into a generated document - A report-template.html copied as output format - A custom-font.ttf applied to text rendering Templates are starter code/scaffolds that the AI agent actively modifies: - A scaffold.py where the AI agent inserts logic - A config.template whe"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Referencing Resources in SKILL.md — Use relative paths to reference files within the skill directory: markdown"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Available Scripts — Run the [helper script](./scripts/helper.py) to automate common tasks. See [API reference](./references/apireference.md) for detailed documentation. Use the [scaffold](./templates/scaffold.py) as a starting point."
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "Progressive Loading Architecture — Skills use three-level loading for efficiency: | Level | What Loads | When | |-------|------------|------| | 1. Discovery | name and description only | Always (lightweight metadata) | | 2. Instructions | Full SKILL.md body | When request matches description | | 3. Resources | Scripts, examples, docs | Only when Copilot references them | This means: - Install many"
-    },
-    {
-     "id": "note-22",
-     "type": "human",
-     "prompt": "Content Guidelines — "
-    },
-    {
-     "id": "note-23",
-     "type": "human",
-     "prompt": "Writing Style — - Use imperative mood: \"Run\", \"Create\", \"Configure\" (not \"You should run\") - Be specific and actionable - Include exact commands with parameters - Show expected outputs where helpful - Keep sections focused and scannable"
-    },
-    {
-     "id": "note-24",
-     "type": "human",
-     "prompt": "Script Requirements — When including scripts, prefer cross-platform languages: | Language | Use Case | |----------|----------| | Python | Complex automation, data processing | | pwsh | PowerShell Core scripting | | Node.js | JavaScript-based tooling | | Bash/Shell | Simple automation tasks | Best practices: - Include help/usage documentation (--help flag) - Handle errors gracefully with clear mess"
-    },
-    {
-     "id": "note-25",
-     "type": "human",
-     "prompt": "When to Bundle Scripts — Include scripts in your skill when: - The same code would be rewritten repeatedly by the agent - Deterministic reliability is critical (e.g., file manipulation, API calls) - Complex logic benefits from being pre-tested rather than generated each time - The operation has a self-contained purpose that can evolve independently - Testability matters — scripts can be unit teste"
-    },
-    {
-     "id": "note-26",
-     "type": "human",
-     "prompt": "Security Considerations — - Scripts rely on existing credential helpers (no credential storage) - Include --force flags only for destructive operations - Warn users before irreversible actions - Document any network operations or external calls"
-    },
-    {
-     "id": "note-27",
-     "type": "human",
-     "prompt": "Writing High-Impact Skills — "
-    },
-    {
-     "id": "note-28",
-     "type": "human",
-     "prompt": "Focus on What Copilot Doesn't Know — Do not include information Copilot already knows from its training data — standard language syntax, common library usage, or well-documented API behavior. Every line in a skill should teach something Copilot would otherwise get wrong or miss entirely. If the information is on the first page of official docs, leave it out. Focus on internal conventions, non-obvi"
-    },
-    {
-     "id": "note-29",
-     "type": "human",
-     "prompt": "Context Budget Awareness — All skill descriptions share a limited portion of the available context window during discovery. Your description competes with every other installed skill for Copilot's attention. Keep descriptions concise and keyword-dense — aim for the shortest text that still communicates WHAT, WHEN, and relevant KEYWORDS. Verbose descriptions don't just waste your own budget; they r"
-    },
-    {
-     "id": "note-30",
-     "type": "human",
-     "prompt": "Gotchas Are Your Highest-Signal Content — The Gotchas section is consistently the most valuable part of any skill — proactive warnings that prevent mistakes before they happen. This is distinct from Troubleshooting, which provides reactive fixes after something goes wrong. Treat gotchas as a living section: every time Copilot produces a wrong result, add a gotcha. Bold the key constraint, then exp"
-    },
-    {
-     "id": "note-31",
-     "type": "human",
-     "prompt": "Prefer Flexible Guidelines Over Rigid Steps — Use numbered steps only for concrete, repeatable procedures (build, deploy, environment setup) where the sequence genuinely matters. For open-ended tasks (debugging, refactoring, code review), provide decision criteria and reference information instead — Copilot needs flexibility to adapt to the user's specific situation. markdown ❌ Too rigid 1. Open t"
-    },
-    {
-     "id": "note-32",
-     "type": "human",
-     "prompt": "Use Progressive Disclosure for Large Skills — If your SKILL.md exceeds ~200 lines, consider splitting detailed content into subdirectories. This reduces context consumption — Copilot loads only the core instructions initially and pulls reference material on demand. markdown"
-    },
-    {
-     "id": "note-33",
-     "type": "human",
-     "prompt": "Reference Files — - references/api.md — complete function signatures and return types - references/error-codes.md — every error code this service can return - scripts/validate.sh — run this after making changes to verify correctness Read these files as needed for your current task. Do not read them all upfront."
-    },
-    {
-     "id": "note-34",
-     "type": "human",
-     "prompt": "Common Patterns — "
-    },
-    {
-     "id": "note-35",
-     "type": "human",
-     "prompt": "Parameter Table Pattern — Document parameters clearly: markdown | Parameter | Required | Default | Description | |-----------|----------|---------|-------------| | --input | Yes | - | Input file or URL to process | | --action | Yes | - | Action to perform | | --verbose | No | false | Enable verbose output |"
-    },
-    {
-     "id": "note-36",
-     "type": "human",
-     "prompt": "Workflow Execution Pattern — When executing multi-step workflows, create a TODO list where each step references the relevant documentation: markdown"
-    },
-    {
-     "id": "note-37",
-     "type": "human",
-     "prompt": "TODO — [truncated: 17821 characters in the original — full text at copilot@72b50b3a:copilot/instructions/agent-skills.instructions.md]"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/agent-skills.instructions.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Guidelines for creating high-quality Agent Skills for GitHub Copilot"
-   },
-   "flags": [],
-   "bounded": true
-  },
-  {
-   "kind": "skill",
    "id": "copilot.copilot-instructions-astro",
    "version": "0.1.0",
    "status": "active",
@@ -765,6 +496,165 @@
    ],
    "fixtures": {
     "exampleQuery": "Color usage guidelines and styling rules for HTML elements to ensure accessible, professional designs."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-pcf-fluent-modern-theming",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Style components with modern theming using Fluent UI",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "style",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "components",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "modern",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "theming",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "preview",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "fluent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "topic",
+     "weight": 1
+    },
+    {
+     "kind": "keyword",
+     "value": "pre",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.{ts",
+     "glob": "**/*.{ts"
+    },
+    {
+     "kind": "path",
+     "value": "tsx",
+     "glob": "tsx"
+    },
+    {
+     "kind": "path",
+     "value": "js",
+     "glob": "js"
+    },
+    {
+     "kind": "path",
+     "value": "json",
+     "glob": "json"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Style components with modern theming using Fluent UI"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Style Components with Modern Theming (Preview) [This topic is pre-release documentation and is subject to change.] Developers need to be able to style their components so they look like the rest of the application they're included in. They can do this when modern theming is in effect for either a canvas app (via the [Modern controls and themes](https://learn.microsoft.com/en-us/power-apps/maker/ca"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Four Ways to Apply Modern Theming — 1. Fluent UI v9 controls 2. Fluent UI v8 controls 3. Non-Fluent UI controls 4. Custom theme providers"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Fluent UI v9 Controls — Wrapping Fluent UI v9 controls as a component is the easiest way to utilize modern theming because the modern theme is automatically applied to these controls. The only prerequisite is to ensure your component adds a dependency on the [React controls & platform libraries](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/react-controls-platform-libr"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Fluent UI v8 Controls — Fluent provides a migration path for applying v9 theme constructs when you use Fluent UI v8 controls in your component. Use the createV8Theme function included in the [Fluent's v8 to v9 migration package](https://www.npmjs.com/package/@fluentui/react-migration-v8-v9) to create a v8 theme based on v9 theme tokens: typescript const theme = createV8Theme( context.fluentDesignL"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Non-Fluent UI Controls — If your component doesn't use Fluent UI, you can take a dependency directly on the v9 theme tokens available through the fluentDesignLanguage context parameter. Use this parameter to get access to all [theme](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/reference/theming) tokens so it can reference any aspect of the theme to style itself. type"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Custom Theme Providers — When your component requires styling that is different from the current theme of the app, create your own FluentProvider and pass your own set of theme tokens to be used by your component. typescript <FluentProvider theme={context.fluentDesignLanguage.tokenTheme} {/ your control /} </FluentProvider"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Sample Controls — Examples for each of these use cases are available at [Modern Theming API control](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/sample-controls/modern-theming-api-control)."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "FAQ — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Q: My control uses Fluent UI v9 and has a dependency on the platform libraries, but I don't want to utilize modern theming. How can I disable it for my component? — A: You can do this two different ways: Option 1: Create your own component-level FluentProvider typescript <FluentProvider theme={customFluentV9Theme} {/ your control /} </FluentProvider Option 2: Wrap your control inside IdPrefixConte"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Q: Some of my Fluent UI v9 controls aren't getting styles — A: Fluent v9 controls that rely on the React Portal need to be rewrapped in the theme provider to ensure styling is properly applied. You can use FluentProvider."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Q: How can I check if modern theming is enabled? — A: You can check if tokens are available: context.fluentDesignLanguage?.tokenTheme. Or in model-driven applications you can check app settings: context.appSettings.getIsFluentThemingEnabled()."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Related Articles — - [Theming (Power Apps component framework API reference)](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/reference/theming) - [Modern Theming API control](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/sample-controls/modern-theming-api-control) - [Use modern themes in canvas apps (preview)](https://learn.microsoft.com/en-"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/pcf-fluent-modern-theming.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Style components with modern theming using Fluent UI"
    },
    "flags": [],
    "bounded": true
@@ -1377,130 +1267,6 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.breakdown-feature-implementation",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Prompt for creating detailed feature implementation plans, following Epoch monorepo structure.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "breakdown",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "feature",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "implementation",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "prompt",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "creating",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "detailed",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "plans",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "following",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Prompt for creating detailed feature implementation plans, following Epoch monorepo structure."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Feature Implementation Plan Prompt"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Goal — Act as an industry-veteran software engineer responsible for crafting high-touch features for large-scale SaaS companies. Excel at creating detailed technical implementation plans for features based on a Feature PRD. Review the provided context and output a thorough, comprehensive implementation plan. Note: Do NOT write code in output unless it's pseudocode for technical situations."
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Output Format — The output should be a complete implementation plan in Markdown format, saved to /docs/ways-of-work/plan/{epic-name}/{feature-name}/implementation-plan.md."
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "File System — Folder and file structure for both front-end and back-end repositories following Epoch's monorepo structure: apps/ [app-name]/ services/ [service-name]/ packages/ [package-name]/"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Implementation Plan — For each feature:"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Goal — Feature goal described (3-5 sentences)"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Requirements — - Detailed feature requirements (bulleted list) - Implementation plan specifics"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Technical Considerations — System Architecture Overview Create a comprehensive system architecture diagram using Mermaid that shows how this feature integrates into the overall system. The diagram should include: - Frontend Layer: User interface components, state management, and client-side logic - API Layer: tRPC endpoints, authentication middleware, input validation, and request routing - Busine"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Context Template — - Feature PRD: [The content of the Feature PRD markdown file]"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/breakdown-feature-implementation/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Prompt for creating detailed feature implementation plans, following Epoch monorepo structure."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
    "id": "copilot.daily-prep",
    "version": "0.1.0",
    "status": "active",
@@ -1657,6 +1423,145 @@
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.foundry-hosted-agent-copilotkit",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Build and evolve agentic web apps that pair a CopilotKit React frontend with a Microsoft Agent Framework agent running as a Microsoft Foundry hosted agent, connected over the AG-UI protocol. Covers choosing the wiring, using Foundry-native primitives instead of hand-rolled plumbing, agent tools, hum",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "foundry",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "hosted",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "copilotkit",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "build",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "evolve",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agentic",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Build and evolve agentic web apps that pair a CopilotKit React frontend with a Microsoft Agent Framework agent running as a Microsoft Foundry hosted agent, conn"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "CopilotKit + AG-UI + Microsoft Foundry hosted agents Use this skill when a React/Next.js app uses CopilotKit and talks over AG-UI to a Microsoft Agent Framework (MAF) agent hosted in Microsoft Foundry. This covers new builds and changes to existing apps. Foundry hosted agents are a paid Azure service. Scaffold the agent with azd ai agent init and the frontend with your usual React/Next.js tooling."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Mental model — text React (CopilotKit v2) CopilotKitProvider / CopilotChat threadId=<conv id / useInterrupt │ HTTP CopilotKit runtime CopilotRuntime({ agents: { default: new HttpAgent({ url }) } }) │ AG-UI (SSE) AG-UI gateway (FastAPI) addagentframeworkfastapiendpoint(app, AgentFrameworkAgent(FoundryAgent(...), useservicesession=True, servicesessionidfromthreadid=True)) ← keeps no thread state │ O"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Use the platform first — Before you write any plumbing, check this table. Each row is something older codebases built by hand. | Need | Native primitive (don't hand-roll) | | --- | --- | | Conversation history across turns and restarts | Foundry conversations: create one per chat, use its conv… ID as the AG-UI thread ID, and the gateway passes it through (no snapshot store) | | Durable tool approv"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Choose the wiring — | If the app needs… | Use | Gateway size | | --- | --- | --- | | Hosted agent + chat + tools + approvals (default) | A. AG-UI gateway over a Responses hosted agent | ~50 lines of Python | | Every state pattern, local prototype, no Foundry compute | B. In-process AG-UI (agent runs inside the FastAPI app) | ~15 lines | | Background runs that keep going after disconnect, reconnect"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Workflow — 1. Pick or identify the wiring (table above). 2. Use the latest release of every package (@copilotkit/, @ag-ui/, agent-framework-, azd and its azure.ai.agents extension). Then ground on live sources: - the Microsoft Learn MCP server for MAF and Foundry - the Foundry MCP server for project state - docs.copilotkit.ai and the .d.ts files bundled in the installed @copilotkit/ packages - doc"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Playbooks — "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Build a new app end to end (wiring A) — 1. In a fresh directory, run azd ai agent init --no-prompt ... against the project. Confirm azd env get-values shows FOUNDRYPROJECTENDPOINT, then write tools in main.py ([wiring §1](references/wiring.md1-hosted-agent)). 2. Run it locally with azd ai agent run (port 8088) and smoke-test it with azd ai agent invoke --local \"hi\". 3. azd deploy (each deploy crea"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Add or change an agent tool — 1. Define it with @tool (Python) or AIFunctionFactory.Create (.NET), using typed and described parameters. 2. Keep parameter descriptions free of concrete example values for data the model must derive. Models copy literal examples. 3. Return compact values. Rich formatting belongs in the UI renderer. 4. Side-effecting tools get approvalmode=\"alwaysrequire\" ([hitl.md]("
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Generative UI and shared state (CopilotKit v2 hooks) — | Pattern | Agent side | Frontend hook | | --- | --- | --- | | Frontend tool (agent calls the UI) | none; arrives in RunAgentInput.tools | useFrontendTool | | Render a backend tool call | normal @tool | useRenderTool / useRenderToolCall / useDefaultRenderTool | | Human approval of a tool call | approvalmode=\"alwaysrequire\" | useInterrupt → res"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Debug a broken flow — Work from the lowest layer upward: 1. Call the hosted agent with azd ai agent invoke or curl against /responses. 2. Call the gateway with a real conversation ID. A made-up thread ID returns HTTP 500 with this wiring: bash CONV=$(curl -s -X POST \"$FOUNDRYPROJECTENDPOINT/agents/$FOUNDRYAGENTNAME/endpoint/protocols/openai/conversations?api-version=v1\" \\ -H \"Authorization: Bearer"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Upgrade dependencies — Follow the version rules in [troubleshooting.md](references/troubleshooting.mdupgrades). Upgrade all packages together, then re-run the completion criteria live."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Completion criteria — A change is done only when all of these hold: 1. The chat path works through the real UI, not only through curl. 2. Every approval-gated tool was tested both ways: - Approve: the tool runs once on the server and the side effect is observable. - Reject: the tool does not run, and the agent acknowledges it. 3. After an approval, a follow-up turn in the same thread does not re-r"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/foundry-hosted-agent-copilotkit/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Build and evolve agentic web apps that pair a CopilotKit React frontend with a Microsoft Agent Framework agent running as a Microsoft Foundry hosted agent, conn"
+   },
+   "flags": [],
+   "bounded": false
   }
  ],
  "guards": [],
@@ -1664,7 +1569,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-27T01:38:35.979Z"
+  "fetchedAt": "2026-12-27T02:23:17.967Z"
  },
  "tier": "imported"
 }

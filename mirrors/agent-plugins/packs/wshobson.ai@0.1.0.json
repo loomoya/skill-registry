@@ -2,7 +2,7 @@
  "id": "wshobson.ai",
  "name": "Agent plugins with bundled skills (186 SKILL.md) · ai",
  "version": "0.1.0",
- "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket ai: 22 skills.",
+ "description": "Imported from wshobson/agents@6bd88275 (MIT). 186 skills admitted by the gate. Bucket ai: 26 skills.",
  "source": "https://github.com/wshobson/agents",
  "signals": {
   "strong": [],
@@ -188,6 +188,503 @@
    ],
    "fixtures": {
     "exampleQuery": "Coordinate parallel feature development with file ownership strategies, conflict avoidance rules, and integration patterns for multi-agent implementation. Use t"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.task-coordination-strategies",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Decompose complex tasks, design dependency graphs, and coordinate multi-agent work with proper task descriptions and workload balancing. Use this skill when breaking down work for agent teams, managing task dependencies, or monitoring team progress.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "task",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "coordination",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "strategies",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "decompose",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "complex",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "tasks",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "dependency",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Decompose complex tasks, design dependency graphs, and coordinate multi-agent work with proper task descriptions and workload balancing. Use this skill when bre"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Task Coordination Strategies Strategies for decomposing complex tasks into parallelizable units, designing dependency graphs, writing effective task descriptions, and monitoring workload across agent teams."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Breaking down a complex task for parallel execution - Designing task dependency relationships (blockedBy/blocks) - Writing task descriptions with clear acceptance criteria - Monitoring and rebalancing workload across teammates - Identifying the critical path in a multi-task workflow"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Task Decomposition Strategies — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "By Layer — Split work by architectural layer: - Frontend components - Backend API endpoints - Database migrations/models - Test suites Best for: Full-stack features, vertical slices"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "By Component — Split work by functional component: - Authentication module - User profile module - Notification module Best for: Microservices, modular architectures"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "By Concern — Split work by cross-cutting concern: - Security review - Performance review - Architecture review Best for: Code reviews, audits"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "By File Ownership — Split work by file/directory boundaries: - src/components/ — Implementer 1 - src/api/ — Implementer 2 - src/utils/ — Implementer 3 Best for: Parallel implementation, conflict avoidance"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Dependency Graph Design — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Principles — 1. Minimize chain depth — Prefer wide, shallow graphs over deep chains 2. Identify the critical path — The longest chain determines minimum completion time 3. Use blockedBy sparingly — Only add dependencies that are truly required 4. Avoid circular dependencies — Task A blocks B blocks A is a deadlock"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Patterns — Independent (Best parallelism): Task A ─┐ Task B ─┼─→ Integration Task C ─┘ Sequential (Necessary dependencies): Task A → Task B → Task C Diamond (Mixed): ┌→ Task B ─┐ Task A ─┤ ├→ Task D └→ Task C ─┘"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Using blockedBy/blocks — TaskCreate: { subject: \"Build API endpoints\" } → Task 1 TaskCreate: { subject: \"Build frontend components\" } → Task 2 TaskCreate: { subject: \"Integration testing\" } → Task 3 TaskUpdate: { taskId: \"3\", addBlockedBy: [\"1\", \"2\"] } → 3 waits for 1 and 2"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Task Description Best Practices — Every task should include: 1. Objective — What needs to be accomplished (1-2 sentences) 2. Owned Files — Explicit list of files/directories this teammate may modify 3. Requirements — Specific deliverables or behaviors expected 4. Interface Contracts — How this work connects to other teammates' work 5. Acceptance Criteria — How to verify the task is done correctly "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Template — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Objective — Build the user authentication API endpoints."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Owned Files — - src/api/auth.ts - src/api/middleware/auth-middleware.ts - src/types/auth.ts (shared — read only, do not modify)"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Requirements — - POST /api/login — accepts email/password, returns JWT - POST /api/register — creates new user, returns JWT - GET /api/me — returns current user profile (requires auth)"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Interface Contract — - Import User type from src/types/auth.ts (owned by implementer-1) - Export AuthResponse type for frontend consumption"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Acceptance Criteria — - All endpoints return proper HTTP status codes - JWT tokens expire after 24 hours - Passwords are hashed with bcrypt"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Out of Scope — - OAuth/social login - Password reset flow - Rate limiting"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Workload Monitoring — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Indicators of Imbalance — | Signal | Meaning | Action | | -------------------------- | ------------------- | --------------------------- | | Teammate idle, others busy | Uneven distribution | Reassign pending tasks | | Teammate stuck on one task | Possible blocker | Check in, offer help | | All tasks blocked | Dependency issue | Resolve critical path first | | One teammate has 3x others | Overload"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Rebalancing Steps — 1. Call TaskList to assess current state 2. Identify idle or overloaded teammates 3. Use TaskUpdate to reassign tasks 4. Use SendMessage to notify affected teammates 5. Monitor for improved throughput"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/agent-teams/skills/task-coordination-strategies/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Decompose complex tasks, design dependency graphs, and coordinate multi-agent work with proper task descriptions and workload balancing. Use this skill when bre"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.team-communication-protocols",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Structured messaging protocols for agent team communication including message type selection, plan approval, shutdown procedures, and anti-patterns to avoid. Use this skill when establishing communication norms for a newly spawned team, when deciding whether to send a direct message or a broadcast, ",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "team",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "communication",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "protocols",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "structured",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "messaging",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "including",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "message",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Structured messaging protocols for agent team communication including message type selection, plan approval, shutdown procedures, and anti-patterns to avoid. Us"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Team Communication Protocols Protocols for effective communication between agent teammates, including message type selection, plan approval workflows, shutdown procedures, and common anti-patterns to avoid."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Establishing communication norms for a new team - Choosing between message types (message, broadcast, shutdownrequest) - Handling plan approval workflows - Managing graceful team shutdown - Discovering teammate identities and capabilities"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Message Type Selection — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "`message` (Direct Message) — Default Choice — Send to a single specific teammate: json { \"type\": \"message\", \"recipient\": \"implementer-1\", \"content\": \"Your API endpoint is ready. You can now build the frontend form.\", \"summary\": \"API endpoint ready for frontend\" } Use for: Task updates, coordination, questions, integration notifications."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "`broadcast` — Use Sparingly — Send to ALL teammates simultaneously: json { \"type\": \"broadcast\", \"content\": \"Critical: shared types file has been updated. Pull latest before continuing.\", \"summary\": \"Shared types updated\" } Use ONLY for: Critical blockers affecting everyone, major changes to shared resources. Why sparingly?: Each broadcast sends N separate messages (one per teammate), consuming API"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "`shutdown_request` — Graceful Termination — Request a teammate to shut down: json { \"type\": \"shutdownrequest\", \"recipient\": \"reviewer-1\", \"content\": \"Review complete, shutting down team.\" } The teammate responds with shutdownresponse (approve or reject with reason)."
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Communication Anti-Patterns — | Anti-Pattern | Problem | Better Approach | | --------------------------------------- | ---------------------------------------- | -------------------------------------- | | Broadcasting routine updates | Wastes resources, noise | Direct message to affected teammate | | Sending JSON status messages | Not designed for structured data | Use TaskUpdate to update task st"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Plan Approval Workflow — When a teammate is spawned with planmoderequired: 1. Teammate creates a plan using read-only exploration tools 2. Teammate calls ExitPlanMode which sends a planapprovalrequest to the lead 3. Lead reviews the plan 4. Lead responds with planapprovalresponse: Approve: json { \"type\": \"planapprovalresponse\", \"requestid\": \"abc-123\", \"recipient\": \"implementer-1\", \"approve\": true "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Shutdown Protocol — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Graceful Shutdown Sequence — 1. Lead sends shutdownrequest to each teammate 2. Teammate receives request as a JSON message with type: \"shutdownrequest\" 3. Teammate responds with shutdownresponse: - approve: true — Teammate saves state and exits - approve: false + reason — Teammate continues working 4. Lead handles rejections — Wait for teammate to finish, then retry 5. After all teammates shut dow"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Handling Rejections — If a teammate rejects shutdown: - Check their reason (usually \"still working on task\") - Wait for their current task to complete - Retry shutdown request - If urgent, user can force shutdown"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Teammate Discovery — Find team members by reading the config file: Location: ~/.claude/teams/{team-name}/config.json Structure: json { \"members\": [ { \"name\": \"security-reviewer\", \"agentId\": \"uuid-here\", \"agentType\": \"team-reviewer\" }, { \"name\": \"perf-reviewer\", \"agentId\": \"uuid-here\", \"agentType\": \"team-reviewer\" } ] } Always use name for messaging and task assignment. Never use agentId, role name"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Troubleshooting — A teammate is not responding to messages. Check the teammate's task status. If it is idle, it may have completed its task and is waiting to be assigned new work or shut down. If it is still active, it may be mid-execution and will process messages once the current operation finishes. A teammate says it cannot see SendMessage. Check the teammate agent's tools: frontmatter. Agent T"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Related Skills — - [team-composition-patterns](../team-composition-patterns/SKILL.md) — Select agent types and team size before establishing communication norms - [parallel-feature-development](../parallel-feature-development/SKILL.md) — Use communication protocols to coordinate integration handoffs between parallel implementers"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/agent-teams/skills/team-communication-protocols/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Structured messaging protocols for agent team communication including message type selection, plan approval, shutdown procedures, and anti-patterns to avoid. Us"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.team-composition-patterns",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Design optimal agent team compositions with sizing heuristics, preset configurations, and agent type selection. Use this skill when deciding how many agents to spawn for a task, when choosing between a review team versus a feature team versus a debug team, when selecting the correct subagent_type fo",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "team",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "composition",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "patterns",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "design",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "optimal",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "agent",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "compositions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "sizing",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Design optimal agent team compositions with sizing heuristics, preset configurations, and agent type selection. Use this skill when deciding how many agents to "
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Team Composition Patterns Best practices for composing multi-agent teams, selecting team sizes, choosing agent types, and configuring display modes for Claude Code's Agent Teams feature."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to Use This Skill — - Deciding how many teammates to spawn for a task - Choosing between preset team configurations - Selecting the right agent type (subagenttype) for each role - Configuring teammate display modes (tmux, iTerm2, in-process) - Building custom team compositions for non-standard workflows"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Team Sizing Heuristics — | Complexity | Team Size | When to Use | | ------------ | --------- | ----------------------------------------------------------- | | Simple | 1-2 | Single-dimension review, isolated bug, small feature | | Moderate | 2-3 | Multi-file changes, 2-3 concerns, medium features | | Complex | 3-4 | Cross-cutting concerns, large features, deep debugging | | Very Complex | 4-5 | Fu"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Preset Team Compositions — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Review Team — - Size: 3 reviewers - Agents: 3x team-reviewer - Default dimensions: security, performance, architecture - Use when: Code changes need multi-dimensional quality assessment"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Debug Team — - Size: 3 investigators - Agents: 3x team-debugger - Default hypotheses: 3 competing hypotheses - Use when: Bug has multiple plausible root causes"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Feature Team — - Size: 3 (1 lead + 2 implementers) - Agents: 1x team-lead + 2x team-implementer - Use when: Feature can be decomposed into parallel work streams"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Fullstack Team — - Size: 4 (1 lead + 3 implementers) - Agents: 1x team-lead + 1x frontend team-implementer + 1x backend team-implementer + 1x test team-implementer - Use when: Feature spans frontend, backend, and test layers"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Research Team — - Size: 3 researchers - Agents: 3x general-purpose - Default areas: Each assigned a different research question, module, or topic - Capabilities: Codebase search (Grep, Glob, Read), web search (WebSearch, WebFetch) - Use when: Need to understand a codebase, research libraries, compare approaches, or gather information from code and web sources in parallel"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Security Team — - Size: 4 reviewers - Agents: 4x team-reviewer - Default dimensions: OWASP/vulnerabilities, auth/access control, dependencies/supply chain, secrets/configuration - Use when: Comprehensive security audit covering multiple attack surfaces"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Migration Team — - Size: 4 (1 lead + 2 implementers + 1 reviewer) - Agents: 1x team-lead + 2x team-implementer + 1x team-reviewer - Use when: Large codebase migration (framework upgrade, language port, API version bump) requiring parallel work with correctness verification"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Agent Type Selection — When spawning teammates with the Agent tool, choose subagenttype based on what tools the teammate needs: | Agent Type | Tools Available | Use For | | ------------------------------ | ---------------------------------------------------- | ---------------------------------------------------------- | | general-purpose | All tools (Read, Write, Edit, Bash, etc.) | Implementation"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Display Mode Configuration — Configure in ~/.claude/settings.json: json { \"teammateMode\": \"tmux\" } | Mode | Behavior | Best For | | -------------- | ------------------------------ | ------------------------------------------------- | | \"tmux\" | Each teammate in a tmux pane | Development workflows, monitoring multiple agents | | \"iterm2\" | Each teammate in an iTerm2 tab | macOS users who prefer iTe"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Custom Team Guidelines — When building custom teams: 1. Every team needs a coordinator — Either designate a team-lead or have the user coordinate directly 2. Match roles to agent types — Use specialized agents (reviewer, debugger, implementer) when available 3. Avoid duplicate roles — Two agents doing the same thing wastes resources 4. Define boundaries upfront — Each teammate needs clear ownershi"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Troubleshooting — A teammate was spawned as Explore but needs to write files. Explore and Plan are read-only agents. Change the subagenttype to general-purpose or an appropriate specialized agent type. Never assign implementation tasks to read-only agents. The team is growing too large and coordination is slowing everything down. Each additional teammate adds communication overhead. Consolidate ro"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Related Skills — - [parallel-feature-development](../parallel-feature-development/SKILL.md) — Decompose work streams and assign file ownership once the team is composed - [team-communication-protocols](../team-communication-protocols/SKILL.md) — Establish messaging norms and shutdown procedures for the assembled team"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/agent-teams/skills/team-composition-patterns/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Design optimal agent team compositions with sizing heuristics, preset configurations, and agent type selection. Use this skill when deciding how many agents to "
    },
    "flags": [],
    "bounded": false
@@ -2437,170 +2934,6 @@
   },
   {
    "kind": "skill",
-   "id": "wshobson.recsys-pipeline-architect",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Design composable recommendation, ranking, and feed pipelines using the six-stage Source→Hydrator→Filter→Scorer→Selector→SideEffect framework popularized by xAI's open-sourced X For You algorithm. Use when building any system that picks \"the top K items for a (user, context)\" — content feeds, search",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "recsys",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "pipeline",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "architect",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "design",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "composable",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "recommendation",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "ranking",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "feed",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "wshobson"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Design composable recommendation, ranking, and feed pipelines using the six-stage Source→Hydrator→Filter→Scorer→Selector→SideEffect framework popularized by xAI"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Recsys Pipeline Architect A spec-and-scaffold skill for building composable recommendation, ranking, and feed pipelines. Encodes the six-stage pattern popularized by xAI's open-sourced [For You algorithm](https://github.com/xai-org/x-algorithm) (Apache 2.0) and applies it to any \"top K for (user, context)\" problem."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Overview — Most \"recommendation systems\" in production aren't exotic ML — they're pipelines: fetch candidates from one or more sources, enrich them with metadata, drop the ineligible, score the rest, sort and pick the top K, then fire async side effects. The pattern is universal. The scoring function and the items change; the pipeline shape doesn't. This skill is an independent reimplementation of"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "When to Use This Skill — - Building any system that returns \"the top K items for a user/context\" - Designing or refactoring a personalized feed (content, search results, notifications) - Wrapping an LLM/ML scorer in proper pipeline plumbing (sources, hydration, filters, side effects) - Adding multi-action prediction with tunable weights (instead of a single relevance score) - Building a RAG retrie"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "The Six-Stage Framework — | | Stage | Job | Parallel? | |---|---|---|---| | 1 | Source | Fetch candidates from one or more origins | Yes — multiple sources run in parallel | | 2 | Hydrator | Enrich candidates with metadata needed for filtering and scoring | Yes — independent hydrators run in parallel | | 3 | Filter | Drop ineligible candidates (blocked, expired, duplicate, ineligible) | Sequential"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Why this exact order — - Sources before hydration: know what candidates exist before paying to enrich - Hydration before filtering: many filters need metadata the source didn't provide - Filtering before scoring: scoring is the expensive stage — drop the ineligible first - Scorer chain (not single scorer): real systems compose ML scoring + diversity reranking + business rules - Selector after scor"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Workflow When Invoked — Walk the user through eight steps: 1. Clarify the use case (one round, three questions only if missing): items being ranked, input context, language/runtime 2. Identify the candidate sources (usually in-network + out-of-network, but single-source also valid) 3. List required hydrations — for each filter and scorer, what data does it need that the source didn't provide? 4. L"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Key Trade-offs to Surface — Never default silently on these — they are product decisions disguised as technical ones."
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "1. Single score vs multi-action prediction — - Single score: train one model to predict relevance. To change behavior → retrain. - Multi-action: predict P(action) for many actions (P(read), P(like), P(share), P(skip), P(report)), combine with weights at serving time. To change behavior → change weights. No retraining. The X For You algorithm uses multi-action with both positive and negative weight"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "2. Candidate isolation vs joint scoring — - Isolated: each candidate scored independently. Deterministic, cacheable. - Joint: candidates attend to each other during scoring (e.g., transformer over the whole batch). More expressive but non-deterministic across batches. Default to isolation. Joint only when there's a specific reason (e.g., explicit batch-aware diversity)."
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "3. Online vs offline batch — - Request-time (online): pipeline runs on each request. Latency budget: 100–300ms. - Pre-computed (offline batch): pipeline runs periodically, results cached. Lower latency, lower freshness. - Hybrid: candidate retrieval offline, ranking online."
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Hard Rules — 1. Do not invent benchmark numbers. \"How fast is this?\" → \"depends on workload, run it yourself.\" 2. Attribution discipline. Attribute the pattern as \"popularized by xAI's open-sourced For You algorithm\" / github.com/xai-org/x-algorithm (Apache 2.0). 3. No trademark use. Don't name the user's artifact \"X-like\" or use \"For You\" branding. Use neutral names: \"candidate pipeline\", \"feed p"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Anti-Patterns — - ❌ Scoring before filtering (wastes compute on candidates that will be dropped) - ❌ Synchronous side effects (cache writes / impression emits blocking the response) - ❌ A single \"relevance\" score when the product needs multi-objective tuning - ❌ Joint scoring as default (non-deterministic, uncacheable, doesn't compose with reranking) - ❌ Pseudocode \"for illustration\" — the scaffol"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Common Use Cases — "
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Content feed (Strapi v5 plugin, TypeScript) — User has a CMS with 50k articles, wants a personalized \"for you\" feed. Walk through 8 steps → generate a Strapi plugin scaffold with multi-action scoring, author diversity, standard filters, async side-effect lane."
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "RAG retrieval reranker (Python async) — User's RAG returns top-50 chunks from a vector DB, wants to rerank with a more expensive scorer and return top-5. Single-source pipeline with a scorer chain (cheap retrieval + expensive rerank)."
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Task prioritizer (FastAPI service) — User has a queue of incoming task suggestions, wants to rank by \"what should this user work on next\" considering their past patterns. Items reversed (tasks instead of content), same shape applies."
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Notification triage (offline-batch job) — User wants a daily digest that picks the top 10 from the last 24h queue. Offline-batch pipeline. Source = queue, filters = age/dedup/eligibility, scorer = urgency × user-affinity, selector = top 10, side effect = email send (still async)."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/machine-learning-ops/skills/recsys-pipeline-architect/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Design composable recommendation, ranking, and feed pipelines using the six-stage Source→Hydrator→Filter→Scorer→Selector→SideEffect framework popularized by xAI"
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
    "id": "wshobson.evaluation-methodology",
    "version": "0.1.0",
    "status": "active",
@@ -2729,6 +3062,145 @@
    ],
    "fixtures": {
     "exampleQuery": "PluginEval quality methodology, covering dimensions, rubrics, and scoring formulas. Use this skill when understanding how plugin quality is measured, when inter"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.protect-mcp-setup",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Configure Cedar policy enforcement and Ed25519 signed receipts for Claude Code tool calls. Use when setting up projects that need cryptographic audit trails, policy-gated tool execution, or compliance-ready evidence of agent actions.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "protect",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "mcp",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "setup",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "configure",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "cedar",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "policy",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "enforcement",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "ed25519",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Configure Cedar policy enforcement and Ed25519 signed receipts for Claude Code tool calls. Use when setting up projects that need cryptographic audit trails, po"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "protect-mcp — Policy Enforcement + Signed Receipts Cryptographic governance for every Claude Code tool call. Each invocation is evaluated against a Cedar policy and produces an Ed25519-signed receipt that anyone can verify offline."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — Claude Code runs powerful tools: Bash, Edit, Write, WebFetch. By default there is no audit trail, no policy enforcement, and no way to prove what was decided after the fact. protect-mcp closes all three gaps: - Cedar policies (AWS's open authorization engine) evaluate every tool call before execution. Cedar deny is authoritative. - Ed25519 receipts record the name of each tool that ran,"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Problem — AI agents make decisions that affect money, safety, and rights. The Claude Code session log records what happened, but the log is: - Mutable — anyone with access can edit it - Unsigned — there is no way to prove integrity - Operator-bound — verification requires trusting whoever holds the log For compliance contexts (finance, healthcare, regulated research), this is not sufficient. You n"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Solution — Add protect-mcp to your Claude Code project: bash 1. Install the plugin (adds hooks + skill to your project) claude plugin install wshobson/agents/protect-mcp 2. Create ./protect.cedar (see below). The plugin installs the hooks. 3. Create the signing key once (protect-mcp 0.32.5 sign does not create it). An existing key is never replaced. See references/receipt-format.md to rotate. if ["
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Hook Configuration — Installing the plugin adds both hooks from hooks/hooks.json. Each hook runs a script bundled with the plugin: json { \"hooks\": { \"PreToolUse\": [ { \"matcher\": \".\", \"hooks\": [ { \"type\": \"command\", \"command\": \"\\\"${CLAUDEPLUGINROOT}\\\"/hooks/evaluate.sh\" } ] } ], \"PostToolUse\": [ { \"matcher\": \".\", \"hooks\": [ { \"type\": \"command\", \"command\": \"\\\"${CLAUDEPLUGINROOT}\\\"/hooks/sign.sh\" } ]"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "What each hook does — PreToolUse — Runs BEFORE the tool executes. Evaluates the tool call against your Cedar policy file. If Cedar returns deny, the hook exits with code 2 and Claude Code blocks the tool call entirely. PostToolUse runs AFTER the tool completes. It signs a receipt that names the tool and appends it to ./receipts/receipts.jsonl. This hook does not pass the tool input or output to th"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Cedar Policy File — Create ./protect.cedar at the project root: cedar // Read-only tools: one rule can name several tools in when. Add WebFetch // with your own URL rule. permit (principal, action == Action::\"MCP::Tool::call\", resource) when { resource == Tool::\"Read\" || resource == Tool::\"Glob\" || resource == Tool::\"Grep\" }; // Safe commands only; git limited to read subcommands permit (principal"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Verification — Verify every receipt against the public key in ./protect-mcp.key: bash PUB=$(node -p 'JSON.parse(require(\"fs\").readFileSync(\"./protect-mcp.key\")).publicKey') npx runs programs from nodemodules in the current folder and its parents first. Start it in /, because the agent can write in the project and in /tmp. (cd / && npx @veritasacta/verify@0.11.1 --replay-chain \"$OLDPWD/receipts/rec"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Receipt Format — Each receipt is one line of ./receipts/receipts.jsonl. See [references/receipt-format.md](references/receipt-format.md) for a sample. - Ed25519 signatures (RFC 8032) over the canonical payload - JCS canonicalization (RFC 8785) before signing - Signed public key in the payload; supply a trusted key with --key - Hash link to the previous receipt, checked during replay The verifier d"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Why This Matters — | Before | After | |--------|-------| | \"Trust me, the agent only read files\" | Cryptographically provable: every Read logged and signed | | \"The log shows it happened\" | The receipt proves it happened, and no one can edit it | | \"You'd have to audit our system\" | Anyone can verify every receipt offline | | \"Logs might be different by now\" | Ed25519 signatures lock the record at"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Standards — - Ed25519 — RFC 8032 (digital signatures) - JCS — RFC 8785 (deterministic JSON canonicalization) - Cedar — AWS's open authorization policy language - IETF draft — [draft-farley-acta-signed-receipts](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/)"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Related — - npm: [protect-mcp](https://www.npmjs.com/package/protect-mcp) - Verify CLI: [@veritasacta/verify](https://www.npmjs.com/package/@veritasacta/verify) - Source: [github.com/ScopeBlind/scopeblind-gateway](https://github.com/ScopeBlind/scopeblind-gateway) - Protocol: [veritasacta.com](https://veritasacta.com) - Integrations: Microsoft Agent Governance Toolkit (PR 667), AWS cedar-policy/ced"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/protect-mcp/skills/protect-mcp-setup/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Configure Cedar policy enforcement and Ed25519 signed receipts for Claude Code tool calls. Use when setting up projects that need cryptographic audit trails, po"
    },
    "flags": [],
    "bounded": false
@@ -2873,6 +3345,120 @@
    ],
    "fixtures": {
     "exampleQuery": "Configure human-in-the-loop gating for AI agent review actions in Claude Code. Use when setting up a project where an agent may post PR reviews, comments, merge"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "wshobson.ai-debt-detector",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use after generating code, after accepting AI suggestions, or when reviewing AI-written modules. Also use when code works but feels brittle, when error handling seems thin, when orphaned resources or missing cleanup are suspected, or when the agent claims done but hidden debt may exist. Catches the ",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "debt",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "detector",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "after",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "accepting",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "suggestions",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reviewing",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "wshobson"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use after generating code, after accepting AI suggestions, or when reviewing AI-written modules. Also use when code works but feels brittle, when error handling"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "AI Debt Detector"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — AI agents generate code that passes the happy path but hides debt: missing error handling, orphaned resources, ignored failure modes, hallucinated packages, silent architectural drift. This skill forces a targeted audit for the exact patterns AI agents get wrong."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — - After any AI code generation session (20+ lines produced) - Before merging AI-generated PRs - When code works but something feels off - After vibe-coding sprints where debt accumulates fastest - When the agent claims done without showing verification"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Process — After code generation, scan for these AI-specific debt patterns: 1. FAILURE MODES - What happens when this fails? - Network timeout? Disk full? Permission denied? Null input? - Is there a try/catch? Does it catch SPECIFIC errors or swallow everything? - Are resources cleaned up on failure? (streams closed, connections returned, temp files deleted) 2. ORPHANS - What gets created but never"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Red Flags (stop and fix immediately) — - catch (e) {} or catch (e) { console.log(e) } - swallowed error - No finally block when resources were opened - // TODO: handle error - AI's way of punting - Import from a path that doesn't exist in the project - Timeout set but no abort/cleanup on timeout - Database connection opened but never released back to pool"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Common Mistakes — - Trusting that compilation means correctness (compilation checks syntax, not logic) - Reviewing only the diff without checking what the AI did NOT generate (missing error paths) - Assuming the AI used the right library version (it often uses deprecated APIs) - Skipping the orphan check because garbage collection handles it (it doesn't for connections, listeners, timers)"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Why This Exists — AI agents systematically optimize for \"looks correct\" and \"passes the happy path.\" They miss failure modes, orphan resources, and hallucinate dependencies at rates significantly higher than manual code. This skill forces an audit for those specific blind spots."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "wshobson/agents/blob/6bd882757248cbe78282d8625b61fec169bf3045/plugins/skill-forge-essentials/skills/ai-debt-detector/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use after generating code, after accepting AI suggestions, or when reviewing AI-written modules. Also use when code works but feels brittle, when error handling"
    },
    "flags": [],
    "bounded": false
@@ -3032,7 +3618,7 @@
  "upstream": {
   "repo": "wshobson/agents",
   "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
-  "fetchedAt": "2026-12-27T01:38:46.321Z"
+  "fetchedAt": "2026-12-27T02:23:26.800Z"
  },
  "tier": "imported"
 }

@@ -2,7 +2,7 @@
  "id": "copilot.typescript",
  "name": "GitHub Copilot instructions and skills · typescript",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket typescript: 8 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket typescript: 7 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -118,6 +118,306 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.copilot-instructions-copilot-sdk-nodejs",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "This file provides guidance on building Node.js/TypeScript applications using the Microsoft Copilot SDK.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "file",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "provides",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "guidance",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "building",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "node.js",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "typescript",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "applications",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "microsoft",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**.ts",
+     "glob": "**.ts"
+    },
+    {
+     "kind": "path",
+     "value": "**.js",
+     "glob": "**.js"
+    },
+    {
+     "kind": "path",
+     "value": "package.json",
+     "glob": "package.json"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "This file provides guidance on building Node.js/TypeScript applications using the Microsoft Copilot SDK."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "The Microsoft Copilot SDK is transitioning from the GitHub Copilot SDK in phases. No immediate changes are required; package names and examples below use the currently published identifiers. See the [official transition announcement](https://github.blog/changelog/2026-10-28-github-copilot-sdk-is-becoming-microsoft-copilot-sdk/)."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Core Principles — - The SDK is in technical preview and may have breaking changes - Requires Node.js 18.0 or later - Requires GitHub Copilot CLI installed and in PATH - Built with TypeScript for type safety - Uses async/await patterns throughout - Provides full TypeScript type definitions"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Installation — Always install via npm/pnpm/yarn: bash npm install @github/copilot-sdk or pnpm add @github/copilot-sdk or yarn add @github/copilot-sdk"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Client Initialization — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Basic Client Setup — typescript import { CopilotClient, approveAll } from \"@github/copilot-sdk\"; const client = new CopilotClient(); await client.start(); // Use client... await client.stop();"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Client Configuration Options — When creating a CopilotClient, use CopilotClientOptions: - cliPath - Path to CLI executable (default: \"copilot\" from PATH) - cliArgs - Extra arguments prepended before SDK-managed flags (string[]) - cliUrl - URL of existing CLI server (e.g., \"localhost:8080\"). When provided, client won't spawn a process - port - Server port (default: 0 for random) - useStdio - Use st"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Manual Server Control — For explicit control: typescript const client = new CopilotClient({ autoStart: false }); await client.start(); // Use client... await client.stop(); Use forceStop() when stop() takes too long."
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Session Management — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Creating Sessions — Use SessionConfig for configuration: typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", streaming: true, tools: [...], systemMessage: { ... }, availableTools: [\"tool1\", \"tool2\"], excludedTools: [\"tool3\"], provider: { ... } });"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Session Config Options — - sessionId - Custom session ID (string) - model - Model name (\"gpt-5\", \"claude-sonnet-4.5\", etc.) - tools - Custom tools exposed to the CLI (Tool[]) - systemMessage - System message customization (SystemMessageConfig) - availableTools - Allowlist of tool names (string[]) - excludedTools - Blocklist of tool names (string[]) - provider - Custom API provider configuration (B"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Resuming Sessions — typescript const session = await client.resumeSession(\"session-id\", { tools: [myNewTool], onPermissionRequest: approveAll, });"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Session Operations — - session.sessionId - Get session identifier (string) - await session.send({ prompt: \"...\", attachments: [...] }) - Send message, returns Promise<string - await session.sendAndWait({ prompt: \"...\" }, timeout) - Send and wait for idle, returns Promise<AssistantMessageEvent | null - await session.abort() - Abort current processing - await session.getMessages() - Get all events/m"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Event Handling — "
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Event Subscription Pattern — ALWAYS use async/await or Promises for waiting on session events: typescript await new Promise<void((resolve) = { session.on((event) = { if (event.type === \"assistant.message\") { console.log(event.data.content); } else if (event.type === \"session.idle\") { resolve(); } }); session.send({ prompt: \"...\" }); });"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Unsubscribing from Events — The on() method returns a function that unsubscribes: typescript const unsubscribe = session.on((event) = { // handler }); // Later... unsubscribe();"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Event Types — Use discriminated unions with type guards for event handling: typescript session.on((event) = { switch (event.type) { case \"user.message\": // Handle user message break; case \"assistant.message\": console.log(event.data.content); break; case \"tool.executionStart\": // Tool execution started break; case \"tool.executionComplete\": // Tool execution completed break; case \"session.start\": //"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Streaming Responses — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Enabling Streaming — Set streaming: true in SessionConfig: typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", streaming: true, });"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Handling Streaming Events — Handle both delta events (incremental) and final events: typescript await new Promise<void((resolve) = { session.on((event) = { switch (event.type) { case \"assistant.messagedelta\": // Incremental text chunk process.stdout.write(event.data.deltaContent); break; case \"assistant.reasoningdelta\": // Incremental reasoning chunk (model-dependent) process.stdout.write(event.da"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Custom Tools — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Defining Tools with defineTool — Use defineTool for type-safe tool definitions: typescript import { defineTool } from \"@github/copilot-sdk\"; const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", tools: [ defineTool({ name: \"lookupissue\", description: \"Fetch issue details from tracker\", parameters: { type: \"object\", properties: { id: { type: \"string\", descrip"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "Using Zod for Parameters — The SDK supports Zod schemas for parameters: typescript import { z } from \"zod\"; const session = await client.createSession({ onPermissionRequest: approveAll, tools: [ defineTool({ name: \"getweather\", description: \"Get weather for a location\", parameters: z.object({ location: z.string().describe(\"City name\"), units: z.enum([\"celsius\", \"fahrenheit\"]).optional(), }), handl"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Tool Return Types — - Return any JSON-serializable value (automatically wrapped) - Or return ToolResultObject for full control over metadata: typescript { textResultForLlm: string; // Result shown to LLM resultType: \"success\" | \"failure\"; error?: string; // Internal error (not shown to LLM) toolTelemetry?: Record<string, unknown; }"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "Tool Execution Flow — When Copilot invokes a tool, the client automatically: 1. Runs your handler function 2. Serializes the return value 3. Responds to the CLI"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "System Message Customization — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Append Mode (Default - Preserves Guardrails) — typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", systemMessage: { mode: \"append\", content: <workflowrules - Always check for security vulnerabilities - Suggest performance improvements when applicable </workflowrules , }, });"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Replace Mode (Full Control - Removes Guardrails) — typescript const session = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", systemMessage: { mode: \"replace\", content: \"You are a helpful assistant.\", }, });"
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "File Attachments — Attach files to messages: typescript await session.send({ prompt: \"Analyze this file\", attachments: [ { type: \"file\", path: \"/path/to/file.ts\", displayName: \"My File\", }, ], });"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Message Delivery Modes — Use the mode property in message options: - \"enqueue\" - Queue message for processing - \"immediate\" - Process message immediately typescript await session.send({ prompt: \"...\", mode: \"enqueue\", });"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Multiple Sessions — Sessions are independent and can run concurrently: typescript const session1 = await client.createSession({ onPermissionRequest: approveAll, model: \"gpt-5\", }); const session2 = await client.createSession({ onPermissionRequest: approveAll, model: \"claude-sonnet-4.5\", }); await Promise.all([ session1.send({ prompt: \"Hello from session 1\" }), session2.send({ prompt: \"Hello from s"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Bring Your Own Key (BYOK) — Use custom API providers via provider: typescript const session = await client.createSession({ onPermissionRequest: approveAll, provider: { type: \"openai\", baseUrl: \"https://api.openai.com/v1\", apiKey: \"your-api-key\", }, });"
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Session Lifecycle Management — "
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Listing Sessions — typescript const sessions = await client.listSessions(); for (const metadata of sessions) { console.log(${metadata.sessionId}: ${metadata.summary}); }"
+    },
+    {
+     "id": "note-34",
+     "type": "human",
+     "prompt": "Deleting Sessions — typescript await client.deleteSession(sessionId);"
+    },
+    {
+     "id": "note-35",
+     "type": "human",
+     "prompt": "Getting Last Session ID — typescript const lastId = await client.getLastSessionId(); if (lastId) { const session = await client.resumeSession(lastId, { onPermissionRequest: approveAll }); }"
+    },
+    {
+     "id": "note-36",
+     "type": "human",
+     "prompt": "Checking Connection State — typescript const state = client.getState(); // Returns: \"disconnected\" | \"connecting\" | \"connected\" | \"error\""
+    },
+    {
+     "id": "note-37",
+     "type": "human",
+     "prompt": "Error Handling — "
+    },
+    {
+     "id": "note-38",
+     "type": "human",
+     "prompt": "Standard Exception Handling — typescript try { const session = await client.createSession({ onPermissionRequest: approveAll }); await session.send({ prompt: \"Hello\" }); } catch (error) { console.error(Error: ${error.message}); }"
+    },
+    {
+     "id": "note-39",
+     "type": "human",
+     "prompt": "Session Error Events — Monitor session.error event type for runtime errors: typescript session.on((event) = { if (event.type === \"session.error\") { console.error(Session Error: ${event.data.message}); } });"
+    },
+    {
+     "id": "note-40",
+     "type": "human",
+     "prompt": "Connectivity Testing — Use ping to verify server connectivity: typescript const response = await client.ping(\"health check\"); console.log(Server responded at ${new Date(response.timestamp)});"
+    },
+    {
+     "id": "note-41",
+     "type": "human",
+     "prompt": "[truncated: 10 more section(s) in the upstream document — open sourceRefs for the full text]",
+     "truncated": true
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/copilot-sdk-nodejs.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "This file provides guidance on building Node.js/TypeScript applications using the Microsoft Copilot SDK."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
    "id": "copilot.copilot-instructions-genaiscript",
    "version": "0.1.0",
    "status": "active",
@@ -211,255 +511,6 @@
    ],
    "fixtures": {
     "exampleQuery": "AI-powered script generation guidelines"
-   },
-   "flags": [],
-   "bounded": true
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.copilot-instructions-pcf-manifest-schema",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Complete manifest schema reference for PCF components with all available XML elements",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "manifest",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "schema",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "reference",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "complete",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "pcf",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "components",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "all",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "available",
-     "weight": 2
-    },
-    {
-     "kind": "path",
-     "value": "**/*.xml",
-     "glob": "**/*.xml"
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Complete manifest schema reference for PCF components with all available XML elements"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Manifest Schema Reference The manifest file (ControlManifest.Input.xml) is a metadata document that defines your code component. This reference lists all available manifest elements and their purposes."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Root Element — "
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "manifest — The root element that contains the entire component definition."
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Core Elements — "
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "code — Refers to the resource file that implements the component logic. Attributes: - path: Path to the TypeScript/JavaScript implementation file - order: Loading order (typically \"1\") Availability: Model-driven apps, canvas apps, portals"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "control — Defines the component itself, including namespace, version, and display information. Key Attributes: - namespace: Namespace for the component - constructor: Constructor name - version: Semantic version (e.g., \"1.0.0\") - display-name-key: Resource key for display name - description-key: Resource key for description - control-type: Type of control (\"standard\" or \"virtual\") Availability: Mo"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Property Elements — "
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "property — Defines an input or output property for the component. Key Attributes: - name: Property name - display-name-key: Resource key for display name - description-key: Resource key for description - of-type: Data type (e.g., \"SingleLine.Text\", \"Whole.None\", \"TwoOptions\", \"DateAndTime.DateOnly\") - usage: Property usage (\"bound\" or \"input\") - required: Whether property is required (true/false) "
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "type-group — Defines a group of types that a property can accept. Usage: Allows a property to accept multiple data types Availability: Model-driven apps, canvas apps, portals"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Data Set Elements — "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "data-set — Defines a dataset property for working with tabular data. Key Attributes: - name: Dataset name - display-name-key: Resource key for display name - description-key: Resource key for description Availability: Model-driven apps (canvas apps with limitations)"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Resource Elements — "
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "resources — Container for all resource definitions (code, CSS, images, localization). Availability: Model-driven apps, canvas apps, portals"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "css — References a CSS stylesheet file. Attributes: - path: Path to CSS file - order: Loading order Availability: Model-driven apps, canvas apps, portals"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "img — References an image resource. Attributes: - path: Path to image file Availability: Model-driven apps, canvas apps, portals"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "resx — References a resource file for localization. Attributes: - path: Path to .resx file - version: Version number Availability: Model-driven apps, canvas apps, portals"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Feature Usage Elements — "
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "uses-feature — Declares that the component uses a specific platform feature. Key Attributes: - name: Feature name (e.g., \"Device.captureImage\", \"Device.getCurrentPosition\", \"Utility.lookupObjects\", \"WebAPI\") - required: Whether feature is required (true/false) Common Features: - Device.captureAudio - Device.captureImage - Device.captureVideo - Device.getBarcodeValue - Device.getCurrentPosition - D"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "feature-usage — Container for feature declarations. Availability: Model-driven apps, canvas apps"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Dependency Elements — "
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "dependency — Declares external dependencies required by the component. Availability: Model-driven apps, canvas apps"
-    },
-    {
-     "id": "note-22",
-     "type": "human",
-     "prompt": "external-service-usage — Declares external services that the component uses. Key Attributes: - enabled: Whether external service usage is enabled (true/false) Availability: Model-driven apps, canvas apps"
-    },
-    {
-     "id": "note-23",
-     "type": "human",
-     "prompt": "Library Elements — "
-    },
-    {
-     "id": "note-24",
-     "type": "human",
-     "prompt": "platform-library — References a platform-provided library (e.g., React, Fluent UI). Key Attributes: - name: Library name (e.g., \"React\", \"Fluent\") - version: Library version Availability: Model-driven apps, canvas apps"
-    },
-    {
-     "id": "note-25",
-     "type": "human",
-     "prompt": "Event Elements — "
-    },
-    {
-     "id": "note-26",
-     "type": "human",
-     "prompt": "event — Defines custom events that the component can raise. Key Attributes: - name: Event name - display-name-key: Resource key for display name - description-key: Resource key for description Availability: Model-driven apps, canvas apps"
-    },
-    {
-     "id": "note-27",
-     "type": "human",
-     "prompt": "Action Elements — "
-    },
-    {
-     "id": "note-28",
-     "type": "human",
-     "prompt": "platform-action — Defines platform actions that the component can invoke. Availability: Model-driven apps"
-    },
-    {
-     "id": "note-29",
-     "type": "human",
-     "prompt": "Example Manifest Structure — xml <?xml version=\"1.0\" encoding=\"utf-8\" ? <manifest <control namespace=\"SampleNamespace\" constructor=\"SampleControl\" version=\"1.0.0\" display-name-key=\"SampleDisplayKey\" description-key=\"SampleDescKey\" control-type=\"standard\" <!-- Properties -- <property name=\"sampleProperty\" display-name-key=\"PropertyDisplayKey\" description-key=\"PropertyDescKey\" of-type=\"SingleLine.Te"
-    },
-    {
-     "id": "note-30",
-     "type": "human",
-     "prompt": "Manifest Validation — The manifest schema is validated during the build process: - Missing required elements will cause build errors - Invalid attribute values will be flagged - Use pac pcf commands to validate manifest structure"
-    },
-    {
-     "id": "note-31",
-     "type": "human",
-     "prompt": "Best Practices — 1. Semantic Versioning: Use semantic versioning (major.minor.patch) for component versions 2. Localization Keys: Always use resource keys instead of hardcoded strings 3. Feature Declaration: Declare all features your component uses 4. Required vs Optional: Mark properties and features as required only when truly necessary 5. Type Groups: Use type-groups for properties that accept "
-    },
-    {
-     "id": "note-32",
-     "type": "human",
-     "prompt": "Data Type Reference — Common of-type values for properties: - Text: SingleLine.Text, Multiple, SingleLine.TextArea, SingleLine.Email, SingleLine.Phone, SingleLine.Url, SingleLine.Ticker - Numbers: Whole.None, Currency, FP, Decimal - Date/Time: DateAndTime.DateAndTime, DateAndTime.DateOnly - Boolean: TwoOptions - Lookup: Lookup.Simple - OptionSet: OptionSet, MultiSelectOptionSet - Other: Enum"
-    },
-    {
-     "id": "note-33",
-     "type": "human",
-     "prompt": "Platform Availability Legend — - ✅ Model-driven apps: Fully supported - ✅ Canvas apps: Supported (may have limitations) - ✅ Portals: Supported in Power Pages Most manifest elements are available across all platforms, but some features (like certain Device APIs or platform actions) may be platform-specific. Always test in your target environment."
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/pcf-manifest-schema.instructions.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Complete manifest schema reference for PCF components with all available XML elements"
    },
    "flags": [],
    "bounded": true
@@ -898,240 +949,6 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.copilot-instructions-power-apps-code-apps",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Power Apps Code Apps development standards and best practices for TypeScript, React, and Power Platform integration",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "power",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "apps",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "code",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "development",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "instructions",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "standards",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "typescript",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "react",
-     "weight": 2
-    },
-    {
-     "kind": "path",
-     "value": "**/*.{ts",
-     "glob": "**/*.{ts"
-    },
-    {
-     "kind": "path",
-     "value": "tsx",
-     "glob": "tsx"
-    },
-    {
-     "kind": "path",
-     "value": "js",
-     "glob": "js"
-    },
-    {
-     "kind": "path",
-     "value": "jsx}",
-     "glob": "jsx}"
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Power Apps Code Apps development standards and best practices for TypeScript, React, and Power Platform integration"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Power Apps Code Apps Development Instructions Instructions for generating high-quality Power Apps Code Apps using TypeScript, React, and Power Platform SDK, following Microsoft's official best practices and preview capabilities."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Project Context — - Power Apps Code Apps: Code-first web app development with Power Platform integration - TypeScript + React: Recommended frontend stack with Vite bundler - Power Platform SDK: @microsoft/power-apps (current version ^1.0.3) for connector integration - PAC CLI: Power Platform CLI for project management and deployment - Port 3000: Required for local development with Power Platform S"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Development Standards — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Project Structure — - Use well-organized folder structure with clear separation of concerns: src/ ├── components/ Reusable UI components ├── hooks/ Custom React hooks for Power Platform ├── generated/ │ ├── services/ Generated connector services (PAC CLI) │ └── models/ Generated TypeScript models (PAC CLI) ├── utils/ Utility functions and helpers ├── types/ TypeScript type definitions ├── PowerPro"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "TypeScript Configuration — - Set verbatimModuleSyntax: false in tsconfig.json for Power Apps SDK compatibility - Enable strict mode for type safety with recommended tsconfig.json: json { \"compilerOptions\": { \"target\": \"ES2020\", \"useDefineForClassFields\": true, \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"], \"module\": \"ESNext\", \"skipLibCheck\": true, \"verbatimModuleSyntax\": false, \"moduleResolution\": \"bun"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Advanced Power Platform Integration — "
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Custom Control Frameworks (PCF Controls) — - Integrate PCF controls: Embed Power Apps Component Framework controls in Code Apps typescript // Example: Using custom PCF control for data visualization import { PCFControlWrapper } from './components/PCFControlWrapper'; const MyComponent = () = { return ( <PCFControlWrapper controlName=\"CustomChartControl\" dataset={chartData} configuration={chartConfi"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Power BI Embedded Analytics — - Embed Power BI reports: Integrate interactive dashboards and reports typescript import { PowerBIEmbed } from 'powerbi-client-react'; const DashboardComponent = () = { return ( <PowerBIEmbed embedConfig={{ type: 'report', id: reportId, embedUrl: embedUrl, accessToken: accessToken, tokenType: models.TokenType.Aad, settings: { panes: { filters: { expanded: false, visib"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "AI Builder Integration — - Cognitive services integration: Use AI Builder models for form processing, object detection typescript // Example: Document processing with AI Builder const processDocument = async (file: File) = { const formData = new FormData(); formData.append('file', file); const result = await AIBuilderService.ProcessDocument({ modelId: 'document-processing-model-id', document: form"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "Power Virtual Agents Integration — - Chatbot embedding: Integrate Power Virtual Agents bots within Code Apps typescript import { DirectLine } from 'botframework-directlinejs'; import { WebChat } from 'botframework-webchat'; const ChatbotComponent = () = { const directLine = new DirectLine({ token: chatbotToken }); return ( <div style={{ height: '400px', width: '100%' }} <WebChat directLine={direct"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "React Patterns — - Use functional components with hooks for all new development - Implement proper loading and error states for connector operations - Consider Fluent UI React components (as used in official samples) - Use React Query or SWR for data fetching and caching when appropriate - Follow React best practices for component composition - Implement responsive design with mobile-first approac"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Data Management — - Store sensitive data in data sources, never in application code - Use generated models for type-safe connector operations - Implement proper data validation and sanitization - Handle offline scenarios gracefully where possible - Cache frequently accessed data appropriately"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Advanced Dataverse Relationships — - Many-to-many relationships: Implement junction tables and relationship services typescript // Example: User-to-Role many-to-many relationship const userRoles = await UserRoleService.getall(); const filteredRoles = userRoles.filter(ur = ur.userId === currentUser.id); - Polymorphic lookups: Handle customer fields that can reference multiple entity types typescrip"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Performance Optimization — - Use React.memo and useMemo for expensive computations - Implement code splitting and lazy loading for large applications - Optimize bundle size with tree shaking - Use efficient connector query patterns to minimize API calls - Implement proper pagination for large data sets"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "Offline-First Architecture with Sync Patterns — - Service Worker implementation: Enable offline functionality typescript // Example: Service worker registration if ('serviceWorker' in navigator) { window.addEventListener('load', () = { navigator.serviceWorker.register('/sw.js') .then(registration = console.log('SW registered:', registration)) .catch(error = console.log('SW registration failed:', e"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Security Best Practices — - Never store secrets or sensitive configuration in code - Use Power Platform's built-in authentication and authorization - Implement proper input validation and sanitization - Follow OWASP security guidelines for web applications - Respect Power Platform data loss prevention policies - Implement HTTPS-only communication"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Error Handling — - Implement comprehensive error boundaries in React - Handle connector-specific errors gracefully - Provide meaningful error messages to users - Log errors appropriately without exposing sensitive information - Implement retry logic for transient failures - Handle network connectivity issues"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Testing Strategies — - Write unit tests for business logic and utilities - Test React components with React Testing Library - Mock Power Platform connectors in tests - Implement integration tests for critical user flows - Use TypeScript for better test safety - Test error scenarios and edge cases"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "Development Workflow — - Use PAC CLI for project initialization and connector management - Follow git branching strategies appropriate for team size - Implement proper code review processes - Use linting and formatting tools (ESLint, Prettier) - Configure development scripts using concurrently: - \"dev\": \"concurrently \\\"vite\\\" \\\"pac code run\\\"\" - \"build\": \"tsc -b && vite build\" - Implement automate"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "Deployment and DevOps — - Use npm run build followed by pac code push for deployment - Implement proper environment management (dev, test, prod) - Use environment-specific configuration files - Implement blue-green or canary deployment strategies when possible - Monitor application performance and errors in production - Implement proper backup and disaster recovery procedures"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "Multi-Environment Deployment Pipelines — - Environment-specific configurations: Manage dev/test/staging/prod environments json // Example: environment-specific config files // config/development.json { \"powerPlatform\": { \"environmentUrl\": \"https://dev-env.crm.dynamics.com\", \"apiVersion\": \"9.2\" }, \"features\": { \"enableDebugMode\": true, \"enableAnalytics\": false } } - Automated deployment pipelines: "
-    },
-    {
-     "id": "note-22",
-     "type": "human",
-     "prompt": "Code Quality Guidelines — "
-    },
-    {
-     "id": "note-23",
-     "type": "human",
-     "prompt": "Component Development — - Create reusable components with clear props interfaces - Use composition over inheritance - Implement proper prop validation with TypeScript - Follow single responsibility principle - Write self-documenting code with clear naming"
-    },
-    {
-     "id": "note-24",
-     "type": "human",
-     "prompt": "State Management — - Use React's built-in state management for simple scenarios - Consider Redux Toolkit for complex state management - Implement proper state normalization - Avoid prop drilling with context or state management libraries - Use derived state and computed values efficiently"
-    },
-    {
-     "id": "note-25",
-     "type": "human",
-     "prompt": "API Integration — - Use generated services from PAC CLI for consistency - Implement proper request/response interceptors - Handle authentication token management - Implement request deduplication and caching - Use proper HTTP status code handling"
-    },
-    {
-     "id": "note-26",
-     "type": "human",
-     "prompt": "Styling and UI — - Use consistent design system or component library - Implement responsive design with CSS Grid/Flexbox - Follow accessibility guidelines (WCAG 2.1) - Use CSS-in-JS or CSS modules for component styling - Implement dark mode support when appropriate - Ensure mobile-friendly user interfaces"
-    },
-    {
-     "id": "note-27",
-     "type": "human",
-     "prompt": "Advanced UI/UX Patterns — Design System Implementation with Component Libraries - Component library structure: Build reusable component system typescript // Example: Design system button component interface ButtonProps { variant: 'primary' | 'secondary' | 'danger'; size: 'small' | 'medium' | 'large'; disabled?: boolean; onClick: () = void; children: React.ReactNode; } export const Button: React.FC"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/power-apps-code-apps.instructions.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Power Apps Code Apps development standards and best practices for TypeScript, React, and Power Platform integration"
-   },
-   "flags": [],
-   "bounded": true
-  },
-  {
-   "kind": "skill",
    "id": "copilot.copilot-instructions-typescript-mcp-server",
    "version": "0.1.0",
    "status": "active",
@@ -1295,7 +1112,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-27T01:38:35.979Z"
+  "fetchedAt": "2026-12-27T02:23:17.967Z"
  },
  "tier": "imported"
 }

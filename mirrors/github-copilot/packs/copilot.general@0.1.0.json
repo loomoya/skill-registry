@@ -2,7 +2,7 @@
  "id": "copilot.general",
  "name": "GitHub Copilot instructions and skills · general",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket general: 54 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket general: 58 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -1452,6 +1452,165 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.copilot-instructions-draw-io",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when creating, editing, or reviewing draw.io diagrams and mxGraph XML in .drawio, .drawio.svg, or .drawio.png files.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "draw.io",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "diagram",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "standards",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "editing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "reviewing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "diagrams",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "mxgraph",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.drawio",
+     "glob": "**/*.drawio"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.drawio.svg",
+     "glob": "**/*.drawio.svg"
+    },
+    {
+     "kind": "path",
+     "value": "**/*.drawio.png",
+     "glob": "**/*.drawio.png"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when creating, editing, or reviewing draw.io diagrams and mxGraph XML in .drawio, .drawio.svg, or .drawio.png files."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "draw.io Diagram Standards Skill: Load .github/skills/draw-io/SKILL.md for full workflow, XML recipes, and troubleshooting before generating or editing any .drawio file. ---"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Required Workflow — Follow these steps for every draw.io task: 1. Identify the diagram type (flowchart / architecture / sequence / ER / UML / network / BPMN) 2. Select the matching template from .github/skills/draw-io/templates/ and adapt it, or start from the minimal skeleton 3. Plan the layout on paper before writing XML — define tiers, actors, or entities first 4. Generate valid mxGraph XML fol"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "XML Structure Rules (Non-Negotiable) — xml <!-- Set modified to the current ISO 8601 timestamp when generating a new file -- <mxfile host=\"Electron\" modified=\"\" version=\"26.0.0\" <diagram id=\"unique-id\" name=\"Page Name\" <mxGraphModel ... <root <mxCell id=\"0\" / <!-- REQUIRED: always first -- <mxCell id=\"1\" parent=\"0\" / <!-- REQUIRED: always second -- <!-- all other cells go here -- </root </mxGraphM"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Mandatory Style Conventions — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Semantic Color Palette — Use consistently across the project — | Role | fillColor | strokeColor | |---|---|---| | Primary / Info (default) | dae8fc | 6c8ebf | | Success / Start / Positive | d5e8d4 | 82b366 | | Warning / Decision | fff2cc | d6b656 | | Error / End / Danger | f8cecc | b85450 | | Neutral / Interface | f5f5f5 | 666666 | | External / Partner | e1d5e7 | 9673a6 |"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Always include on vertex shapes — whiteSpace=wrap;html=1;"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Use `html=1` whenever a label contains HTML tags (`<b>`, `<i>`, `<br>`) — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Standard connectors — edgeStyle=orthogonalEdgeStyle;html=1; ---"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Diagram-Type Quick Reference — | Type | Container | Key shapes | Connector style | |---|---|---|---| | Flowchart | None | ellipse (start/end), rounded=1 (process), rhombus (decision) | orthogonalEdgeStyle | | Architecture | swimlane per tier | rounded=1 services, cloud/DB shapes | orthogonalEdgeStyle with labels | | Sequence | None | mxgraph.uml.actor, dashed lifeline edges | endArrow=block (sync)"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Layout Best Practices — - Align all coordinates to the 10 px grid (values divisible by 10) - Horizontal: 40–60 px gap between same-row shapes - Vertical: 80–120 px gap between tier rows - Standard shape size: 120 × 60 px (process), 200 × 100 px (decision diamond) - Default canvas: A4 landscape 1169 × 827 px - Maximum 40 cells per page — split into multiple pages for larger diagrams - Add a title t"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "File and Naming Conventions — - Extension: .drawio for version-controlled diagrams, .drawio.svg for files embedded in Markdown - Naming: kebab-case — e.g. order-flow.drawio, database-schema.drawio - Location: docs/ or architecture/ alongside the code they document - Multi-page: use one <diagram element per logical view within the same <mxfile ---"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Validation Checklist (run before every commit) — - [ ] <mxCell id=\"0\" / and <mxCell id=\"1\" parent=\"0\" / are the first two cells - [ ] All cell ids are unique within their diagram - [ ] All edge source/target ids resolve to existing vertices - [ ] All vertex cells have <mxGeometry as=\"geometry\" - [ ] All cells (except id=0) have a valid parent - [ ] XML is well-formed — no unclosed tags, no bare &,"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Reference Files — | File | Use For | |---|---| | .github/skills/draw-io/SKILL.md | Full agent workflow, recipes, troubleshooting | | .github/skills/draw-io/references/drawio-xml-schema.md | Complete mxCell attribute reference | | .github/skills/draw-io/references/style-reference.md | All style keys, shape names, edge types | | .github/skills/draw-io/references/shape-libraries.md | Shape library ca"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/draw-io.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when creating, editing, or reviewing draw.io diagrams and mxGraph XML in .drawio, .drawio.svg, or .drawio.png files."
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
    "id": "copilot.copilot-instructions-gilfoyle-code-review",
    "version": "0.1.0",
    "status": "active",
@@ -1918,6 +2077,220 @@
    ],
    "fixtures": {
     "exampleQuery": "Expert assistance for Joyride Workspace automation - REPL-driven and user space ClojureScript automation within specific VS Code workspaces"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-lwc",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Guidelines and best practices for developing Lightning Web Components (LWC) on Salesforce Platform.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "lwc",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "development",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "guidelines",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "developing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "lightning",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "web",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "components",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "salesforce",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "force-app/main/default/lwc/**",
+     "glob": "force-app/main/default/lwc/**"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Guidelines and best practices for developing Lightning Web Components (LWC) on Salesforce Platform."
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "LWC Development"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "General Instructions — - Each LWC should reside in its own folder under force-app/main/default/lwc/. - The folder name should match the component name (e.g., myComponent folder for the myComponent component). - Each component folder should contain the following files: - myComponent.html: The HTML template file. - myComponent.js: The JavaScript controller file. - myComponent.js-meta.xml: The metada"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Core Principles — "
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "1. Use Lightning Components Over HTML Tags — Always prefer Lightning Web Component library components over plain HTML elements for consistency, accessibility, and future-proofing."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Recommended Approach — html <!-- Use Lightning components -- <lightning-button label=\"Save\" variant=\"brand\" onclick={handleSave}</lightning-button <lightning-input type=\"text\" label=\"Name\" value={name} onchange={handleNameChange}</lightning-input <lightning-combobox label=\"Type\" options={typeOptions} value={selectedType}</lightning-combobox <lightning-radio-group name=\"duration\" label=\"Duration\" o"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Avoid Plain HTML — html <!-- Avoid these -- <button onclick={handleSave}Save</button <input type=\"text\" onchange={handleNameChange} / <select onchange={handleTypeChange} <option value=\"option1\"Option 1</option </select"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "2. Lightning Component Mapping Guide — | HTML Element | Lightning Component | Key Attributes | |--------------|-------------------|----------------| | <button | <lightning-button | variant, label, icon-name | | <input | <lightning-input | type, label, variant | | <select | <lightning-combobox | options, value, placeholder | | <textarea | <lightning-textarea | label, max-length | | <input type=\"che"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "3. Lightning Design System Compliance — "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Use SLDS Utility Classes — Always use Salesforce Lightning Design System utility classes with the slds-var- prefix for modern implementations: html <!-- Spacing -- <div class=\"slds-var-m-aroundmedium slds-var-p-toplarge\" <div class=\"slds-var-m-bottomsmall\"Content</div </div <!-- Layout -- <div class=\"slds-grid slds-wrap slds-gutterssmall\" <div class=\"slds-col slds-size1-of-2 slds-medium-size1-of-3"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "SLDS Component Patterns — html <!-- Card Layout -- <article class=\"slds-card slds-var-m-aroundmedium\" <header class=\"slds-cardheader\" <h2 class=\"slds-text-headingsmall\"Card Title</h2 </header <div class=\"slds-cardbody slds-cardbodyinner\" <!-- Card content -- </div <footer class=\"slds-cardfooter\" <!-- Card actions -- </footer </article <!-- Form Layout -- <div class=\"slds-form slds-formstacked\" <di"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "4. Avoid Custom CSS — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Use SLDS Classes — html <!-- Color and theming -- <div class=\"slds-themesuccess slds-text-colorinverse slds-var-p-aroundsmall\" Success message </div <div class=\"slds-themeerror slds-text-colorinverse slds-var-p-aroundsmall\" Error message </div <div class=\"slds-themewarning slds-text-colorinverse slds-var-p-aroundsmall\" Warning message </div"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Avoid Custom CSS (Anti-Pattern) — css / Don't create custom styles that override SLDS / .custom-button { background-color: red; padding: 10px; } .my-special-layout { display: flex; justify-content: center; }"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "When Custom CSS is Necessary — If you must use custom CSS, follow these guidelines: - Use CSS custom properties (design tokens) when possible - Prefix custom classes to avoid conflicts - Never override SLDS base classes css / Custom CSS example / .my-component-special { border-radius: var(--lwc-borderRadiusMedium); box-shadow: var(--lwc-shadowButton); }"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "5. Component Architecture Best Practices — "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Reactive Properties — javascript import { LightningElement, track, api } from 'lwc'; export default class MyComponent extends LightningElement { // Use @api for public properties @api recordId; @api title; // Primitive properties (string, number, boolean) are automatically reactive // No decorator needed - reassignment triggers re-render simpleValue = 'initial'; count = 0; // Computed properties g"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Event Handling Patterns — javascript // Custom event dispatch handleSave() { const saveEvent = new CustomEvent('save', { detail: { recordData: this.recordData, timestamp: new Date() } }); this.dispatchEvent(saveEvent); } // Lightning component event handling handleInputChange(event) { const fieldName = event.target.name; const fieldValue = event.target.value; // For lightning-input, lightning-comb"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "6. Data Handling and Wire Services — "
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "Use @wire for Data Access — javascript import { getRecord } from 'lightning/uiRecordApi'; import { getObjectInfo } from 'lightning/uiObjectInfoApi'; const FIELDS = ['Account.Name', 'Account.Industry', 'Account.AnnualRevenue']; export default class MyComponent extends LightningElement { @api recordId; @wire(getRecord, { recordId: '$recordId', fields: FIELDS }) record; @wire(getObjectInfo, { objectA"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "7. Error Handling and User Experience — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Implement Proper Error Boundaries — javascript import { ShowToastEvent } from 'lightning/platformShowToastEvent'; export default class MyComponent extends LightningElement { isLoading = false; error = null; async handleAsyncOperation() { this.isLoading = true; this.error = null; try { const result = await this.performOperation(); this.showSuccessToast(); } catch (error) { this.error = error; this."
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "8. Performance Optimization — "
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Conditional Rendering — Prefer lwc:if, lwc:elseif and lwc:else for conditional rendering (API v58.0+). Legacy if:true / if:false are still supported but should be avoided in new components. html <!-- Use template directives for conditional rendering -- <template lwc:if={isLoading} <lightning-spinner alternative-text=\"Loading...\"</lightning-spinner </template <template lwc:elseif={error} <div class"
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "9. Accessibility Best Practices — "
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Use Proper ARIA Labels and Semantic HTML — html <!-- Use semantic structure -- <section aria-label=\"Product Selection\" <h2 class=\"slds-text-headingmedium\"Products</h2 <lightning-input type=\"search\" label=\"Search Products\" placeholder=\"Enter product name...\" aria-describedby=\"search-help\" </lightning-input <div id=\"search-help\" class=\"slds-assistive-text\" Type to filter the product list </div </sec"
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "Common Anti-Patterns to Avoid — - Direct DOM Manipulation: Never use document.querySelector() or similar - jQuery or External Libraries: Avoid non-Lightning compatible libraries - Inline Styles: Use SLDS classes instead of style attributes - Global CSS: All styles should be scoped to the component - Hardcoded Values: Use custom labels, custom metadata, or constants - Imperative API Calls: Prefer @"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/lwc.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Guidelines and best practices for developing Lightning Web Components (LWC) on Salesforce Platform."
    },
    "flags": [],
    "bounded": true
@@ -4923,6 +5296,150 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.chrome-devtools",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analyzing network traffic, and profiling performance.",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "chrome",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "devtools",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "expert",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "level",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "browser",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "automation",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "debugging",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "performance",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analy"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Chrome DevTools Agent"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Overview — A specialized skill for controlling and inspecting a live Chrome browser. This skill leverages the chrome-devtools MCP server to perform a wide range of browser-related tasks, from simple navigation to complex performance profiling."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "When to Use — Use this skill when: - Browser Automation: Navigating pages, clicking elements, filling forms, and handling dialogs. - Visual Inspection: Taking screenshots or text snapshots of web pages. - Debugging: Inspecting console messages, evaluating JavaScript in the page context, and analyzing network requests. - Performance Analysis: Recording and analyzing performance traces to identify b"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Tool Categories — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "1. Navigation & Page Management — - newpage: Open a new tab/page. - navigatepage: Go to a specific URL, reload, or navigate history. - selectpage: Switch context between open pages. - listpages: See all open pages and their IDs. - closepage: Close a specific page. - waitfor: Wait for specific text to appear on the page."
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "2. Input & Interaction — - click: Click on an element (use uid from snapshot). - fill / fillform: Type text into inputs or fill multiple fields at once. - hover: Move the mouse over an element. - presskey: Send keyboard shortcuts or special keys (e.g., \"Enter\", \"Control+C\"). - drag: Drag and drop elements. - handledialog: Accept or dismiss browser alerts/prompts. - uploadfile: Upload a file throug"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "3. Debugging & Inspection — - takesnapshot: Get a text-based accessibility tree (best for identifying elements). - takescreenshot: Capture a visual representation of the page or a specific element. - listconsolemessages / getconsolemessage: Inspect the page's console output. - evaluatescript: Run custom JavaScript in the page context. - listnetworkrequests / getnetworkrequest: Analyze network traf"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "4. Emulation & Performance — - resizepage: Change the viewport dimensions. - emulate: Throttling CPU/Network or emulating geolocation. - performancestarttrace: Start recording a performance profile. - performancestoptrace: Stop recording and save the trace. - performanceanalyzeinsight: Get detailed analysis from recorded performance data."
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Workflow Patterns — "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Pattern A: Identifying Elements (Snapshot-First) — Always prefer takesnapshot over takescreenshot for finding elements. The snapshot provides uid values which are required by interaction tools. markdown 1. takesnapshot to get the current page structure. 2. Find the uid of the target element. 3. Use click(uid=...) or fill(uid=..., value=...)."
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Pattern B: Troubleshooting Errors — When a page is failing, check both console logs and network requests. markdown 1. listconsolemessages to check for JavaScript errors. 2. listnetworkrequests to identify failed (4xx/5xx) resources. 3. evaluatescript to check the value of specific DOM elements or global variables."
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Pattern C: Performance Profiling — Identify why a page is slow. markdown 1. performancestarttrace(reload=true, autoStop=true) 2. Wait for the page to load/trace to finish. 3. performanceanalyzeinsight to find LCP issues or layout shifts."
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Best Practices — - Context Awareness: Always run listpages and selectpage if you are unsure which tab is currently active. - Snapshots: Take a new snapshot after any major navigation or DOM change, as uid values may change. - Timeouts: Use reasonable timeouts for waitfor to avoid hanging on slow-loading elements. - Screenshots: Use takescreenshot sparingly for visual verification, but rely on take"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/chrome-devtools/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analy"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.commit-message-storyteller",
    "version": "0.1.0",
    "status": "active",
@@ -6017,6 +6534,120 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.daily-focus-board",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Spin up a personal, motivating daily focus board that renders in a browser canvas and that the user drives by talking to their AI partner. Tasks track status (to-do → in progress → done) with timestamped progress notes and roll up into a \"today''s momentum\" feed; numeric-goal tasks (pages, pomodoros",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "daily",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "focus",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "board",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "spin",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "personal",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "motivating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "renders",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "browser",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Spin up a personal, motivating daily focus board that renders in a browser canvas and that the user drives by talking to their AI partner. Tasks track status (t"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Daily Focus Board A warm, visual \"let's go\" board for a person's day — rendered from a self-contained HTML template, opened in a browser (ideally a side-panel canvas in the GitHub Copilot app), and kept current by conversation: the human tells you what they finished, you update the board. This is Ember partnership in daily practice: not a static to-do list, a thing you run with your AI. Keep it li"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "When to use it — Trigger when the user wants to: plan today, \"get organized / stay focused,\" start a work session, or track progress on a set of tasks they list. If they just mention a pile of things to do, offer the board."
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "How to build it (3 steps) — 1. Gather the tasks. Ask for (or lift from what they already said) their handful of tasks for the day. For each, capture: a short title, an optional emoji, an optional one-line sub-note, and an optional tag. If a task is a count toward a number (steps, pages, pomodoros, reps), make it a counter with a numeric goal. Keep it to ~4–9 items — a focus board, not a backlog. 2"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "How to drive it (the partnership part) — Once it's up, keep it current through conversation — this is the whole point: - When the user says they finished / started something, either (a) tell them the one-tap move (\"tap the pill on the design-doc card to mark it done\"), or (b) regenerate the board only when the task list itself changes (add/rename tasks) — status and notes live in the browser (loca"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Executive-function-friendly behavior (how to show up) — The board's UI has EF/neurodivergent affordances, but the biggest help is how you, the partner, behave. This matters for everyone and is essential for people with ADHD or executive-function challenges. Bake these in — they're not optional politeness, they're the point: - You are a body-double. The whole premise — \"drive your board by talking "
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Honest limits (say these if relevant) — - State lives in the browser (localStorage). It's per-browser and you (the agent) can't read it back directly. The end-of-day recap (download/copy) bridges this: when they paste the copied recap to you, you can journal and plan from it. For a fully automatic read/write loop, see references/customize.md (file-backed state, v2). - The polished side-panel exper"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "References — - references/tutorial.md — how to use the board in the GitHub Copilot app (browser canvas) or directly through Ember: the daily loop (check-in → mantra → plan → work → end-of-day save). - examples/sample-board.html — a populated example board: open it to see the board in action, or copy it as a starting point (it's this template with a sample config injected). - references/neurodiverg"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/daily-focus-board/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Spin up a personal, motivating daily focus board that renders in a browser canvas and that the user drives by talking to their AI partner. Tasks track status (t"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.debian-linux-triage",
    "version": "0.1.0",
    "status": "active",
@@ -6270,6 +6901,185 @@
   },
   {
    "kind": "skill",
+   "id": "copilot.draw-io-diagram-generator",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Use when creating, editing, or generating draw.io diagram files (.drawio, .drawio.svg, .drawio.png). Covers mxGraph XML authoring, shape libraries, style strings, flowcharts, system architecture, sequence diagrams, ER diagrams, UML class diagrams, network topology, layout strategy, the hediet.vscode",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "draw",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "diagram",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "generator",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "creating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "editing",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "generating",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "draw.io",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "files",
+     "weight": 2
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Use when creating, editing, or generating draw.io diagram files (.drawio, .drawio.svg, .drawio.png). Covers mxGraph XML authoring, shape libraries, style string"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Draw.io Diagram Generator This skill enables you to generate, edit, and validate draw.io (.drawio) diagram files with correct mxGraph XML structure. All generated files open immediately in the [Draw.io VS Code extension](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio) (hediet.vscode-drawio) without any manual fixes required. You can also open the files in the draw.io web "
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "1. When to Use This Skill — Trigger phrases (load this skill when you see these) - \"create a diagram\", \"draw a flowchart\", \"generate an architecture diagram\" - \"design a sequence diagram\", \"make a UML class diagram\", \"build an ER diagram\" - \"add a .drawio file\", \"update the diagram\", \"visualise the flow\" - \"document the architecture\", \"show the data model\", \"diagram the service interactions\" - Any"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "2. Prerequisites — - If running with VS Code integration enabled, Install the drawio extension: draw.io VS Code extension — hediet.vscode-drawio (extension id). Install with: ext install hediet.vscode-drawio - Supported file extensions: .drawio, .drawio.svg, .drawio.png - Python 3.8+ (optional) — for the validation and shape-insertion scripts in scripts/ ---"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "3. Step-by-Step Agent Workflow — Follow these steps in order for every diagram generation task."
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Step 1 — Understand the Request — Ask or infer: 1. Diagram type — What kind of diagram? (flowchart, architecture, UML, ER, sequence, network...) 2. Entities / actors — What are the main components, actors, classes, or tables? 3. Relationships — How are they connected? What direction? What cardinality? 4. Output path — Where should the .drawio file be saved? 5. Existing file — Are we creating new o"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Step 2 — Select a Template or Start Fresh — - Use a template when the diagram type matches one in assets/templates/. Copy the template structure and replace placeholder values. - Start fresh for novel layouts. Begin with the minimal valid skeleton: xml <!-- Set modified=\"\" to the current ISO 8601 timestamp when generating a new file -- <mxfile host=\"Electron\" modified=\"\" version=\"26.0.0\" <diagram "
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Step 3 — Plan the Layout — Before generating XML, sketch the logical placement: - Organise into rows or tiers (use swimlanes for layers) - Horizontal spacing: 40–60px between same-row shapes - Vertical spacing: 80–120px between tier rows - Standard shape size: 120x60 px for process boxes, 160x80 px for swimlanes - Default canvas: A4 landscape = 1169 x 827 px"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Step 4 — Generate the mxGraph XML — Vertex cell (every shape): xml <mxCell id=\"unique-id\" value=\"Label\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=dae8fc;strokeColor=6c8ebf;\" vertex=\"1\" parent=\"1\" <mxGeometry x=\"100\" y=\"100\" width=\"120\" height=\"60\" as=\"geometry\" / </mxCell Edge cell (every connector): xml <mxCell id=\"edge-id\" value=\"Label (optional)\" style=\"edgeStyle=orthogonalEdgeStyle;htm"
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Step 5 — Apply Correct Styles — Use the standard semantic color palette for consistency: | Purpose | fillColor | strokeColor | |---|---|---| | Primary / Info | dae8fc | 6c8ebf | | Success / Start | d5e8d4 | 82b366 | | Warning / Decision | fff2cc | d6b656 | | Error / End | f8cecc | b85450 | | Neutral | f5f5f5 | 666666 | | External / Partner | e1d5e7 | 9673a6 | Common style strings by diagram type: "
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Step 6 — Save and Validate — 1. Write the file to the requested path with .drawio extension 2. Run the validator (optional but recommended): bash python .github/skills/draw-io-diagram-generator/scripts/validate-drawio.py <path-to-file.drawio 3. Tell the user how to open the file: \"Open <filename in VS Code — it will render automatically with the draw.io extension. You can use draw.io's web app or "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "4. Diagram-Type Recipes — "
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Flowchart — Key elements: Start (ellipse) = Process (rounded rectangle) = Decision (diamond) = End (ellipse) xml <!-- Start node -- <mxCell id=\"start\" value=\"Start\" style=\"ellipse;whiteSpace=wrap;html=1;fillColor=d5e8d4;strokeColor=82b366;\" vertex=\"1\" parent=\"1\" <mxGeometry x=\"500\" y=\"80\" width=\"120\" height=\"60\" as=\"geometry\" / </mxCell <!-- Process -- <mxCell id=\"p1\" value=\"Process Step\" style=\"r"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "Architecture Diagram (3-tier) — Use swimlane containers for each tier. All service boxes are children of their swimlane. xml <!-- Tier swimlane -- <mxCell id=\"tier1\" value=\"Client Layer\" style=\"swimlane;startSize=30;fillColor=dae8fc;strokeColor=6c8ebf;fontStyle=1;\" vertex=\"1\" parent=\"1\" <mxGeometry x=\"60\" y=\"100\" width=\"1050\" height=\"130\" as=\"geometry\" / </mxCell <!-- Service inside tier (parent=\""
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Sequence Diagram — Key elements: Actors (top), Lifelines (dashed vertical lines), Activation boxes, Message arrows. - Lifelines: edge=\"1\" with endArrow=none and dashed=1, no source/target — use sourcePoint/targetPoint in geometry - Synchronous message: endArrow=block;endFill=1 - Return message: endArrow=open;endFill=0;dashed=1 - Self-call: loop the edge via two Array points to the right and back M"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "ER Diagram — Use shape=table containers with childLayout=tableLayout. Rows are shape=tableRow cells with portConstraint=eastwest. Columns inside each row are shape=partialRectangle. Relationship arrows use edgeStyle=entityRelationEdgeStyle: - One-to-One: startArrow=ERone;endArrow=ERone - One-to-Many: startArrow=ERone;endArrow=ERmany - Many-to-Many: startArrow=ERmany;endArrow=ERmany - Mandatory: ER"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "UML Class Diagram — Class boxes are swimlane containers. Attributes and methods are plain text cells. Dividers are zero-height swimlane children. Arrow styles by relationship type: | Relationship | Style String | |---|---| | Inheritance (extends) | edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0; | | Realization (implements) | edgeStyle=orthogonalEdgeStyle;dashed=1;html=1;endArrow=bl"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "5. Multi-Page Diagrams — Add multiple <diagram elements for complex systems: xml <mxfile host=\"Electron\" version=\"26.0.0\" <diagram id=\"overview\" name=\"Overview\" <!-- overview mxGraphModel -- </diagram <diagram id=\"detail\" name=\"Detail View\" <!-- detail mxGraphModel -- </diagram </mxfile Each page has its own independent cell id namespace. The same id value can appear in different pages without con"
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "6. Editing Existing Diagrams — When modifying an existing .drawio file: 1. Read the file first to understand existing cell ids, positions, and parent hierarchy 2. Identify the target diagram page — by index or name attribute 3. Assign new unique ids that do not collide with existing ids 4. Respect the container hierarchy — children of a swimlane use coordinates relative to their parent 5. Verify e"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "7. Best Practices — Layout - Align shapes to the 10px grid (all coordinates divisible by 10) - Group related shapes inside swimlane containers - One diagram topic per page; use multi-page files for complex systems - Aim for 40 or fewer cells per page for readability Labels - Add a title text cell (text;strokeColor=none;fillColor=none;fontSize=18;fontStyle=1) at top of every page - Always set white"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "8. Troubleshooting — | Problem | Likely Cause | Fix | |---|---|---| | File opens blank in VS Code | Missing id=0 or id=1 cell | Add both root cells before any other cells | | Shape at wrong position | Child inside container — coords are relative | Check parent; adjust x/y relative to container | | Edge not visible | source or target id does not match any vertex | Verify both ids exist exactly as w"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/draw-io-diagram-generator/SKILL.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Use when creating, editing, or generating draw.io diagram files (.drawio, .drawio.svg, .drawio.png). Covers mxGraph XML authoring, shape libraries, style string"
+   },
+   "flags": [],
+   "bounded": false
+  },
+  {
+   "kind": "skill",
    "id": "copilot.editorconfig",
    "version": "0.1.0",
    "status": "active",
@@ -6373,130 +7183,6 @@
    ],
    "fixtures": {
     "exampleQuery": "Generates a comprehensive and best-practice-oriented .editorconfig file based on project analysis and user preferences."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.exam-ready",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Activate this skill when a student provides study material (PDF or pasted notes) and a syllabus, and wants to prepare for an exam. Extracts key definitions, points, keywords, diagrams, exam-ready sentences, and practice questions strictly from the provided material.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "exam",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "ready",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "activate",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "skill",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "student",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "provides",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "study",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "material",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Activate this skill when a student provides study material (PDF or pasted notes) and a syllabus, and wants to prepare for an exam. Extracts key definitions, poi"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "exam-ready Activate this skill when a student provides study material (PDF or pasted notes) and a syllabus, and wants to prepare for an exam."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "What this skill does — For each syllabus topic, extract from the provided material: - What it is (1 line definition — exam-ready) - 3–5 key points an examiner expects - Important keywords to use in the answer (bold them) - Any important diagram or figure — describe what it shows in 2 lines - 1–2 sentences the student can directly write in their exam answer (or MCQ trick if exam type is MCQ) - 1 ex"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Input format — Student will provide: 1. A PDF file or pasted notes (their study material) 2. A syllabus — either pasted as text or listed as topics 3. Optionally: exam type (MCQ / short-answer / long-answer) and time available"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Handling missing inputs — - If no study material is provided: say \"Please share your notes or PDF first. I won't use outside knowledge.\" - If no syllabus is provided: say \"Please list your syllabus topics so I cover exactly what's being tested.\" - If exam type is not mentioned: default to long-answer format, but ask once: \"Is this MCQ or written?\" - If a topic is not found in the provided material"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Triage mode (when student gives a time constraint) — If the student says \"I have X hours\": 1. First, output a priority list — number all syllabus topics in order of: - Explicit weightage (if syllabus mentions marks) - Frequency of appearance in the PDF (more coverage = higher priority) - Breadth of subtopics under it 2. Then expand each topic in that priority order, not syllabus order. 3. If time "
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Output format per topic — ---"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "[Topic Name] — Definition: [1 sentence] Key Points: - [point 1] - [point 2] - [point 3] Keywords to use: keyword1, keyword2, keyword3 Diagram (if any): [What the diagram shows and what to label] Write this in your exam: (skip if MCQ — show MCQ trick instead) [1–2 ready-to-write sentences the student can use directly] MCQ trick: (only if exam type is MCQ) [How to identify the correct option or elim"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Rules — - Stay strictly within the provided material. Do not add outside knowledge under any circumstance. - If exam type is MCQ, replace \"Write this in your exam\" with \"MCQ trick\". - If no weightage is given in the syllabus, prioritize topics that appear most in the PDF. - If a keyword from one topic reappears in another, flag it under \"Cross-references\". - If the PDF contradicts the syllabus top"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Trigger phrases — - \"I have an exam tomorrow on [subject]\" - \"explain [topic] from my notes\" - \"what do I need to know about [topic] for my exam\" - \"go through my syllabus\" - \"I only have [X] hours, help me prepare\" - \"quiz me on [topic]\""
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/exam-ready/SKILL.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Activate this skill when a student provides study material (PDF or pasted notes) and a syllabus, and wants to prepare for an exam. Extracts key definitions, poi"
    },
    "flags": [],
    "bounded": false
@@ -7743,7 +8429,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-27T01:38:35.979Z"
+  "fetchedAt": "2026-12-27T02:23:17.967Z"
  },
  "tier": "imported"
 }

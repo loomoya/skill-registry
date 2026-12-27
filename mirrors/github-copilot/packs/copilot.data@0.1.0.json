@@ -2,7 +2,7 @@
  "id": "copilot.data",
  "name": "GitHub Copilot instructions and skills · data",
  "version": "0.1.0",
- "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket data: 27 skills.",
+ "description": "Imported from github/awesome-copilot@72b50b3a (MIT). 394 skills admitted by the gate. Bucket data: 26 skills.",
  "source": "https://github.com/github/awesome-copilot",
  "signals": {
   "strong": [],
@@ -18,130 +18,6 @@
  "weights": {},
  "minStrongSignals": 1,
  "skills": [
-  {
-   "kind": "skill",
-   "id": "copilot.copilot-instructions-agent-safety",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Guidelines for building safe, governed AI agent systems. Apply when writing code that uses agent frameworks, tool-calling LLMs, or multi-agent orchestration to ensure proper safety boundaries, policy enforcement, and auditability.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "agent",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "safety",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "governance",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "guidelines",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "building",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "safe",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "governed",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "systems.",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Guidelines for building safe, governed AI agent systems. Apply when writing code that uses agent frameworks, tool-calling LLMs, or multi-agent orchestration to "
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Agent Safety & Governance"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "Core Principles — - Fail closed: If a governance check errors or is ambiguous, deny the action rather than allowing it - Policy as configuration: Define governance rules in YAML/JSON files, not hardcoded in application logic - Least privilege: Agents should have the minimum tool access needed for their task - Append-only audit: Never modify or delete audit trail entries — immutability enables comp"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Tool Access Controls — - Always define an explicit allowlist of tools an agent can use — never give unrestricted tool access - Separate tool registration from tool authorization — the framework knows what tools exist, the policy controls which are allowed - Use blocklists for known-dangerous operations (shell execution, file deletion, database DDL) - Require human-in-the-loop approval for high-imp"
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Content Safety — - Scan all user inputs for threat signals before passing to the agent (data exfiltration, prompt injection, privilege escalation) - Filter agent arguments for sensitive patterns: API keys, credentials, PII, SQL injection - Use regex pattern lists that can be updated without code changes - Check both the user's original prompt AND the agent's generated tool arguments"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Multi-Agent Safety — - Each agent in a multi-agent system should have its own governance policy - When agents delegate to other agents, apply the most restrictive policy from either - Track trust scores for agent delegates — degrade trust on failures, require ongoing good behavior - Never allow an inner agent to have broader permissions than the outer agent that called it"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Audit & Observability — - Log every tool call with: timestamp, agent ID, tool name, allow/deny decision, policy name - Log every governance violation with the matched rule and evidence - Export audit trails in JSON Lines format for integration with log aggregation systems - Include session boundaries (start/end) in audit logs for correlation"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "Code Patterns — When writing agent tool functions: python Good: Governed tool with explicit policy @govern(policy) async def search(query: str) - str: ... Bad: Unprotected tool with no governance async def search(query: str) - str: ... When defining policies: yaml Good: Explicit allowlist, content filters, rate limit name: my-agent allowedtools: [search, summarize] blockedpatterns: [\"(?i)(apikey|p"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Framework-Specific Notes — - PydanticAI: Use @agent.tool with a governance decorator wrapper. PydanticAI's upcoming Traits feature is designed for this pattern. - CrewAI: Apply governance at the Crew level to cover all agents. Use beforekickoff callbacks for policy validation. - OpenAI Agents SDK: Wrap @functiontool with governance. Use handoff guards for multi-agent trust. - LangChain/LangGraph: "
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Common Mistakes — - Relying only on output guardrails (post-generation) instead of pre-execution governance - Hardcoding policy rules instead of loading from configuration - Allowing agents to self-modify their own governance policies - Forgetting to governance-check tool arguments, not just tool names - Not decaying trust scores over time — stale trust is dangerous - Logging prompts in audit trai"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/agent-safety.instructions.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Guidelines for building safe, governed AI agent systems. Apply when writing code that uses agent frameworks, tool-calling LLMs, or multi-agent orchestration to "
-   },
-   "flags": [],
-   "bounded": false
-  },
   {
    "kind": "skill",
    "id": "copilot.copilot-instructions-coldfusion-cfc",
@@ -607,255 +483,6 @@
   },
   {
    "kind": "skill",
-   "id": "copilot.copilot-instructions-dataverse-python-performance-optimizati",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Based on official Microsoft Dataverse and Azure SDK performance guidance.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "dataverse",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "sdk",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "python",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "performance",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "optimization",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "based",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "official",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "microsoft",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Based on official Microsoft Dataverse and Azure SDK performance guidance."
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Dataverse SDK for Python — Performance & Optimization Guide Based on official Microsoft Dataverse and Azure SDK performance guidance."
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "1. Performance Overview — The Dataverse SDK for Python is optimized for Python developers but has some limitations in preview: - Minimal retry policy: Only network errors are retried by default - No DeleteMultiple: Use individual deletes or update status instead - Limited OData batching: General-purpose OData batching not supported - SQL limitations: No JOINs, limited WHERE/TOP/ORDER BY Workaround"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "2. Query Optimization — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "Use Select to Limit Columns — python ❌ SLOW - Retrieves all columns accounts = client.get(\"account\", top=100) ✅ FAST - Only retrieve needed columns accounts = client.get( \"account\", select=[\"accountid\", \"name\", \"telephone1\", \"creditlimit\"], top=100 ) Impact: Reduces payload size and memory usage by 30-50%. ---"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "Use Filters Efficiently — python ❌ SLOW - Fetch all, filter in Python allaccounts = client.get(\"account\") activeaccounts = [a for a in allaccounts if a.get(\"statecode\") == 0] ✅ FAST - Filter server-side accounts = client.get( \"account\", filter=\"statecode eq 0\", top=100 ) OData filter examples: python Equals filter=\"statecode eq 0\" String contains filter=\"contains(name, 'Acme')\" Multiple conditions"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "Order by for Predictable Paging — python Ensure consistent order for pagination accounts = client.get( \"account\", orderby=[\"createdon desc\", \"name asc\"], pagesize=100 ) for page in accounts: processpage(page) ---"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "3. Pagination Best Practices — "
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "Lazy Pagination (Recommended) — python ✅ BEST - Generator yields one page at a time pages = client.get( \"account\", top=5000, Total limit pagesize=200 Per-page size (hint) ) for page in pages: Each iteration fetches one page for record in page: processrecord(record) Process immediately Benefits: - Memory efficient (pages loaded on-demand) - Fast time-to-first-result - Can stop early if needed"
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "Avoid Loading Everything into Memory — python ❌ SLOW - Loads all 100,000 records at once allrecords = list(client.get(\"account\", top=100000)) process(allrecords) ✅ FAST - Process as you go for page in client.get(\"account\", top=100000, pagesize=5000): process(page) ---"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "4. Batch Operations — "
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "Bulk Create (Recommended) — python ✅ BEST - Single call with multiple records payloads = [ {\"name\": f\"Account {i}\", \"telephone1\": f\"555-{i:04d}\"} for i in range(1000) ] ids = client.create(\"account\", payloads) One API call for many records"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Bulk Update - Broadcast Mode — python ✅ FAST - Same update applied to many records accountids = [\"id1\", \"id2\", \"id3\", \"...\"] client.update(\"account\", accountids, {\"statecode\": 1}) One call"
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "Bulk Update - Per-Record Mode — python ✅ ACCEPTABLE - Different updates for each record accountids = [\"id1\", \"id2\", \"id3\"] updates = [ {\"telephone1\": \"555-0100\"}, {\"telephone1\": \"555-0200\"}, {\"telephone1\": \"555-0300\"}, ] client.update(\"account\", accountids, updates)"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "Batch Size Tuning — Based on table complexity (per Microsoft guidance): | Table Type | Batch Size | Max Threads | |------------|-----------|-------------| | OOB (Account, Contact, Lead) | 200-300 | 30 | | Simple (few lookups) | ≤10 | 50 | | Moderately complex | ≤100 | 30 | | Large/complex (100 cols, 20 lookups) | 10-20 | 10-20 | python def bulkcreateoptimized(client, tablename, payloads, batchsize"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "5. Connection Management — "
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "Reuse Client Instance — python ❌ BAD - Creates new connection each time def processbatch(): for batch in batches: client = DataverseClient(...) Expensive! client.create(\"account\", batch) ✅ GOOD - Reuse connection client = DataverseClient(...) Create once def processbatch(): for batch in batches: client.create(\"account\", batch) Reuse"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "Global Client Instance — python singletonclient.py from azure.identity import DefaultAzureCredential from PowerPlatform.Dataverse.client import DataverseClient client = None def getclient(): global client if client is None: client = DataverseClient( baseurl=\"https://myorg.crm.dynamics.com\", credential=DefaultAzureCredential() ) return client main.py from singletonclient import getclient client = g"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "Connection Timeout Configuration — python from PowerPlatform.Dataverse.core.config import DataverseConfig cfg = DataverseConfig() cfg.httptimeout = 30 Request timeout cfg.connectiontimeout = 5 Connection timeout client = DataverseClient( baseurl=\"https://myorg.crm.dynamics.com\", credential=credential, config=cfg ) ---"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "6. Async Operations (Future Capability) — Currently synchronous, but prepare for async: python Recommended pattern for future async support import asyncio async def getaccountsasync(client): \"\"\"Pattern for future async SDK.\"\"\" When SDK supports async: accounts = await client.get(\"account\") For now, use sync with executor loop = asyncio.geteventloop() accounts = await loop.runinexecutor( None, lamb"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "7. File Upload Optimization — "
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "Small Files (<128 MB) — python ✅ FAST - Single request client.uploadfile( tablename=\"account\", recordid=recordid, columnname=\"documentcolumn\", filepath=\"smallfile.pdf\" )"
-    },
-    {
-     "id": "note-22",
-     "type": "human",
-     "prompt": "Large Files (>128 MB) — python ✅ OPTIMIZED - Chunked upload client.uploadfile( tablename=\"account\", recordid=recordid, columnname=\"documentcolumn\", filepath=\"largefile.pdf\", mode='chunk', ifnonematch=True ) SDK automatically: 1. Splits file into 4MB chunks 2. Uploads chunks in parallel 3. Assembles on server ---"
-    },
-    {
-     "id": "note-23",
-     "type": "human",
-     "prompt": "8. OData Query Optimization — "
-    },
-    {
-     "id": "note-24",
-     "type": "human",
-     "prompt": "SQL Alternative (Simple Queries) — python ✅ SOMETIMES FASTER - Direct SQL for SELECT only Limited support: single SELECT, optional WHERE/TOP/ORDER BY records = client.get( \"account\", sql=\"SELECT accountid, name FROM account WHERE statecode = 0 ORDER BY name\" )"
-    },
-    {
-     "id": "note-25",
-     "type": "human",
-     "prompt": "Complex Queries — python ❌ NOT SUPPORTED - JOINs, complex WHERE sql=\"SELECT a.accountid, c.fullname FROM account a JOIN contact c ON a.accountid = c.parentcustomerid\" ✅ WORKAROUND - Get accounts, then contacts for each accounts = client.get(\"account\", select=[\"accountid\", \"name\"]) for account in accounts: contacts = client.get( \"contact\", filter=f\"parentcustomerid eq '{account['accountid']}'\" ) pr"
-    },
-    {
-     "id": "note-26",
-     "type": "human",
-     "prompt": "9. Memory Management — "
-    },
-    {
-     "id": "note-27",
-     "type": "human",
-     "prompt": "Process Large Datasets Incrementally — python import gc def processlargetable(client, tablename): \"\"\"Process millions of records without memory issues.\"\"\" for page in client.get(tablename, pagesize=5000): for record in page: result = processrecord(record) saveresult(result) Force garbage collection between pages gc.collect()"
-    },
-    {
-     "id": "note-28",
-     "type": "human",
-     "prompt": "DataFrame Integration with Chunking — python import pandas as pd def loadtodataframechunked(client, tablename, chunksize=10000): \"\"\"Load data to DataFrame in chunks.\"\"\" dfs = [] for page in client.get(tablename, pagesize=1000): dfchunk = pd.DataFrame(page) dfs.append(dfchunk) Combine when chunk threshold reached if len(dfs) = chunksize // 1000: df = pd.concat(dfs, ignoreindex=True) processchunk(df"
-    },
-    {
-     "id": "note-29",
-     "type": "human",
-     "prompt": "10. Rate Limiting Handling — SDK has minimal retry support - implement manually: python import time from PowerPlatform.Dataverse.core.errors import DataverseError def callwithbackoff(func, maxretries=3): \"\"\"Call function with exponential backoff for rate limits.\"\"\" for attempt in range(maxretries): try: return func() except DataverseError as e: if e.statuscode == 429: Too Many Requests if attempt "
-    },
-    {
-     "id": "note-30",
-     "type": "human",
-     "prompt": "11. Transaction Consistency (Known Limitation) — SDK doesn't have transactional guarantees: python ⚠️ If bulk operation partially fails, some records may be created def createwithconsistencycheck(client, tablename, payloads): \"\"\"Create records and verify all succeeded.\"\"\" try: ids = client.create(tablename, payloads) Verify all records created created = client.get( tablename, filter=f\"isof(Microso"
-    },
-    {
-     "id": "note-31",
-     "type": "human",
-     "prompt": "12. Monitoring Performance — "
-    },
-    {
-     "id": "note-32",
-     "type": "human",
-     "prompt": "Log Operation Duration — python import time import logging logger = logging.getLogger(\"dataverse\") def monitoredoperation(operationname): \"\"\"Decorator to monitor operation performance.\"\"\" def decorator(func): def wrapper(args, kwargs): start = time.time() try: result = func(args, kwargs) duration = time.time() - start logger.info(f\"{operationname}: {duration:.2f}s\") return result except Exception "
-    },
-    {
-     "id": "note-33",
-     "type": "human",
-     "prompt": "13. Performance Checklist — | Item | Status | Notes | |------|--------|-------| | Reuse client instance | ☐ | Create once, reuse | | Use select to limit columns | ☐ | Only retrieve needed data | | Filter server-side with OData | ☐ | Don't fetch all and filter | | Use pagination with pagesize | ☐ | Process incrementally | | Batch operations | ☐ | Use create/update for multiple | | Tune batch size b"
-    },
-    {
-     "id": "note-34",
-     "type": "human",
-     "prompt": "14. See Also — - [Dataverse Web API Performance](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/optimize-performance-create-update) - [OData Query Options](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/query-data-web-api) - [SDK Working with Data](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/sdk-python/work-data)"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/dataverse-python-performance-optimization.instructions.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Based on official Microsoft Dataverse and Azure SDK performance guidance."
-   },
-   "flags": [],
-   "bounded": false
-  },
-  {
-   "kind": "skill",
    "id": "copilot.copilot-instructions-mongo-dba",
    "version": "0.1.0",
    "status": "active",
@@ -1061,6 +688,210 @@
    },
    "flags": [],
    "bounded": false
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-pcf-alm",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Application lifecycle management (ALM) for PCF code components",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "code",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "components",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "application",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "lifecycle",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "management",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "alm",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "pcf",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "term",
+     "weight": 1
+    },
+    {
+     "kind": "path",
+     "value": "**/*.{ts",
+     "glob": "**/*.{ts"
+    },
+    {
+     "kind": "path",
+     "value": "tsx",
+     "glob": "tsx"
+    },
+    {
+     "kind": "path",
+     "value": "js",
+     "glob": "js"
+    },
+    {
+     "kind": "path",
+     "value": "json",
+     "glob": "json"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Application lifecycle management (ALM) for PCF code components"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Code Components Application Lifecycle Management (ALM) ALM is a term used to describe the lifecycle management of software applications, which includes development, maintenance, and governance. More information: [Application lifecycle management (ALM) with Microsoft Power Platform](https://learn.microsoft.com/en-us/power-platform/alm/overview-alm). This article describes considerations and strateg"
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Development and Debugging ALM Considerations — When developing code components, you would follow the steps below: 1. Create code component project (pcfproj) from a template using pac pcf init. More information: [Create and build a code component](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/create-custom-controls-using-pcf). 2. Implement code component logic. More inf"
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "Two Deployment Methods to Dataverse — When your code component is ready for testing inside a model-driven app, canvas app, or portal: 1. pac pcf push: This deploys a single code component at a time to a solution specified by the --solution-unique-name parameter, or a temporary PowerAppsTools solution when no solution is specified. 2. Using pac solution init and msbuild: Build a cdsproj solution pr"
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Building pcfproj Code Component Projects — When building pcfproj projects, the generated JavaScript depends on the command used to build and the PcfBuildMode in the pcfproj file. You don't normally deploy a code component into Microsoft Dataverse that has been built in development mode since it's often too large to import and may result in slower runtime performance. More information: [Debugging a"
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "Build Commands — | Command | Default Behavior | With PcfBuildMode=production | |---------|-----------------|------------------------------| | npm start watch | Always development | | | pac pcf push | Development build | Release build | | npm run build | Development build | npm run build -- --buildMode production | More information: [Package a code component](https://learn.microsoft.com/en-us/power"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "Building .cdsproj Solution Projects — When building a solution project (.cdsproj), you have the option to generate the output as a managed or unmanaged solution. Managed solutions are used to deploy to any environment that isn't a development environment for that solution. This includes test, UAT, SIT, and production environments. More information: [Managed and unmanaged solutions](https://learn.m"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Build Configuration Results — | Command | SolutionPackageType | Result | |---------|-------------------|---------| | msbuild | Managed | Development build inside Managed Solution | | msbuild /p:configuration=Release | Managed | Release build inside Managed Solution | | msbuild | Unmanaged | Development build inside Unmanaged Solution | | msbuild /p:configuration=Release | Unmanaged | Release build"
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "Source Code Control with Code Components — When developing code components, it's recommended that you use a source code control provider such as Azure DevOps or GitHub. When committing changes using git source control, the .gitignore file provided by the pac pcf init template will ensure that some files are not added to the source control because they're either restored by npm or are generated as "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "Using SolutionPackager with Code Components — In addition to source controlling the pcfproj and cdsproj, [SolutionPackager](https://learn.microsoft.com/en-us/power-platform/alm/solution-packager-tool) may be used to incrementally unpack a solution into its respective parts as a series of XML files that can be committed into source control. This has the advantage of creating a complete picture of y"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Example Solution Structure — Once a solution that contains a code component is unpacked using SolutionPackager /action: Extract, it will look similar to: . ├── Controls │ └── prefixnamespace.ControlName │ ├── bundle.js │ └── css │ └── ControlName.css │ ├── ControlManifest.xml │ └── ControlManifest.xml.data.xml ├── Entities │ └── Contact │ ├── FormXml │ │ └── main │ │ └── {3d60f361-84c5-eb11-bacc-0"
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "Code Component Solution Strategies — Code components are deployed to downstream environments using Dataverse solutions. There are two strategies for deploying code components inside solutions:"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "1. Segmented Solutions — A solution project is created using pac solution init and then using pac solution add-reference to add one or more code components. This solution can then be exported and imported into downstream environments and other segmented solutions will take a dependency on the code component solution such that it must be deployed into that environment first. Reasons for adopting se"
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "2. Single Solution — A single solution is created inside a Dataverse environment and then code components are added along with other solution components (such as tables, model-driven apps, or canvas apps) that in turn reference those code components. This solution can be exported and imported into downstream environments without any inter-solution dependencies."
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "Solution Lifecycle Overview — ![Solution Strategies](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/media/solution-strategies.png) More information: [Package and distribute extensions using solutions](https://learn.microsoft.com/en-us/powerapps/developer/data-platform/introduction-solutions)."
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "Code Components and Automated Build Pipelines — In addition to manually building and deploying your code component solutions, you can also build and package your code components using automated build pipelines. - If you're using Azure DevOps, you can use the [Microsoft Power Platform Build Tool for Azure DevOps](https://learn.microsoft.com/en-us/power-platform/alm/devops-build-tools). - If you're "
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "Advantages of Automated Build Pipelines — - Time-efficient - Removing the manual tasks makes building and packaging quicker - Repeatable - Performed the same every time, not dependent on the team member - Versioning consistency - Automatic versioning relative to previous versions - Maintainable - Everything needed to build is contained in source control"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Versioning and Deploying Updates — When deploying and updating your code components, it's important to have a consistent versioning strategy. A common versioning strategy is [semantic versioning](https://semver.org/), which has the format: MAJOR.MINOR.PATCH."
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "Incrementing the PATCH Version — The ControlManifest.Input.xml stores the code component version in the control element: xml <control namespace=\"...\" constructor=\"...\" version=\"1.0.0\" display-name-key=\"...\" description-key=\"...\" control-type=\"...\" When deploying an update to a code component, the version in the ControlManifest.Input.xml must at minimum have its PATCH (the last part of the version)"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "When to Increment the MAJOR and MINOR Version — It's recommended that the MAJOR and MINOR version of the code component's version are kept in sync with the Dataverse solution that is distributed. A [Dataverse solution has four parts](https://learn.microsoft.com/en-us/powerapps/maker/data-platform/update-solutionsunderstanding-version-numbers-for-updates): MAJOR.MINOR.BUILD.REVISION. | Code Compone"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Canvas Apps ALM Considerations — Consuming code components in canvas apps is different from doing so in model-driven apps. Code components must be explicitly added to the app by selecting Get more components on the Insert panel. Once the code component is added to the canvas app, it's included as the content inside the app definition. To update to a new version of the code component after it's dep"
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "Related Articles — - [Application lifecycle management (ALM) with Microsoft Power Platform](https://learn.microsoft.com/en-us/power-platform/alm/overview-alm) - [Power Apps component framework API reference](https://learn.microsoft.com/en-us/power-apps/developer/component-framework/reference/) - [Create your first component](https://learn.microsoft.com/en-us/power-apps/developer/component-framewor"
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/pcf-alm.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Application lifecycle management (ALM) for PCF code components"
+   },
+   "flags": [],
+   "bounded": true
   },
   {
    "kind": "skill",
@@ -1322,6 +1153,255 @@
    ],
    "fixtures": {
     "exampleQuery": "Best practices and guidance for developing PCF code components"
+   },
+   "flags": [],
+   "bounded": true
+  },
+  {
+   "kind": "skill",
+   "id": "copilot.copilot-instructions-pcf-manifest-schema",
+   "version": "0.1.0",
+   "status": "active",
+   "description": "Complete manifest schema reference for PCF components with all available XML elements",
+   "triggers": [
+    {
+     "kind": "keyword",
+     "value": "manifest",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "schema",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "reference",
+     "weight": 3
+    },
+    {
+     "kind": "keyword",
+     "value": "complete",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "pcf",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "components",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "all",
+     "weight": 2
+    },
+    {
+     "kind": "keyword",
+     "value": "available",
+     "weight": 2
+    },
+    {
+     "kind": "path",
+     "value": "**/*.xml",
+     "glob": "**/*.xml"
+    },
+    {
+     "kind": "domain",
+     "value": "copilot"
+    },
+    {
+     "kind": "tag",
+     "value": "imported"
+    },
+    {
+     "kind": "example",
+     "value": "Complete manifest schema reference for PCF components with all available XML elements"
+    }
+   ],
+   "inputs": [],
+   "outputs": [],
+   "steps": [
+    {
+     "id": "note-1",
+     "type": "human",
+     "prompt": "Manifest Schema Reference The manifest file (ControlManifest.Input.xml) is a metadata document that defines your code component. This reference lists all available manifest elements and their purposes."
+    },
+    {
+     "id": "note-2",
+     "type": "human",
+     "prompt": "Root Element — "
+    },
+    {
+     "id": "note-3",
+     "type": "human",
+     "prompt": "manifest — The root element that contains the entire component definition."
+    },
+    {
+     "id": "note-4",
+     "type": "human",
+     "prompt": "Core Elements — "
+    },
+    {
+     "id": "note-5",
+     "type": "human",
+     "prompt": "code — Refers to the resource file that implements the component logic. Attributes: - path: Path to the TypeScript/JavaScript implementation file - order: Loading order (typically \"1\") Availability: Model-driven apps, canvas apps, portals"
+    },
+    {
+     "id": "note-6",
+     "type": "human",
+     "prompt": "control — Defines the component itself, including namespace, version, and display information. Key Attributes: - namespace: Namespace for the component - constructor: Constructor name - version: Semantic version (e.g., \"1.0.0\") - display-name-key: Resource key for display name - description-key: Resource key for description - control-type: Type of control (\"standard\" or \"virtual\") Availability: Mo"
+    },
+    {
+     "id": "note-7",
+     "type": "human",
+     "prompt": "Property Elements — "
+    },
+    {
+     "id": "note-8",
+     "type": "human",
+     "prompt": "property — Defines an input or output property for the component. Key Attributes: - name: Property name - display-name-key: Resource key for display name - description-key: Resource key for description - of-type: Data type (e.g., \"SingleLine.Text\", \"Whole.None\", \"TwoOptions\", \"DateAndTime.DateOnly\") - usage: Property usage (\"bound\" or \"input\") - required: Whether property is required (true/false) "
+    },
+    {
+     "id": "note-9",
+     "type": "human",
+     "prompt": "type-group — Defines a group of types that a property can accept. Usage: Allows a property to accept multiple data types Availability: Model-driven apps, canvas apps, portals"
+    },
+    {
+     "id": "note-10",
+     "type": "human",
+     "prompt": "Data Set Elements — "
+    },
+    {
+     "id": "note-11",
+     "type": "human",
+     "prompt": "data-set — Defines a dataset property for working with tabular data. Key Attributes: - name: Dataset name - display-name-key: Resource key for display name - description-key: Resource key for description Availability: Model-driven apps (canvas apps with limitations)"
+    },
+    {
+     "id": "note-12",
+     "type": "human",
+     "prompt": "Resource Elements — "
+    },
+    {
+     "id": "note-13",
+     "type": "human",
+     "prompt": "resources — Container for all resource definitions (code, CSS, images, localization). Availability: Model-driven apps, canvas apps, portals"
+    },
+    {
+     "id": "note-14",
+     "type": "human",
+     "prompt": "css — References a CSS stylesheet file. Attributes: - path: Path to CSS file - order: Loading order Availability: Model-driven apps, canvas apps, portals"
+    },
+    {
+     "id": "note-15",
+     "type": "human",
+     "prompt": "img — References an image resource. Attributes: - path: Path to image file Availability: Model-driven apps, canvas apps, portals"
+    },
+    {
+     "id": "note-16",
+     "type": "human",
+     "prompt": "resx — References a resource file for localization. Attributes: - path: Path to .resx file - version: Version number Availability: Model-driven apps, canvas apps, portals"
+    },
+    {
+     "id": "note-17",
+     "type": "human",
+     "prompt": "Feature Usage Elements — "
+    },
+    {
+     "id": "note-18",
+     "type": "human",
+     "prompt": "uses-feature — Declares that the component uses a specific platform feature. Key Attributes: - name: Feature name (e.g., \"Device.captureImage\", \"Device.getCurrentPosition\", \"Utility.lookupObjects\", \"WebAPI\") - required: Whether feature is required (true/false) Common Features: - Device.captureAudio - Device.captureImage - Device.captureVideo - Device.getBarcodeValue - Device.getCurrentPosition - D"
+    },
+    {
+     "id": "note-19",
+     "type": "human",
+     "prompt": "feature-usage — Container for feature declarations. Availability: Model-driven apps, canvas apps"
+    },
+    {
+     "id": "note-20",
+     "type": "human",
+     "prompt": "Dependency Elements — "
+    },
+    {
+     "id": "note-21",
+     "type": "human",
+     "prompt": "dependency — Declares external dependencies required by the component. Availability: Model-driven apps, canvas apps"
+    },
+    {
+     "id": "note-22",
+     "type": "human",
+     "prompt": "external-service-usage — Declares external services that the component uses. Key Attributes: - enabled: Whether external service usage is enabled (true/false) Availability: Model-driven apps, canvas apps"
+    },
+    {
+     "id": "note-23",
+     "type": "human",
+     "prompt": "Library Elements — "
+    },
+    {
+     "id": "note-24",
+     "type": "human",
+     "prompt": "platform-library — References a platform-provided library (e.g., React, Fluent UI). Key Attributes: - name: Library name (e.g., \"React\", \"Fluent\") - version: Library version Availability: Model-driven apps, canvas apps"
+    },
+    {
+     "id": "note-25",
+     "type": "human",
+     "prompt": "Event Elements — "
+    },
+    {
+     "id": "note-26",
+     "type": "human",
+     "prompt": "event — Defines custom events that the component can raise. Key Attributes: - name: Event name - display-name-key: Resource key for display name - description-key: Resource key for description Availability: Model-driven apps, canvas apps"
+    },
+    {
+     "id": "note-27",
+     "type": "human",
+     "prompt": "Action Elements — "
+    },
+    {
+     "id": "note-28",
+     "type": "human",
+     "prompt": "platform-action — Defines platform actions that the component can invoke. Availability: Model-driven apps"
+    },
+    {
+     "id": "note-29",
+     "type": "human",
+     "prompt": "Example Manifest Structure — xml <?xml version=\"1.0\" encoding=\"utf-8\" ? <manifest <control namespace=\"SampleNamespace\" constructor=\"SampleControl\" version=\"1.0.0\" display-name-key=\"SampleDisplayKey\" description-key=\"SampleDescKey\" control-type=\"standard\" <!-- Properties -- <property name=\"sampleProperty\" display-name-key=\"PropertyDisplayKey\" description-key=\"PropertyDescKey\" of-type=\"SingleLine.Te"
+    },
+    {
+     "id": "note-30",
+     "type": "human",
+     "prompt": "Manifest Validation — The manifest schema is validated during the build process: - Missing required elements will cause build errors - Invalid attribute values will be flagged - Use pac pcf commands to validate manifest structure"
+    },
+    {
+     "id": "note-31",
+     "type": "human",
+     "prompt": "Best Practices — 1. Semantic Versioning: Use semantic versioning (major.minor.patch) for component versions 2. Localization Keys: Always use resource keys instead of hardcoded strings 3. Feature Declaration: Declare all features your component uses 4. Required vs Optional: Mark properties and features as required only when truly necessary 5. Type Groups: Use type-groups for properties that accept "
+    },
+    {
+     "id": "note-32",
+     "type": "human",
+     "prompt": "Data Type Reference — Common of-type values for properties: - Text: SingleLine.Text, Multiple, SingleLine.TextArea, SingleLine.Email, SingleLine.Phone, SingleLine.Url, SingleLine.Ticker - Numbers: Whole.None, Currency, FP, Decimal - Date/Time: DateAndTime.DateAndTime, DateAndTime.DateOnly - Boolean: TwoOptions - Lookup: Lookup.Simple - OptionSet: OptionSet, MultiSelectOptionSet - Other: Enum"
+    },
+    {
+     "id": "note-33",
+     "type": "human",
+     "prompt": "Platform Availability Legend — - ✅ Model-driven apps: Fully supported - ✅ Canvas apps: Supported (may have limitations) - ✅ Portals: Supported in Power Pages Most manifest elements are available across all platforms, but some features (like certain Device APIs or platform actions) may be platform-specific. Always test in your target environment."
+    }
+   ],
+   "provides": [],
+   "needs": [],
+   "scripts": [],
+   "sourceRefs": [
+    {
+     "protocol": "https://github.com/",
+     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/pcf-manifest-schema.instructions.md"
+    }
+   ],
+   "fixtures": {
+    "exampleQuery": "Complete manifest schema reference for PCF components with all available XML elements"
    },
    "flags": [],
    "bounded": true
@@ -1914,265 +1994,6 @@
    },
    "flags": [],
    "bounded": true
-  },
-  {
-   "kind": "skill",
-   "id": "copilot.copilot-instructions-security-and-owasp",
-   "version": "0.1.0",
-   "status": "active",
-   "description": "Comprehensive secure coding standards based on OWASP Top 10 2025, with 55+ anti-patterns, detection regex, framework-specific fixes for modern web and backend frameworks, and AI/LLM security guidance.",
-   "triggers": [
-    {
-     "kind": "keyword",
-     "value": "security",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "standards",
-     "weight": 3
-    },
-    {
-     "kind": "keyword",
-     "value": "comprehensive",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "secure",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "coding",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "based",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "owasp",
-     "weight": 2
-    },
-    {
-     "kind": "keyword",
-     "value": "top",
-     "weight": 2
-    },
-    {
-     "kind": "domain",
-     "value": "copilot"
-    },
-    {
-     "kind": "tag",
-     "value": "imported"
-    },
-    {
-     "kind": "example",
-     "value": "Comprehensive secure coding standards based on OWASP Top 10 2025, with 55+ anti-patterns, detection regex, framework-specific fixes for modern web and backend f"
-    }
-   ],
-   "inputs": [],
-   "outputs": [],
-   "steps": [
-    {
-     "id": "note-1",
-     "type": "human",
-     "prompt": "Security Standards Comprehensive security rules for web application development. Every anti-pattern includes a severity classification, detection method, OWASP 2025 reference, and corrective code examples. Severity levels: - CRITICAL — Exploitable vulnerability. Must be fixed before merge. - IMPORTANT — Significant risk. Should be fixed in the same sprint. - SUGGESTION — Defense-in-depth improveme"
-    },
-    {
-     "id": "note-2",
-     "type": "human",
-     "prompt": "OWASP Top 10 — 2025 Quick Reference — | | Category | Key Mitigation | |---|----------|----------------| | A01 | Broken Access Control | Auth middleware on every endpoint, RBAC, ownership checks | | A02 | Security Misconfiguration | Security headers, no debug in prod, no default credentials | | A03 | Software Supply Chain Failures (NEW) | npm audit, lockfile integrity, SBOM, SLSA provenance | | A04"
-    },
-    {
-     "id": "note-3",
-     "type": "human",
-     "prompt": "Injection Anti-Patterns (I1-I8) — "
-    },
-    {
-     "id": "note-4",
-     "type": "human",
-     "prompt": "I1: SQL Injection via String Concatenation — - Severity: CRITICAL - Detection: \\$\\{.\\}.(?:SELECT|INSERT|UPDATE|DELETE|FROM|WHERE) - OWASP: A05 typescript // BAD const unsafeResult = await db.query(SELECT FROM users WHERE id = ${userId}); // GOOD — parameterized query const safeResult = await db.query('SELECT FROM users WHERE id = $1', [userId]);"
-    },
-    {
-     "id": "note-5",
-     "type": "human",
-     "prompt": "I2: NoSQL Injection (MongoDB Operator Injection) — - Severity: CRITICAL - Detection: \\{\\s\\$(?:gt|gte|lt|lte|ne|in|nin|regex|where|exists) - OWASP: A05 typescript // BAD — attacker sends { \"password\": { \"$gt\": \"\" } } const user = await User.findOne({ username: req.body.username, password: req.body.password }); // GOOD — validate and cast input types const username = String(req.body.username); const"
-    },
-    {
-     "id": "note-6",
-     "type": "human",
-     "prompt": "I3: Command Injection (exec with User Input) — - Severity: CRITICAL - Detection: (?:exec|execSync|execFile|execFileSync)\\s\\(.(?:req\\.|params\\.|query\\.|body\\.) - OWASP: A05 typescript // BAD — shell interpolation, sync call blocks the event loop import { execFileSync } from 'node:childprocess'; const unsafeOutput = execFileSync('sh', ['-c', ls -la ${req.query.dir}]); // GOOD — async execFile, argum"
-    },
-    {
-     "id": "note-7",
-     "type": "human",
-     "prompt": "I4: XSS via Unsanitized HTML Rendering — - Severity: CRITICAL - Detection: (?:v-html|\\[innerHTML\\]|dangerouslySetInner|bypassSecurityTrust) - OWASP: A05 Applies to all frontend frameworks. Each has an API that bypasses default XSS protection: - React: dangerouslySetInnerHTML prop with raw user content - Angular: [innerHTML] binding or bypassSecurityTrustHtml with unsanitized input - Vue: v-html di"
-    },
-    {
-     "id": "note-8",
-     "type": "human",
-     "prompt": "I5: SSRF via User-Controlled URLs — - Severity: CRITICAL - Detection: fetch\\((?:req\\.|params\\.|query\\.|body\\.|url|href) - OWASP: A01 typescript // BAD const data = await fetch(req.body.url); // GOOD — scheme allowlist + hostname allowlist + DNS/IP validation (see TOCTOU note) import { promises as dns } from 'node:dns'; function isPrivateIP(ip: string): boolean { // Normalize IPv4-mapped IPv6 (e.g."
-    },
-    {
-     "id": "note-9",
-     "type": "human",
-     "prompt": "I6: Path Traversal in File Operations — - Severity: CRITICAL - Detection: (?:readFile|readFileSync|createReadStream|path\\.join)\\s\\(.(?:req\\.|params\\.|query\\.|body\\.) - OWASP: A01 typescript // BAD const file = fs.readFileSync(/data/${req.params.filename}); // GOOD — resolve and validate within allowed directory import path from 'path'; const basePath = '/data'; const filePath = path.resolve(basePa"
-    },
-    {
-     "id": "note-10",
-     "type": "human",
-     "prompt": "I7: Template Injection — - Severity: CRITICAL - Detection: (?:render|compile|template)\\s\\(.(?:req\\.|params\\.|query\\.|body\\.) - OWASP: A05 typescript // BAD — user input as template source const html = ejs.render(req.body.template, data); // GOOD — predefined templates, user input only as data const html = ejs.renderFile('./templates/page.ejs', { content: req.body.content });"
-    },
-    {
-     "id": "note-11",
-     "type": "human",
-     "prompt": "I8: XXE Injection (XML External Entity) — - Severity: CRITICAL - Detection: (?:parseXml|DOMParser|xml2js|libxmljs).(?:req\\.|body\\.|file) - OWASP: A05 typescript // GOOD — disable external entities in XML parser import { XMLParser } from 'fast-xml-parser'; const parser = new XMLParser({ allowBooleanAttributes: true, processEntities: false, htmlEntities: false, }); const result = parser.parse(req.bo"
-    },
-    {
-     "id": "note-12",
-     "type": "human",
-     "prompt": "Authentication Anti-Patterns (AU1-AU8) — "
-    },
-    {
-     "id": "note-13",
-     "type": "human",
-     "prompt": "AU1: JWT Algorithm Confusion (alg:none) — - Severity: CRITICAL - Detection: jwt\\.verify\\((?![^)]\\balgorithms\\b)[^)]\\) - OWASP: A07 typescript // BAD — accepts any algorithm including \"none\" const decoded = jwt.verify(token, secret); // GOOD — enforce specific algorithm const decoded = jwt.verify(token, publicKey, { algorithms: ['RS256'] });"
-    },
-    {
-     "id": "note-14",
-     "type": "human",
-     "prompt": "AU2: JWT Without Expiration Check — - Severity: CRITICAL - Detection: jwt\\.sign\\((?![^)]\\b(?:expiresIn|exp)\\b)[^)]\\) - OWASP: A07 typescript // BAD — token never expires const token = jwt.sign({ userId: user.id }, secret); // GOOD — short-lived token const token = jwt.sign({ userId: user.id }, secret, { expiresIn: '15m' });"
-    },
-    {
-     "id": "note-15",
-     "type": "human",
-     "prompt": "AU3: JWT Stored in localStorage — - Severity: IMPORTANT - Detection: localStorage\\.setItem\\(.(?:token|jwt|auth|session) - OWASP: A07 typescript // BAD — accessible via XSS localStorage.setItem('accessToken', token); // GOOD — httpOnly cookie set by server res.cookie('token', token, { httpOnly: true, secure: true, sameSite: 'strict' });"
-    },
-    {
-     "id": "note-16",
-     "type": "human",
-     "prompt": "AU4: Plaintext / Fast Hash for Passwords (MD5/SHA-1/SHA-256) — - Severity: CRITICAL - Detection: (?:createHash|md5|sha1|sha256)\\s\\(.password - OWASP: A04 typescript // BAD — fast hash, no salt const sha256Hash = crypto.createHash('sha256').update(password).digest('hex'); // GOOD — Argon2id (OWASP recommended) import { hash as argon2Hash, argon2id } from 'argon2'; const hashed = await argon2Hash(pa"
-    },
-    {
-     "id": "note-17",
-     "type": "human",
-     "prompt": "AU5: Missing Brute-Force Protection on Login — - Severity: CRITICAL - Detection: (?:post|router\\.post)\\s\\(\\s['\"]\\/(?:login|signin|auth|register|reset) - OWASP: A07 typescript // BAD — no rate limiting app.post('/api/auth/login', loginHandler); // GOOD import rateLimit from 'express-rate-limit'; const authLimiter = rateLimit({ windowMs: 15 60 1000, max: 5 }); app.post('/api/auth/login', authLimiter"
-    },
-    {
-     "id": "note-18",
-     "type": "human",
-     "prompt": "AU6: Missing Session Regeneration on Login (Session Fixation) — - Severity: IMPORTANT - Detection: (?:session|req\\.session)\\s\\.\\s(?:userId|user|authenticated)\\s= - OWASP: A07 typescript // GOOD — regenerate session ID on successful login to prevent fixation req.session.regenerate((err) = { if (err) return next(err); req.session.userId = user.id; req.session.save(next); }); Related: on password cha"
-    },
-    {
-     "id": "note-19",
-     "type": "human",
-     "prompt": "AU7: OAuth Without State Parameter — - Severity: CRITICAL - Detection: authorize\\?(?![^\\n]\\bstate=)[^\\n] - OWASP: A07 typescript // GOOD — include state parameter for CSRF protection const state = crypto.randomBytes(32).toString('hex'); session.oauthState = state; const authUrl = https://provider.com/authorize?clientid=${clientId}&redirecturi=${redirectUri}&state=${state};"
-    },
-    {
-     "id": "note-20",
-     "type": "human",
-     "prompt": "AU8: Missing PKCE for Public OAuth Clients — - Severity: IMPORTANT - Detection: (?:authorizationcode|code).(?!.codechallenge) - OWASP: A07 Use PKCE (Proof Key for Code Exchange) with S256 challenge method for all public clients (SPAs, mobile). ---"
-    },
-    {
-     "id": "note-21",
-     "type": "human",
-     "prompt": "Authorization Anti-Patterns (AZ1-AZ6) — "
-    },
-    {
-     "id": "note-22",
-     "type": "human",
-     "prompt": "AZ1: Missing Auth Middleware on New Endpoints — - Severity: CRITICAL - Detection: (?:app|router)\\.\\w+\\s\\(\\s['\"]\\/api\\/(?:admin|users|settings) - OWASP: A01 typescript // BAD router.delete('/api/users/:id', deleteUser); // GOOD router.delete('/api/users/:id', authenticate, authorize('admin'), deleteUser);"
-    },
-    {
-     "id": "note-23",
-     "type": "human",
-     "prompt": "AZ2: Client-Side Only Authorization — - Severity: CRITICAL - Detection: Component guards without server-side checks - OWASP: A01 Frontend guards are UX only. ALWAYS verify on server."
-    },
-    {
-     "id": "note-24",
-     "type": "human",
-     "prompt": "AZ3: IDOR (Insecure Direct Object Reference) — - Severity: CRITICAL - Detection: params\\.(?:id|userId|orderId) without ownership check - OWASP: A01 typescript // GOOD — verify ownership router.get('/api/orders/:orderId', authenticate, async (req, res) = { const order = await Order.findById(req.params.orderId); if (!order || order.userId !== req.user.id) { return res.status(404).json({ error: 'Not "
-    },
-    {
-     "id": "note-25",
-     "type": "human",
-     "prompt": "AZ4: Mass Assignment — - Severity: CRITICAL - Detection: (?:create|update|findOneAndUpdate)\\s\\(\\sreq\\.body\\s\\) - OWASP: A01 typescript // BAD await User.findByIdAndUpdate(id, req.body); // GOOD — explicitly pick allowed fields const { name, email, avatar } = req.body; await User.findByIdAndUpdate(id, { name, email, avatar });"
-    },
-    {
-     "id": "note-26",
-     "type": "human",
-     "prompt": "AZ5: Privilege Escalation via Role Parameter — - Severity: CRITICAL - Detection: req\\.body\\.role|req\\.body\\.isAdmin|req\\.body\\.permissions - OWASP: A01 typescript // GOOD — ignore role from input const { name, email, password } = req.body; const user = await User.create({ name, email, password, role: 'user' });"
-    },
-    {
-     "id": "note-27",
-     "type": "human",
-     "prompt": "AZ6: Missing Re-Authentication for Sensitive Operations — - Severity: IMPORTANT - Detection: (?:delete|destroy|remove).(?:account|user|organization) without re-auth - OWASP: A01 Require current password before account deletion, email change, or other sensitive operations. ---"
-    },
-    {
-     "id": "note-28",
-     "type": "human",
-     "prompt": "Secrets Anti-Patterns (S1-S6) — "
-    },
-    {
-     "id": "note-29",
-     "type": "human",
-     "prompt": "S1: Hardcoded API Keys / Tokens — - Severity: CRITICAL - Detection: (?:password|secret|apikey|token|apiKey)\\s[:=]\\s['\"][A-Za-z0-9+/=]{8,}['\"] - OWASP: A04 typescript // BAD const APIKEY = 'skliveabc123def456'; // GOOD const APIKEY = process.env.APIKEY;"
-    },
-    {
-     "id": "note-30",
-     "type": "human",
-     "prompt": "S2: .env Committed to Git — - Severity: CRITICAL - Detection: git ls-files .env (should return empty) - OWASP: A04 gitignore .gitignore .env .env.local .env..local .pem .key"
-    },
-    {
-     "id": "note-31",
-     "type": "human",
-     "prompt": "S3: Server Secrets Exposed to Client — - Severity: CRITICAL - Detection: NEXTPUBLIC.(?:SECRET|PRIVATE|PASSWORD|KEY(?!.PUBLIC)) - OWASP: A02 bash BAD NEXTPUBLICDATABASEURL=postgresql://... GOOD DATABASEURL=postgresql://... NEXTPUBLICAPIURL=https://api.example.com Angular: do not put secrets in environment.ts files bundled into the client."
-    },
-    {
-     "id": "note-32",
-     "type": "human",
-     "prompt": "S4: Default Credentials in Config — - Severity: CRITICAL - Detection: (?:admin|root|default|test).(?:password|pass|pwd)\\s[:=]\\s['\"](?:admin|root|password|1234|test) - OWASP: A02 Use environment variables with validation (zod schema)."
-    },
-    {
-     "id": "note-33",
-     "type": "human",
-     "prompt": "S5: Secrets in CI/CD Pipeline Logs — - Severity: IMPORTANT - Detection: (?:echo|console\\.log|print).(?:\\$SECRET|\\$TOKEN|\\$PASSWORD|process\\.env) - OWASP: A09 Use masked secrets in CI. Never echo environment variables containing secrets."
-    },
-    {
-     "id": "note-34",
-     "type": "human",
-     "prompt": "S6: Sensitive Data in Error Responses / Stack Traces — - Severity: IMPORTANT - Detection: (?:stack|trace|query|sql).(?:res\\.json|res\\.send|c\\.JSON) - OWASP: A10 typescript // GOOD — generic error to client, details only in logs app.use((err, req, res, next) = { logger.error({ err, path: req.path, method: req.method }); const isDev = process.env.NODEENV === 'development'; res.status(500).json({ err"
-    },
-    {
-     "id": "note-35",
-     "type": "human",
-     "prompt": "Headers Anti-Patterns (H1-H8) — "
-    },
-    {
-     "id": "note-36",
-     "type": "human",
-     "prompt": "H1: Missing Content-Security-Policy — - Severity: IMPORTANT - Detection: Absence of Content [truncated: 31607 characters in the original — full text at copilot@72b50b3a:copilot/instructions/security-and-owasp.instructions.md]"
-    }
-   ],
-   "provides": [],
-   "needs": [],
-   "scripts": [],
-   "sourceRefs": [
-    {
-     "protocol": "https://github.com/",
-     "file": "github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/instructions/security-and-owasp.instructions.md"
-    }
-   ],
-   "fixtures": {
-    "exampleQuery": "Comprehensive secure coding standards based on OWASP Top 10 2025, with 55+ anti-patterns, detection regex, framework-specific fixes for modern web and backend f"
-   },
-   "flags": [],
-   "bounded": false
   },
   {
    "kind": "skill",
@@ -4404,7 +4225,7 @@
  "upstream": {
   "repo": "github/awesome-copilot",
   "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "fetchedAt": "2026-12-27T01:38:35.979Z"
+  "fetchedAt": "2026-12-27T02:23:17.967Z"
  },
  "tier": "imported"
 }
