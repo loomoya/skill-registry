@@ -27,9 +27,11 @@ export const BUCKETS = [
   { id: 'svelte', words: ['svelte', 'sveltekit'] },
   { id: 'frontend', words: ['frontend', 'front-end', 'tailwind', 'scss', 'astro', 'vite'], weak: ['css', 'html', 'ui', 'design system'] },
   { id: 'typescript', words: ['typescript', 'tsconfig'] },
-  { id: 'javascript', words: ['javascript', 'node.js', 'nodejs', 'npm', 'pnpm', 'eslint'] },
-  { id: 'python', words: ['python', 'pandas', 'pyspark', 'django', 'flask', 'fastapi', 'pytest', 'poetry', 'jupyter'] },
-  { id: 'go', words: ['golang', 'go', 'goroutine', 'gin', 'cobra'] },
+  // bodyWeak：这些桶的主题词在正文里出现常常只是「这条 skill 用什么装 / 跑」
+  // （`npm install` / `pip install` / `go run` / `express server`），不足以定性。
+  { id: 'javascript', words: ['javascript', 'node.js', 'nodejs', 'npm', 'pnpm', 'eslint'], bodyWeak: true },
+  { id: 'python', words: ['python', 'pandas', 'pyspark', 'django', 'flask', 'fastapi', 'pytest', 'poetry', 'jupyter'], bodyWeak: true },
+  { id: 'go', words: ['golang', 'go', 'goroutine', 'gin', 'cobra'], bodyWeak: true },
   { id: 'rust', words: ['rust', 'cargo', 'tokio'] },
   { id: 'java', words: ['java', 'jvm', 'spring', 'maven', 'gradle', 'hibernate'] },
   { id: 'kotlin', words: ['kotlin', 'coroutines'] },
@@ -40,7 +42,7 @@ export const BUCKETS = [
   { id: 'scala', words: ['scala', 'akka', 'spark'] },
   { id: 'cpp', words: ['c++', 'cpp', 'cmake', 'qt'] },
   { id: 'mobile', words: ['android', 'ios', 'flutter', 'swiftui', 'jetpack'], weak: ['mobile'] },
-  { id: 'backend', words: ['backend', 'back-end', 'graphql', 'microservice', 'grpc', 'express', 'nest.js', 'nestjs'], weak: ['api', 'rest', 'server'] },
+  { id: 'backend', words: ['backend', 'back-end', 'graphql', 'microservice', 'grpc', 'express', 'nest.js', 'nestjs'], weak: ['api', 'rest', 'server'], bodyWeak: true },
   { id: 'data', words: ['sql', 'database', 'postgres', 'postgresql', 'mysql', 'mongodb', 'redis', 'etl', 'warehouse', 'dbt', 'dataverse', 'nosql'], weak: ['schema'] },
   { id: 'devops', words: ['docker', 'kubernetes', 'k8s', 'terraform', 'github actions', 'ci/cd', 'nginx', 'ansible', 'helm'], weak: ['pipeline', 'deploy'] },
   { id: 'cloud', words: ['aws', 'azure', 'gcp', 'serverless', 'lambda', 's3', 'entra', 'microsoft 365'], weak: ['cloud'] },
@@ -49,7 +51,12 @@ export const BUCKETS = [
   { id: 'ai', words: ['llm', 'rag', 'embedding', 'openai', 'gpt', 'machine learning'], weak: ['prompt', 'agent', 'ml', 'model'] },
   { id: 'game', words: ['game', 'gamedev', 'unreal', 'godot', 'shader'] },
   { id: 'embedded', words: ['ros', 'ros2', 'arduino', 'embedded', 'iot', 'firmware', 'rtos', 'plc'] },
-  { id: 'docs', words: ['documentation', 'docs', 'readme', 'journal', 'changelog', 'copywriting'], weak: ['writing', 'content'] },
+  {
+    id: 'docs',
+    words: ['documentation', 'docs', 'readme', 'journal', 'changelog', 'copywriting'],
+    // 文档产物格式：只在标题/摘要里出现才算（正文里 `导出为 PDF` 太常见）
+    weak: ['writing', 'content', 'pdf', 'docx', 'pptx', 'xlsx', 'ooxml', 'spreadsheet', 'excel', 'powerpoint'],
+  },
 ];
 
 /**
@@ -96,29 +103,45 @@ function bucketText(skill) {
 /**
  * 给一条 skill 选桶。
  *
- * 分数 = 主题词（words）头部命中 ×2 + 主题词正文命中 ×1 + 泛词（weak）头部命中 ×1；
- * 泛词在正文里出现不计分。取最高，同分取词表靠前者；一个都没命中 → `general`。
+ * **两遍，而不是一次加权求和**。求和版本（主题词头部 ×2 + 正文 ×1 + 泛词头部 ×1）在真实数据上
+ * 分出了错桶：2026-12-27 的 anthropic 源 18 条里，`docx` / `pdf` / `pptx` 的头部一个主题词都没命中，
+ * 只因为正文出现过一次 `npm` / `javascript` 就整条落进 javascript 桶；`academy-guide` 因为正文有
+ * "go to" 落进 go 桶；`algorithmic-art` / `canvas-design` 因为正文有 "express" 落进 backend 桶。
+ * 桶名会写进包名给用户看（"JavaScript" 里装着 docx/pdf），更糟的是包级 intentSignals 也跟着错，
+ * 查「编辑 word 文档」时 docs 桶里只有 theme-factory，一条都匹配不上。
+ *
+ * 所以：头部命中优先；头部一个都没有时才看正文，并且语言/运行时桶（bodyWeak）的正文命中一律不算 ——
+ * `npm` / `pip` / `go` / `express` 在正文里出现几乎都是「用这个装 / 跑」，不是「这条讲的是这个」。
+ * 都不成立 → `general`。
  */
 export function bucketOf(skill) {
   const { head, body } = bucketText(skill);
-  let bestId = 'general';
-  let bestScore = 0;
+  let bestHead = null;
+  let bestBody = null;
   for (const bucket of BUCKETS) {
-    let score = 0;
+    let headScore = 0;
+    let bodyScore = 0;
     for (const word of bucket.words) {
       const pattern = wordPattern(word);
-      if (pattern.test(head)) score += 2;
-      else if (pattern.test(body)) score += 1;
+      if (pattern.test(head)) headScore += 2;
+      else if (!bucket.bodyWeak && pattern.test(body)) bodyScore += 1;
     }
     for (const word of bucket.weak ?? []) {
-      if (wordPattern(word).test(head)) score += 1;
+      if (wordPattern(word).test(head)) headScore += 1;
     }
-    if (score > bestScore) {
-      bestScore = score;
-      bestId = bucket.id;
+    // 同分取词表靠前者：桶表的顺序本身就是「越具体越前」的声明
+    if (headScore > 0 && (!bestHead || headScore > bestHead.score)) {
+      bestHead = { id: bucket.id, score: headScore };
+    }
+    if (bodyScore > 0 && (!bestBody || bodyScore > bestBody.score)) {
+      bestBody = { id: bucket.id, score: bodyScore };
     }
   }
-  return bestScore === 0 ? 'general' : bestId;
+  if (bestHead) return bestHead.id;
+  // bodyWeak 桶（语言 / 运行时 / backend）的正文命中已在上面被排除，剩下的正文命中算数：
+  // `kubernetes` / `playwright` / `terraform` 这类专有词出现在正文里，本身就是在说这条 skill 干什么。
+  if (bestBody) return bestBody.id;
+  return 'general';
 }
 
 /**
